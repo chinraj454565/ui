@@ -10,7 +10,22 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
   return (
     <div className='container'>
       <h2 className='ml-2 text-xl font-bold mt-5'>New Arrivals</h2>
-      <Swiper slidesPerView={6} modules={[Navigation]} navigation>
+      <Swiper
+        slidesPerView={6}
+        breakpoints={{
+          480: {
+            slidesPerView: 2,
+          },
+          680: {
+            slidesPerView: 3.5,
+          },
+          1024: {
+            slidesPerView: 6,
+          },
+        }}
+        modules={[Navigation]}
+        navigation
+      >
         <SwiperSlide>
           <ProductCard
             image={"/product2.webp"}
