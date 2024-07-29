@@ -29,7 +29,7 @@ const Navbar: FC<NavbarProps> = () => {
             <input
               type='text'
               placeholder='Search'
-              className='outline-none p-2 w-5  text-sm border-none bg-transparent'
+              className='outline-none p-2   text-sm border-none bg-transparent'
             />
           </form>
           <div className='border-r pr-3 hidden lg:block'>
