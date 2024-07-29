@@ -23,13 +23,13 @@ const Navbar: FC<NavbarProps> = () => {
           </Link>
           <form
             action=''
-            className='border  flex items-center bg-gray-100 flex-1 h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
+            className='border  flex items-center bg-gray-100 sm:flex-1 h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
           >
             <LuSearch className='w-4 h-4' />
             <input
               type='text'
               placeholder='Search'
-              className='outline-none p-2  text-sm border-none bg-transparent'
+              className='outline-none p-2 w-5  text-sm border-none bg-transparent'
             />
           </form>
           <div className='border-r pr-3 hidden lg:block'>

@@ -6,7 +6,7 @@ interface MarketingOneProps {}
 const MarketingOne: FC<MarketingOneProps> = () => {
   return (
     <div className='container'>
-      <div className='lg:grid grid-cols-3 gap-5'>
+      <div className='md:grid hidden grid-cols-3 gap-5'>
         <MarketingCard
           className='bg-black text-white'
           image='/marketing.webp'

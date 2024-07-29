@@ -22,7 +22,7 @@ const ChooseProduct: FC<ChooseProductProps> = () => {
             slidesPerView: 6,
           },
         }}
-        slidesPerView={6}
+        slidesPerView={2}
         modules={[Navigation]}
         navigation
       >

@@ -22,7 +22,7 @@ const Offers: FC<OffersProps> = () => {
             slidesPerView: 5,
           },
         }}
-        slidesPerView={6}
+        slidesPerView={2}
         modules={[Navigation]}
         navigation
       >

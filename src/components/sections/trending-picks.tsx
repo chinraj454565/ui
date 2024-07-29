@@ -22,7 +22,7 @@ const TrendingPicks: FC<TrendingPicksProps> = () => {
             slidesPerView: 6,
           },
         }}
-        slidesPerView={6}
+        slidesPerView={2}
         modules={[Navigation]}
         navigation
       >
