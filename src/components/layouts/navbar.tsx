@@ -1,0 +1,106 @@
+import { Button } from "@mantine/core"
+import Image from "next/image"
+import Link from "next/link"
+import type { FC } from "react"
+import { LuSearch } from "react-icons/lu"
+import IconBasket from "../icons/icon-basket"
+import IconCommunity from "../icons/icon-community"
+import IconHeart from "../icons/icon-heart"
+import IconStore from "../icons/icon-store"
+
+interface NavbarProps {}
+
+const Navbar: FC<NavbarProps> = () => {
+  return (
+    <>
+      <header className=''>
+        <div className='container lg:py-5 py-3 flex items-center gap-5'>
+          <Link
+            href='/'
+            className='text-lg md:text-2xl tracking-[5px] font-medium'
+          >
+            SEPHORA
+          </Link>
+          <form
+            action=''
+            className='border  flex items-center bg-gray-100 flex-1 h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
+          >
+            <LuSearch className='w-4 h-4' />
+            <input
+              type='text'
+              placeholder='Search'
+              className='outline-none p-2  text-sm border-none bg-transparent'
+            />
+          </form>
+          <div className='border-r pr-3 hidden lg:block'>
+            <div className='flex '>
+              <Link href='' className='flex px-2 py-2 group items-center gap-2'>
+                <IconStore className='w-7 h-7 group-hover:fill-black' />
+                <div className='flex flex-col'>
+                  <span className='text-xs font-bold'>Store & Services</span>
+                  <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
+                    Choose your store
+                  </span>
+                </div>
+              </Link>
+              <Link href='' className='flex group px-2 py-2 items-center gap-2'>
+                <IconCommunity className='w-7 h-7 group-hover:fill-black' />
+
+                <span className='text-xs font-bold group-hover:border-black border-b-2 border-transparent'>
+                  Community
+                </span>
+              </Link>
+            </div>
+          </div>
+          <div className=' flex items-center gap-4'>
+            <Link
+              href=''
+              className='md:flex hidden group px-2 py-2 items-center gap-2'
+            >
+              <Image
+                src='https://www.sephora.com/img/ufe/icons/me32.svg'
+                alt='user'
+                width={32}
+                height={32}
+              />
+              <div className='flex flex-col'>
+                <span className='text-xs font-bold'>Sign In</span>
+                <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
+                  for FREE Shipping🚌
+                </span>
+              </div>
+            </Link>
+
+            <Link href='' className='px-2 py-2'>
+              <IconHeart className='w-6 h-6' />
+            </Link>
+
+            <Link href='' className='px-2 py-2'>
+              <IconBasket className='w-6 h-6' />
+            </Link>
+          </div>
+        </div>
+      </header>
+      <div className='border-y md:hidden'>
+        <div className='container py-3 flex justify-between'>
+          <div>
+            <p className='text-sm font-bold'>Sign in for FREE Shipping 🚚</p>
+            <p className='text-xs'>
+              Don&apos;t have an account?{" "}
+              <Link href='' className='text-blue-600 underline'>
+                Create an account
+              </Link>
+            </p>
+          </div>
+          <div>
+            <Button size='xs' radius='xl' className='bg-black px-6 text-white'>
+              Sign In
+            </Button>
+          </div>
+        </div>
+      </div>
+    </>
+  )
+}
+
+export default Navbar
