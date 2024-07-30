@@ -12,7 +12,7 @@ import FilterModal from "./filter-modal"
 interface FilterNavProps {}
 
 const FilterNav: FC<FilterNavProps> = () => {
-  const [opened, { open }] = useDisclosure(false)
+  const [opened, { open, close }] = useDisclosure(false)
   return (
     <ScrollArea h={60} className='w-full lg:hidden mt-4'>
       <div className='flex gap-2'>
