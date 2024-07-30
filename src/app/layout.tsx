@@ -1,5 +1,6 @@
 import Feedback from "@/components/layouts/feedback"
 import Footer from "@/components/layouts/footer"
+import LowerNavbar from "@/components/layouts/lower-navbar"
 import Navbar from "@/components/layouts/navbar"
 import TopHeader from "@/components/layouts/top-header"
 import BaseProvider from "@/providers/base-provider"
@@ -28,6 +29,7 @@ export default function RootLayout({
         <BaseProvider>
           <TopHeader />
           <Navbar />
+          <LowerNavbar />
           {children}
           <Feedback />
           <Footer />

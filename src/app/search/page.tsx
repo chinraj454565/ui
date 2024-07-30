@@ -1,0 +1,96 @@
+"use client"
+import SearchCard from "@/components/common/search-card"
+import { cn } from "@/libs/cn"
+import { Anchor, Breadcrumbs, Button, Menu } from "@mantine/core"
+import Link from "next/link"
+import type { FC } from "react"
+import { LuChevronDown, LuChevronRight } from "react-icons/lu"
+import FilterBar from "./filter-bar"
+import FilterNav from "./filter-nav"
+
+interface PageProps {}
+
+const items = [
+  { title: "Makeup", href: "/makeup" },
+  { title: "Cheek", href: "/makeup/cheek" },
+  { title: "Blush", href: "/makeup/cheek/blush" },
+].map((item, index) => (
+  <Anchor
+    size='xs'
+    className={cn("text-gray-500", {
+      "text-black": index === 2,
+    })}
+    component={Link}
+    href={item.href}
+    key={index}
+  >
+    {item.title}
+  </Anchor>
+))
+
+const Page: FC<PageProps> = () => {
+  return (
+    <div className='container mb-10'>
+      <div>
+        <Breadcrumbs
+          separator={<LuChevronRight size={12} />}
+          separatorMargin='5'
+          mt='xs'
+        >
+          {items}
+        </Breadcrumbs>
+      </div>
+      <FilterNav />
+      <div className='md:grid lg:grid-cols-[208px_1fr]  gap-[40px] mt-4'>
+        <div className='hidden lg:block'>
+          <div className='text-xs'>Filters</div>
+          <FilterBar />
+        </div>
+        <div className=''>
+          <div className='flex justify-between'>
+            <p className='text-gray-500 text-sm'>149 result</p>
+            <Menu shadow='md' width={200}>
+              <Menu.Target>
+                <Button
+                  variant='transparent'
+                  className='text-black font-normal'
+                  rightSection={<LuChevronDown size={12} />}
+                >
+                  Sort By: <strong>Relevance</strong>
+                </Button>
+              </Menu.Target>
+
+              <Menu.Dropdown>
+                <Menu.Item>Relevance</Menu.Item>
+                <Menu.Item>Best Selling</Menu.Item>
+                <Menu.Item>Top Rated</Menu.Item>
+                <Menu.Item>Price: Low to High</Menu.Item>
+                <Menu.Item>Price: High to Low</Menu.Item>
+
+                <Menu.Item>New</Menu.Item>
+              </Menu.Dropdown>
+            </Menu>
+          </div>
+
+          <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
+            {Array.from({ length: 10 }).map((_, index) => (
+              <SearchCard
+                image='/product2.webp'
+                title='Soft Pinch Liquid Blush'
+                label='Rare Beauty by Selena Gomez'
+                price='$14.00 - $23.00'
+                rating={4.5}
+                colors={12}
+                key={index}
+                ratingValue='11.3K'
+                reviews={100}
+              />
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default Page

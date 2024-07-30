@@ -14,10 +14,10 @@ const Navbar: FC<NavbarProps> = () => {
   return (
     <>
       <header className=''>
-        <div className='container lg:py-5 py-3 flex items-center gap-5'>
+        <div className='container lg:py-5 py-3 flex items-center gap-1 sm:gap-5'>
           <Link
             href='/'
-            className='text-lg md:text-2xl tracking-[5px] font-medium'
+            className='text-base sm:text-lg md:text-2xl tracking-[5px] font-medium'
           >
             SEPHORA
           </Link>
@@ -29,7 +29,7 @@ const Navbar: FC<NavbarProps> = () => {
             <input
               type='text'
               placeholder='Search'
-              className='outline-none p-2   text-sm border-none bg-transparent'
+              className='outline-none p-2 w-10 sm:w-full  text-sm border-none bg-transparent'
             />
           </form>
           <div className='border-r pr-3 hidden lg:block'>

@@ -12,7 +12,7 @@ const Categories: FC<CategoriesProps> = () => {
     <div className='container flex flex-col lg:flex-row justify-between'>
       <div>
         <p className='text-xl font-bold'>Featured Categories</p>
-        <p>Shop what&apos;s popular now.</p>
+        <p className='text-sm'>Shop what&apos;s popular now.</p>
       </div>
       <div className='max-w-4xl w-full'>
         <Swiper

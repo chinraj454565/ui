@@ -1,6 +1,7 @@
 "use client"
 import type { FC } from "react"
 
+import { Anchor } from "@mantine/core"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import SmallCard from "../common/small-card"
@@ -12,7 +13,12 @@ const Guidence: FC<GuidenceProps> = () => {
     <div className='container flex flex-col lg:flex-row justify-between'>
       <div>
         <p className='text-xl font-bold'>Need a Little Guidance?</p>
-        <p>Check out our buying guides. </p>
+        <p className='text-sm'>
+          Check out our{" "}
+          <Anchor href='/' underline='always'>
+            Buying Guides
+          </Anchor>
+        </p>
       </div>
       <div className='max-w-4xl w-full'>
         <Swiper
