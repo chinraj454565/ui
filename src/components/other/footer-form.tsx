@@ -9,7 +9,7 @@ const FooterForm: FC<FooterFormProps> = () => {
   return (
     <div className='border-b border-gray-600'>
       <div className={cn("flex  justify-between py-7", {})}>
-        <h3 className='text-2xl font-serif text-white  '>
+        <h3 className='text-2xl font-serif text-primary  '>
           We Belong to <br />
           Something Beautiful
         </h3>

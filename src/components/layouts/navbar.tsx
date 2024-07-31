@@ -25,7 +25,13 @@ const Navbar: FC<NavbarProps> = () => {
             href='/'
             className='text-base sm:text-lg md:text-2xl tracking-[5px] font-medium'
           >
-            <Image src='/logo.png' alt='logo' width={200} height={100} />
+            <Image
+              unoptimized
+              src='/logo.png'
+              alt='logo'
+              width={200}
+              height={100}
+            />
           </Link>
           <form
             action='/search'

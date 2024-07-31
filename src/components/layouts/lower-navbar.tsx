@@ -60,7 +60,7 @@ const links = [
 const LowerNavbar: FC<LowerNavbarProps> = () => {
   return (
     <>
-      <div className='bg-black hidden  mb-4 md:flex items-center'>
+      <div className='bg-primary hidden  mb-4 md:flex items-center'>
         <div className='relative w-full'>
           <div className='container flex'>
             <Menu render={"New"}>

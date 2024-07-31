@@ -5,11 +5,11 @@ interface TopHeaderProps {}
 
 const TopHeader: FC<TopHeaderProps> = () => {
   return (
-    <div className='bg-yellow-100 py-3 text-sm'>
-      <div className='max-w-5xl mx-auto text-center'>
+    <div className='bg-primary py-3 text-sm'>
+      <div className='max-w-5xl mx-auto text-center text-gray-200'>
         <Link href='/'>
           <strong>
-            Today only: <span className='text-red-500'>50% off</span> select lip
+            Today only: <span className='text-white'>50% off</span> select lip
             picks.{" "}
           </strong>
           Celebrate National Lipstick Day with major deals. Terms apply{" "}

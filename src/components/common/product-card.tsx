@@ -22,7 +22,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
       {product?.created_at &&
         new Date(product.created_at).getTime() >
           new Date().getTime() - 7 * 24 * 60 * 60 * 1000 && (
-          <div className='absolute top-2 bg-black uppercase text-white text-[10px] px-2 rounded'>
+          <div className='absolute top-2 bg-primary uppercase text-white text-[10px] px-2 rounded'>
             New
           </div>
         )}
@@ -30,7 +30,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
         <div
           className='absolute top-0 right-0 w-0 h-0
                         border-t-[60px] border-l-[60px]
-                        border-t-black border-l-transparent'
+                        border-t-primary border-l-transparent'
         >
           <span
             className='absolute top-[-51px] right-[5px]
@@ -45,7 +45,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
         <p className='text-sm text-gray-500'>{product?.subtitle}</p>
         <p className='text-sm font-bold'>
           {product?.variants.length > 1
-            ? `Rs. ${(
+            ? `Rs. ${Math.floor(
                 Math.min(
                   ...product.variants.map(
                     (v) =>
@@ -54,7 +54,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
                       )?.amount || 0
                   )
                 ) / 100
-              ).toFixed(2)} - Rs. ${(
+              )} - Rs. ${Math.floor(
                 Math.max(
                   ...product.variants.map(
                     (v) =>
@@ -63,12 +63,12 @@ const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
                       )?.amount || 0
                   )
                 ) / 100
-              ).toFixed(2)}`
-            : `Rs. ${(
+              )}`
+            : `Rs. ${Math.floor(
                 (product?.variants[0]?.prices.find(
                   (price: MoneyAmount) => price.currency_code === "inr"
                 )?.amount || 0) / 100
-              ).toFixed(2)}`}
+              )}`}
         </p>
       </div>
     </div>

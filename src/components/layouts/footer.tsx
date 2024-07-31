@@ -12,7 +12,7 @@ interface FooterProps {}
 
 const Footer: FC<FooterProps> = () => {
   return (
-    <div className='bg-black p-4 text-white'>
+    <div className='bg-white p-4 text-black'>
       <div className='container'>
         <div className='flex flex-col lg:flex-row mb-6 gap-6 lg:justify-between'>
           <Link href='/' className='flex items-center group gap-2'>
@@ -146,7 +146,7 @@ const Footer: FC<FooterProps> = () => {
 
         <div className='border-b lg:hidden border-gray-600 pb-6'>
           <div className={cn("flex  justify-between pt-7 pb-3", {})}>
-            <h3 className='text-sm text-white font-semibold  '>
+            <h3 className='text-sm text-primary font-semibold  '>
               Download the Beauty Barn App
             </h3>
           </div>
@@ -172,7 +172,7 @@ const Footer: FC<FooterProps> = () => {
 
         <div className='flex items-center justify-between'>
           <div className=' flex flex-col gap-2 py-7 pb-10'>
-            <p className='text-xs text-white'>
+            <p className='text-xs text-primary'>
               &copy; 2024 Beauty Barn USA Inc. All rights reserved.
             </p>
             <div className='gap-3'>

@@ -23,7 +23,7 @@ const FooterAccordion: FC<FooterAccordionProps> = ({ title, links }) => {
         })}
         onClick={() => setIsOpen(!isOpen)}
       >
-        <h3 className='text-sm text-white font-semibold '>{title}</h3>
+        <h3 className='text-sm text-primary font-semibold '>{title}</h3>
         <button className='lg:hidden'>
           <FiChevronDown />
         </button>
