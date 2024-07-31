@@ -12,12 +12,12 @@ const ChooseProduct: FC<ChooseProductProps> = () => {
   const { products, isLoading } = useProducts({
     expand: "variants.prices,images",
     limit: 10,
-    
   })
   return (
     <div className='container'>
       <h2 className='ml-2 text-xl font-bold mt-5'>Chosen For You</h2>
       <Swiper
+        key='kaaksdjf'
         breakpoints={{
           480: {
             slidesPerView: 2,
@@ -51,7 +51,7 @@ const ChooseProduct: FC<ChooseProductProps> = () => {
             {products.map((product) => {
               console.log(products)
               return (
-                <SwiperSlide key={product.id}>
+                <SwiperSlide className='h-auto p-3' key={product.id}>
                   <ProductCard product={product} />
                 </SwiperSlide>
               )

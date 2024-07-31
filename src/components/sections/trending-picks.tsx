@@ -37,7 +37,7 @@ const TrendingPicks: FC<TrendingPicksProps> = () => {
             {products.map((product, index) => {
               console.log(product)
               return (
-                <SwiperSlide key={product.id}>
+                <SwiperSlide key={product.id} className='h-auto p-3'>
                   <ProductCard product={product} number={index + 1} />
                 </SwiperSlide>
               )

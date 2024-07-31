@@ -8,8 +8,7 @@ import SwiperProductCard from "../common/swiper-product-card"
 const banners = [
   {
     color: "bg-primary text-white",
-    image:
-      "https://beautybarn.in/wp-content/uploads/2024/07/double_cleanse_like_a_pro.jpg",
+    image: "/banner-1.png",
     title: "Gentle Black Cleansing Puff",
     description: "Double cleanse like a pro",
 
@@ -18,8 +17,7 @@ const banners = [
   },
   {
     color: "bg-stone-500 text-white",
-    image:
-      "https://beautybarn.in/wp-content/uploads/2024/07/Im-from-Ginseng-Mask-Desktop-Banner.jpg",
+    image: "/banner-1.png",
     title: "I’m from Ginseng Mask 120g",
     description:
       "I’m from Ginseng Mask 120g | FREE CO2 CARBOXY THERAPY FACIAL BRUSH",
@@ -28,7 +26,7 @@ const banners = [
   },
   {
     color: "bg-green-500 text-white",
-    image: "https://beautybarn.in/wp-content/uploads/2024/07/website__21_.jpg",
+    image: "/banner-1.png",
     title: "New Farmacy Honey Vanilla Cream",
     description: "The Fan Fave formula in a limited edition scent",
     link: "/product",
@@ -36,8 +34,7 @@ const banners = [
   },
   {
     color: "bg-primary text-white",
-    image:
-      "https://beautybarn.in/wp-content/uploads/2024/07/double_cleanse_like_a_pro.jpg",
+    image: "/banner-1.png",
     title: "Gentle Black Cleansing Puff",
     description: "Double cleanse like a pro",
 

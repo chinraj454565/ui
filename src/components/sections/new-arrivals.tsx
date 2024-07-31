@@ -37,7 +37,7 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
             {products.map((product) => {
               console.log(products)
               return (
-                <SwiperSlide key={product.id}>
+                <SwiperSlide className='h-auto p-3' key={product.id}>
                   <ProductCard product={product} />
                 </SwiperSlide>
               )
