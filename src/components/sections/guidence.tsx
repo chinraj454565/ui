@@ -8,44 +8,36 @@ import SmallCard from "../common/small-card"
 
 const guidences = [
   {
-    image:
-      "https://www.sephora.com/contentimages/homepage/041624/cleanplanet.JPG?imwidth=53",
+    image: "/guide-1.jpg",
     title: "BeautyBarn Certified",
   },
   {
-    image:
-      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_BOB_us_rwd_slice.png?imwidth=53",
+    image: "/guide-2.png",
     title: "Exclusive Brands",
   },
   {
-    image:
-      "https://www.sephora.com/contentimages/homepage/111023/value%20size%2032@3x-1280x1280.png?imwidth=53",
+    image: "/guide-3.png",
     title: "Value Size Beauty",
   },
   {
-    image:
-      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_makeup_mascara_lipstick_us_ca_rwd_slice.jpg?imwidth=53",
+    image: "/guide-4.jpg",
     title: "No Makeup Makeup",
   },
   {
     title: "Best Affordable SkinCare",
-    image:
-      "https://www.sephora.com/contentimages/homepage/010124/hair%20girl.JPG?imwidth=53",
+    image: "/guide-5.jpg",
   },
   {
     title: "Shiny Hair Guide",
-    image:
-      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_healthy%20scalp%20guide_us_ca_rwd_slice.png?imwidth=53",
+    image: "/guide-6.png",
   },
   {
-    title: "Fragnance Hub",
-    image:
-      "https://www.sephora.com/contentimages/homepage/010124/fragrance%20hub.JPG?imwidth=53",
+    title: "Fragrance Hub",
+    image: "/guide-7.jpg",
   },
   {
     title: "Gifts",
-    image:
-      "https://www.sephora.com/contentimages/homepage/092022/Homepage/RWD/gifts%2032@3x.png?imwidth=53",
+    image: "/guide-8.jpg",
   },
 ]
 

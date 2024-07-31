@@ -8,44 +8,36 @@ import SmallCard from "../common/small-card"
 
 const categories = [
   {
-    image:
-      "https://www.sephora.com/contentimages/homepage/031524/tools@3x.png?imwidth=53",
+    image: "/cat-1.png",
     title: "Makeup & tools",
   },
   {
     title: "Serums",
-    image:
-      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_skincare_cleanser_moisturizer_us_ca_rwd_slice.jpg?imwidth=53",
+    image: "/cat-2.png",
   },
   {
     title: "Hair Styling & Treatments",
-    image:
-      "https://www.sephora.com/contentimages/homepage/091322/Homepage/RWD/hair%20dryer.JPG?imwidth=53",
+    image: "/cat-3.JPG",
   },
   {
     title: "For your skin type",
-    image:
-      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_fragrance_bottle_us_ca_rwd_slice.jpg?imwidth=53",
+    image: "/cat-4.jpg",
   },
   {
     title: "Minis",
-    image:
-      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_minis_us_ca_rwd_slice.png?imwidth=53",
+    image: "/cat-5.png",
   },
   {
     title: "BeautyBarn Collection",
-    image:
-      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_sephoracollection_SC_us_ca_rwd_slice.jpg?imwidth=53",
+    image: "/cat-6.jpg",
   },
   {
     title: "Trending on Social",
-    image:
-      "https://www.sephora.com/contentimages/homepage/010124/star%20trending.JPG?imwidth=53",
+    image: "/cat-7.JPG",
   },
   {
     title: "Sale",
-    image:
-      "https://www.sephora.com/contentimages/categorybanners/RWD/icons/sale%2032@3x.jpg?imwidth=53",
+    image: "/cat-8.jpg",
   },
 ]
 
