@@ -1,3 +1,4 @@
+import { Text } from "@mantine/core"
 import { MoneyAmount } from "@medusajs/medusa"
 import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
 import { default as Image } from "next/image"
@@ -16,7 +17,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
         src={product?.thumbnail as string}
         alt={product?.title as string}
         width={150}
-        className='w-full  object-cover'
+        className='w-full  object-cover h-[222px]'
         height={300}
       />
       {product?.created_at &&
@@ -41,7 +42,9 @@ const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
         </div>
       )}
       <div className='flex flex-col gap-1'>
-        <h3 className='text-sm font-bold'>{product?.title}</h3>
+        <Text lineClamp={3} className='text-sm font-bold'>
+          {product?.title}
+        </Text>
         <p className='text-sm text-gray-500'>{product?.subtitle}</p>
       </div>
       <p className='text-sm font-bold justify-self-end mt-auto'>

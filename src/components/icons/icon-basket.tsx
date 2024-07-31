@@ -7,6 +7,7 @@ interface IconBasketProps {
 const IconBasket: FC<IconBasketProps> = ({ className }) => {
   return (
     <svg
+      viewBox='0 0 24 24'
       className={`css-9uy14h ${className || ""}`}
       data-at='basket_icon_large'
       aria-label='Go To Basket'

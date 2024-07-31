@@ -20,7 +20,7 @@ const OfferCard: FC<OfferCardProps> = ({
   detailsLink,
 }) => {
   return (
-    <div className='flex flex-col h-96  overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl my-5 mx-2 rounded-md'>
+    <div className='flex flex-col h-80  overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl my-5 mx-2 rounded-md'>
       <Image
         src={image}
         alt={title}

@@ -76,7 +76,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = () => {
         }}
       >
         {banners.map((banner, index) => (
-          <SwiperSlide key={index}>
+          <SwiperSlide className='h-auto' key={index}>
             <SwiperProductCard
               color={banner.color}
               image={banner.image}

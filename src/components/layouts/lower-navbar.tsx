@@ -61,7 +61,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
   return (
     <>
       <div className='bg-primary hidden  mb-4 md:flex items-center'>
-        <div className='relative w-full'>
+        <ScrollArea h={60} className='relative w-full'>
           <div className='container flex'>
             <Menu render={"New"}>
               <div className='flex '>
@@ -4594,7 +4594,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
               </div>
             </Menu>
           </div>
-        </div>
+        </ScrollArea>
       </div>
       <ScrollArea h={60} className='w-full md:hidden my-3'>
         <div className='flex container gap-2'>

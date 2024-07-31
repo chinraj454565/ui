@@ -53,7 +53,7 @@ const Categories: FC<CategoriesProps> = () => {
       </div>
       <div className='max-w-[60rem] w-full'>
         <Swiper
-          slidesPerView={3}
+          slidesPerView={4}
           breakpoints={{
             480: {
               slidesPerView: 4.5,

@@ -20,15 +20,16 @@ const Navbar: FC<NavbarProps> = () => {
   return (
     <>
       <header className='sticky top-0 bg-white z-10'>
-        <div className='container lg:py-5 py-3 flex items-center gap-1 sm:gap-5'>
+        <div className='container lg:py-5 py-3 flex items-center gap-2 sm:gap-5'>
           <Link
             href='/'
-            className='text-base sm:text-lg  min-w-20 md:text-2xl tracking-[5px] font-medium'
+            className='text-base sm:text-lg  md:text-2xl tracking-[5px] font-medium'
           >
             <Image
               unoptimized
               src='/logo.png'
               alt='logo'
+              className='max-w-[100px] md:max-w-[200px]'
               width={200}
               height={100}
             />
@@ -48,7 +49,10 @@ const Navbar: FC<NavbarProps> = () => {
           </form>
           <div className='border-r pr-3 hidden lg:block'>
             <div className='flex '>
-              <Link href='' className='flex px-2 py-2 group items-center gap-2'>
+              <Link
+                href=''
+                className='flex px-2 py-2 group items-center md:gap-2'
+              >
                 <IconStore className='w-7 h-7 group-hover:fill-black' />
                 <div className='flex flex-col'>
                   <span className='text-xs font-bold'>Preferences</span>
@@ -57,7 +61,10 @@ const Navbar: FC<NavbarProps> = () => {
                   </span>
                 </div>
               </Link>
-              <Link href='' className='flex group px-2 py-2 items-center gap-2'>
+              <Link
+                href=''
+                className='flex group px-2 py-2 items-center md:gap-2'
+              >
                 <IconCommunity className='w-7 h-7 group-hover:fill-black' />
 
                 <span className='text-xs font-bold group-hover:border-black border-b-2 border-transparent'>
@@ -66,10 +73,10 @@ const Navbar: FC<NavbarProps> = () => {
               </Link>
             </div>
           </div>
-          <div className=' flex items-center gap-4'>
+          <div className=' flex items-center md:gap-4'>
             <Link
               href=''
-              className='md:flex hidden group px-2 py-2 items-center gap-2'
+              className='md:flex hidden group px-2 py-2 items-center md:gap-2'
             >
               <Image
                 src='https://www.sephora.com/img/ufe/icons/me32.svg'
@@ -85,12 +92,12 @@ const Navbar: FC<NavbarProps> = () => {
               </div>
             </Link>
 
-            <Link href='' className='px-2 py-2'>
-              <IconHeart className='w-6 h-6' />
+            <Link href='' className='md:px-2 p-1 md:py-2'>
+              <IconHeart className='md:w-6 md:h-6 w-5 h-5' />
             </Link>
 
             <Link href='' className='px-2 py-2'>
-              <IconBasket className='w-6 h-6' />
+              <IconBasket className='md:w-6 md:h-6 w-5 h-5' />
             </Link>
           </div>
         </div>

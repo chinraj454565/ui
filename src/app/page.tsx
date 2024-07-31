@@ -14,32 +14,32 @@ export default function Home() {
       <ProductsCarousel />
       <ChooseProduct />
       <NewArrivals />
-      <div className='container hidden lg:block my-10'>
+      <div className='container hidden lg:block my-8'>
         <Divider />
       </div>
       <MarketingOne />
 
-      <div className='container my-10'>
+      <div className='container my-8'>
         <Divider />
       </div>
       <TrendingPicks />
-      <div className='container my-10'>
+      <div className='container my-8'>
         <Divider />
       </div>
       <Offers />
-      <div className='container my-10'>
+      <div className='container my-8'>
         <Divider />
       </div>
       <Categories />
-      <div className='container my-10'>
+      <div className='container my-8'>
         <Divider />
       </div>
       <Guidence />
-      <div className='container my-10'>
+      <div className='container my-8'>
         <Divider />
       </div>
       <MarketingOne />
-      <div className='container my-10'>
+      <div className='container my-8'>
         <Divider />
       </div>
     </div>
