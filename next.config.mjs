@@ -8,7 +8,7 @@ const nextConfig = {
         }, {
             hostname: "www.sephora.com"
         }, {
-            hostname: "bm2-admin.ashwinsrivastava.com"
+            hostname: "bb2-admin.ashwinsrivastava.com"
         }]
     }
 };
