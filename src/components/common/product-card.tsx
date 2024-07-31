@@ -45,24 +45,30 @@ const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
         <p className='text-sm text-gray-500'>{product?.subtitle}</p>
         <p className='text-sm font-bold'>
           {product?.variants.length > 1
-            ? `Rs. ${Math.min(
-                ...product.variants.map(
-                  (v) =>
-                    v.prices.find((p: MoneyAmount) => p.currency_code === "inr")
-                      ?.amount || 0
-                )
-              )} - Rs. ${Math.max(
-                ...product.variants.map(
-                  (v) =>
-                    v.prices.find((p: MoneyAmount) => p.currency_code === "inr")
-                      ?.amount || 0
-                )
-              )}`
-            : `Rs. ${
-                product?.variants[0]?.prices.find(
+            ? `Rs. ${(
+                Math.min(
+                  ...product.variants.map(
+                    (v) =>
+                      v.prices.find(
+                        (p: MoneyAmount) => p.currency_code === "inr"
+                      )?.amount || 0
+                  )
+                ) / 100
+              ).toFixed(2)} - Rs. ${(
+                Math.max(
+                  ...product.variants.map(
+                    (v) =>
+                      v.prices.find(
+                        (p: MoneyAmount) => p.currency_code === "inr"
+                      )?.amount || 0
+                  )
+                ) / 100
+              ).toFixed(2)}`
+            : `Rs. ${(
+                (product?.variants[0]?.prices.find(
                   (price: MoneyAmount) => price.currency_code === "inr"
-                )?.amount || 0
-              }`}
+                )?.amount || 0) / 100
+              ).toFixed(2)}`}
         </p>
       </div>
     </div>

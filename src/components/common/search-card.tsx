@@ -34,25 +34,29 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         <p className='text-xs'>11.3K</p>
       </div>
       <p className='font-bold'>
-        {product?.variants?.length > 1
-          ? `Rs. ${Math.min(
-              ...product?.variants.map(
-                (v) =>
-                  v.prices?.find((p: MoneyAmount) => p.currency_code === "inr")
-                    ?.amount || 0
-              )
-            )} - Rs. ${Math.max(
-              ...product.variants.map(
-                (v) =>
-                  v.prices?.find((p: MoneyAmount) => p.currency_code === "inr")
-                    ?.amount || 0
-              )
-            )}`
-          : `Rs. ${
-              product?.variants[0]?.prices?.find(
+        {product?.variants.length > 1
+          ? `Rs. ${(
+              Math.min(
+                ...product.variants.map(
+                  (v) =>
+                    v.prices.find((p: MoneyAmount) => p.currency_code === "inr")
+                      ?.amount || 0
+                )
+              ) / 100
+            ).toFixed(2)} - Rs. ${(
+              Math.max(
+                ...product.variants.map(
+                  (v) =>
+                    v.prices.find((p: MoneyAmount) => p.currency_code === "inr")
+                      ?.amount || 0
+                )
+              ) / 100
+            ).toFixed(2)}`
+          : `Rs. ${(
+              (product?.variants[0]?.prices.find(
                 (price: MoneyAmount) => price.currency_code === "inr"
-              )?.amount || 0
-            }`}
+              )?.amount || 0) / 100
+            ).toFixed(2)}`}
       </p>
     </Link>
   )
