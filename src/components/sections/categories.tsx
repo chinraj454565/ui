@@ -1,13 +1,15 @@
 "use client"
 import type { FC } from "react"
 
+import { useProductCategories } from "medusa-react"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import SmallCard from "../common/small-card"
+import CategoryCard from "../common/category-card"
 
 interface CategoriesProps {}
 
 const Categories: FC<CategoriesProps> = () => {
+  const { product_categories } = useProductCategories()
   return (
     <div className='container flex flex-col lg:flex-row justify-between'>
       <div>
@@ -31,30 +33,13 @@ const Categories: FC<CategoriesProps> = () => {
           modules={[Navigation]}
           navigation
         >
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
+          {product_categories?.map((category) => {
+            return (
+              <SwiperSlide key={category.id}>
+                <CategoryCard category={category} />
+              </SwiperSlide>
+            )
+          })}
         </Swiper>
       </div>
     </div>

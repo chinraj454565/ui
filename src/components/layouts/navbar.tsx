@@ -1,6 +1,8 @@
+"use client"
 import { Button } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation"
 import type { FC } from "react"
 import { LuSearch } from "react-icons/lu"
 import IconBasket from "../icons/icon-basket"
@@ -11,23 +13,29 @@ import IconStore from "../icons/icon-store"
 interface NavbarProps {}
 
 const Navbar: FC<NavbarProps> = () => {
+  const searchParams = useSearchParams()
+
+  const search = searchParams.get("q") as string
+
   return (
     <>
-      <header className=''>
+      <header className='sticky top-0 bg-white z-10'>
         <div className='container lg:py-5 py-3 flex items-center gap-1 sm:gap-5'>
           <Link
             href='/'
             className='text-base sm:text-lg md:text-2xl tracking-[5px] font-medium'
           >
-            SEPHORA
+            <Image src='/logo.png' alt='logo' width={200} height={100} />
           </Link>
           <form
-            action=''
+            action='/search'
             className='border  flex items-center bg-gray-100 sm:flex-1 h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
           >
             <LuSearch className='w-4 h-4' />
             <input
-              type='text'
+              type='search'
+              name='q'
+              defaultValue={search}
               placeholder='Search'
               className='outline-none p-2 w-10 sm:w-full  text-sm border-none bg-transparent'
             />

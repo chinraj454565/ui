@@ -2,7 +2,9 @@
 import SearchCard from "@/components/common/search-card"
 import { cn } from "@/libs/cn"
 import { Anchor, Breadcrumbs, Button, Menu } from "@mantine/core"
+import { useProducts } from "medusa-react"
 import Link from "next/link"
+import { useSearchParams } from "next/navigation"
 import type { FC } from "react"
 import { LuChevronDown, LuChevronRight } from "react-icons/lu"
 import FilterBar from "./filter-bar"
@@ -29,6 +31,12 @@ const items = [
 ))
 
 const SearchPage: FC<SearchPageProps> = () => {
+  const searchParams = useSearchParams()
+  const search = searchParams.get("q") as string
+  const { products } = useProducts({
+    q: search,
+    expand: "variants.prices,images,collection",
+  })
   return (
     <div className='container mb-10'>
       <div>
@@ -48,7 +56,7 @@ const SearchPage: FC<SearchPageProps> = () => {
         </div>
         <div className=''>
           <div className='flex justify-between'>
-            <p className='text-gray-500 text-sm'>149 result</p>
+            <p className='text-gray-500 text-sm'>{products?.length} result</p>
             <Menu shadow='md' width={200}>
               <Menu.Target>
                 <Button
@@ -73,8 +81,9 @@ const SearchPage: FC<SearchPageProps> = () => {
           </div>
 
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
-            {Array.from({ length: 10 }).map((_, index) => (
+            {/* {Array.from({ length: 10 }).map((_, index) => (
               <SearchCard
+                product={products[index]}
                 image='/product2.webp'
                 title='Soft Pinch Liquid Blush'
                 label='Rare Beauty by Selena Gomez'
@@ -85,6 +94,10 @@ const SearchPage: FC<SearchPageProps> = () => {
                 ratingValue='11.3K'
                 reviews={100}
               />
+            ))} */}
+
+            {products?.map((product, index) => (
+              <SearchCard product={product} key={index} />
             ))}
           </div>
         </div>

@@ -270,7 +270,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       component={Link}
                       href='/brands/sephora-collection'
                     >
-                      SEPHORA COLLECTION
+                      Beauty Barn COLLECTION
                     </Anchor>
                   </li>
                   <li>
@@ -293,10 +293,10 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       component={Link}
                       href='/brands/only-at-sephora'
                     >
-                      Only At Sephora
+                      Only At Beauty Barn
                     </Anchor>
                   </li>
-                  {/* Add more "Only At Sephora" brands here */}
+                  {/* Add more "Only At Beauty Barn" brands here */}
                 </ul>
                 <ul className='w-1/5'>
                   <li>
@@ -332,10 +332,10 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       component={Link}
                       href='/brands/clean'
                     >
-                      Clean at Sephora
+                      Clean at Beauty Barn
                     </Anchor>
                   </li>
-                  {/* Add more Clean at Sephora brands here */}
+                  {/* Add more Clean at Beauty Barn brands here */}
                 </ul>
               </div>
             </Menu>
@@ -867,7 +867,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       component={Link}
                       href='/makeup/new/sephora-collection'
                     >
-                      Sephora Collection
+                      Beauty Barn Collection
                     </Anchor>
                   </li>
                   <li>

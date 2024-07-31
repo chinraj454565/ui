@@ -1,37 +1,23 @@
 import { Rating } from "@mantine/core"
+import { MoneyAmount } from "@medusajs/medusa"
+import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
 import Image from "next/image"
 import Link from "next/link"
 import type { FC } from "react"
 import IconHeart from "../icons/icon-heart"
 
 interface SearchCardProps {
-  image: string
-  title: string
-  price: string
-  rating: number
-  ratingValue: string
-  label?: string
-  reviews: number
-  colors?: number
+  product: PricedProduct
 }
 
-const SearchCard: FC<SearchCardProps> = ({
-  image,
-  title,
-  price,
-  rating,
-  ratingValue,
-  label,
-  reviews,
-  colors,
-}) => {
+const SearchCard: FC<SearchCardProps> = ({ product }) => {
   return (
-    <Link href={`/product/${title}`} className='group'>
+    <Link href={`/product/${product?.handle}`} className='group'>
       <div className='relative'>
         <Image
           className='w-full h-full'
-          src={image}
-          alt={title}
+          src={product?.thumbnail as string}
+          alt={product?.title as string}
           width={100}
           height={100}
         />
@@ -40,14 +26,34 @@ const SearchCard: FC<SearchCardProps> = ({
           <IconHeart className='w-5 h-5' />
         </button>
       </div>
-      <p className='font-semibold text-xs'>{label}</p>
-      <p className='text-sm group-hover:underline'>{title}</p>
-      <p className='text-sm'>{colors} colors</p>
+      <p className='font-semibold text-xs'>{product?.collection?.title}</p>
+      <p className='text-sm group-hover:underline'>{product?.title}</p>
+      <p className='text-sm'>11 colors</p>
       <div className='flex items-center'>
-        <Rating size='xs' color='black' value={rating} fractions={2} />
-        <p className='text-xs'>{ratingValue}</p>
+        <Rating readOnly size='xs' color='black' value={4.5} fractions={2} />
+        <p className='text-xs'>11.3K</p>
       </div>
-      <p className='font-bold'>{price}</p>
+      <p className='font-bold'>
+        {product?.variants?.length > 1
+          ? `Rs. ${Math.min(
+              ...product?.variants.map(
+                (v) =>
+                  v.prices?.find((p: MoneyAmount) => p.currency_code === "inr")
+                    ?.amount || 0
+              )
+            )} - Rs. ${Math.max(
+              ...product.variants.map(
+                (v) =>
+                  v.prices?.find((p: MoneyAmount) => p.currency_code === "inr")
+                    ?.amount || 0
+              )
+            )}`
+          : `Rs. ${
+              product?.variants[0]?.prices?.find(
+                (price: MoneyAmount) => price.currency_code === "inr"
+              )?.amount || 0
+            }`}
+      </p>
     </Link>
   )
 }

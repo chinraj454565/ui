@@ -61,7 +61,7 @@ const Footer: FC<FooterProps> = () => {
             />
             <div>
               <p className='font-medium text-xs group-hover:underline'>
-                Get Sephora Text Alerts
+                Get Beauty Barn Text Alerts
               </p>
               <p className='text-xs'>Sign Up Now</p>
             </div>
@@ -75,10 +75,10 @@ const Footer: FC<FooterProps> = () => {
             />
             <div>
               <p className='font-medium text-xs group-hover:underline'>
-                Sephora Credit Card Program
+                Beauty Barn Credit Card Program
               </p>
               <p className='text-xs'>
-                Want 25% off your Sephora purchase?{" "}
+                Want 25% off your Beauty Barn purchase?{" "}
                 <Link href='/' className='underline uppercase'>
                   Details
                 </Link>
@@ -89,28 +89,28 @@ const Footer: FC<FooterProps> = () => {
         <Divider className='border-gray-600' />
         <div className='grid lg:grid-cols-4'>
           <FooterAccordion
-            title='About Sephora'
+            title='About Beauty Barn'
             links={[
-              { title: "About Sephora", href: "/" },
+              { title: "About Beauty Barn", href: "/" },
               { title: "Newsroom", href: "/" },
               { title: "Careers", href: "/" },
-              { title: "Sephora Values", href: "/" },
+              { title: "Beauty Barn Values", href: "/" },
               { title: "Supply Chain Transparency", href: "/" },
               { title: "Affiliates", href: "/" },
-              { title: "Sephora Events", href: "/" },
+              { title: "Beauty Barn Events", href: "/" },
               { title: "Gift Cards", href: "/" },
-              { title: "Sephora Global Sites", href: "/" },
+              { title: "Beauty Barn Global Sites", href: "/" },
               { title: "Diversity, Equity & Inclusion", href: "/" },
-              { title: "Sephora Accelerate", href: "/" },
+              { title: "Beauty Barn Accelerate", href: "/" },
               { title: "Beauty (Re)Purposed", href: "/" },
               { title: "Report a Vulnerability", href: "/" },
             ]}
           />
           <FooterAccordion
-            title='My Sephora'
+            title='My Beauty Barn'
             links={[
               { title: "Beauty Insider", href: "/" },
-              { title: "Sephora Credit Card", href: "/" },
+              { title: "Beauty Barn Credit Card", href: "/" },
               { title: "Community Profile", href: "/" },
               { title: "Order Status", href: "/" },
               { title: "Purchase History", href: "/" },
@@ -134,7 +134,7 @@ const Footer: FC<FooterProps> = () => {
               { title: "Billing", href: "/" },
               { title: "International Shipments", href: "/" },
               { title: "Beauty Services FAQ", href: "/" },
-              { title: "Sephora at Kohl's", href: "/" },
+              { title: "Beauty Barn at Kohl's", href: "/" },
               { title: "Store Locations", href: "/" },
               { title: "Online Ordering", href: "/" },
               { title: "Flexible Payments", href: "/" },
@@ -147,7 +147,7 @@ const Footer: FC<FooterProps> = () => {
         <div className='border-b lg:hidden border-gray-600 pb-6'>
           <div className={cn("flex  justify-between pt-7 pb-3", {})}>
             <h3 className='text-sm text-white font-semibold  '>
-              Download the Sephora App
+              Download the Beauty Barn App
             </h3>
           </div>
           <div className='flex gap-4'>
@@ -173,7 +173,7 @@ const Footer: FC<FooterProps> = () => {
         <div className='flex items-center justify-between'>
           <div className=' flex flex-col gap-2 py-7 pb-10'>
             <p className='text-xs text-white'>
-              &copy; 2024 Sephora USA Inc. All rights reserved.
+              &copy; 2024 Beauty Barn USA Inc. All rights reserved.
             </p>
             <div className='gap-3'>
               <Link href='/' className='hover:underline text-xs'>

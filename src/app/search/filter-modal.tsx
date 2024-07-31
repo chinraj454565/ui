@@ -293,7 +293,7 @@ const FilterModal: FC<FilterModalProps> = ({ opened, onClose }) => {
                   <Checkbox label='Cruelty-Free (53)' color='black' />
                   <Checkbox label='Sulfate-free (60)' color='black' />
                   <Checkbox label='Fragrance Free (46)' color='black' />
-                  <Checkbox label='Clean at Sephora (41)' color='black' />
+                  <Checkbox label='Clean at Beauty Barn (41)' color='black' />
                   <Checkbox label='Silicone Free (25)' color='black' />
                   <Checkbox label='Oil-free (14)' color='black' />
                   <Checkbox label='Alcohol Free (16)' color='black' />
@@ -345,7 +345,7 @@ const FilterModal: FC<FilterModalProps> = ({ opened, onClose }) => {
               </Accordion.Control>
               <Accordion.Panel>
                 <div className='flex flex-col gap-2'>
-                  <Checkbox label='Only at Sephora (33)' color='black' />
+                  <Checkbox label='Only at Beauty Barn (33)' color='black' />
                   <Checkbox label='Best of Allure (10)' color='black' />
                   <Checkbox label='Planet Aware (5)' color='black' />
                   <Checkbox label='Luxury Makeup (10)' color='black' />

@@ -16,7 +16,7 @@ const FooterForm: FC<FooterFormProps> = () => {
       </div>
       <form action='' className='mt-auto'>
         <label className=' font-semibold text-sm mb-4'>
-          Sign up for Sephora text updates
+          Sign up for Beauty Barn text updates
         </label>
         <div className='max-w-xs gap-3 flex mt-4'>
           <TextInput
@@ -31,7 +31,7 @@ const FooterForm: FC<FooterFormProps> = () => {
       </form>
       <form action='' className='mt-10'>
         <label className=' font-semibold text-sm mb-4'>
-          Sign up for Sephora Emails
+          Sign up for Beauty Barn Emails
         </label>
         <div className='max-w-xs gap-3 flex mt-4'>
           <TextInput

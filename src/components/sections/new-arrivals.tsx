@@ -1,4 +1,5 @@
 "use client"
+import { useProducts } from "medusa-react"
 import type { FC } from "react"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
@@ -7,6 +8,11 @@ import ProductCard from "../common/product-card"
 interface NewArrivalsProps {}
 
 const NewArrivals: FC<NewArrivalsProps> = () => {
+  const { products, isLoading } = useProducts({
+    expand: "variants.prices,images",
+    limit: 10,
+    order: "created_at",
+  })
   return (
     <div className='container'>
       <h2 className='ml-2 text-xl font-bold mt-5'>New Arrivals</h2>
@@ -26,114 +32,18 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
         modules={[Navigation]}
         navigation
       >
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00 - $15.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00 - $15.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00 - $15.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00 - $15.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00 - $15.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00 - $15.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
-        <SwiperSlide>
-          <ProductCard
-            image={"/product2.webp"}
-            title='Summer Firdays'
-            subtitle='Lip Butter Balms For Hydration & Shine'
-            price={"$10.00"}
-            isNew={true}
-          />
-        </SwiperSlide>
+        {products && (
+          <>
+            {products.map((product) => {
+              console.log(products)
+              return (
+                <SwiperSlide key={product.id}>
+                  <ProductCard product={product} />
+                </SwiperSlide>
+              )
+            })}
+          </>
+        )}
       </Swiper>
     </div>
   )
