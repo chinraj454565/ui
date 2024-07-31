@@ -25,7 +25,7 @@ const guidences = [
   },
   {
     title: "Best Affordable SkinCare",
-    image: "/guide-5.jpg",
+    image: "/guide-5.JPG",
   },
   {
     title: "Shiny Hair Guide",
@@ -33,11 +33,11 @@ const guidences = [
   },
   {
     title: "Fragrance Hub",
-    image: "/guide-7.jpg",
+    image: "/guide-7.JPG",
   },
   {
     title: "Gifts",
-    image: "/guide-8.jpg",
+    image: "/guide-8.JPG",
   },
 ]
 
