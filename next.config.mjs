@@ -9,6 +9,8 @@ const nextConfig = {
             hostname: "www.sephora.com"
         }, {
             hostname: "bb2-admin.ashwinsrivastava.com"
+        }, {
+            hostname: "beautybarn.in"
         }]
     }
 };

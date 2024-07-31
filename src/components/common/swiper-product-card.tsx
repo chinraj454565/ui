@@ -30,6 +30,7 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
       <Card className={cn("w-full p-0", color)}>
         <Card.Section className='w-full m-0 p-0'>
           <Image
+            unoptimized
             src={image}
             className='w-full  h-full'
             alt={title}
