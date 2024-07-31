@@ -1,0 +1,14 @@
+{
+  "folders": [
+	{
+		"path": "../backend-storefront"
+	},
+	{
+		"path": "."
+	},
+	{
+		"path": "../medusa-backend"
+	}
+],
+  "settings": {}
+}

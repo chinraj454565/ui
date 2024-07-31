@@ -12,6 +12,7 @@ const ChooseProduct: FC<ChooseProductProps> = () => {
   const { products, isLoading } = useProducts({
     expand: "variants.prices,images",
     limit: 10,
+    
   })
   return (
     <div className='container'>
