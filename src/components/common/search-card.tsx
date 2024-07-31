@@ -35,7 +35,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       </div>
       <p className='font-bold'>
         {product?.variants.length > 1
-          ? `Rs. ${(
+          ? `Rs. ${Math.floor(
               Math.min(
                 ...product.variants.map(
                   (v) =>
@@ -43,7 +43,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                       ?.amount || 0
                 )
               ) / 100
-            ).toFixed(2)} - Rs. ${(
+            )} - Rs. ${Math.floor(
               Math.max(
                 ...product.variants.map(
                   (v) =>
@@ -51,12 +51,12 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                       ?.amount || 0
                 )
               ) / 100
-            ).toFixed(2)}`
-          : `Rs. ${(
+            )}`
+          : `Rs. ${Math.floor(
               (product?.variants[0]?.prices.find(
                 (price: MoneyAmount) => price.currency_code === "inr"
               )?.amount || 0) / 100
-            ).toFixed(2)}`}
+            )}`}
       </p>
     </Link>
   )
