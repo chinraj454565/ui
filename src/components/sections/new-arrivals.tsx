@@ -1,7 +1,8 @@
 "use client"
 import { useProducts } from "medusa-react"
-import type { FC } from "react"
-import { Navigation } from "swiper/modules"
+import { useState, type FC } from "react"
+import { default as DSwiper } from "swiper"
+import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import ProductCard from "../common/product-card"
 
@@ -13,6 +14,9 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
     limit: 10,
     order: "created_at",
   })
+  const [newArrivalsSwiper, setNewArrivalsSwiper] = useState<DSwiper | null>(
+    null
+  )
   return (
     <div className='container'>
       <h2 className='ml-2 text-xl font-bold mt-5'>New Arrivals</h2>
@@ -29,8 +33,10 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
             slidesPerView: 6,
           },
         }}
-        modules={[Navigation]}
+        modules={[Navigation, Controller]}
         navigation
+        onSwiper={(swiper) => setNewArrivalsSwiper(swiper)}
+        controller={{ control: newArrivalsSwiper }}
       >
         {products && (
           <>

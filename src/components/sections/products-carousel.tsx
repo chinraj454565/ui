@@ -8,7 +8,7 @@ import SwiperProductCard from "../common/swiper-product-card"
 const banners = [
   {
     color: "bg-primary text-white",
-    image: "/banner-1.png",
+    image: "/banner-2.png",
     title: "Gentle Black Cleansing Puff",
     description: "Double cleanse like a pro",
 
@@ -17,7 +17,7 @@ const banners = [
   },
   {
     color: "bg-stone-500 text-white",
-    image: "/banner-1.png",
+    image: "/banner-3.png",
     title: "I’m from Ginseng Mask 120g",
     description:
       "I’m from Ginseng Mask 120g | FREE CO2 CARBOXY THERAPY FACIAL BRUSH",
@@ -26,7 +26,7 @@ const banners = [
   },
   {
     color: "bg-green-500 text-white",
-    image: "/banner-1.png",
+    image: "/banner-4.png",
     title: "New Farmacy Honey Vanilla Cream",
     description: "The Fan Fave formula in a limited edition scent",
     link: "/product",
@@ -34,7 +34,7 @@ const banners = [
   },
   {
     color: "bg-primary text-white",
-    image: "/banner-1.png",
+    image: "/banner-2.png",
     title: "Gentle Black Cleansing Puff",
     description: "Double cleanse like a pro",
 
@@ -50,6 +50,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = () => {
     <div className='container !max-w-[2100px]'>
       <Swiper
         modules={[Navigation]}
+        className='products-carousel'
         navigation={true}
         slidesPerView={1.5}
         spaceBetween={10}

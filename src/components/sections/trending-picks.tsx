@@ -1,7 +1,8 @@
 "use client"
 import { useProducts } from "medusa-react"
-import type { FC } from "react"
-import { Navigation } from "swiper/modules"
+import { useState, type FC } from "react"
+import { default as DSwiper } from "swiper"
+import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import ProductCard from "../common/product-card"
 
@@ -12,11 +13,15 @@ const TrendingPicks: FC<TrendingPicksProps> = () => {
     expand: "variants.prices,images",
     limit: 10,
   })
-  console.log(products)
+  const [trendingPicksSwiper, setTrendingPicksSwiper] =
+    useState<DSwiper | null>(null)
+
   return (
     <div className='container'>
       <h2 className='ml-2 text-xl font-bold mt-5'>Trending Picks</h2>
       <Swiper
+        id='trending-picks'
+        className='trending-picks'
         breakpoints={{
           480: {
             slidesPerView: 2,
@@ -29,8 +34,10 @@ const TrendingPicks: FC<TrendingPicksProps> = () => {
           },
         }}
         slidesPerView={2}
-        modules={[Navigation]}
+        modules={[Navigation, Controller]}
         navigation
+        onSwiper={(swiper) => setTrendingPicksSwiper(swiper)}
+        controller={{ control: trendingPicksSwiper }}
       >
         {products && (
           <>
