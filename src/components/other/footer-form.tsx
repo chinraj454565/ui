@@ -24,7 +24,7 @@ const FooterForm: FC<FooterFormProps> = () => {
             className='flex-1'
             placeholder='Mobile Phone Number'
           />
-          <Button color='white' radius='xl' variant='outline'>
+          <Button color='pink' radius='xl' variant='outline'>
             Sign Up
           </Button>
         </div>
@@ -39,7 +39,7 @@ const FooterForm: FC<FooterFormProps> = () => {
             className='flex-1'
             placeholder='Mobile Phone Number'
           />
-          <Button color='white' radius='xl' variant='outline'>
+          <Button color='pink' radius='xl' variant='outline'>
             Sign Up
           </Button>
         </div>

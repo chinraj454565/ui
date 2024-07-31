@@ -99,10 +99,6 @@ const Footer: FC<FooterProps> = () => {
               { title: "Affiliates", href: "/" },
               { title: "Beauty Barn Events", href: "/" },
               { title: "Gift Cards", href: "/" },
-              { title: "Beauty Barn Global Sites", href: "/" },
-              { title: "Diversity, Equity & Inclusion", href: "/" },
-              { title: "Beauty Barn Accelerate", href: "/" },
-              { title: "Beauty (Re)Purposed", href: "/" },
               { title: "Report a Vulnerability", href: "/" },
             ]}
           />
@@ -110,7 +106,6 @@ const Footer: FC<FooterProps> = () => {
             title='My Beauty Barn'
             links={[
               { title: "Beauty Insider", href: "/" },
-              { title: "Beauty Barn Credit Card", href: "/" },
               { title: "Community Profile", href: "/" },
               { title: "Order Status", href: "/" },
               { title: "Purchase History", href: "/" },
@@ -134,10 +129,8 @@ const Footer: FC<FooterProps> = () => {
               { title: "Billing", href: "/" },
               { title: "International Shipments", href: "/" },
               { title: "Beauty Services FAQ", href: "/" },
-              { title: "Beauty Barn at Kohl's", href: "/" },
               { title: "Store Locations", href: "/" },
               { title: "Online Ordering", href: "/" },
-              { title: "Flexible Payments", href: "/" },
               { title: "Accessibility", href: "/" },
             ]}
           />
@@ -173,7 +166,7 @@ const Footer: FC<FooterProps> = () => {
         <div className='flex items-center justify-between'>
           <div className=' flex flex-col gap-2 py-7 pb-10'>
             <p className='text-xs text-primary'>
-              &copy; 2024 Beauty Barn USA Inc. All rights reserved.
+              &copy; 2024 Beauty Barn India Inc. All rights reserved.
             </p>
             <div className='gap-3'>
               <Link href='/' className='hover:underline text-xs'>
@@ -202,8 +195,8 @@ const Footer: FC<FooterProps> = () => {
               </Link>
             </div>
             <div className='gap-3 flex text-xs'>
-              <p>1-877-737-4672 </p>
-              <p>TTY: 1-888-866-9845</p>
+              <p>+91 6009437477</p>
+              <p>+91 6909812516</p>
             </div>
           </div>
           <div className='hidden lg:block'>

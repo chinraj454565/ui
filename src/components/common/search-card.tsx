@@ -30,8 +30,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       <p className='text-sm group-hover:underline'>{product?.title}</p>
       <p className='text-sm'>11 colors</p>
       <div className='flex items-center'>
-        <Rating readOnly size='xs' color='black' value={4.5} fractions={2} />
-        <p className='text-xs'>11.3K</p>
+        <Rating readOnly size='xs' color='pink' value={4.5} fractions={2} />
       </div>
       <p className='font-bold'>
         {product?.variants.length > 1

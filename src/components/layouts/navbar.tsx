@@ -23,7 +23,7 @@ const Navbar: FC<NavbarProps> = () => {
         <div className='container lg:py-5 py-3 flex items-center gap-1 sm:gap-5'>
           <Link
             href='/'
-            className='text-base sm:text-lg md:text-2xl tracking-[5px] font-medium'
+            className='text-base sm:text-lg  min-w-20 md:text-2xl tracking-[5px] font-medium'
           >
             <Image
               unoptimized
@@ -35,7 +35,7 @@ const Navbar: FC<NavbarProps> = () => {
           </Link>
           <form
             action='/search'
-            className='border  flex items-center bg-gray-100 sm:flex-1 h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
+            className='border w-20 flex-1 items-center bg-gray-100 flex h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
           >
             <LuSearch className='w-4 h-4' />
             <input
@@ -43,7 +43,7 @@ const Navbar: FC<NavbarProps> = () => {
               name='q'
               defaultValue={search}
               placeholder='Search'
-              className='outline-none p-2 w-10 sm:w-full  text-sm border-none bg-transparent'
+              className='outline-none flex-1 p-2  sm:w-full  text-sm border-none bg-transparent'
             />
           </form>
           <div className='border-r pr-3 hidden lg:block'>
@@ -51,9 +51,9 @@ const Navbar: FC<NavbarProps> = () => {
               <Link href='' className='flex px-2 py-2 group items-center gap-2'>
                 <IconStore className='w-7 h-7 group-hover:fill-black' />
                 <div className='flex flex-col'>
-                  <span className='text-xs font-bold'>Store & Services</span>
+                  <span className='text-xs font-bold'>Preferences</span>
                   <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                    Choose your store
+                    Choose your style
                   </span>
                 </div>
               </Link>

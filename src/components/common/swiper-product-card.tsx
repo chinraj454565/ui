@@ -32,7 +32,7 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
           <Image
             unoptimized
             src={image}
-            className='w-full  h-full'
+            className='w-full aspect-[16/10] h-full'
             alt={title}
             width={150}
             height={100}
