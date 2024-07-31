@@ -6,6 +6,49 @@ import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import SmallCard from "../common/small-card"
 
+const guidences = [
+  {
+    image:
+      "https://www.sephora.com/contentimages/homepage/041624/cleanplanet.JPG?imwidth=53",
+    title: "BeautyBarn Certified",
+  },
+  {
+    image:
+      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_BOB_us_rwd_slice.png?imwidth=53",
+    title: "Exclusive Brands",
+  },
+  {
+    image:
+      "https://www.sephora.com/contentimages/homepage/111023/value%20size%2032@3x-1280x1280.png?imwidth=53",
+    title: "Value Size Beauty",
+  },
+  {
+    image:
+      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_makeup_mascara_lipstick_us_ca_rwd_slice.jpg?imwidth=53",
+    title: "No Makeup Makeup",
+  },
+  {
+    title: "Best Affordable SkinCare",
+    image:
+      "https://www.sephora.com/contentimages/homepage/010124/hair%20girl.JPG?imwidth=53",
+  },
+  {
+    title: "Shiny Hair Guide",
+    image:
+      "https://www.sephora.com/contentimages/homepage/060222/Homepage/RWD/CategoryTiles/homepage_featured_category_tile_healthy%20scalp%20guide_us_ca_rwd_slice.png?imwidth=53",
+  },
+  {
+    title: "Fragnance Hub",
+    image:
+      "https://www.sephora.com/contentimages/homepage/010124/fragrance%20hub.JPG?imwidth=53",
+  },
+  {
+    title: "Gifts",
+    image:
+      "https://www.sephora.com/contentimages/homepage/092022/Homepage/RWD/gifts%2032@3x.png?imwidth=53",
+  },
+]
+
 interface GuidenceProps {}
 
 const Guidence: FC<GuidenceProps> = () => {
@@ -20,7 +63,7 @@ const Guidence: FC<GuidenceProps> = () => {
           </Anchor>
         </p>
       </div>
-      <div className='max-w-4xl w-full'>
+      <div className='max-w-[60rem] w-full'>
         <Swiper
           slidesPerView={3}
           breakpoints={{
@@ -37,30 +80,11 @@ const Guidence: FC<GuidenceProps> = () => {
           modules={[Navigation]}
           navigation
         >
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
-          <SwiperSlide>
-            <SmallCard image={"/product2.webp"} title='Blush' />
-          </SwiperSlide>
+          {guidences.map((guidence) => (
+            <SwiperSlide key={guidence.title}>
+              <SmallCard image={guidence.image} title={guidence.title} />
+            </SwiperSlide>
+          ))}
         </Swiper>
       </div>
     </div>

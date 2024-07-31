@@ -36,15 +36,18 @@ const TrendingPicks: FC<TrendingPicksProps> = () => {
         slidesPerView={2}
         modules={[Navigation, Controller]}
         navigation
-        onSwiper={(swiper) => setTrendingPicksSwiper(swiper)}
-        controller={{ control: trendingPicksSwiper }}
+        onInit={(swiper) => setTrendingPicksSwiper(swiper)}
+        controller={{ control: trendingPicksSwiper, by: "container" }}
       >
         {products && (
           <>
             {products.map((product, index) => {
               console.log(product)
               return (
-                <SwiperSlide key={product.id} className='h-auto p-3'>
+                <SwiperSlide
+                  key={product.id}
+                  className='h-auto max-h-[365px] p-3'
+                >
                   <ProductCard product={product} number={index + 1} />
                 </SwiperSlide>
               )
