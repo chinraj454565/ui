@@ -4,7 +4,7 @@ import { useProducts } from "medusa-react"
 import type { FC } from "react"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import ProductCard from "../common/product-card"
+import ProductCard from "../cards/product-card"
 
 interface ChooseProductProps {}
 

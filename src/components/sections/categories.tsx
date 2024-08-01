@@ -2,9 +2,10 @@
 import type { FC } from "react"
 
 import { useProductCategories } from "medusa-react"
+import Link from "next/link"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import SmallCard from "../common/small-card"
+import SmallCard from "../cards/small-card"
 
 const categories = [
   {
@@ -71,7 +72,9 @@ const Categories: FC<CategoriesProps> = () => {
           {categories?.map((category) => {
             return (
               <SwiperSlide key={category.title}>
-                <SmallCard image={category.image} title={category.title} />
+                <Link href='/categories/hair'>
+                  <SmallCard image={category.image} title={category.title} />
+                </Link>
               </SwiperSlide>
             )
           })}

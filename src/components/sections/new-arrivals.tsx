@@ -4,7 +4,7 @@ import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import ProductCard from "../common/product-card"
+import ProductCard from "../cards/product-card"
 
 interface NewArrivalsProps {}
 

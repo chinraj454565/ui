@@ -1,16 +1,17 @@
 "use client"
-import SearchCard from "@/components/common/search-card"
+import SearchCard from "@/components/cards/search-card"
+import FilterBar from "@/components/pages/search/filter-bar"
+import FilterNav from "@/components/pages/search/filter-nav"
 import { cn } from "@/libs/cn"
 import { Anchor, Breadcrumbs, Button, Menu } from "@mantine/core"
 import { useProducts } from "medusa-react"
+import Image from "next/image"
 import Link from "next/link"
 import { useSearchParams } from "next/navigation"
 import type { FC } from "react"
 import { LuChevronDown, LuChevronRight } from "react-icons/lu"
-import FilterBar from "./filter-bar"
-import FilterNav from "./filter-nav"
 
-interface SearchPageProps {}
+interface CategoryPageProps {}
 
 const items = [
   { title: "Makeup", href: "/makeup" },
@@ -30,7 +31,42 @@ const items = [
   </Anchor>
 ))
 
-const SearchPage: FC<SearchPageProps> = () => {
+const filterOptionsForCategory = [
+  {
+    label: "New",
+    icon: "/cat-7.JPG",
+  },
+  {
+    label: "Bestsellers",
+    icon: "/cat-1.png",
+  },
+  {
+    label: "Sale",
+    icon: "/cat-8.jpg",
+  },
+  {
+    label: "Makeup",
+    icon: "/cat-1.png",
+  },
+  {
+    label: "Skincare",
+    icon: "/cat-4.jpg",
+  },
+  {
+    label: "Hair",
+    icon: "/cat-3.JPG",
+  },
+  {
+    label: "Tools",
+    icon: "/cat-2.png",
+  },
+  {
+    label: "Minis",
+    icon: "/cat-5.png",
+  },
+]
+
+const CategoryPage: FC<CategoryPageProps> = () => {
   const searchParams = useSearchParams()
   const search = searchParams.get("q") as string
   const { products } = useProducts({
@@ -49,13 +85,30 @@ const SearchPage: FC<SearchPageProps> = () => {
         </Breadcrumbs>
       </div>
       <FilterNav />
-      <div className='md:grid lg:grid-cols-[208px_1fr]  gap-[40px] mt-4'>
-        <div className='hidden lg:block'>
+      <div className='md:grid relative lg:grid-cols-[208px_1fr]  gap-[40px] mt-4'>
+        <div className='hidden lg:block sticky top-[90px] max-h-[calc(100vh-90px)] overflow-auto'>
+          <div className='text-lg font-bold'>Makeup and tools</div>
           <div className='text-xs'>Filters</div>
           <FilterBar />
         </div>
         <div className=''>
-          <div className='flex justify-between'>
+          <div className='grid lg:grid-cols-5 gap-5 md:grid-cols-3 grid-cols-2'>
+            {filterOptionsForCategory.map((filter) => (
+              <div
+                key={filter.icon}
+                className='shadow border p-2 rounded flex justify-between items-center'
+              >
+                <p className='text-sm font-medium'>{filter.label}</p>
+                <Image
+                  src={filter.icon}
+                  height={25}
+                  width={25}
+                  alt={filter.label}
+                />
+              </div>
+            ))}
+          </div>
+          <div className='flex justify-between mt-3'>
             <p className='text-gray-500 text-sm'>{products?.length} result</p>
             <Menu shadow='md' width={200}>
               <Menu.Target>
@@ -106,4 +159,4 @@ const SearchPage: FC<SearchPageProps> = () => {
   )
 }
 
-export default SearchPage
+export default CategoryPage

@@ -1,4 +1,4 @@
-import { Rating } from "@mantine/core"
+import { ActionIcon, Rating } from "@mantine/core"
 import { MoneyAmount } from "@medusajs/medusa"
 import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
 import Image from "next/image"
@@ -22,9 +22,13 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           height={100}
         />
 
-        <button className='absolute top-2 right-2'>
+        <ActionIcon
+          variant='subtle'
+          radius='xl'
+          className='absolute top-2 right-2'
+        >
           <IconHeart className='w-5 h-5' />
-        </button>
+        </ActionIcon>
       </div>
       <p className='font-semibold text-xs'>{product?.collection?.title}</p>
       <p className='text-sm group-hover:underline'>{product?.title}</p>

@@ -2,7 +2,7 @@
 import type { FC } from "react"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import OfferCard from "../common/offer-card"
+import OfferCard from "../cards/offer-card"
 
 interface OffersProps {}
 

@@ -1,5 +1,5 @@
 import type { FC } from "react"
-import MarketingCard from "../common/marketing-card"
+import MarketingCard from "../cards/marketing-card"
 
 interface MarketingOneProps {}
 

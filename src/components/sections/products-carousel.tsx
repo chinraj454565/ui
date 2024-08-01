@@ -3,7 +3,7 @@ import { type FC } from "react"
 
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import SwiperProductCard from "../common/swiper-product-card"
+import SwiperProductCard from "../cards/swiper-product-card"
 
 const banners = [
   {

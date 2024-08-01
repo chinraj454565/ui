@@ -4,7 +4,7 @@ import type { FC } from "react"
 import { Anchor } from "@mantine/core"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import SmallCard from "../common/small-card"
+import SmallCard from "../cards/small-card"
 
 const guidences = [
   {
