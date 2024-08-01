@@ -250,7 +250,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                 </div>
               </div>
             </Menu>
-            <Menu render={"Brands"}>
+            <Menu href='/brands' render={"Brands"}>
               <div className='flex'>
                 <ul className='w-1/5'>
                   <li>
@@ -339,7 +339,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                 </ul>
               </div>
             </Menu>
-            <Menu render={"Makeup"}>
+            <Menu href='/categories/makeup' render={"Makeup"}>
               <div className='flex'>
                 <ul className='w-1/6'>
                   <li>

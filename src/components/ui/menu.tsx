@@ -1,16 +1,21 @@
 "use client"
+import Link from "next/link"
 import { ReactNode, useState, type FC } from "react"
 
 interface MenuProps {
   render: ReactNode
   children: ReactNode
+  href?: string
 }
 
-const Menu: FC<MenuProps> = ({ render, children }) => {
+const Menu: FC<MenuProps> = ({ render, children, href }) => {
   const [open, setOpen] = useState(false)
   return (
     <div onMouseOver={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
-      <a className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'>
+      <Link
+        href={href || "#"}
+        className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'
+      >
         {render}
         <span
           className='absolute top-full left-1/2 -translate-x-1/2 -translate-y-1/2
@@ -30,7 +35,7 @@ const Menu: FC<MenuProps> = ({ render, children }) => {
             display: "block",
           }}
         />
-      </a>
+      </Link>
       {open && (
         <div
           className='absolute
