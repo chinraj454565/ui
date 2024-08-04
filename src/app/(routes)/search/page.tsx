@@ -1,10 +1,14 @@
+import SearchTemplate from "@/modules/search/templates"
 import { type FC } from "react"
-import SearchPage from "./search"
 
-interface PageProps {}
+interface PageProps {
+  searchParams: {
+    q: string
+  }
+}
 
-const Page: FC<PageProps> = () => {
-  return <SearchPage />
+const Page: FC<PageProps> = ({ searchParams }) => {
+  return <SearchTemplate search={searchParams.q} />
 }
 
 export default Page

@@ -12,7 +12,25 @@ const queryClient = new QueryClient({})
 
 const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
   return (
-    <MantineProvider>
+    <MantineProvider
+      theme={{
+        colors: {
+          primary: [
+            "#F9E1EB",
+            "#F2BFD4",
+            "#ECA1BF",
+            "#E67FA8",
+            "#E06294",
+            "#D9407D",
+            "#AE235B",
+            "#77183E",
+            "#3C0C1F",
+            "#1E060F",
+          ],
+        },
+        primaryColor: "primary",
+      }}
+    >
       <MedusaProvider
         queryClientProviderProps={{
           client: queryClient,

@@ -1,0 +1,23 @@
+"use client"
+import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
+import type { FC } from "react"
+import ProductDetail from "../components/product-detail"
+import ProductImages from "../components/product-images"
+import ProductProvider from "../provider/product-provider"
+
+interface ProductTemplateProps {
+  product: PricedProduct
+}
+
+const ProductTemplate: FC<ProductTemplateProps> = ({ product }) => {
+  return (
+    <ProductProvider product={product}>
+      <div className='grid lg:grid-cols-2 gap-4 grid-cols-1'>
+        <ProductImages />
+        <ProductDetail />
+      </div>
+    </ProductProvider>
+  )
+}
+
+export default ProductTemplate

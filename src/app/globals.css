@@ -12,7 +12,15 @@
 
 .swiper-button-next,
 .swiper-button-prev {
-  @apply !text-white bg-black !w-10 !h-10 flex items-center rounded-full text-sm;
+  @apply !text-white bg-black/35 !w-10 !h-10 flex items-center rounded-full text-sm;
+}
+
+.swiper.swiper-vertical .swiper-button-next {
+  @apply !top-[90%] !-translate-x-1/2 !rotate-90;
+}
+
+.swiper.swiper-vertical .swiper-button-prev {
+  @apply !top-[10%] !translate-x-1/2 !rotate-90;
 }
 
 .swiper-button-next:after,
@@ -20,6 +28,7 @@
   @apply !text-white !text-lg !font-bold !inline-block !px-3;
 }
 
-.swiper-button-disabled {
+.swiper-button-disabled,
+.swiper-button-lock {
   @apply !hidden;
 }
