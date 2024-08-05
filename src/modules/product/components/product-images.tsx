@@ -52,7 +52,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
           ))}
         </Swiper>
       </div>
-      <div className='flex-1 h-[415px] w-[415px] '>
+      <div className='flex-1 lg:h-[415px] lg:w-[415px] h-auto w-auto'>
         <Swiper
           className=' w-full h-full'
           modules={[Navigation]}

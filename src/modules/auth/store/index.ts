@@ -1,0 +1,24 @@
+import { create } from "zustand"
+
+type AuthView =
+  | "sign-in-email"
+  | "sign-up-email"
+  | "sign-up-detail"
+  | "forgot-password"
+  | "forgot-password-message"
+  | "sign-in-phone"
+  | "sign-in-otp"
+
+interface IAuthModalStore {
+  isModalOpened: boolean
+  currentView: AuthView
+  setIsModalOpened: (isModalOpened: boolean) => void
+  setCurrentView: (view: AuthView) => void
+}
+
+export const useAuthModalStore = create<IAuthModalStore>((set) => ({
+  isModalOpened: false,
+  currentView: "sign-in-email",
+  setIsModalOpened: (isModalOpened) => set({ isModalOpened }),
+  setCurrentView: (view) => set({ currentView: view, isModalOpened: true }),
+}))

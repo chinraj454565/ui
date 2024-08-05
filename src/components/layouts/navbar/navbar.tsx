@@ -1,4 +1,5 @@
 "use client"
+import { useAuthModalStore } from "@/modules/auth/store"
 import { Button } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
@@ -16,6 +17,7 @@ const Navbar: FC<NavbarProps> = () => {
   const searchParams = useSearchParams()
 
   const search = searchParams.get("q") as string
+  const { setCurrentView } = useAuthModalStore()
 
   return (
     <>
@@ -74,8 +76,8 @@ const Navbar: FC<NavbarProps> = () => {
             </div>
           </div>
           <div className=' flex items-center md:gap-4'>
-            <Link
-              href=''
+            <button
+              onClick={() => setCurrentView("sign-in-email")}
               className='md:flex hidden group px-2 py-2 items-center md:gap-2'
             >
               <Image
@@ -85,12 +87,12 @@ const Navbar: FC<NavbarProps> = () => {
                 height={32}
               />
               <div className='flex flex-col'>
-                <span className='text-xs font-bold'>Sign In</span>
+                <span className='text-xs font-bold text-left'>Sign In</span>
                 <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
                   for FREE Shipping🚌
                 </span>
               </div>
-            </Link>
+            </button>
 
             <Link href='' className='md:px-2 p-1 md:py-2'>
               <IconHeart className='md:w-6 md:h-6 w-5 h-5' />
@@ -108,13 +110,21 @@ const Navbar: FC<NavbarProps> = () => {
             <p className='text-sm font-bold'>Sign in for FREE Shipping 🚚</p>
             <p className='text-xs'>
               Don&apos;t have an account?{" "}
-              <Link href='' className='text-blue-600 underline'>
+              <button
+                onClick={() => setCurrentView("sign-up-email")}
+                className='text-blue-600 underline'
+              >
                 Create an account
-              </Link>
+              </button>
             </p>
           </div>
           <div>
-            <Button size='xs' radius='xl' className='bg-black px-6 text-white'>
+            <Button
+              onClick={() => setCurrentView("sign-in-email")}
+              size='xs'
+              radius='xl'
+              className='bg-black px-6 text-white'
+            >
               Sign In
             </Button>
           </div>

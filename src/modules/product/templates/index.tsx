@@ -1,6 +1,8 @@
 "use client"
 import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
 import type { FC } from "react"
+import CompareProduct from "../components/compare-product"
+import ProductDescription from "../components/product-description"
 import ProductDetail from "../components/product-detail"
 import ProductImages from "../components/product-images"
 import ProductProvider from "../provider/product-provider"
@@ -16,6 +18,8 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ product }) => {
         <ProductImages />
         <ProductDetail />
       </div>
+      <ProductDescription />
+      <CompareProduct />
     </ProductProvider>
   )
 }

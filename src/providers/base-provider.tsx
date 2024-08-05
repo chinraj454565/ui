@@ -1,4 +1,5 @@
 "use client"
+import AuthModal from "@/modules/auth/modal/auth-modal"
 import { MantineProvider } from "@mantine/core"
 import { QueryClient } from "@tanstack/react-query"
 import { MedusaProvider } from "medusa-react"
@@ -40,7 +41,10 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
           process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_API_KEY as string
         }
       >
-        <Suspense>{children}</Suspense>
+        <Suspense>
+          {children}
+          <AuthModal />
+        </Suspense>
       </MedusaProvider>
     </MantineProvider>
   )
