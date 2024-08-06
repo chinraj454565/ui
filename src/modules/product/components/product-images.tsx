@@ -75,7 +75,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 width={500}
                 height={500}
                 alt={image.alt}
-                className='border rounded border-gray-50 w-full h-full object-covert'
+                className='border rounded border-gray-50 w-full h-full object-contain'
               />
             </SwiperSlide>
           ))}
