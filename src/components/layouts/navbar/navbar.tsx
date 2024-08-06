@@ -77,7 +77,7 @@ const Navbar: FC<NavbarProps> = () => {
           </div>
           <div className=' flex items-center md:gap-4'>
             <button
-              onClick={() => setCurrentView("sign-in-email")}
+              onClick={() => setCurrentView("sign-in-otp")}
               className='md:flex hidden group px-2 py-2 items-center md:gap-2'
             >
               <Image

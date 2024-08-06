@@ -18,7 +18,7 @@ interface IAuthModalStore {
 
 export const useAuthModalStore = create<IAuthModalStore>((set) => ({
   isModalOpened: false,
-  currentView: "sign-in-email",
+  currentView: "sign-in-phone",
   setIsModalOpened: (isModalOpened) => set({ isModalOpened }),
   setCurrentView: (view) => set({ currentView: view, isModalOpened: true }),
 }))
