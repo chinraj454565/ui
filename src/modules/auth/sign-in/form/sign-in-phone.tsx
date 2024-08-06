@@ -4,10 +4,12 @@ import Link from "next/link"
 import type { FC } from "react"
 import { FaApple } from "react-icons/fa"
 import { FcGoogle } from "react-icons/fc"
+import { useAuthModalStore } from "../../store"
 
 interface SignInPhoneFormProps {}
 
 const SignInPhoneForm: FC<SignInPhoneFormProps> = () => {
+  const { setCurrentView } = useAuthModalStore()
   return (
     <form className='space-y-4'>
       <div className='flex flex-col gap-4'>
@@ -24,6 +26,7 @@ const SignInPhoneForm: FC<SignInPhoneFormProps> = () => {
             type='submit'
             color='primary'
             radius='xl'
+            onClick={() => setCurrentView("sign-in-otp")}
           >
             Get OTP
           </Button>
