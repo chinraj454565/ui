@@ -17,43 +17,43 @@ const links = [
   },
   {
     label: "Makeup",
-    href: "/makeup/all",
+    href: "/product-category/makeup",
   },
   {
     label: "Skincare",
-    href: "/skincare/all",
+    href: "/product-category/skincare",
   },
   {
     label: "Hair",
-    href: "/hair/all",
+    href: "/product-category/hair",
   },
   {
     label: "Fragrance",
-    href: "/fragrance/all",
+    href: "/product-category/fragrance",
   },
   {
     label: "Tools & Brushes",
-    href: "/tools-brushes/all",
+    href: "/product-category/tools-brushes",
   },
   {
     label: "Bath & Body",
-    href: "/bath-body/all",
+    href: "/product-category/bath-body",
   },
   {
     label: "Mini Size",
-    href: "/mini-size/all",
+    href: "/product-category/mini-size",
   },
   {
     label: "Gifts & Gift Cards",
-    href: "/gifts/all",
+    href: "/product-category/gifts",
   },
   {
     label: "Beauty Under $20",
-    href: "/under-20/all",
+    href: "/product-category/under-20",
   },
   {
     label: "Sale & Offers",
-    href: "/sale/all",
+    href: "/product-category/sale",
   },
 ]
 
@@ -71,7 +71,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       underline='hover'
                       className='text-sm text-black font-semibold'
                       component={Link}
-                      href='/new/all'
+                      href='/product-category/all'
                     >
                       All New
                     </Anchor>
@@ -81,7 +81,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       underline='hover'
                       className='text-sm text-black font-semibold'
                       component={Link}
-                      href='/new/just-dropped'
+                      href='/product-category/just-dropped'
                     >
                       Just Dropped
                     </Anchor>
@@ -91,7 +91,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       underline='hover'
                       className='text-sm text-black font-semibold'
                       component={Link}
-                      href='/new/makeup'
+                      href='/product-category/makeup'
                     >
                       New Makeup
                     </Anchor>
@@ -101,7 +101,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       underline='hover'
                       className='text-sm text-black font-semibold'
                       component={Link}
-                      href='/new/skincare'
+                      href='/product-category/skincare'
                     >
                       New Skincare
                     </Anchor>
@@ -111,7 +111,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       underline='hover'
                       className='text-sm text-black font-semibold'
                       component={Link}
-                      href='/new/hair-care'
+                      href='/product-category/hair-care'
                     >
                       New Hair Care
                     </Anchor>
@@ -121,7 +121,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       underline='hover'
                       className='text-sm text-black font-semibold'
                       component={Link}
-                      href='/new/fragrance'
+                      href='/product-category/fragrance'
                     >
                       New Fragrance
                     </Anchor>
@@ -131,7 +131,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       underline='hover'
                       className='text-sm text-black font-semibold'
                       component={Link}
-                      href='/new/bath-body'
+                      href='/product-category/bath-body'
                     >
                       New Bath & Body
                     </Anchor>
@@ -141,7 +141,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
                       underline='hover'
                       className='text-sm text-black font-semibold'
                       component={Link}
-                      href='/new/tools-brushes'
+                      href='/product-category/tools-brushes'
                     >
                       New Tools & Brushes
                     </Anchor>
@@ -4596,7 +4596,7 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
           </div>
         </div>
       </div>
-      <ScrollArea h={60} className='w-full md:hidden my-3'>
+      <ScrollArea h={60} className='w-full md:hidden mt-3'>
         <div className='flex container gap-2'>
           {links.map((link) => (
             <Button
