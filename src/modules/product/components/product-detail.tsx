@@ -110,7 +110,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </ActionIcon>
       </div>
 
-      <div className='bottom-[64px] shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
+      <div className='bottom-[64px] md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
         <div className='flex'>
           <NativeSelect
             classNames={{
