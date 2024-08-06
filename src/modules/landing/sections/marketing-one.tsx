@@ -10,7 +10,7 @@ const MarketingOne: FC<MarketingOneProps> = () => {
         <MarketingCard
           className='bg-black text-white'
           image='/marketing.webp'
-          title='Beauty Barn is Coming to Atlanta'
+          title='Beauty Barn is Coming to Delhi'
           description='
           The brand experiences, legendary gift bags, master classes, and more are back 9/27-9/28.'
           link='/shop'
@@ -18,7 +18,7 @@ const MarketingOne: FC<MarketingOneProps> = () => {
         <MarketingCard
           className='bg-rose-300 text-black'
           image='/marketing.webp'
-          title='Beauty Barn is Coming to Atlanta'
+          title='Beauty Barn is Coming to Delhi'
           description='
           The brand experiences, legendary gift bags, master classes, and more are back 9/27-9/28.'
           link='/shop'
@@ -26,7 +26,7 @@ const MarketingOne: FC<MarketingOneProps> = () => {
         <MarketingCard
           className='bg-purple-300 text-black'
           image='/marketing.webp'
-          title='Beauty Barn is Coming to Atlanta'
+          title='Beauty Barn is Coming to Delhi'
           description='
           The brand experiences, legendary gift bags, master classes, and more are back 9/27-9/28.'
           link='/shop'
