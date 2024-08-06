@@ -1,6 +1,5 @@
 import FloatingInput from "@/components/common/floating-input"
 import { Button, TextInput } from "@mantine/core"
-import Link from "next/link"
 import type { FC } from "react"
 import { FaApple } from "react-icons/fa"
 import { FcGoogle } from "react-icons/fc"
@@ -11,7 +10,7 @@ interface SignInPhoneFormProps {}
 const SignInPhoneForm: FC<SignInPhoneFormProps> = () => {
   const { setCurrentView } = useAuthModalStore()
   return (
-    <form className='space-y-4'>
+    <form className='space-y-4 pb-6'>
       <div className='flex flex-col gap-4'>
         <FloatingInput
           label='Mobile Number'
@@ -60,12 +59,12 @@ const SignInPhoneForm: FC<SignInPhoneFormProps> = () => {
           </div>
         </Button>
       </div>
-      <p className='uppercase text-sm font-medium text-center pt-5 pb-10'>
+      {/* <p className='uppercase text-sm font-medium text-center pt-5 pb-10'>
         Not a user?{" "}
         <Link href='/sign-up' className='text-primary underline'>
           Create an account
         </Link>
-      </p>
+      </p> */}
     </form>
   )
 }

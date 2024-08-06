@@ -1,4 +1,7 @@
 import type { FC } from "react"
+import { Navigation } from "swiper/modules"
+import { Swiper, SwiperSlide } from "swiper/react"
+import RealLifeCard from "./real-life-card"
 
 interface ReallifeProps {}
 
@@ -12,6 +15,18 @@ const Reallife: FC<ReallifeProps> = () => {
         </p>
         <p className='text-blue-500 text-sm'>+ Add your photo</p>
       </div>
+      <Swiper
+        modules={[Navigation]}
+        slidesPerView={6.5}
+        spaceBetween={5}
+        navigation
+      >
+        {Array.from({ length: 10 }).map((_, index) => (
+          <SwiperSlide key={index} className='py-2'>
+            <RealLifeCard />
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
   )
 }
