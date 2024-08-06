@@ -37,9 +37,9 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
         />
       </Card.Section>
 
-      <div className='p-4 flex flex-col gap-2'>
-        <p className=' font-bold'>{title}</p>
-        <p className='text-xs '>{description}</p>
+      <div className='md:p-4 p-2 flex flex-col gap-1 md:gap-2'>
+        <p className='text-sm md:text-base font-bold'>{title}</p>
+        <p className='text-xs md:text-sm'>{description}</p>
 
         <Link
           href={link}

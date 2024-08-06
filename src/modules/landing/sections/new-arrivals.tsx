@@ -21,18 +21,8 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
     <div className='container'>
       <h2 className='ml-2 text-xl font-bold mt-5'>New Arrivals</h2>
       <Swiper
-        slidesPerView={2}
-        breakpoints={{
-          480: {
-            slidesPerView: 2,
-          },
-          680: {
-            slidesPerView: 3.5,
-          },
-          1024: {
-            slidesPerView: 6,
-          },
-        }}
+        slidesPerView='auto'
+        spaceBetween={10}
         modules={[Navigation, Controller]}
         navigation
         onSwiper={(swiper) => setNewArrivalsSwiper(swiper)}
@@ -44,7 +34,7 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
               console.log(products)
               return (
                 <SwiperSlide
-                  className='h-auto p-3 max-h-[365px]'
+                  className='h-auto py-3 w-[180px] md:w-[199px] max-h-[365px]'
                   key={product.id}
                 >
                   <ProductCard product={product} />

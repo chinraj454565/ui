@@ -7,11 +7,11 @@ interface QuestionsProps {}
 const Questions: FC<QuestionsProps> = () => {
   return (
     <>
-      <div className='space-y-2 '>
+      <div className='space-y-2 flex justify-between items-center md:flex-col my-5 md:my-0'>
         <h2 className='text-xl font-bold'>Questions & answers (181)</h2>
         <p className='text-blue-500 text-sm'>Ask a question</p>
       </div>
-      <div className='flex mt-2 mb-10'>
+      <div className='flex flex-col md:flex-row gap-4 md:gap-0 mt-2 mb-10'>
         <div className='w-[300px]'>
           <div className='flex gap-2'>
             <ActionIcon variant='default' size='lg' radius='xl'>

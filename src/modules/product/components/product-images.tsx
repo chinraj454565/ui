@@ -52,21 +52,30 @@ const ProductImages: FC<ProductImagesProps> = () => {
           ))}
         </Swiper>
       </div>
-      <div className='flex-1 lg:h-[415px] lg:w-[415px] h-auto w-auto'>
+      <div className='flex-1 lg:h-[415px] lg:w-[415px] max-w-[calc(100vw-2rem)]'>
         <Swiper
           className=' w-full h-full'
           modules={[Navigation]}
           navigation={true}
           onSwiper={(swiper) => setSwiperRef(swiper)}
+          slidesPerView={"auto"}
+          breakpoints={{
+            1024: {
+              slidesPerView: 1,
+            },
+          }}
         >
           {product?.images?.map((image) => (
-            <SwiperSlide key={image.id} className='w-full h-full'>
+            <SwiperSlide
+              key={image.id}
+              className='w-[315px] h-full aspect-square'
+            >
               <ImageMagnifier
                 src={image.url}
                 width={500}
                 height={500}
                 alt={image.alt}
-                className='border rounded border-gray-50 w-full h-full object-contain'
+                className='border rounded border-gray-50 w-full h-full object-covert'
               />
             </SwiperSlide>
           ))}

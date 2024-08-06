@@ -52,31 +52,31 @@ const ProductsCarousel: FC<ProductsCarouselProps> = () => {
         modules={[Navigation]}
         className='products-carousel'
         navigation={true}
-        slidesPerView={1.5}
+        slidesPerView={"auto"}
         spaceBetween={10}
-        breakpoints={{
-          640: {
-            slidesPerView: 1.5,
-          },
-          768: {
-            slidesPerView: 2.2,
-          },
-          1024: {
-            slidesPerView: 2.5,
-          },
-          1280: {
-            slidesPerView: 3.5,
-          },
-          1920: {
-            slidesPerView: 3.5,
-          },
-          2560: {
-            slidesPerView: 6,
-          },
-        }}
+        // breakpoints={{
+        //   640: {
+        //     slidesPerView: 1.5,
+        //   },
+        //   768: {
+        //     slidesPerView: 2.2,
+        //   },
+        //   1024: {
+        //     slidesPerView: 2.5,
+        //   },
+        //   1280: {
+        //     slidesPerView: 3.5,
+        //   },
+        //   1920: {
+        //     slidesPerView: 3.5,
+        //   },
+        //   2560: {
+        //     slidesPerView: 6,
+        //   },
+        // }}
       >
         {banners.map((banner, index) => (
-          <SwiperSlide className='h-auto' key={index}>
+          <SwiperSlide className='h-auto w-[315px] md:w-[545px]' key={index}>
             <SwiperProductCard
               color={banner.color}
               image={banner.image}

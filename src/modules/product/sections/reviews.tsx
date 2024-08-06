@@ -11,8 +11,8 @@ import { FaChevronDown, FaStar } from "react-icons/fa"
 import { IoSearchOutline } from "react-icons/io5"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import ReviewProgress from "./progress"
-import ReviewCard from "./review-card"
+import ReviewProgress from "../components/progress"
+import ReviewCard from "../components/review-card"
 
 interface ReviewsProps {}
 
@@ -23,8 +23,8 @@ const Reviews: FC<ReviewsProps> = () => {
         <h2 className='text-xl font-bold'>Ratings & Reviews</h2>
         <p className='text-blue-500 text-sm'>Write a review</p>
       </div>
-      <div className='max-w-4xl mx-auto grid grid-cols-2'>
-        <div className='border-r pr-10'>
+      <div className='max-w-4xl mx-auto grid md:grid-cols-2'>
+        <div className='md:border-r pr-10'>
           <div>
             <p className='text-sm mb-3'>Summary</p>
             <div className='flex items-center gap-5'>
@@ -35,7 +35,7 @@ const Reviews: FC<ReviewsProps> = () => {
                 <ReviewProgress value={50} label='2' />
                 <ReviewProgress value={50} label='1' />
               </div>
-              <div className='flex justify-center items-center flex-col'>
+              <div className='flex flex-1 md:flex-none justify-center items-center flex-col'>
                 <p className='text-2xl flex items-center gap-1 font-bold'>
                   4.5 <FaStar />
                 </p>
@@ -44,7 +44,7 @@ const Reviews: FC<ReviewsProps> = () => {
             </div>
           </div>
         </div>
-        <div className=' items-center p-5 text-xs'>
+        <div className=' items-center p-5 text-xs mt-10 md:mt-0'>
           Product reviews are managed by a third party to verify authenticity
           and compliance with our{" "}
           <Anchor className='text-blue-500 text-xs' href='/'>
@@ -56,14 +56,14 @@ const Reviews: FC<ReviewsProps> = () => {
         <div className='text-sm'>Images From Reviews</div>
         <Swiper
           modules={[Navigation]}
-          slidesPerView={6.3}
+          slidesPerView={"auto"}
           spaceBetween={5}
           navigation
         >
           {Array.from({ length: 10 }).map((_, index) => (
             <SwiperSlide
               key={index}
-              className='aspect-square w-full h-full py-2'
+              className='aspect-square w-[136px] md:w-[188px] h-full py-2'
             >
               <Image
                 width={100}
@@ -190,7 +190,7 @@ const Reviews: FC<ReviewsProps> = () => {
         </ScrollArea>
         <div>
           <p className='text-xs font-light'>Viewing 1-6 of 1k reviews</p>
-          <div className='divide-y'>
+          <div className='divide-y-8 lg:divide-y'>
             <ReviewCard />
             <ReviewCard />
             <ReviewCard />

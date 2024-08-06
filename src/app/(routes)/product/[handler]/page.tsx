@@ -20,7 +20,7 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
   console.log(handler, product)
 
   return (
-    <div className='container my-10'>
+    <div className=' mb-10'>
       <ProductTemplate product={product} />
     </div>
   )

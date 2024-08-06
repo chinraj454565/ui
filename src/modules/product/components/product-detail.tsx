@@ -1,10 +1,18 @@
 "use client"
 import { cn } from "@/libs/cn"
-import { Button, ColorSwatch, Divider, Rating } from "@mantine/core"
+import {
+  ActionIcon,
+  Button,
+  ColorSwatch,
+  Divider,
+  NativeSelect,
+  Rating,
+} from "@mantine/core"
 import { PricedVariant } from "@medusajs/medusa/dist/types/pricing"
 import { useState, type FC } from "react"
+import { CiHeart } from "react-icons/ci"
 import { FaCheck } from "react-icons/fa6"
-import { IoHeart } from "react-icons/io5"
+import { IoChevronDown, IoHeart } from "react-icons/io5"
 import { useProduct } from "../provider/product-provider"
 import Amount from "./amount"
 
@@ -16,7 +24,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     product?.variants[0] as PricedVariant
   )
   return (
-    <div className='flex gap-2 flex-col h-full justify-between'>
+    <div className='flex gap-2 px-1 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
         <h1 className='text-2xl font-bold'>{product?.title}</h1>
         <div className='flex items-center gap-2'>
@@ -71,24 +79,35 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </div>
       </div>
 
-      <div className='flex gap-2 flex-col'>
-        <Button
-          radius={0}
-          size='lg'
-          className='w-full uppercase tracking-wide font-normal text-sm'
-          color='primary'
-        >
-          Checkout Now
-        </Button>
-        <Button
-          variant='outline'
-          radius={0}
-          size='lg'
-          className='w-full  uppercase tracking-wide font-normal text-sm'
-          color='primary'
-        >
-          Add to Cart
-        </Button>
+      <div className='flex items-center justify-between'>
+        <div className='flex flex-1 max-w-md'>
+          <NativeSelect
+            classNames={{
+              wrapper: "h-full",
+              input:
+                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[60px] pl-[15px] text-white",
+            }}
+            rightSection={<IoChevronDown className='w-5 text-white h-5' />}
+            variant='unstyled'
+            data={["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]}
+          />
+          <Divider orientation='vertical' />
+          <Button
+            variant='filled'
+            radius={0}
+            size='lg'
+            classNames={{
+              inner: "justify-start",
+            }}
+            className='w-full rounded-r-full text-left  uppercase tracking-wide font-normal text-sm'
+            color='primary'
+          >
+            Add to Basket
+          </Button>
+        </div>
+        <ActionIcon variant='subtle' size='lg' color='black'>
+          <CiHeart className='w-7 h-7' />
+        </ActionIcon>
       </div>
     </div>
   )

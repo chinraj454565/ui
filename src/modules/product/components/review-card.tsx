@@ -2,23 +2,28 @@ import IconMe from "@/components/icons/icon-me"
 import { Avatar, Button, Divider, Rating } from "@mantine/core"
 import type { FC } from "react"
 import { BiLeftArrow } from "react-icons/bi"
+import { BsDot } from "react-icons/bs"
 import { IoCheckmark } from "react-icons/io5"
 
 interface ReviewCardProps {}
 
 const ReviewCard: FC<ReviewCardProps> = () => {
   return (
-    <div className='flex gap-3 py-3  pb-8'>
-      <div className='w-[200px] space-y-3'>
-        <Rating value={5} color='black' readOnly />
-        <p className='text-xs text-emerald-600 font-light'>Verified Purchase</p>
+    <div className='flex flex-col lg:flex-row gap-3 py-3  pb-8'>
+      <div className='lg:w-[200px] flex justify-between lg:flex-col space-y-3'>
+        <div className='space-y-3 flex md:flex-col'>
+          <Rating value={5} color='black' readOnly />
+          <p className='text-xs text-emerald-600 font-light'>
+            Verified Purchase
+          </p>
+        </div>
         <p className='text-gray-500 text-sm'>2h ago</p>
-        <div className='flex gap-1 items-center'>
+        <div className=' gap-1 items-center hidden lg:flex'>
           <IoCheckmark className='text-emerald-600' />
           <p className='text-sm  font-light'>Recommended</p>
         </div>
       </div>
-      <div className='flex-1 px-5 pr-10 border-r'>
+      <div className='flex-1 lg:px-5 pr-10 lg:border-r'>
         <h3 className='font-semibold mb-2 text-sm'>
           A must have in you slick back
         </h3>
@@ -32,35 +37,42 @@ const ReviewCard: FC<ReviewCardProps> = () => {
           much. It smells amazing. The bottle is not to small but a good size
           for a on the go retouch
         </p>
-        <div className='flex items-center gap-2'>
-          <button className='text-sm text-gray-500'>Helpful?</button>
-          <Button
-            variant='subtle'
-            color='black'
-            size='compact-xs'
-            className='flex text-sm gap-1 items-center'
-          >
-            <BiLeftArrow className='rotate-90' />
-            <p className='text-sm text-gray-500'>(0)</p>
-          </Button>
-          <Divider orientation='vertical' />
-          <Button
-            variant='subtle'
-            color='black'
-            size='compact-xs'
-            className='flex text-sm gap-1 items-center'
-          >
-            <BiLeftArrow className='-rotate-90' />
-            <p className='text-sm text-gray-500'>(0)</p>
-          </Button>
+        <div className='flex  lg:flex-col flex-row items-center gap-2 justify-between'>
+          <div className=' gap-1 items-center lg:hidden flex'>
+            <IoCheckmark className='text-emerald-600' />
+            <p className='text-sm  font-light'>Recommended</p>
+          </div>
+          <div className='flex items-center gap-2'>
+            <button className='text-sm text-gray-500'>Helpful?</button>
+            <Button
+              variant='subtle'
+              color='black'
+              size='compact-xs'
+              className='flex text-sm gap-1 items-center'
+            >
+              <BiLeftArrow className='rotate-90' />
+              <p className='text-sm text-gray-500'>(0)</p>
+            </Button>
+            <Divider orientation='vertical' />
+            <Button
+              variant='subtle'
+              color='black'
+              size='compact-xs'
+              className='flex text-sm gap-1 items-center'
+            >
+              <BiLeftArrow className='-rotate-90' />
+              <p className='text-sm text-gray-500'>(0)</p>
+            </Button>
+          </div>
         </div>
       </div>
-      <div className='w-[320px]'>
+      <div className='lg:w-[320px] py-3 lg:py-0 border-t lg:border-t-0'>
         <div className='px-2'>
           <div className='flex gap-3'>
-            <IconMe className='w-8 h-8' />
-            <div>
+            <IconMe className='w-8 h-8 hidden lg:block' />
+            <div className='flex lg:flex-col items-center lg:items-start'>
               <p className='text-sm font-semibold'>Millieisurbae</p>
+              <BsDot className='text-black' />
               <p className='font-light text-sm'>
                 Brown eyes, blonde hair, Light skin tone, Oily skin
               </p>

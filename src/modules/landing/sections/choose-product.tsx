@@ -18,26 +18,16 @@ const ChooseProduct: FC<ChooseProductProps> = () => {
       <h2 className='ml-2 text-xl font-bold mt-5'>Chosen For You</h2>
       <Swiper
         key='kaaksdjf'
-        breakpoints={{
-          480: {
-            slidesPerView: 2,
-          },
-          680: {
-            slidesPerView: 3.5,
-          },
-          1024: {
-            slidesPerView: 6,
-          },
-        }}
-        slidesPerView={2}
+        slidesPerView='auto'
         modules={[Navigation]}
         navigation
+        spaceBetween={10}
       >
         {isLoading && (
           <>
             {Array.from(Array(10).keys()).map((_, i) => {
               return (
-                <SwiperSlide key={i}>
+                <SwiperSlide key={i} className='w-[146px]'>
                   <div>
                     <Skeleton height={200} />
                   </div>
@@ -52,7 +42,7 @@ const ChooseProduct: FC<ChooseProductProps> = () => {
               console.log(products)
               return (
                 <SwiperSlide
-                  className='h-auto p-3 max-h-[365px]'
+                  className='h-auto py-3 max-h-[365px] w-[180px] md:w-[199px]'
                   key={product.id}
                 >
                   <ProductCard product={product} />

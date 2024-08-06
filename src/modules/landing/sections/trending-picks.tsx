@@ -22,18 +22,19 @@ const TrendingPicks: FC<TrendingPicksProps> = () => {
       <Swiper
         id='trending-picks'
         className='trending-picks'
-        breakpoints={{
-          480: {
-            slidesPerView: 2,
-          },
-          680: {
-            slidesPerView: 3.5,
-          },
-          1024: {
-            slidesPerView: 6,
-          },
-        }}
-        slidesPerView={2}
+        // breakpoints={{
+        //   480: {
+        //     slidesPerView: 2,
+        //   },
+        //   680: {
+        //     slidesPerView: 3.5,
+        //   },
+        //   1024: {
+        //     slidesPerView: 6,
+        //   },
+        // }}
+        slidesPerView='auto'
+        spaceBetween={10}
         modules={[Navigation, Controller]}
         navigation
         onInit={(swiper) => setTrendingPicksSwiper(swiper)}
@@ -46,7 +47,7 @@ const TrendingPicks: FC<TrendingPicksProps> = () => {
               return (
                 <SwiperSlide
                   key={product.id}
-                  className='h-auto max-h-[365px] p-3'
+                  className='h-auto max-h-[365px] py-3 w-[180px] md:w-[199px]'
                 >
                   <ProductCard product={product} number={index + 1} />
                 </SwiperSlide>
