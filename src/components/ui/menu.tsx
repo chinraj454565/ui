@@ -13,7 +13,7 @@ const Menu: FC<MenuProps> = ({ render, children, href }) => {
   return (
     <div onMouseOver={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
       <Link
-        href={"/product-category/all"}
+        href={href || "/product-category/all"}
         className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'
       >
         {render}
