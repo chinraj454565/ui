@@ -79,7 +79,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </div>
       </div>
 
-      <div className='flex items-center justify-between'>
+      <div className='md:flex items-center justify-between hidden'>
         <div className='flex flex-1 max-w-md'>
           <NativeSelect
             classNames={{
@@ -108,6 +108,34 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         <ActionIcon variant='subtle' size='lg' color='black'>
           <CiHeart className='w-7 h-7' />
         </ActionIcon>
+      </div>
+
+      <div className='bottom-[64px] shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
+        <div className='flex'>
+          <NativeSelect
+            classNames={{
+              wrapper: "h-full",
+              input:
+                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[60px] pl-[15px] text-white",
+            }}
+            rightSection={<IoChevronDown className='w-5 text-white h-5' />}
+            variant='unstyled'
+            data={["1", "2", "3", "4", "5", "6", "7", "8", "9", "10"]}
+          />
+          <Divider orientation='vertical' />
+          <Button
+            variant='filled'
+            radius={0}
+            size='md'
+            classNames={{
+              inner: "justify-start",
+            }}
+            className='w-full rounded-r-full text-left  uppercase tracking-wide font-normal text-sm'
+            color='primary'
+          >
+            Add to Basket
+          </Button>
+        </div>
       </div>
     </div>
   )
