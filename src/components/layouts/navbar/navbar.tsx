@@ -98,7 +98,7 @@ const Navbar: FC<NavbarProps> = () => {
               <IconHeart className='md:w-6 md:h-6 w-5 h-5' />
             </Link>
 
-            <Link href='' className='px-2 py-2'>
+            <Link href='/cart' className='px-2 py-2'>
               <IconBasket className='md:w-6 md:h-6 w-5 h-5' />
             </Link>
           </div>
