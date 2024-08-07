@@ -11,6 +11,10 @@ const config: Config = {
     extend: {
       colors: {
         primary: "#d9407d",
+        secondary: "rgb(246, 246, 248)",
+      },
+      boxShadow: {
+        card: "rgba(0, 0, 0, 0.2) 0px 0px 6px",
       },
     },
   },
