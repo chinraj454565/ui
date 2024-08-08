@@ -26,8 +26,8 @@ const CartProduct: FC<CartProductProps> = () => {
           <div className='flex flex-col justify-between flex-1'>
             <div>
               <Link href='/product/1' className='text-sm'>
-                <strong>dae</strong>
-                <h3 className='text-sm font-medium text-gray-700'>
+                <strong className='text-xs md:text-sm'>dae</strong>
+                <h3 className='text-xs md:text-sm font-medium text-gray-700'>
                   Cosrx Propolis Synergy Toner 150ml
                 </h3>
               </Link>
