@@ -472,10 +472,10 @@ const FilterModal: FC<FilterModalProps> = ({ opened, onClose }) => {
               <Accordion.Panel>
                 <Radio.Group>
                   <div className='flex flex-col gap-2'>
-                    <Radio label='Under $25' value='under-25' />
-                    <Radio label='$25 to $50' value='25-50' />
-                    <Radio label='$50 to $100' value='50-100' />
-                    <Radio label='$100 and above' value='100-plus' />
+                    <Radio label='Under ₹25' value='under-25' />
+                    <Radio label='₹25 to ₹50' value='25-50' />
+                    <Radio label='₹50 to ₹100' value='50-100' />
+                    <Radio label='₹100 and above' value='100-plus' />
                     <Radio
                       label={
                         <div className='flex flex-col gap-2'>

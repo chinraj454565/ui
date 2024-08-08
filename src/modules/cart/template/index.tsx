@@ -26,7 +26,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
     <>
       <div className='grid xl:grid-cols-[auto_400px] gap-10'>
         <div className='flex flex-col  gap-6 mb-5'>
-          <h1 className='text-2xl font-bold'>
+          <h1 className='md:text-2xl text-xl font-bold'>
             Shipping and Delivery Basket (2)
           </h1>
           <div className='flex flex-col gap-2'>
@@ -65,7 +65,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
         />
       </div>
       <div>
-        <h2 className='text-2xl font-bold'>Add These Under $15</h2>
+        <h2 className='md:text-2xl text-xl font-bold'>Add These Under ₹15</h2>
         <div className='mt-3'>
           <Swiper
             modules={[Navigation]}
@@ -84,7 +84,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
           </Swiper>
         </div>
         <div className='mt-3'>
-          <h2 className='text-2xl  font-bold'>Related Products</h2>
+          <h2 className='md:text-2xl text-xl  font-bold'>Related Products</h2>
           <div className='mt-3'>
             <Swiper
               modules={[Navigation]}

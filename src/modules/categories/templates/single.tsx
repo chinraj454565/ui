@@ -140,7 +140,7 @@ const CategoryTemplate: FC<CategoryTemplateProps> = () => {
                 image='/product2.webp'
                 title='Soft Pinch Liquid Blush'
                 label='Rare Beauty by Selena Gomez'
-                price='$14.00 - $23.00'
+                price='₹14.00 - ₹23.00'
                 rating={4.5}
                 colors={12}
                 key={index}

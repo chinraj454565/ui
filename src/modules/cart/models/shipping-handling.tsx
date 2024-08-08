@@ -44,17 +44,17 @@ const ShippingHandling: FC<ShippingHandlingProps> = ({ opened, onClose }) => {
             </tr>
             <tr>
               <td>
-                Standard 1-3 Day Shipping (Guest Checkout Orders $50 and Over)
+                Standard 1-3 Day Shipping (Guest Checkout Orders ₹50 and Over)
               </td>
               <td>FREE</td>
             </tr>
             <tr>
               <td>Guarantee 2 Business Day</td>
-              <td>$10.95</td>
+              <td>₹10.95</td>
             </tr>
             <tr>
               <td>Guarantee 1 Business Day</td>
-              <td>$16.95</td>
+              <td>₹16.95</td>
             </tr>
             <tr>
               <td>USPS Priority</td>
@@ -82,8 +82,8 @@ const ShippingHandling: FC<ShippingHandlingProps> = ({ opened, onClose }) => {
           For shipments to Hawaii and Alaska, we offer USPS Priority standard
           shipping, as well as 2-day and 1-day shipping services. USPS Priority
           standard shipping is FREE for Beauty Insiders with no minimum purchase
-          required and FREE for guest checkout orders over $50. For guest
-          checkout orders under $50, the shipping cost is $6.95. We regret that
+          required and FREE for guest checkout orders over ₹50. For guest
+          checkout orders under ₹50, the shipping cost is $6.95. We regret that
           we are unable to ship restricted items to Hawaii & Alaska.
         </p>
 
@@ -92,7 +92,7 @@ const ShippingHandling: FC<ShippingHandlingProps> = ({ opened, onClose }) => {
           If you are shipping to a US PO box, we offer USPS Priority standard
           shipping. USPS Priority standard shipping is FREE for Beauty Insiders
           with no minimum purchase required and FREE for guest checkout orders
-          over $50. For guest checkout orders under $50, shipping is $6.95. We
+          over ₹50. For guest checkout orders under ₹50, shipping is $6.95. We
           regret that we are unable to offer expedited shipping to PO box
           addresses. If your shipment contains restricted items, you must use
           USPS Ground (Parcel Post) and may experience longer than our standard

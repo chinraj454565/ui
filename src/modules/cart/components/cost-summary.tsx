@@ -57,7 +57,7 @@ const CostSummary: FC<CostSummaryProps> = () => {
         <table className='w-full'>
           <tr>
             <td className='text-left text-sm'>Subtotal</td>
-            <td className='text-right text-sm'>$172.00</td>
+            <td className='text-right text-sm'>₹172.00</td>
           </tr>
           <tr>
             <td className='text-left text-sm'>
@@ -90,7 +90,7 @@ const CostSummary: FC<CostSummaryProps> = () => {
       <table className='w-full'>
         <tr>
           <td className='text-left  font-bold'>Estimated Total</td>
-          <td className='text-right font-bold'>$172.00</td>
+          <td className='text-right font-bold'>₹172.00</td>
         </tr>
       </table>
       <p className='text-xs text-gray-500 mt-2'>
@@ -127,7 +127,7 @@ const CostSummary: FC<CostSummaryProps> = () => {
         <table className='w-full'>
           <tr>
             <td className='text-left  font-bold'>Estimated Total</td>
-            <td className='text-right font-bold'>$172.00</td>
+            <td className='text-right font-bold'>₹172.00</td>
           </tr>
         </table>
         <Button className='w-full' radius='xl'>

@@ -48,7 +48,7 @@ const links = [
     href: "/product-category/gifts",
   },
   {
-    label: "Beauty Under $20",
+    label: "Beauty Under ₹20",
     href: "/product-category/under-20",
   },
   {

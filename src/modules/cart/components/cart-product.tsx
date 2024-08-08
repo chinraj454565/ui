@@ -37,7 +37,7 @@ const CartProduct: FC<CartProductProps> = () => {
               <p className='text-xs'>Color: Taming Wind</p>
 
               <p className='mt-3 '>
-                <strong>$10.00</strong>
+                <strong>₹10.00</strong>
               </p>
             </div>
             <div className=' mt-auto hidden lg:flex justify-between items-center'>

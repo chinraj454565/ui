@@ -31,7 +31,7 @@ const BeautyInsiderBenefits: FC<BeautyInsiderBenefitsProps> = () => {
           <div className='flex flex-col gap-1'>
             <p className='font-bold'>The BeautyBarn Credit Card Program</p>
             <p className='text-xs'>
-              Save $18.00 on this order when you open and use either BeautyBarn
+              Save ₹18.00 on this order when you open and use either BeautyBarn
               Credit Card today*
             </p>
             <p className='text-xs text-gray-400'>
