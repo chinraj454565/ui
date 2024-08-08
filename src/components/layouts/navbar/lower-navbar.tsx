@@ -1,6 +1,8 @@
+"use client"
 import { Anchor, Button, ScrollArea } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import type { FC } from "react"
 import Menu from "../../ui/menu"
 
@@ -58,6 +60,7 @@ const links = [
 ]
 
 const LowerNavbar: FC<LowerNavbarProps> = () => {
+  const pathname = usePathname()
   return (
     <>
       <div className='bg-primary hidden  mb-4 md:flex items-center'>
@@ -4596,21 +4599,23 @@ const LowerNavbar: FC<LowerNavbarProps> = () => {
           </div>
         </div>
       </div>
-      <ScrollArea h={60} className='w-full md:hidden mt-3'>
-        <div className='flex container gap-2'>
-          {links.map((link) => (
-            <Button
-              component={Link}
-              variant='default'
-              key={link.href}
-              href={link.href}
-              className='w-full overflow-visible'
-            >
-              {link.label}
-            </Button>
-          ))}
-        </div>
-      </ScrollArea>
+      {pathname === "/" && (
+        <ScrollArea h={60} className='w-full md:hidden mt-3'>
+          <div className='flex container gap-2'>
+            {links.map((link) => (
+              <Button
+                component={Link}
+                variant='default'
+                key={link.href}
+                href={link.href}
+                className='w-full overflow-visible'
+              >
+                {link.label}
+              </Button>
+            ))}
+          </div>
+        </ScrollArea>
+      )}
     </>
   )
 }

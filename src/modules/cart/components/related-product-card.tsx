@@ -34,7 +34,7 @@ const RelatedProductCard: FC<RelatedProductCardProps> = () => {
         </div>
       </div>
       <div>
-        <strong className='whitespace-nowrap text-sm'>$4.00</strong>
+        <strong className='whitespace-nowrap text-sm'>₹4</strong>
       </div>
     </div>
   )

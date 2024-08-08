@@ -3,7 +3,7 @@ import { useAuthModalStore } from "@/modules/auth/store"
 import { Button } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
-import { useSearchParams } from "next/navigation"
+import { usePathname, useSearchParams } from "next/navigation"
 import type { FC } from "react"
 import { LuSearch } from "react-icons/lu"
 import IconBasket from "../../icons/icon-basket"
@@ -16,12 +16,14 @@ interface NavbarProps {}
 const Navbar: FC<NavbarProps> = () => {
   const searchParams = useSearchParams()
 
+  const pathname = usePathname()
+
   const search = searchParams.get("q") as string
   const { setCurrentView } = useAuthModalStore()
 
   return (
     <>
-      <header className='sticky top-0 bg-white z-10'>
+      <header className='sticky top-0 bg-white shadow-card z-10'>
         <div className='container lg:py-5 py-3 flex items-center gap-2 sm:gap-5'>
           <Link
             href='/'
@@ -104,32 +106,34 @@ const Navbar: FC<NavbarProps> = () => {
           </div>
         </div>
       </header>
-      <div className='border-y md:hidden'>
-        <div className='container py-3 flex justify-between'>
-          <div>
-            <p className='text-sm font-bold'>Sign in for FREE Shipping 🚚</p>
-            <p className='text-xs'>
-              Don&apos;t have an account?{" "}
-              <button
-                onClick={() => setCurrentView("sign-up-email")}
-                className='text-blue-600 underline'
+      {pathname === "/" && (
+        <div className='border-y md:hidden'>
+          <div className='container py-3 flex justify-between'>
+            <div>
+              <p className='text-sm font-bold'>Sign in for FREE Shipping 🚚</p>
+              <p className='text-xs'>
+                Don&apos;t have an account?{" "}
+                <button
+                  onClick={() => setCurrentView("sign-up-email")}
+                  className='text-blue-600 underline'
+                >
+                  Create an account
+                </button>
+              </p>
+            </div>
+            <div>
+              <Button
+                onClick={() => setCurrentView("sign-in-phone")}
+                size='xs'
+                radius='xl'
+                className='bg-black px-6 text-white'
               >
-                Create an account
-              </button>
-            </p>
-          </div>
-          <div>
-            <Button
-              onClick={() => setCurrentView("sign-in-phone")}
-              size='xs'
-              radius='xl'
-              className='bg-black px-6 text-white'
-            >
-              Sign In
-            </Button>
+                Sign In
+              </Button>
+            </div>
           </div>
         </div>
-      </div>
+      )}
     </>
   )
 }

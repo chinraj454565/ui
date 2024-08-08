@@ -28,8 +28,7 @@ const CompareProduct: FC<CompareProductProps> = () => {
                   Aloe soothing sun cream SPF50+ PA ++ 50ml
                 </p>
                 <p className='text-sm'>
-                  <strong>₹40.00</strong>{" "}
-                  <span className='line-through'>₹75.00</span>{" "}
+                  <strong>₹40</strong> <span className='line-through'>₹75</span>{" "}
                   <span className='text-green-500'>30% OFF</span>
                 </p>
               </div>
@@ -48,8 +47,7 @@ const CompareProduct: FC<CompareProductProps> = () => {
                   Aloe soothing sun cream SPF50+ PA ++ 50ml
                 </p>
                 <p className='text-sm'>
-                  <strong>₹40.00</strong>{" "}
-                  <span className='line-through'>₹75.00</span>{" "}
+                  <strong>₹40</strong> <span className='line-through'>₹75</span>{" "}
                   <span className='text-green-500'>30% OFF</span>
                 </p>
               </div>
@@ -68,8 +66,7 @@ const CompareProduct: FC<CompareProductProps> = () => {
                   Aloe soothing sun cream SPF50+ PA ++ 50ml
                 </p>
                 <p className='text-sm'>
-                  <strong>₹40.00</strong>{" "}
-                  <span className='line-through'>₹75.00</span>{" "}
+                  <strong>₹40</strong> <span className='line-through'>₹75</span>{" "}
                   <span className='text-green-500'>30% OFF</span>
                 </p>
               </div>
@@ -88,8 +85,7 @@ const CompareProduct: FC<CompareProductProps> = () => {
                   Aloe soothing sun cream SPF50+ PA ++ 50ml
                 </p>
                 <p className='text-sm'>
-                  <strong>₹40.00</strong>{" "}
-                  <span className='line-through'>₹75.00</span>{" "}
+                  <strong>₹40</strong> <span className='line-through'>₹75</span>{" "}
                   <span className='text-green-500'>30% OFF</span>
                 </p>
               </div>

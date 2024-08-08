@@ -1,9 +1,3 @@
-import Feedback from "@/components/layouts/footer/feedback"
-import Footer from "@/components/layouts/footer/footer"
-import FooterNavbar from "@/components/layouts/footer/footer-navbar"
-import LowerNavbar from "@/components/layouts/navbar/lower-navbar"
-import Navbar from "@/components/layouts/navbar/navbar"
-import TopHeader from "@/components/layouts/navbar/top-header"
 import BaseProvider from "@/providers/base-provider"
 import "@mantine/core/styles.css"
 import type { Metadata } from "next"
@@ -30,15 +24,7 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <body className={inter.className}>
-        <BaseProvider>
-          <TopHeader />
-          <Navbar />
-          <LowerNavbar />
-          {children}
-          <Feedback />
-          <Footer />
-          <FooterNavbar />
-        </BaseProvider>
+        <BaseProvider>{children}</BaseProvider>
       </body>
     </html>
   )

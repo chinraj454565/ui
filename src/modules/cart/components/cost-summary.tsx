@@ -1,6 +1,7 @@
 import { Button, Card, Divider } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import Image from "next/image"
+import Link from "next/link"
 import type { FC } from "react"
 import { PiInfoLight } from "react-icons/pi"
 import ShippingHandling from "../models/shipping-handling"
@@ -57,7 +58,7 @@ const CostSummary: FC<CostSummaryProps> = () => {
         <table className='w-full'>
           <tr>
             <td className='text-left text-sm'>Subtotal</td>
-            <td className='text-right text-sm'>₹172.00</td>
+            <td className='text-right text-sm'>₹172</td>
           </tr>
           <tr>
             <td className='text-left text-sm'>
@@ -90,13 +91,18 @@ const CostSummary: FC<CostSummaryProps> = () => {
       <table className='w-full'>
         <tr>
           <td className='text-left  font-bold'>Estimated Total</td>
-          <td className='text-right font-bold'>₹172.00</td>
+          <td className='text-right font-bold'>₹172</td>
         </tr>
       </table>
       <p className='text-xs text-gray-500 mt-2'>
         Shipping and taxes calculated during checkout.
       </p>
-      <Button className='mt-4 hidden md:block w-full' radius='xl'>
+      <Button
+        component={Link}
+        href='/checkout'
+        className='mt-4 hidden md:block w-full'
+        radius='xl'
+      >
         {" "}
         Checkout
       </Button>
@@ -127,7 +133,7 @@ const CostSummary: FC<CostSummaryProps> = () => {
         <table className='w-full'>
           <tr>
             <td className='text-left  font-bold'>Estimated Total</td>
-            <td className='text-right font-bold'>₹172.00</td>
+            <td className='text-right font-bold'>₹172</td>
           </tr>
         </table>
         <Button className='w-full' radius='xl'>
