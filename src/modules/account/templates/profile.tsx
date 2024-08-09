@@ -5,8 +5,8 @@ interface ProfileTemplateProps {}
 
 const ProfileTemplate: FC<ProfileTemplateProps> = () => {
   return (
-    <>
-      <table className='w-full my-5 [&_td]:py-4 [&_td]:border-b [&_td]:border-gray-200 [&_td]:px-4 [&_td]:text-sm [&_td]:font-medium'>
+    <div className='overflow-x-auto'>
+      <table className='w-full overflow-auto my-5 [&_td]:py-4 [&_td]:border-b [&_td]:border-gray-200 [&_td]:px-4 [&_td]:text-sm [&_td]:font-medium'>
         <tr>
           <td className='text-sm font-medium'>Name</td>
           <td className='text-sm'>Tamojit Bose</td>
@@ -65,7 +65,7 @@ const ProfileTemplate: FC<ProfileTemplateProps> = () => {
           </td>
         </tr>
       </table>
-    </>
+    </div>
   )
 }
 

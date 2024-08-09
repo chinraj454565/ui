@@ -1,6 +1,6 @@
 "use client"
 import { cn } from "@/libs/cn"
-import { Anchor } from "@mantine/core"
+import { Box } from "@mantine/core"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import type { FC } from "react"
@@ -21,21 +21,23 @@ const menuItems = [
 const AccountMenu: FC<AccountMenuProps> = () => {
   const pathname = usePathname()
   return (
-    <aside className='flex flex-col gap-5'>
+    <aside className='flex mt-6 md:mt-0 flex-col '>
       {menuItems.map((item) => (
-        <Anchor
+        <Box
           key={item.href}
           color='black'
           className={cn(
-            "text-black text-sm hover:underline",
-            pathname === item.href && "font-bold"
+            "text-black flex text-sm py-2.5  border-b  border-gray-200 hover:underline",
+            {
+              "font-bold": pathname === item.href,
+            }
           )}
           variant='text'
           component={Link}
           href={item.href}
         >
           {item.label}
-        </Anchor>
+        </Box>
       ))}
     </aside>
   )
