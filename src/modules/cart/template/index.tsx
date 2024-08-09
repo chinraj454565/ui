@@ -24,7 +24,11 @@ const CartTemplate: FC<CartTemplateProps> = () => {
   ] = useDisclosure(false)
   return (
     <>
-      <div className='grid xl:grid-cols-[auto_400px] gap-10'>
+      <FreeReturnsModal
+        opened={freeReturnsModalOpened}
+        onClose={closeFreeReturnsModal}
+      />
+      <div className='grid xl:grid-cols-[1fr_400px] gap-10'>
         <div className='flex flex-col  gap-6 mb-5'>
           <h1 className='md:text-2xl text-xl font-bold'>
             Shipping and Delivery Basket (2)
@@ -55,18 +59,15 @@ const CartTemplate: FC<CartTemplateProps> = () => {
           <StandardCart />
           <AddAGiftMessage />
         </div>
-        <div className='flex flex-col  gap-6 mb-5'>
+        <div className='xl:flex flex-col hidden  gap-6 mb-5'>
           <CostSummary />
           <BeautyInsiderBenefits />
         </div>
-        <FreeReturnsModal
-          opened={freeReturnsModalOpened}
-          onClose={closeFreeReturnsModal}
-        />
       </div>
-      <div>
-        <h2 className='md:text-2xl text-xl font-bold'>Add These Under ₹15</h2>
-        <div className='mt-3'>
+
+      <div className=''>
+        <h2 className='md:text-xl text-base font-bold'>Add These Under ₹15</h2>
+        <div className='mt-2'>
           <Swiper
             modules={[Navigation]}
             navigation
@@ -84,8 +85,10 @@ const CartTemplate: FC<CartTemplateProps> = () => {
           </Swiper>
         </div>
         <div className='mt-3'>
-          <h2 className='md:text-2xl text-xl  font-bold'>Related Products</h2>
-          <div className='mt-3'>
+          <h2 className='md:text-xl text-base  font-bold'>
+            Recommended For You
+          </h2>
+          <div className='mt-2'>
             <Swiper
               modules={[Navigation]}
               navigation
@@ -103,6 +106,10 @@ const CartTemplate: FC<CartTemplateProps> = () => {
             </Swiper>
           </div>
         </div>
+      </div>
+      <div className='xl:hidden flex-col flex  gap-6 mb-5'>
+        <CostSummary />
+        <BeautyInsiderBenefits />
       </div>
     </>
   )

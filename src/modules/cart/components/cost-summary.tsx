@@ -136,7 +136,12 @@ const CostSummary: FC<CostSummaryProps> = () => {
             <td className='text-right font-bold'>₹172</td>
           </tr>
         </table>
-        <Button className='w-full' radius='xl'>
+        <Button
+          component={Link}
+          href='/checkout'
+          className='w-full'
+          radius='xl'
+        >
           {" "}
           Checkout
         </Button>
