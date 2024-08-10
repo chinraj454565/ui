@@ -11,7 +11,7 @@ const menuItems = [
   { href: "/account/info", label: "Account Information" },
   { href: "/account/replenish", label: "Auto Replenish" },
   { href: "/account/unlimited", label: "Same-Day Unlimited" },
-  { href: "/account/orders", label: "Recent Orders" },
+  { href: "/account/orders?tab=orders", label: "Recent Orders" },
   { href: "/account/reservations", label: "Reservations" },
   { href: "/account/addresses", label: "Saved Addresses" },
   { href: "/account/payments", label: "Payments & Credits" },
@@ -27,9 +27,9 @@ const AccountMenu: FC<AccountMenuProps> = () => {
           key={item.href}
           color='black'
           className={cn(
-            "text-black flex text-sm py-2.5  border-b  border-gray-200 hover:underline",
+            "text-black flex text-sm py-2.5  border-b md:border-b-0  border-gray-200 hover:underline",
             {
-              "font-bold": pathname === item.href,
+              "font-bold": pathname === item.href.split("?")[0],
             }
           )}
           variant='text'

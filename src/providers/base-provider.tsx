@@ -29,6 +29,13 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
             "#1E060F",
           ],
         },
+        components: {
+          Button: {
+            defaultProps: {
+              radius: "xl",
+            },
+          },
+        },
         primaryColor: "primary",
       }}
     >
