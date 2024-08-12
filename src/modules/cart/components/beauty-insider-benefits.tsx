@@ -38,7 +38,7 @@ const BeautyInsiderBenefits: FC<BeautyInsiderBenefitsProps> = () => {
               *Subject to credit approval. Exclusions apply.
             </p>
             <div className='max-w-28'>
-              <Button variant='outline' color='black' radius='xl'>
+              <Button variant='outline' color='primary' radius='xl'>
                 Get Details
               </Button>
             </div>
@@ -69,7 +69,7 @@ const BeautyInsiderBenefits: FC<BeautyInsiderBenefitsProps> = () => {
         <p className='text-blue-500 text-xs'>View Featured offers</p>
         <div className='flex gap-2 mt-3'>
           <TextInput placeholder='Promo Code' type='text' className='flex-1' />
-          <Button color='black' radius='xl'>
+          <Button color='primary' radius='xl'>
             Apply
           </Button>
         </div>

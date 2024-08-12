@@ -25,7 +25,7 @@ const AccountMenu: FC<AccountMenuProps> = () => {
       {menuItems.map((item) => (
         <Box
           key={item.href}
-          color='black'
+          color='primary'
           className={cn(
             "text-black flex text-sm py-2.5  border-b md:border-b-0  border-gray-200 hover:underline",
             {

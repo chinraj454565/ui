@@ -22,7 +22,7 @@ const SortDropdown: FC<SortDropdownProps> = () => {
         <Button
           variant='subtle'
           className='text-xs'
-          color='black'
+          color='primary'
           size='sm'
           rightSection={<IoChevronDown />}
         >

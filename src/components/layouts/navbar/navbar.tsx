@@ -126,7 +126,7 @@ const Navbar: FC<NavbarProps> = () => {
                 onClick={() => setCurrentView("sign-in-phone")}
                 size='xs'
                 radius='xl'
-                className='bg-black px-6 text-white'
+                className=' px-6 text-white'
               >
                 Sign In
               </Button>

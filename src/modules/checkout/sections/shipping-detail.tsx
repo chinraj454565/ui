@@ -39,7 +39,7 @@ const ShippingDetail: FC<ShippingDetailProps> = () => {
           </p>
         </div>
       </div>
-      <Button px='xl' mt='sm' radius='xl' color='black'>
+      <Button px='xl' mt='sm' radius='xl' color='primary'>
         Save & Continue
       </Button>
     </div>

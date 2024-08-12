@@ -40,7 +40,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
                 all orders.
               </p>
               <Button
-                color='black'
+                color='primary'
                 onClick={() => setCurrentView("sign-in-email")}
                 radius='xl'
                 size='sm'

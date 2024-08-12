@@ -105,7 +105,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             Add to Basket
           </Button>
         </div>
-        <ActionIcon variant='subtle' size='lg' color='black'>
+        <ActionIcon variant='subtle' size='lg' color='primary'>
           <CiHeart className='w-7 h-7' />
         </ActionIcon>
       </div>

@@ -6,9 +6,13 @@ import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import ProductCard from "../components/product-card"
 
-interface TrendingPicksProps {}
+interface TrendingPicksProps {
+  title?: string
+}
 
-const TrendingPicks: FC<TrendingPicksProps> = () => {
+const TrendingPicks: FC<TrendingPicksProps> = ({
+  title = "Trending Picks",
+}) => {
   const { products, isLoading } = useProducts({
     expand: "variants.prices,images",
     limit: 10,
@@ -18,7 +22,7 @@ const TrendingPicks: FC<TrendingPicksProps> = () => {
 
   return (
     <div className='container'>
-      <h2 className='ml-2 text-xl font-bold mt-5'>Trending Picks</h2>
+      <h2 className='ml-2 text-xl font-bold mt-5'>{title}</h2>
       <Swiper
         id='trending-picks'
         className='trending-picks'

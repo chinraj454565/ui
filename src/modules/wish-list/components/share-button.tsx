@@ -9,7 +9,7 @@ const ShareButton: FC<ShareButtonProps> = () => {
     <>
       <Button
         variant='subtle'
-        color='black'
+        color='primary'
         leftSection={<IoShareOutline size={20} />}
       >
         Share

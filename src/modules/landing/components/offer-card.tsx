@@ -35,7 +35,7 @@ const OfferCard: FC<OfferCardProps> = ({
       </div>
 
       <div className='justify-self-end items-center flex justify-between p-3 pt-0 mt-auto'>
-        <Button size='xs' radius='xl' variant='outline' color='black'>
+        <Button size='xs' radius='xl' variant='outline' color='primary'>
           Shop Now
         </Button>
         <Anchor size='xs' underline='hover'>

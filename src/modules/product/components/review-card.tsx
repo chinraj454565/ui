@@ -12,7 +12,7 @@ const ReviewCard: FC<ReviewCardProps> = () => {
     <div className='flex flex-col lg:flex-row gap-3 py-3  pb-8'>
       <div className='lg:w-[200px] flex justify-between lg:flex-col space-y-3'>
         <div className='space-y-3 flex md:flex-col'>
-          <Rating value={5} color='black' readOnly />
+          <Rating value={5} color='primary' readOnly />
           <p className='text-xs text-emerald-600 font-light'>
             Verified Purchase
           </p>
@@ -46,7 +46,7 @@ const ReviewCard: FC<ReviewCardProps> = () => {
             <button className='text-sm text-gray-500'>Helpful?</button>
             <Button
               variant='subtle'
-              color='black'
+              color='primary'
               size='compact-xs'
               className='flex text-sm gap-1 items-center'
             >
@@ -56,7 +56,7 @@ const ReviewCard: FC<ReviewCardProps> = () => {
             <Divider orientation='vertical' />
             <Button
               variant='subtle'
-              color='black'
+              color='primary'
               size='compact-xs'
               className='flex text-sm gap-1 items-center'
             >

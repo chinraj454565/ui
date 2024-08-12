@@ -210,7 +210,7 @@ const Reviews: FC<ReviewsProps> = () => {
           classNames={{
             control: "!border-none font-bold",
           }}
-          color='black'
+          color='primary'
         />
       </div>
     </>

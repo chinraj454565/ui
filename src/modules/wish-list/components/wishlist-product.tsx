@@ -21,7 +21,7 @@ const WishlistProduct: FC<WishlistProductProps> = () => {
             />
             <Button
               variant='filled'
-              color='black'
+              color='primary'
               size='compact-xs'
               className='absolute bottom-0 left-0 right-0 w-full  hidden group-hover:block transition-opacity duration-300'
             >
@@ -46,7 +46,7 @@ const WishlistProduct: FC<WishlistProductProps> = () => {
       </div>
       <div className=' flex lg:justify-end pt-3 lg:pt-0 gap-2'>
         <Button variant='filled'>Add to Basket</Button>
-        <ActionIcon size='lg' variant='subtle' color='black'>
+        <ActionIcon size='lg' variant='subtle' color='primary'>
           <IoHeartOutline size={24} />
         </ActionIcon>
       </div>

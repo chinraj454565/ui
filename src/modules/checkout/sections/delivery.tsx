@@ -75,7 +75,7 @@ const Delivery: FC<DeliveryProps> = () => {
         </div>
       </Radio.Group>
 
-      <Button px='xl' mt='lg' radius='xl' color='black'>
+      <Button px='xl' mt='lg' radius='xl' color='primary'>
         Save & Continue
       </Button>
     </div>

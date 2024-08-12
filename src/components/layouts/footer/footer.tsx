@@ -95,7 +95,7 @@ const Footer: FC<FooterProps> = () => {
               { title: "Newsroom", href: "/" },
               { title: "Careers", href: "/" },
               { title: "Beauty Barn Values", href: "/" },
-              { title: "Supply Chain Transparency", href: "/" },
+
               { title: "Affiliates", href: "/" },
               { title: "Beauty Barn Events", href: "/" },
               { title: "Gift Cards", href: "/" },
@@ -111,7 +111,7 @@ const Footer: FC<FooterProps> = () => {
               { title: "Purchase History", href: "/" },
               { title: "Account Settings", href: "/" },
               { title: "Beauty Advisor Recommendations", href: "/" },
-              { title: "Auto-Replenishment", href: "/" },
+
               { title: "Beauty Offers", href: "/" },
               { title: "Buying Guides", href: "/" },
               { title: "Rewards Bazaar", href: "/" },
@@ -127,7 +127,6 @@ const Footer: FC<FooterProps> = () => {
               { title: "Delivery and Pickup Options", href: "/" },
               { title: "Shipping", href: "/" },
               { title: "Billing", href: "/" },
-              { title: "International Shipments", href: "/" },
               { title: "Beauty Services FAQ", href: "/" },
               { title: "Store Locations", href: "/" },
               { title: "Online Ordering", href: "/" },
@@ -168,22 +167,22 @@ const Footer: FC<FooterProps> = () => {
             <p className='text-xs text-primary'>
               &copy; 2024 Beauty Barn India Inc. All rights reserved.
             </p>
-            <div className='gap-3'>
+            <div className='flex gap-3'>
               <Link href='/' className='hover:underline text-xs'>
                 Privacy Policy
               </Link>
-              <Link href='/' className='hover:underline text-xs'>
+              <Link href='/' className='hover:underline text-xs '>
                 Terms of Use
               </Link>
-              <Link href='/' className='hover:underline text-xs ml-3'>
+              <Link href='/' className='hover:underline text-xs '>
                 Accessibility
               </Link>
-              <Link href='/' className='hover:underline text-xs ml-3'>
+              <Link href='/' className='hover:underline text-xs '>
                 Sitemap
               </Link>
               <Link
                 href='/'
-                className='hover:underline inline-flex items-center text-xs ml-3'
+                className='hover:underline inline-flex items-center text-xs '
               >
                 Your Privacy Choices
                 <Image

@@ -10,7 +10,7 @@ const ReviewProgress: FC<ReviewProgressProps> = ({ value, label }) => {
   return (
     <div className='flex items-center gap-1'>
       <p className='text-sm font-bold'>{label}</p>
-      <Progress value={value} className='flex-1' color='black' />
+      <Progress value={value} className='flex-1' color='primary' />
     </div>
   )
 }

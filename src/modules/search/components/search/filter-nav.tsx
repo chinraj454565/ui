@@ -16,7 +16,7 @@ const FilterNav: FC<FilterNavProps> = () => {
   return (
     <ScrollArea h={60} className='w-full lg:hidden mt-4'>
       <div className='flex gap-2'>
-        <ActionIcon size='lg' color='black' radius='xl' onClick={open}>
+        <ActionIcon size='lg' color='primary' radius='xl' onClick={open}>
           <HiOutlineAdjustmentsHorizontal size='20' />
         </ActionIcon>
         <Button
@@ -24,7 +24,7 @@ const FilterNav: FC<FilterNavProps> = () => {
           className='font-normal text-xs'
           size='sm'
           radius='xl'
-          color='black'
+          color='primary'
           rightSection={<HiOutlineChevronDown size='12' />}
         >
           Sort: Best Selling

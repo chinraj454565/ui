@@ -28,7 +28,7 @@ const FreeReturnsModal: FC<FreeReturnsModalProps> = ({ opened, onClose }) => {
         <Anchor>Learn more</Anchor>
       </p>
 
-      <Button onClick={onClose} color='black' className='mt-6' radius='xl'>
+      <Button onClick={onClose} color='primary' className='mt-6' radius='xl'>
         Got it
       </Button>
     </Modal>

@@ -24,11 +24,11 @@ const RelatedProductCard: FC<RelatedProductCardProps> = () => {
           <p className='text-sm'>Slant Tweezer</p>
         </div>
         <div className='flex items-center gap-2'>
-          <Rating value={4} color='black' readOnly />
+          <Rating value={4} color='primary' readOnly />
           <span className='text-sm'>19</span>
         </div>
         <div>
-          <Button variant='outline' radius='xl' color='black'>
+          <Button variant='outline' radius='xl' color='primary'>
             Add
           </Button>
         </div>
