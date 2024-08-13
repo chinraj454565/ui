@@ -1,8 +1,8 @@
 #!/bin/bash
 
 git add .
-git commit -m "update" --force
-git pull
+git commit -m "update"
+git pull --force
 yarn
 yarn build
 
