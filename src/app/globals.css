@@ -56,3 +56,15 @@ select {
   padding-right: 2.5rem;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
 }
+
+.bg-rewards {
+  background: url(/reward-header.svg) 0% 0% / auto 48px no-repeat;
+  @apply pt-12;
+}
+
+@media (min-width: 768px) {
+  .bg-rewards {
+    background-size: auto;
+    @apply !pt-20 p-4;
+  }
+}
