@@ -1,6 +1,7 @@
 "use client"
 
-import { Anchor, Box, Button, Radio } from "@mantine/core"
+import { Anchor, Box, Button, Card, Radio, Select } from "@mantine/core"
+import Image from "next/image"
 import type { FC } from "react"
 import { HiInformationCircle } from "react-icons/hi2"
 
@@ -8,76 +9,104 @@ interface DeliveryProps {}
 
 const Delivery: FC<DeliveryProps> = () => {
   return (
-    <div className=' py-4'>
-      <h2 className='text-xl md:text-2xl font-bold'>Shipping</h2>
-      <Box p='sm' mt='lg' className='rounded-sm bg-secondary gap-3 flex'>
-        <HiInformationCircle className='w-7 h-7 text-gray-400' />
+    <div className=' py-4 flex flex-col gap-4'>
+      <h2 className='text-lg md:text-xl font-bold'>Items and Delivery</h2>
+      <Box
+        p='sm'
+        mt='lg'
+        className='rounded-sm bg-secondary border-l-8 border-primary gap-3 flex flex-col'
+      >
+        <div className='flex items-center gap-2'>
+          <HiInformationCircle className='w-7 h-7 text-gray-400' />
+          <p className='text-base font-bold'>
+            One Time Password required at time of delivery
+          </p>
+        </div>
         <p className='text-sm'>
-          We’ve updated our shipping calculations to make them more accurate and
-          give you a better idea of when your package will arrive.{" "}
-          <Anchor className='text-sm text-blue-500' href='/'>
-            Got it.
+          Please ensure someone will be available to receive this delivery.
+          <Anchor className='text-sm' href='/'>
+            Learn More.
           </Anchor>
         </p>
       </Box>
 
-      <Radio.Group className='mt-6'>
-        <div className='space-y-5 border-b pb-5'>
-          <Radio
-            value='free'
-            label={
-              <div className='flex flex-col'>
-                <p className='font-bold'>FREE - Standard</p>
-                <p className='text-emerald-600 font-bold'>
-                  Delivery by Mon, Aug 12
-                </p>
+      <Card withBorder>
+        <div>
+          <p className='text-green-600 font-semibold'>
+            Guaranteed Delivery: 29 Jan 2024
+          </p>
+          <p className='text-xs'>
+            If you order in the next 20 hours and 54 minutes (
+            <Anchor className='text-xs'>Details</Anchor>)
+          </p>
+        </div>
+        <div className='grid md:grid-cols-2 gap-4 mt-2'>
+          <div className='flex items-center gap-2'>
+            <div className='w-24 h-24'>
+              <Image
+                src='/review-img.jpeg'
+                alt='review'
+                width={80}
+                className='w-full h-full object-cover'
+                height={80}
+              />
+            </div>
+            <div className='flex flex-col gap-0.5 text-xs font-bold'>
+              <p>Heimish</p>
+              <p>PH 5.5 All Clean Green F7am</p>
+              <p>Size: 150ml</p>
+              <p>₹665</p>
+              <Select
+                size='xs'
+                data={["1", "2", "3", "4", "5"]}
+                placeholder='Quantity'
+              />
+            </div>
+          </div>
+          <div>
+            <p className='text-sm font-bold'>Delivery Options</p>
+            <Radio.Group className='mt-2'>
+              <div className=' pb-5'>
+                <Radio
+                  value='free'
+                  label={
+                    <div className='flex flex-col text-sm'>
+                      <p className='font-bold text-xs'>FREE - Standard</p>
+                      <p className='text-emerald-600 font-bold text-xs'>
+                        Delivery by Mon, Aug 12
+                      </p>
+                    </div>
+                  }
+                />
               </div>
-            }
-          />
-          <div className='space-y-5 divide-y'>
-            <Radio
-              value='business'
-              className='pt-5'
-              label={
-                <div className='flex flex-col'>
-                  <p className='font-bold'>$12.95 - 2 Business Day</p>
-                  <p className='text-emerald-600 font-bold'>
-                    Delivery On Tue, Aug 13
-                  </p>
-                </div>
-              }
-            />
-            <Radio
-              value='expedited'
-              className='pt-5'
-              label={
-                <div className='flex flex-col'>
-                  <p className='font-bold'>$16.95 - Expedited</p>
-                  <p className='text-emerald-600 font-bold'>
-                    Delivery On Mon, Aug 12
-                  </p>
-                </div>
-              }
-            />
-            <Radio
-              value='priority'
-              className='pt-5 '
-              label={
-                <div className='flex flex-col'>
-                  <p className='font-bold'>$8.95 - USPS Priority</p>
-                  <p className='text-emerald-600 font-bold'>
-                    Delivery By Mon, Aug 12
-                  </p>
-                </div>
-              }
-            />
+            </Radio.Group>
           </div>
         </div>
-      </Radio.Group>
+      </Card>
 
-      <Button px='xl' mt='lg' radius='xl' color='primary'>
-        Save & Continue
-      </Button>
+      <Card
+        withBorder
+        className='fixed lg:static bottom-0 w-full left-0 bg-white z-[100] h-auto'
+      >
+        <div className='flex flex-col lg:flex-row items-center gap-4'>
+          <Button
+            radius='xl'
+            size='sm'
+            className='block w-full lg:w-auto '
+            color='primary'
+          >
+            Place your order
+          </Button>
+          <div className='flex flex-col gap-0.5'>
+            <p className='text-sm font-semibold'>Order Total: ₹665</p>
+            <p className='text-xs'>
+              By placing your order, you agree to BeautyBarn{" "}
+              <Anchor className='text-xs'>privacy notice</Anchor> and{" "}
+              <Anchor className='text-xs'>conditions of use.</Anchor>
+            </p>
+          </div>
+        </div>
+      </Card>
     </div>
   )
 }
