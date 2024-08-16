@@ -1,4 +1,4 @@
-import { Anchor, Button } from "@mantine/core"
+import { Anchor, Badge, Button } from "@mantine/core"
 import Image from "next/image"
 import type { FC, ReactNode } from "react"
 
@@ -9,18 +9,28 @@ interface OfferCardProps {
   content: ReactNode
   link: string
   detailsLink: string
+  label?: string
 }
 
 const OfferCard: FC<OfferCardProps> = ({
   image,
   title,
   subtitle,
+  label,
   content,
   link,
   detailsLink,
 }) => {
   return (
     <div className='flex flex-col h-80  overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl my-5 mx-2 rounded-md'>
+      {label && (
+        <Badge
+          className='absolute top-1 text-xs left-1 bg-red-500 text-white uppercase'
+          size='xs'
+        >
+          {label}
+        </Badge>
+      )}
       <Image
         src={image}
         alt={title}

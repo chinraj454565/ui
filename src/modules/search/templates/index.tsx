@@ -55,7 +55,9 @@ const SearchTemplate: FC<SearchTemplateProps> = ({ search }) => {
         </div>
         <div className=''>
           <div className='flex justify-between'>
-            <p className='text-gray-500 text-sm'>{products?.length} result</p>
+            <p className='text-gray-500 text-sm'>
+              {products?.length} result for {search}
+            </p>
             <Menu shadow='md' width={200}>
               <Menu.Target>
                 <Button

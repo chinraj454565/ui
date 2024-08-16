@@ -1,5 +1,6 @@
 "use client"
 import AuthModal from "@/modules/auth/modal/auth-modal"
+import BackToTop from "@/modules/core/components/back-to-top"
 import { MantineProvider } from "@mantine/core"
 import { QueryClient } from "@tanstack/react-query"
 import { MedusaProvider } from "medusa-react"
@@ -51,6 +52,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
         <Suspense>
           {children}
           <AuthModal />
+          <BackToTop />
         </Suspense>
       </MedusaProvider>
     </MantineProvider>

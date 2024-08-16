@@ -37,7 +37,10 @@ const ProductImages: FC<ProductImagesProps> = () => {
           className=' h-[415px]'
         >
           {product?.images?.map((image, index) => (
-            <SwiperSlide className='w-[100px] h-[100px]' key={image.id}>
+            <SwiperSlide
+              className='w-[100px] h-[100px] hover:cursor-pointer'
+              key={image.id}
+            >
               <div className='w-[100px] h-[100px] '>
                 <Image
                   onClick={() => handleThumbnailClick(index)}

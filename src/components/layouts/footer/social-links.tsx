@@ -4,10 +4,10 @@ import {
   FaFacebookSquare,
   FaInstagram,
   FaPinterestP,
-  FaTwitter,
   FaYoutube,
 } from "react-icons/fa"
 import { PiSnapchatLogo, PiTiktokLogoFill } from "react-icons/pi"
+import { RiTwitterXLine } from "react-icons/ri"
 
 interface SocialLinksProps {}
 
@@ -21,7 +21,7 @@ const SocialLinks: FC<SocialLinksProps> = () => {
         <FaFacebookSquare className='text-black hover:text-primary w-7 h-7' />
       </Link>
       <Link href='/'>
-        <FaTwitter className='text-black hover:text-primary w-7 h-7' />
+        <RiTwitterXLine className='text-black hover:text-primary w-7 h-7' />
       </Link>
       <Link href='/'>
         <FaYoutube className='text-black hover:text-primary w-7 h-7' />

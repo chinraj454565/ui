@@ -1,4 +1,5 @@
 "use client"
+import { Anchor } from "@mantine/core"
 import { useProducts } from "medusa-react"
 import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
@@ -19,7 +20,12 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
   )
   return (
     <div className='container'>
-      <h2 className='ml-2 text-xl font-bold mt-5'>New Arrivals</h2>
+      <div className='justify-between flex items-center'>
+        <h2 className='ml-2 text-xl font-bold mt-5'>New Arrivals</h2>
+        <Anchor href='/products' className='text-blue-500' size='xs'>
+          Show more
+        </Anchor>
+      </div>
       <Swiper
         slidesPerView='auto'
         spaceBetween={10}

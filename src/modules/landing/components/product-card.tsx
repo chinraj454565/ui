@@ -1,4 +1,4 @@
-import { Text } from "@mantine/core"
+import { Button, Text } from "@mantine/core"
 import { MoneyAmount } from "@medusajs/medusa"
 import { PricedProduct } from "@medusajs/medusa/dist/types/pricing"
 import { default as Image } from "next/image"
@@ -8,21 +8,32 @@ import type { FC } from "react"
 interface ProductCardProps {
   product: PricedProduct
   number?: number
+  label?: string
 }
 
-const ProductCard: FC<ProductCardProps> = ({ product, number }) => {
+const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
   return (
     <Link
       href={`/product/${product.handle}/`}
       className='p-2 h-full flex flex-col overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl  rounded-md'
     >
-      <Image
-        src={(product?.thumbnail as string) || "/no-image.jpg"}
-        alt={product?.title as string}
-        width={150}
-        className='w-full  object-cover h-[222px]'
-        height={300}
-      />
+      <div className='h-[222px] w-full relative group'>
+        <Image
+          src={(product?.thumbnail as string) || "/no-image.jpg"}
+          alt={product?.title as string}
+          width={150}
+          className='w-full  object-cover h-full'
+          height={300}
+        />
+        <Button
+          variant='filled'
+          color='primary'
+          size='compact-xs'
+          className='absolute bottom-0 left-0 right-0 w-full  opacity-0 group-hover:opacity-100 transition-opacity duration-300'
+        >
+          Quick Look
+        </Button>
+      </div>
       {product?.created_at &&
         new Date(product.created_at).getTime() >
           new Date().getTime() - 7 * 24 * 60 * 60 * 1000 && (

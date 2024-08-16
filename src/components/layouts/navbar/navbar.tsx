@@ -23,7 +23,7 @@ const Navbar: FC<NavbarProps> = () => {
 
   return (
     <>
-      <header className='sticky top-0 bg-white shadow-card z-10'>
+      <header className=' bg-white shadow-card z-10'>
         <div className='container lg:py-5 py-3 flex items-center gap-2 sm:gap-5'>
           <Link
             href='/'

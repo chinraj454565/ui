@@ -1,4 +1,5 @@
 "use client"
+import { Anchor } from "@mantine/core"
 import type { FC } from "react"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
@@ -9,7 +10,12 @@ interface OffersProps {}
 const Offers: FC<OffersProps> = () => {
   return (
     <div className='container'>
-      <h2 className='ml-2 text-xl font-bold mt-5'>Beauty Offers</h2>
+      <div className='justify-between flex items-center'>
+        <h2 className='ml-2 text-xl font-bold mt-5'>Beauty Offers</h2>
+        <Anchor href='/products' className='text-blue-500' size='xs'>
+          Show more
+        </Anchor>
+      </div>
       <Swiper
         breakpoints={{
           480: {
@@ -28,6 +34,7 @@ const Offers: FC<OffersProps> = () => {
       >
         <SwiperSlide className='h-full'>
           <OfferCard
+            label={"2 days left"}
             image={"/product.png"}
             title='Summer Firdays'
             subtitle='Lip Butter Balms For Hydration & Shine'
@@ -38,6 +45,7 @@ const Offers: FC<OffersProps> = () => {
         </SwiperSlide>
         <SwiperSlide>
           <OfferCard
+            label={"2 days left"}
             image={"/product2.webp"}
             title='Summer Firdays'
             subtitle='Lip Butter Balms For Hydration & Shine'

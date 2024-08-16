@@ -54,7 +54,7 @@ const Footer: FC<FooterProps> = () => {
           </Link>
           <Link href='/' className='flex items-center group gap-2'>
             <Image
-              src='https://www.sephora.com/img/ufe/icons/sms-ko.svg'
+              src='/icons/sms-ko.svg'
               alt='find-store'
               width={25}
               height={25}
@@ -68,7 +68,7 @@ const Footer: FC<FooterProps> = () => {
           </Link>
           <Link href='/' className='flex items-center group gap-2'>
             <Image
-              src='https://www.sephora.com/img/ufe/icons/cc-outline-ko.svg'
+              src='/icons/cc-outline-ko.svg'
               alt='find-store'
               width={25}
               height={25}
