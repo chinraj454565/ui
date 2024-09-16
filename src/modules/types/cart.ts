@@ -113,12 +113,44 @@ export interface ICustomer {
 	verifiedAt?: Date | null;
 }
 
-export interface IAddress {}
-// Interface for Discount
-export interface IDiscount {}
+export interface IAddress {
+	id: string;
+	customerId: string;
+	company?: string | null;
+	firstName: string;
+	lastName: string;
+	address1: string;
+	address2?: string | null;
+	city: string;
+	country: string;
+	province?: string | null;
+	postalCode: string;
+	phone?: string | null;
+	metadata?: Record<string, any> | null;
+}
 
-// Interface for Payment
-export interface IPayment {}
+export interface IDiscount {
+	id: string;
+	code: string;
+	amount: number;
+	type: 'percentage' | 'fixed_amount';
+	description?: string | null;
+	metadata?: Record<string, any> | null;
+}
 
-// Interface for ShippingMethod
-export interface IShippingMethod {}
+export interface IPayment {
+	id: string;
+	amount: number;
+	currency: string;
+	paymentMethod: string;
+	status: 'pending' | 'completed' | 'failed';
+	metadata?: Record<string, any> | null;
+}
+
+export interface IShippingMethod {
+	id: string;
+	name: string;
+	price: number;
+	estimatedDeliveryTime?: string | null;
+	metadata?: Record<string, any> | null;
+}

@@ -6,7 +6,7 @@ import { type FC } from 'react';
 import { PiInfoLight, PiPackageThin } from 'react-icons/pi';
 
 import { useSession } from '@/modules/auth/queries/use-session';
-import { useQueryClient } from '@tanstack/react-query';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import AddAGiftMessage from '../components/add-a-gift-message';
@@ -16,6 +16,7 @@ import RelatedProductCard from '../components/related-product-card';
 import StandardCart from '../components/standard-cart';
 import FreeReturnsModal from '../models/free-returns-modal';
 import { useCart } from '../queries/use-cart';
+import { ICart } from '@/modules/types/cart';
 
 interface CartTemplateProps {}
 
@@ -26,31 +27,9 @@ const CartTemplate: FC<CartTemplateProps> = () => {
 		{ close: closeFreeReturnsModal, open: openFreeReturnsModal },
 	] = useDisclosure(false);
 
-	// const { user, isAuthenticated, isLoading } = useSession();
-	// const queryClient = useQueryClient();
-	// const data = useCart(user?.id);
-	// const cart = data.cart;
-	const cart = {};
+	const { cart } = useCart();
 
-	// const mutation = useMutation({
-	// 	mutationFn: () => api.cart.create({}),
-	// 	onSuccess: (response) => {
-	// 		setQueryDataOnCreate(
-	// 			queryClient,
-	// 			['cart'],
-	// 			response?.data?.data as ICart
-	// 		);
-	// 		queryClient.invalidateQueries(['cart']);
-	// 		console.log('Cart created successfully:', response);
-	// 	},
-	// 	onError: (err) => {
-	// 		console.error('Error creating cart:', err);
-	// 	},
-	// });
-
-	// useEffect(() => {
-	// 	mutation.mutate();
-	// }, []);
+	const items = cart?.lineItems;
 
 	return (
 		<>
@@ -61,7 +40,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
 			<div className='grid xl:grid-cols-[1fr_400px] gap-10'>
 				<div className='flex flex-col  gap-6 mb-5'>
 					<h1 className='md:text-2xl text-xl font-bold'>
-						Shipping and Delivery Basket ({cart?.lineItems?.length})
+						Shipping and Delivery Basket ({items?.length})
 					</h1>
 					<div className='flex flex-col gap-2'>
 						<div className='bg-secondary flex items-center justify-between py-3 px-4'>
@@ -86,11 +65,11 @@ const CartTemplate: FC<CartTemplateProps> = () => {
 							</button>
 						</div>
 					</div>
-					<StandardCart />
+					<StandardCart cart={cart} />
 					<AddAGiftMessage />
 				</div>
 				<div className='xl:flex flex-col hidden  gap-6 mb-5'>
-					<CostSummary />
+					<CostSummary cart={cart} />
 					<BeautyInsiderBenefits />
 				</div>
 			</div>
@@ -138,7 +117,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
 				</div>
 			</div>
 			<div className='xl:hidden flex-col flex  gap-6 mb-5'>
-				<CostSummary />
+				<CostSummary cart={cart} />
 				<BeautyInsiderBenefits />
 			</div>
 		</>

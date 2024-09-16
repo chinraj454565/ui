@@ -10,6 +10,10 @@ export const setQueryDataOnUpdate = <T = any>(
 	queryClient.setQueryData(
 		key,
 		(data: AxiosResponse<IApiResponse<T & { id: string }[]>>) => {
+			console.log(
+				'dataaa updateeeeee',
+				data?.data?.data?.lineItems[0].quantity
+			);
 			return {
 				...data,
 				data: {

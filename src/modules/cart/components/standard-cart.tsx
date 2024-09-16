@@ -4,16 +4,16 @@ import type { FC } from 'react';
 import { IconStandardCart } from '../../../components/icons';
 import { useCart } from '../queries/use-cart';
 import CartProduct from './cart-product';
+import { ICart } from '@/modules/types/cart';
 
-interface StandardCartProps {}
+interface StandardCartProps {
+	cart: ICart | null | undefined;
+}
 
-const StandardCart: FC<StandardCartProps> = () => {
-	const { user, isAuthenticated, isLoading } = useSession();
-	console.log('userrr', user);
+const StandardCart: FC<StandardCartProps> = (props) => {
+	const { cart } = props;
 
-	const data = useCart();
-
-	const items = data?.cart?.lineItems;
+	const items = cart?.lineItems;
 
 	return (
 		<Card shadow='xl' className='shadow-card w-full'>
