@@ -1,7 +1,7 @@
 import { IUser } from './user';
 
 export interface ISession {
-	user: IUser & {
+	customer: IUser & {
 		iat: number;
 		exp: number;
 	};

@@ -5,8 +5,6 @@ import { useDisclosure } from '@mantine/hooks';
 import { type FC } from 'react';
 import { PiInfoLight, PiPackageThin } from 'react-icons/pi';
 
-import { useSession } from '@/modules/auth/queries/use-session';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import AddAGiftMessage from '../components/add-a-gift-message';
@@ -16,6 +14,7 @@ import RelatedProductCard from '../components/related-product-card';
 import StandardCart from '../components/standard-cart';
 import FreeReturnsModal from '../models/free-returns-modal';
 import { useCart } from '../queries/use-cart';
+import { useCartManager } from '../queries/use-cart-manager';
 import { ICart } from '@/modules/types/cart';
 
 interface CartTemplateProps {}
@@ -27,7 +26,8 @@ const CartTemplate: FC<CartTemplateProps> = () => {
 		{ close: closeFreeReturnsModal, open: openFreeReturnsModal },
 	] = useDisclosure(false);
 
-	const { cart } = useCart();
+	const { cart } = useCartManager();
+	console.log('cart useCartManager in cartTemplate', cart);
 
 	const items = cart?.lineItems;
 

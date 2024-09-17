@@ -1,4 +1,4 @@
-import { createContext, useContext, useState, type FC } from 'react';
+import { createContext, useContext, useEffect, useState, type FC } from 'react';
 import { IProduct } from '@/modules/types/product'; // Adjust the import path as needed
 
 type ProductContextType = {
@@ -20,6 +20,10 @@ const ProductProvider: FC<ProductProviderProps> = ({ children, product }) => {
 	const [currentProduct, setCurrentProduct] = useState<
 		IProduct | null | undefined
 	>(product);
+
+	useEffect(() => {
+		setCurrentProduct(product);
+	}, [product]);
 
 	return (
 		<ProductContext.Provider

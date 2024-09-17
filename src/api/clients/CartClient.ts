@@ -1,6 +1,7 @@
 import { ICart } from '@/modules/types/cart';
 import { CrudClient } from './templates/CrudClient';
 import { IAddItemToWishlist } from '../../modules/cart/types/add-item.wishlist';
+import { UpdateCartDto } from '../../../../bb2-api/src/modules/store/cart/dto/update-cart.dto';
 
 export class CartClient extends CrudClient<ICart> {
 	constructor() {
@@ -8,7 +9,7 @@ export class CartClient extends CrudClient<ICart> {
 	}
 
 	async findByCustomerId() {
-		return this.get<ICart>(`/customer`);
+		return await this.get<ICart>(`/customer`);
 	}
 
 	async deleteCartItem(id: string, line_id: string) {
@@ -17,15 +18,19 @@ export class CartClient extends CrudClient<ICart> {
 
 	async updateCartItemQuantityById(
 		id: string,
-		line_id: string,
+		lineId: string,
 		quantity: number
 	) {
-		return this.put<ICart>(`/${id}/line-items/${line_id}`, { quantity });
+		return this.put<ICart>(`/${id}/line-items/${lineId}`, { quantity });
+	}
+
+	async updateCartById(id: string, dto: UpdateCartDto) {
+		return this.put<ICart>(`/${id}`, dto);
 	}
 
 	async addItemToWishlist(data: IAddItemToWishlist) {
 		return this.post<ICart>(`/${data.id}/line-items/wishlist`, {
-			lineId: data.lineId,
+			lineItemId: data.lineItemId,
 			productId: data.productId,
 		});
 	}
@@ -36,20 +41,4 @@ export class CartClient extends CrudClient<ICart> {
 	) {
 		return this.post<ICart>(`/${cartId}/line-items`, data);
 	}
-
-	// async updatePassword(data: UpdatePasswordFormSchema) {
-	// 	return this.put<ICart>('/profile/password', data);
-	// }
-
-	// async invitations(params?: IApiParams) {
-	// 	return this.get<IInvitation[]>('/invitation', { params });
-	// }
-
-	// async resendInvitation(data: IResendInvitationBody) {
-	// 	return this.post<IInvitation>(`/invitation/resend`, data);
-	// }
-
-	// async deleteInvitation(id: string) {
-	// 	return this.delete<IInvitation>(`/invitation/${id}`);
-	// }
 }

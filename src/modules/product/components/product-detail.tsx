@@ -1,5 +1,6 @@
 'use client';
 import { cn } from '@/libs/cn';
+import { IProductVariant } from '@/modules/types/cart';
 import {
 	ActionIcon,
 	Button,
@@ -8,52 +9,41 @@ import {
 	NativeSelect,
 	Rating,
 } from '@mantine/core';
-import { useState, type FC } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import { CiHeart } from 'react-icons/ci';
 import { FaCheck } from 'react-icons/fa6';
 import { IoChevronDown, IoHeart } from 'react-icons/io5';
+import { useCartManager } from '../../cart/queries/use-cart-manager';
 import { useProduct } from '../provider/product-provider';
+import { useSession } from '@/modules/auth/queries/use-session';
 import Amount from './amount';
-import { api } from '@/api'; // Assuming you have an API client
-import { IApiError } from '@/api/types'; // Assuming you have this type defined
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { toast } from 'react-toastify';
-import { useCart } from '@/modules/cart/queries/use-cart';
 
 interface ProductDetailProps {}
 
 const ProductDetail: FC<ProductDetailProps> = () => {
 	const { product } = useProduct();
+	const { user } = useSession();
 	const [quantity, setQuantity] = useState('1');
-	const queryClient = useQueryClient();
+	const [selectedVariant, setSelectedVariant] = useState<IProductVariant>(
+		product?.variants[0] as unknown as IProductVariant
+	);
+	const { addItemToCart } = useCartManager();
 
-	const { cart } = useCart();
+	useEffect(() => {
+		if (!selectedVariant && product?.variants?.length) {
+			setSelectedVariant(product?.variants[0] as unknown as IProductVariant);
+		}
+	}, [selectedVariant, product]);
 
-	// const addToCartMutation = useMutation({
-	// 	mutationFn: async () => {
-	// 		if (!cart) throw new Error('No cart found');
+	console.log('product', product);
+	console.log('selectedVariant', selectedVariant);
 
-	// 		const data = {
-	// 			variantId: product?.variants.id,
-	// 			quantity: parseInt(quantity, 10),
-	// 		};
-
-	// 		return await api.cart.addLineItem(cart?.id, data);
-	// 	},
-	// 	onSuccess: (res) => {
-	// 		toast.success('Item added to basket');
-
-	// 		queryClient.setQueryData(['cart'], res?.data?.data);
-	// 	},
-	// 	onError: (error: IApiError) => {
-	// 		console.error('Error adding item to basket:', error);
-	// 		toast.error(error.message || 'Failed to add item to basket');
-	// 	},
-	// });
-
-	// const handleAddToBasket = () => {
-	// 	addToCartMutation.mutate();
-	// };
+	const handleAddToBasket = () => {
+		addItemToCart(
+			user?.id ? selectedVariant?.id : selectedVariant,
+			parseInt(quantity)
+		);
+	};
 
 	return (
 		<div className='flex gap-2 px-1 flex-col h-full justify-between'>
@@ -81,7 +71,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 				</div>
 			</div>
 			<div className='flex max-w-md flex-col gap-2'>
-				{/* <Amount variant={selectedVariant} /> */}
+				<Amount variant={selectedVariant} />
 			</div>
 
 			<div>
@@ -89,18 +79,20 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 				<div className='flex gap-2 mt-2'>
 					{product?.variants.map((variant) => (
 						<div key={variant.id} className='relative'>
-							{/* <ColorSwatch
-								onClick={() => setSelectedVariant(variant)}
+							<ColorSwatch
+								onClick={() =>
+									setSelectedVariant(variant as unknown as IProductVariant)
+								}
 								color={variant.title as string}
 								className={cn('cursor-pointer', {
-									'ring-4 ring-primary/50': selectedVariant.id === variant.id,
+									'ring-4 ring-primary/50': selectedVariant?.id === variant?.id,
 								})}
-							/> */}
+							/>
 							<div
 								className={cn(
 									'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  opacity-0',
 									{
-										// 'opacity-100': selectedVariant.id === variant.id,
+										'opacity-100': selectedVariant?.id === variant.id,
 									}
 								)}
 							>
@@ -133,9 +125,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 						classNames={{
 							inner: 'justify-start',
 						}}
-						// loading={addToCartMutation.isPending}
-						// disabled={!selectedVariant || addToCartMutation.isPending}
-						// onClick={handleAddToBasket}
+						// loading={addToCartMutation.isLoading}
+						onClick={handleAddToBasket}
 						className='w-full rounded-r-full text-left  uppercase tracking-wide font-normal text-sm'
 						color='primary'
 					>

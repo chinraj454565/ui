@@ -13,13 +13,13 @@ interface StandardCartProps {
 const StandardCart: FC<StandardCartProps> = (props) => {
 	const { cart } = props;
 
-	const items = cart?.lineItems;
-
 	return (
 		<Card shadow='xl' className='shadow-card w-full'>
 			<Card.Section className='border-b py-3 flex items-center px-4 gap-4'>
 				<IconStandardCart size={24} color='#000000' />
-				<p className='text-xl font-bold'>Get It Shipped ({items?.length})</p>
+				<p className='text-xl font-bold'>
+					Get It Shipped ({cart?.lineItems?.length})
+				</p>
 			</Card.Section>
 			<Card.Section className='border-b py-3 flex items-center px-4 gap-4'>
 				<p className='text-sm'>
@@ -29,8 +29,8 @@ const StandardCart: FC<StandardCartProps> = (props) => {
 			</Card.Section>
 			<Card.Section className='p-4'>
 				<div className='divide-y'>
-					{items?.map((e) => {
-						return <CartProduct product={e} key={e.id} />;
+					{cart?.lineItems?.map((e) => {
+						return <CartProduct lineItem={e} key={e.id} />;
 					})}
 				</div>
 			</Card.Section>

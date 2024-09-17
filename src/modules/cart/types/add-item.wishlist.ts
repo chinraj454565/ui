@@ -1,5 +1,5 @@
 export interface IAddItemToWishlist {
 	id: string;
-	lineId: string;
+	lineItemId: string;
 	productId: string;
 }

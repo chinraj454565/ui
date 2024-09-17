@@ -1,94 +1,33 @@
-import { api } from '@/api';
-import { IApiResponse } from '@/api/types';
 import { ICart, ILineItem } from '@/modules/types/cart';
 import { ActionIcon, Button } from '@mantine/core';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { AxiosResponse } from 'axios';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
 import { IoTrashOutline } from 'react-icons/io5';
-import { toast } from 'react-toastify';
-import { useCart } from '../queries/use-cart';
+import { useCartManager } from '../queries/use-cart-manager';
 import { calculateFinalPrice } from '../utils';
+import { useMutation, useQueryClient } from '@tanstack/react-query';
+import { api } from '@/api';
+import { toast } from 'react-toastify';
+import { AxiosResponse } from 'axios';
+import { IApiResponse } from '@/api/types';
 
 interface CartProductProps {
-	product: ILineItem;
+	lineItem: ILineItem;
 }
 
 const CartProduct: FC<CartProductProps> = (props) => {
-	const { product } = props;
-	const variant = product?.productVariant;
-
-	const cartData = useCart();
+	const { lineItem } = props;
+	const variant = lineItem?.productVariant;
+	const { cart, updateCartItemQuantity, removeCartItem } = useCartManager();
 	const queryClient = useQueryClient();
 
-	const mutation = useMutation({
-		mutationFn: (data: { id: string; quantity: number }) => {
-			if (!cartData?.cart?.id) {
-				throw new Error('Cart ID is missing');
-			}
-
-			return api.cart.updateCartItemQuantityById(
-				cartData?.cart?.id,
-				data.id,
-				data.quantity
-			);
-		},
-		onSuccess: (response) => {
-			toast.success('Item quantity updated successfully');
-			queryClient.setQueryData(
-				['cart'],
-				(oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-					if (!oldData) return oldData;
-					return {
-						...oldData,
-						data: {
-							...oldData.data,
-							data: response?.data?.data,
-						},
-					};
-				}
-			);
-		},
-	});
-
-	const deleteMutation = useMutation({
-		mutationFn: (id: string) => {
-			if (!cartData?.cart?.id) {
-				throw new Error('Cart ID is missing');
-			}
-
-			return api.cart.deleteCartItem(cartData?.cart?.id, id);
-		},
-		onSuccess: (response) => {
-			toast.success('Item deleted successfully');
-			queryClient.setQueryData(
-				['cart'],
-				(oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-					if (!oldData) return oldData;
-					return {
-						...oldData,
-						data: {
-							...oldData.data,
-							data: response?.data?.data,
-						},
-					};
-				}
-			);
-		},
-	});
-
-	const addItemToWishlistMutation = useMutation({
-		mutationFn: (lineId: string) => {
-			if (!cartData?.cart?.id) {
-				throw new Error('Cart ID is missing');
-			}
-
+	const addCartItemToWishlistMutation = useMutation({
+		mutationFn: (data: { lineItemId: string; productId: string }) => {
 			return api.cart.addItemToWishlist({
-				id: cartData?.cart?.id,
-				lineId,
-				productId: product?.productVariant?.productId,
+				id: cart?.id as string,
+				lineItemId: data.lineItemId,
+				productId: data.productId,
 			});
 		},
 		onSuccess: (response) => {
@@ -99,19 +38,15 @@ const CartProduct: FC<CartProductProps> = (props) => {
 					if (!oldData) return oldData;
 					return {
 						...oldData,
-						data: response?.data,
+						data: {
+							...oldData.data,
+							data: response?.data?.data,
+						},
 					};
 				}
 			);
 		},
 	});
-
-	const updateProductQuantity = (productId: string, newQuantity: number) => {
-		mutation.mutate({
-			id: productId,
-			quantity: newQuantity,
-		});
-	};
 
 	return (
 		<div className='grid md:grid-cols-[1fr_300px] w-full grid-cols-1 p-3'>
@@ -120,7 +55,8 @@ const CartProduct: FC<CartProductProps> = (props) => {
 					<div className='md:w-[190px] w-[74px] h-[74px] md:h-[190px]'>
 						<Image
 							className='w-full h-full object-cover'
-							src={variant?.thumbnail ?? ''}
+							// TODO: add image url when product variant image func done
+							src={''}
 							alt='Product Image'
 							width={100}
 							height={100}
@@ -131,7 +67,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
 							<Link href='/product/1' className='text-sm'>
 								<strong className='text-xs md:text-sm'>{variant?.title}</strong>
 								<h3 className='text-xs md:text-sm font-medium text-gray-700'>
-									{product?.description}
+									{lineItem?.description}
 								</h3>
 							</Link>
 							{variant?.weight && (
@@ -148,10 +84,10 @@ const CartProduct: FC<CartProductProps> = (props) => {
 						<div className=' mt-auto hidden lg:flex justify-between items-center'>
 							<div className='items-center flex gap-2'>
 								<select
-									value={product.quantity}
+									value={lineItem?.quantity}
 									onChange={(e) => {
 										const newQuantity = parseInt(e.target.value, 10);
-										updateProductQuantity(product.id, newQuantity);
+										updateCartItemQuantity(lineItem.id, newQuantity);
 									}}
 									className='text-xs border w-[40px] py-1 px-2 rounded-full'
 								>
@@ -164,7 +100,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
 								<ActionIcon
 									variant='outline'
 									onClick={(e) => {
-										deleteMutation.mutate(product.id);
+										removeCartItem(lineItem?.id);
 									}}
 									color='gray'
 									size='sm'
@@ -175,7 +111,12 @@ const CartProduct: FC<CartProductProps> = (props) => {
 							</div>
 							<Button
 								className=''
-								onClick={(e) => addItemToWishlistMutation.mutate(product.id)}
+								onClick={(e) =>
+									addCartItemToWishlistMutation.mutate({
+										lineItemId: lineItem?.id,
+										productId: lineItem?.productVariant?.productId,
+									})
+								}
 								variant='outline'
 								color='gray'
 								size='compact-xs'

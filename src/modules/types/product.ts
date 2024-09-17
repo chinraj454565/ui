@@ -5,6 +5,7 @@ export interface IProduct {
 	description: string | null;
 	images: string[];
 	thumbnail: string | null;
+	productThumbnail: IProductThumbnail | null;
 	handle: string | null;
 	weight: number | null;
 	height: number | null;
@@ -20,15 +21,38 @@ export interface IProduct {
 	status: 'ACTIVE' | 'INACTIVE'; // Assuming other statuses are possible
 	userId: string | null;
 	productCategoryId: string | null;
-	productImages: IProductImage[];
+	productImages: IProductImages[];
 	productCategory: IProductCategory | null;
 	productCollections: IProductCollection[];
 	variants: IProductVariant[];
 	options: IProductOption[];
 }
 
+interface IProductThumbnail {
+	id: string;
+	url: string;
+	alt: string;
+	createdAt: string;
+	updatedAt: string;
+}
+
+interface IProductImages {
+	id: string;
+	productId: string;
+	imageId: string;
+	order: number;
+	createdAt: string;
+	updatedAt: string;
+	createdById: string | null;
+	image: IProductImage;
+}
+
 interface IProductImage {
-	// Define properties based on your needs
+	id: string;
+	url: string;
+	alt: string;
+	createdAt: string;
+	updatedAt: string;
 }
 
 interface IProductCategory {

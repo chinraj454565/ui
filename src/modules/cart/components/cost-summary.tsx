@@ -7,9 +7,12 @@ import { PiInfoLight } from 'react-icons/pi';
 import ShippingHandling from '../models/shipping-handling';
 import { ICart } from '@/modules/types/cart';
 import { calculateFinalPrice } from '../utils';
+import { useAuthModalStore } from '@/modules/auth/store';
+import { useRouter } from 'next/navigation';
+import { useSession } from '@/modules/auth/queries/use-session';
 
 interface CostSummaryProps {
-	cart: ICart | null | undefined;
+	cart: ICart;
 }
 
 const paymentMethods = [
@@ -53,21 +56,36 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 		{ toggle: toggleShippingDetails, close: closeShippingDetails },
 	] = useDisclosure();
 
-	if (!cart) return null;
+	const { user } = useSession();
+	const { setCurrentView } = useAuthModalStore();
 
-	const { subtotal, shipping_total, discount_total, tax_total, total } = cart;
+	console.log('cart', cart);
+	const { subtotal, shipping_total, discount_total, tax_total, total } =
+		cart ?? {};
+
+	const router = useRouter();
+
+	const handleCheckout = () => {
+		if (user?.id) {
+			router.push('/checkout');
+		} else {
+			setCurrentView('sign-in-email');
+		}
+	};
 
 	return (
 		<Card className='shadow-card w-full'>
 			<ShippingHandling
 				opened={shippingDetailsOpen}
 				onClose={closeShippingDetails}
-				/>
+			/>
 			<div className='w-full gap-2'>
 				<table className='w-full'>
 					<tr>
 						<td className='text-left text-sm'>Subtotal</td>
-						<td className='text-right text-sm'>{calculateFinalPrice({ d: [subtotal], s: 0, e: 0 })}</td>
+						<td className='text-right text-sm'>
+							{calculateFinalPrice({ d: [subtotal], s: 0, e: 0 })}
+						</td>
 					</tr>
 					<tr>
 						<td className='text-left text-sm'>
@@ -102,7 +120,9 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 								<PiInfoLight size='18' />
 							</button>
 						</td>
-						<td className='text-right text-sm'>{calculateFinalPrice({ d: [tax_total], s: 0, e: 0 })}</td>
+						<td className='text-right text-sm'>
+							{calculateFinalPrice({ d: [tax_total], s: 0, e: 0 })}
+						</td>
 					</tr>
 				</table>
 			</div>
@@ -110,7 +130,9 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 			<table className='w-full'>
 				<tr>
 					<td className='text-left font-bold'>Estimated Total</td>
-					<td className='text-right font-bold'>{calculateFinalPrice({ d: [total], s: 0, e: 0 })}</td>
+					<td className='text-right font-bold'>
+						{calculateFinalPrice({ d: [total], s: 0, e: 0 })}
+					</td>
 				</tr>
 			</table>
 			<p className='text-xs text-gray-500 mt-2'>
@@ -151,15 +173,12 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 				<table className='w-full'>
 					<tr>
 						<td className='text-left font-bold'>Estimated Total</td>
-						<td className='text-right font-bold'>{calculateFinalPrice({ d: [total], s: 0, e: 0 })}</td>
+						<td className='text-right font-bold'>
+							{calculateFinalPrice({ d: [total], s: 0, e: 0 })}
+						</td>
 					</tr>
 				</table>
-				<Button
-					component={Link}
-					href='/checkout'
-					className='w-full'
-					radius='xl'
-				>
+				<Button onClick={handleCheckout} className='w-full' radius='xl'>
 					Checkout
 				</Button>
 			</div>

@@ -30,6 +30,7 @@ export interface ICart {
 	refunded_total: number;
 	total: number;
 	subtotal: number;
+	total_items: number;
 	refundable_amount: number;
 }
 

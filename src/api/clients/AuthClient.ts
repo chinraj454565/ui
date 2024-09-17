@@ -9,16 +9,14 @@ export class AuthClient extends BaseClient {
 	}
 
 	async loginWithEmail(data: SigninEmailFormSchema) {
-		return this.post('/login/email', data);
+		return await this.post('/login/email', data);
 	}
 
 	async logout() {
-		return this.post('/logout');
+		return await this.post('/logout');
 	}
 
 	async session(options?: AxiosRequestConfig) {
-		const r = await this.get<ISession>('/session', options);
-		console.log('sesssionssssssssss', r);
-		return r;
+		return await this.get<ISession>('/session', options);
 	}
 }
