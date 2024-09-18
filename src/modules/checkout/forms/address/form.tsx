@@ -149,7 +149,7 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 								<TextInput name='city' control={form.control} {...props} />
 							)}
 						/>
-						<Select
+						{/* <Select
 							placeholder='State/Region'
 							data={[{ value: 'TX', label: 'TX - Texas' }]}
 							{...form.register('state', {
@@ -158,7 +158,7 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 								},
 							})}
 							style={{ flex: 1 }}
-						/>
+						/> */}
 					</>
 				) : (
 					<div>Enter ZIP/Postal Code to see City and State/Region.</div>
@@ -172,7 +172,7 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 				control={form.control}
 			/>
 			<div className='flex justify-between mt-4'>
-				<Button loading={mutation.isPending} variant='filled' type='submit'>
+				<Button loading={mutation.isLoading} variant='filled' type='submit'>
 					Save & Continue
 				</Button>
 				<Button onClick={onClose} variant='subtle'>

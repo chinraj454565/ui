@@ -56,7 +56,6 @@ export interface ILineItem {
 	isReturn: boolean;
 	originalItemId?: string | null;
 	productVariant: IProductVariant;
-	
 }
 
 export interface IProductVariant {
@@ -124,6 +123,7 @@ export interface IAddress {
 	address1: string;
 	address2?: string | null;
 	city: string;
+	isDefault?: boolean;
 	country: string;
 	province?: string | null;
 	postalCode: string;

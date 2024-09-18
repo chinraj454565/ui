@@ -2,7 +2,12 @@ import { api } from '@/api';
 import { IApiError, IApiResponse } from '@/api/types';
 import { useSession } from '@/modules/auth/queries/use-session';
 import { ICart, ILineItem, IProductVariant } from '@/modules/types/cart';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import {
+	QueryKey,
+	useMutation,
+	useQuery,
+	useQueryClient,
+} from '@tanstack/react-query';
 import { AxiosResponse } from 'axios';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
@@ -14,23 +19,21 @@ export const useCartManager = () => {
 	const { user: customer } = useSession();
 	const queryClient = useQueryClient();
 	const [isInitialized, setIsInitialized] = useState(false);
-	const queryKey = customer ? ['cart', customer?.id] : ['cart'];
 	const [cart, setCart] = useState<ICart | undefined | null>(null);
+
+	const queryKey: any = customer ? ['cart', customer?.id] : ['cart'];
 
 	const { data: cartResponse, isLoading: isCartLoading } = useQuery({
 		queryKey: queryKey,
-		queryFn: () => {
-			console.log('customerrrrrrrrrrrr', customer);
-			return customer ? api.cart.findByCustomerId() : getGuestCart();
-		},
+		queryFn: () => api.cart.findByCustomerId(),
+		enabled: !!customer,
 	});
-	// const cart = (customer ? cartResponse?.data?.data : cartResponse) as ICart;
 
 	useEffect(() => {
-		if (customer?.id || cartResponse) {
-			setCart(
-				(customer?.id ? cartResponse?.data?.data : cartResponse) as ICart
-			);
+		if (customer?.id && cartResponse?.data?.data) {
+			setCart(cartResponse?.data?.data as ICart);
+		} else {
+			setCart(getGuestCart());
 		}
 	}, [customer, cartResponse]);
 

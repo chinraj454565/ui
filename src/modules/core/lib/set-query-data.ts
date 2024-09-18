@@ -7,24 +7,19 @@ export const setQueryDataOnUpdate = <T = any>(
 	key: QueryKey,
 	newData: T & { id: string }
 ) => {
-	queryClient.setQueryData(
-		key,
-		(data: AxiosResponse<IApiResponse<T & { id: string }[]>>) => {
-			console.log(
-				'dataaa updateeeeee',
-				data?.data?.data?.lineItems[0].quantity
-			);
-			return {
-				...data,
-				data: {
-					...data?.data,
-					data: data?.data?.data?.map((c) =>
+	queryClient.setQueryData(key, (data?: any) => {
+		if (!data) return data;
+		return {
+			...data,
+			data: {
+				...data.data,
+				data:
+					data.data.data?.map((c: any) =>
 						c.id === newData?.id ? newData : c
-					),
-				},
-			};
-		}
-	);
+					) || [],
+			},
+		};
+	});
 };
 
 export const setQueryDataOnCreate = <T = any>(
@@ -35,16 +30,20 @@ export const setQueryDataOnCreate = <T = any>(
 	console.log(key);
 	console.log(newData);
 
-	queryClient.setQueryData(key, (oldData: AxiosResponse<IApiResponse<T[]>>) => {
-		console.log(oldData);
-		return {
-			...oldData,
-			data: {
-				...oldData?.data,
-				data: [newData, ...(oldData?.data?.data || [])],
-			},
-		};
-	});
+	queryClient.setQueryData(
+		key,
+		(oldData?: AxiosResponse<IApiResponse<T[]>>) => {
+			console.log(oldData);
+			if (!oldData) return oldData;
+			return {
+				...oldData,
+				data: {
+					...oldData?.data,
+					data: [newData, ...(oldData?.data?.data || [])],
+				},
+			};
+		}
+	);
 };
 
 export const setQueryDataOnDelete = <T extends { id: string } = any>(
@@ -52,12 +51,14 @@ export const setQueryDataOnDelete = <T extends { id: string } = any>(
 	key: QueryKey,
 	id: string
 ) => {
-	queryClient.setQueryData(key, (oldData: AxiosResponse<IApiResponse<T[]>>) => {
+	queryClient.setQueryData(key, (oldData: any) => {
+		if (!oldData) return oldData;
+
 		return {
 			...oldData,
 			data: {
 				...oldData?.data,
-				data: oldData?.data?.data?.filter((c) => c.id !== id),
+				data: oldData?.data?.data?.filter((c: any) => c.id !== id),
 			},
 		};
 	});
