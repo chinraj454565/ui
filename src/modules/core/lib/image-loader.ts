@@ -1,0 +1,47 @@
+export interface ImageLoaderProps {
+  src: string
+  width: number
+  quality?: number
+  height?: number
+  fit?: "fill" | "inside" | "outside" | "cover" | "contain"
+  a?:
+    | "center"
+    | "top"
+    | "right"
+    | "bottom"
+    | "left"
+    | "top-left"
+    | "top-right"
+    | "bottom-left"
+    | "bottom-right"
+    | "focal"
+    | "entropy"
+    | "attention"
+  blur?: number
+  output?: "webp" | "jpeg" | "png" | "json" | "gif" | "tiff"
+}
+
+export function wsrvLoader({
+  src,
+  width,
+  quality,
+  height,
+  fit,
+  a,
+  blur,
+  output,
+}: ImageLoaderProps) {
+  const url = "//wsrv.nl"
+  const params = new URLSearchParams()
+  params.set("url", src)
+  params.set("width", width.toString())
+  params.set("quality", (quality || 75).toString())
+
+  height && params.set("height", height.toString())
+  fit && params.set("fit", fit)
+  a && params.set("a", a)
+  blur && params.set("blur", blur.toString())
+  params.set("output", output || "webp")
+
+  return `${url}?${params.toString()}`
+}
