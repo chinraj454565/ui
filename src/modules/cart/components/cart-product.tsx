@@ -48,6 +48,9 @@ const CartProduct: FC<CartProductProps> = (props) => {
 		},
 	});
 
+	console.log('carttt in product', cart);
+	console.log('lineItem', lineItem);
+
 	return (
 		<div className='grid md:grid-cols-[1fr_300px] w-full grid-cols-1 p-3'>
 			<div className='pr-4 space-y-3'>

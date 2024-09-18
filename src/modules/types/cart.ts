@@ -49,13 +49,14 @@ export interface ILineItem {
 	fulfilledQuantity?: number | null;
 	returnedQuantity?: number | null;
 	shippedQuantity?: number | null;
-	createdAt: Date;
-	updatedAt: Date;
+	createdAt?: Date;
+	updatedAt?: Date;
 	metadata?: Record<string, any>;
 	claimOrderId?: string | null;
 	isReturn: boolean;
 	originalItemId?: string | null;
 	productVariant: IProductVariant;
+	
 }
 
 export interface IProductVariant {
@@ -77,14 +78,14 @@ export interface IProductVariant {
 	height?: number | null;
 	length?: number | null;
 	width?: number | null;
-	variantRank: number;
-	price: IPrice;
-	inventory: number;
+	variantRank?: number;
+	price?: IPrice;
+	inventory?: number;
 	metadata?: Record<string, any> | null;
-	createdAt: Date;
-	updatedAt: Date;
+	createdAt?: Date;
+	updatedAt?: Date;
 	thumbnail?: string | null;
-	images: string[];
+	images?: string[];
 	createdById?: string | null;
 }
 

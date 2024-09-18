@@ -1,16 +1,12 @@
 import { api } from '@/api';
 import { IApiError, IApiResponse } from '@/api/types';
 import { useSession } from '@/modules/auth/queries/use-session';
-import { ICart, ILineItem } from '@/modules/types/cart';
+import { ICart, ILineItem, IProductVariant } from '@/modules/types/cart';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AxiosResponse } from 'axios';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
-import {
-	IGuestCart,
-	IGuestCartItem,
-	IGuestProductVariant,
-} from '../types/guest-cart';
+import { IProduct } from '@/modules/types/product';
 
 const LOCAL_STORAGE_CART_KEY = 'guestCart';
 
@@ -19,7 +15,7 @@ export const useCartManager = () => {
 	const queryClient = useQueryClient();
 	const [isInitialized, setIsInitialized] = useState(false);
 	const queryKey = customer ? ['cart', customer?.id] : ['cart'];
-	const [cart, setCart] = useState<ICart | IGuestCart | undefined | null>(null);
+	const [cart, setCart] = useState<ICart | undefined | null>(null);
 
 	const { data: cartResponse, isLoading: isCartLoading } = useQuery({
 		queryKey: queryKey,
@@ -128,18 +124,40 @@ export const useCartManager = () => {
 		},
 	});
 
-	const getGuestCart = (): IGuestCart => {
+	const getGuestCart = (): ICart => {
 		const storedCart = localStorage.getItem(LOCAL_STORAGE_CART_KEY);
 		return storedCart
 			? JSON.parse(storedCart)
 			: { lineItems: [], totalItems: 0 };
 	};
 
-	const saveGuestCart = (cart: IGuestCart) => {
-		localStorage.setItem(LOCAL_STORAGE_CART_KEY, JSON.stringify(cart));
+	const saveGuestCart = (cart: ICart) => {
+		const updatedCart = calculateSubtotals(cart);
+
+		localStorage.setItem(LOCAL_STORAGE_CART_KEY, JSON.stringify(updatedCart));
 		queryClient.setQueryData(queryKey, () => {
-			return cart;
+			return updatedCart;
 		});
+	};
+
+	const calculateSubtotals = (cart: ICart): ICart => {
+		let subtotal = 0;
+		let total_items = 0;
+
+		cart?.lineItems?.forEach((item: ILineItem) => {
+			const itemPrice = item?.productVariant?.price?.d[0];
+			if (itemPrice) {
+				subtotal += itemPrice * item.quantity;
+				total_items += item.quantity;
+			}
+		});
+
+		return {
+			...cart,
+			subtotal,
+			total: subtotal,
+			total_items,
+		};
 	};
 
 	const updateCartItemQuantity = async (lineId: string, quantity: number) => {
@@ -150,10 +168,6 @@ export const useCartManager = () => {
 			const item = guestCart.lineItems.find((item) => item?.id === lineId);
 			if (item) {
 				item.quantity = quantity;
-				guestCart.total_items = guestCart.lineItems.reduce(
-					(total, item) => total + item.quantity,
-					0
-				);
 				saveGuestCart(guestCart);
 			}
 			toast.success('Item quantity updated successfully');
@@ -168,22 +182,21 @@ export const useCartManager = () => {
 			guestCart.lineItems = guestCart.lineItems.filter(
 				(item) => item?.id !== itemId
 			);
-			guestCart.total_items = guestCart.lineItems.reduce(
-				(total, item) => total + item.quantity,
-				0
-			);
 			saveGuestCart(guestCart);
 			toast.success('Item removed from cart successfully');
 		}
 	};
 
 	const addItemToCart = async (
-		variant: IGuestProductVariant | string,
+		variant: { selectedVariant: IProductVariant; product: IProduct } | string,
 		quantity: number
 	) => {
 		console.log('userrr', customer);
 		console.log('variant', variant);
-		const variantId = typeof variant === 'string' ? variant : variant.id;
+
+		const variantId =
+			typeof variant === 'string' ? variant : variant?.selectedVariant?.id;
+
 		if (customer) {
 			await addItemToCartMutation.mutateAsync({
 				variantId,
@@ -193,6 +206,39 @@ export const useCartManager = () => {
 			const guestCart = getGuestCart();
 			console.log('guestCart', guestCart);
 			console.log('variantId', variantId);
+			const product = (variant as { product: IProduct })?.product;
+			const selectedVariant = (
+				variant as { selectedVariant: IProductVariant; product: IProduct }
+			)?.selectedVariant;
+
+			const lineItem: ILineItem = {
+				id: product?.id ?? '',
+				title: product?.title ?? '',
+				cartId: '',
+				variantId: product?.id ?? '',
+				quantity: quantity,
+				allowDiscounts: false,
+				isReturn: false,
+				productVariant: {
+					id: selectedVariant?.id ?? '',
+					productId: product?.id ?? '',
+					title: selectedVariant.title ?? '',
+					sku: selectedVariant.sku ?? '',
+					price: selectedVariant.price ?? { s: 0, e: 0, d: [] },
+					inventoryQuantity: selectedVariant.inventoryQuantity ?? 0,
+					allowBackOrder: selectedVariant.allowBackOrder ?? false,
+					manageInventory: selectedVariant.manageInventory ?? false,
+					variantRank: selectedVariant.variantRank ?? undefined,
+					inventory: selectedVariant.inventory ?? undefined,
+					metadata: selectedVariant.metadata ?? undefined,
+					createdAt: selectedVariant.createdAt ?? undefined,
+					updatedAt: selectedVariant.updatedAt ?? undefined,
+					thumbnail: selectedVariant.thumbnail ?? undefined,
+					images: selectedVariant.images ?? undefined,
+					createdById: selectedVariant.createdById ?? undefined,
+				},
+			};
+
 			const existingItem = guestCart?.lineItems?.find(
 				(item) => item?.id === variantId
 			);
@@ -201,14 +247,10 @@ export const useCartManager = () => {
 				existingItem.quantity += quantity;
 			} else if (!existingItem) {
 				if (typeof variant !== 'string') {
-					variant.quantity = quantity;
+					lineItem.quantity = quantity;
 				}
-				guestCart?.lineItems?.push(variant as unknown as IGuestCartItem);
+				guestCart?.lineItems?.push(lineItem as unknown as ILineItem);
 			}
-			guestCart.total_items = guestCart.lineItems.reduce(
-				(total, item) => total + item.quantity,
-				0
-			);
 			toast.success('Item added to cart successfully');
 			saveGuestCart(guestCart);
 		}

@@ -1,6 +1,7 @@
 import { IPrice } from '@/modules/types/cart';
 
 export function calculateFinalPrice(price: IPrice | undefined): string {
+	console.log('price', price);
 	if (!price?.d[0]) return '0';
 
 	return new Intl.NumberFormat('en-IN', {

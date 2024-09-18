@@ -1,6 +1,6 @@
 'use client';
 import { cn } from '@/libs/cn';
-import { IProductVariant } from '@/modules/types/cart';
+import { ILineItem, IProductVariant } from '@/modules/types/cart';
 import {
 	ActionIcon,
 	Button,
@@ -17,6 +17,7 @@ import { useCartManager } from '../../cart/queries/use-cart-manager';
 import { useProduct } from '../provider/product-provider';
 import { useSession } from '@/modules/auth/queries/use-session';
 import Amount from './amount';
+import { IProduct } from '@/modules/types/product';
 
 interface ProductDetailProps {}
 
@@ -40,7 +41,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 
 	const handleAddToBasket = () => {
 		addItemToCart(
-			user?.id ? selectedVariant?.id : selectedVariant,
+			user?.id
+				? selectedVariant?.id
+				: {
+						selectedVariant,
+						product: product as IProduct,
+				  },
 			parseInt(quantity)
 		);
 	};
@@ -148,6 +154,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 						}}
 						rightSection={<IoChevronDown className='w-5 text-white h-5' />}
 						variant='unstyled'
+						value={quantity}
+						onChange={(event) => setQuantity(event.currentTarget.value)}
 						data={['1', '2', '3', '4', '5', '6', '7', '8', '9', '10']}
 					/>
 					<Divider orientation='vertical' />
@@ -158,6 +166,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 						classNames={{
 							inner: 'justify-start',
 						}}
+						onClick={handleAddToBasket}
 						className='w-full rounded-r-full text-left  uppercase tracking-wide font-normal text-sm'
 						color='primary'
 					>
