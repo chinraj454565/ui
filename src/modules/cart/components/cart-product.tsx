@@ -11,6 +11,9 @@ import { api } from '@/api';
 import { toast } from 'react-toastify';
 import { AxiosResponse } from 'axios';
 import { IApiResponse } from '@/api/types';
+import OImage from '@/modules/common/components/o-image';
+import { useAuthModalStore } from '@/modules/auth/store';
+import { useSession } from '@/modules/auth/queries/use-session';
 
 interface CartProductProps {
 	lineItem: ILineItem;
@@ -21,6 +24,8 @@ const CartProduct: FC<CartProductProps> = (props) => {
 	const variant = lineItem?.productVariant;
 	const { cart, updateCartItemQuantity, removeCartItem } = useCartManager();
 	const queryClient = useQueryClient();
+	const { user } = useSession();
+	const { setCurrentView } = useAuthModalStore();
 
 	const addCartItemToWishlistMutation = useMutation({
 		mutationFn: (data: { lineItemId: string; productId: string }) => {
@@ -56,13 +61,22 @@ const CartProduct: FC<CartProductProps> = (props) => {
 			<div className='pr-4 space-y-3'>
 				<div className='flex gap-2'>
 					<div className='md:w-[190px] w-[74px] h-[74px] md:h-[190px]'>
-						<Image
+						{/* <Image
 							className='w-full h-full object-cover'
-							// TODO: add image url when product variant image func done
-							src={''}
+							src={variant?.productThumbnail?.url ?? ''}
 							alt='Product Image'
 							width={100}
 							height={100}
+						/> */}
+
+						<OImage
+							className='rounded-lg w-full h-full object-cover'
+							// TODO: add image url when product variant image func done
+							src={variant?.productThumbnail?.url || '/no-image.jpg'}
+							width={300}
+							height={300}
+							alt={variant?.title}
+							quality={100}
 						/>
 					</div>
 					<div className='flex flex-col justify-between flex-1'>
@@ -115,10 +129,12 @@ const CartProduct: FC<CartProductProps> = (props) => {
 							<Button
 								className=''
 								onClick={(e) =>
-									addCartItemToWishlistMutation.mutate({
-										lineItemId: lineItem?.id,
-										productId: lineItem?.productVariant?.productId,
-									})
+									user?.id
+										? addCartItemToWishlistMutation.mutate({
+												lineItemId: lineItem?.id,
+												productId: lineItem?.productVariant?.productId,
+										  })
+										: setCurrentView('sign-in-email')
 								}
 								variant='outline'
 								color='gray'

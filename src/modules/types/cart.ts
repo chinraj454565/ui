@@ -1,3 +1,5 @@
+import { IProductVariant } from './product';
+
 export interface ICart {
 	id: string;
 	email?: string | null;
@@ -56,36 +58,6 @@ export interface ILineItem {
 	isReturn: boolean;
 	originalItemId?: string | null;
 	productVariant: IProductVariant;
-}
-
-export interface IProductVariant {
-	id: string;
-	productId: string;
-	title: string;
-	sku?: string | null;
-	barcode?: string | null;
-	ean?: string | null;
-	upc?: string | null;
-	inventoryQuantity: number;
-	allowBackOrder: boolean;
-	manageInventory: boolean;
-	hsCode?: string | null;
-	originCountry?: string | null;
-	midCode?: string | null;
-	material?: string | null;
-	weight?: number | null;
-	height?: number | null;
-	length?: number | null;
-	width?: number | null;
-	variantRank?: number;
-	price?: IPrice;
-	inventory?: number;
-	metadata?: Record<string, any> | null;
-	createdAt?: Date;
-	updatedAt?: Date;
-	thumbnail?: string | null;
-	images?: string[];
-	createdById?: string | null;
 }
 
 export interface IPrice {
