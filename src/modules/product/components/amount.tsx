@@ -1,4 +1,4 @@
-import { IProductVariant } from '@/modules/types/cart';
+import { IProductVariant } from '@/modules/types/product';
 import type { FC } from 'react';
 
 interface AmountProps {
