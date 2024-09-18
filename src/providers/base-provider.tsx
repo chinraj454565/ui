@@ -3,7 +3,7 @@ import AuthModal from '@/modules/auth/modal/auth-modal';
 import BackToTop from '@/modules/core/components/back-to-top';
 import Toaster from '@/modules/core/components/toaster';
 import { MantineProvider } from '@mantine/core';
-import { QueryClient } from '@tanstack/react-query';
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { MedusaProvider } from 'medusa-react';
 import { Suspense, type FC, type ReactNode } from 'react';
 
@@ -11,7 +11,15 @@ interface BaseProviderProps {
 	children: ReactNode;
 }
 
-const queryClient = new QueryClient({});
+const queryClient = new QueryClient({
+	defaultOptions: {
+		queries: {
+			refetchOnWindowFocus: false,
+			refetchOnMount: false,
+			refetchOnReconnect: false,
+		},
+	},
+});
 
 const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
 	return (
@@ -41,15 +49,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
 				primaryColor: 'primary',
 			}}
 		>
-			<MedusaProvider
-				queryClientProviderProps={{
-					client: queryClient,
-				}}
-				baseUrl={process.env.NEXT_PUBLIC_MEDUSA_BACKEND_URL as string}
-				publishableApiKey={
-					process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_API_KEY as string
-				}
-			>
+			<QueryClientProvider client={queryClient}>
 				<Toaster />
 
 				<Suspense>
@@ -57,7 +57,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
 					<AuthModal />
 					<BackToTop />
 				</Suspense>
-			</MedusaProvider>
+			</QueryClientProvider>
 		</MantineProvider>
 	);
 };
