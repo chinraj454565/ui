@@ -23,7 +23,7 @@ const AddressList = ({
 	selectedAddressId: string;
 }) => (
 	<Radio.Group value={selectedAddressId} onChange={onSelect}>
-		<Group direction='column' spacing='md'>
+		<Group>
 			{addresses.map((address) => (
 				<div
 					key={address.id}
@@ -134,11 +134,11 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 
 		<div>
 			<AddressList
-				addresses={[cart?.shippingAddress]}
+				addresses={[cart?.shippingAddress as IAddress]}
 				onEdit={handleEdit}
 				onRemove={handleRemove}
 				onSelect={setSelectedAddressId}
-				selectedAddressId={selectedAddressId}
+				selectedAddressId={selectedAddressId as string}
 			/>
 			<Button onClick={handleAddNewAddress} className='mt-4'>
 				Add shipping address

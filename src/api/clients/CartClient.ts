@@ -1,7 +1,7 @@
 import { ICart } from '@/modules/types/cart';
 import { CrudClient } from './templates/CrudClient';
 import { IAddItemToWishlist } from '../../modules/cart/types/add-item.wishlist';
-import { UpdateCartDto } from '../../../../bb2-api/src/modules/store/cart/dto/update-cart.dto';
+import { IUpdateCart } from '@/modules/cart/types/update-cart';
 
 export class CartClient extends CrudClient<ICart> {
 	constructor() {
@@ -24,8 +24,8 @@ export class CartClient extends CrudClient<ICart> {
 		return this.put<ICart>(`/${id}/line-items/${lineId}`, { quantity });
 	}
 
-	async updateCartById(id: string, dto: UpdateCartDto) {
-		return this.put<ICart>(`/${id}`, dto);
+	async updateCartById(id: string, data: IUpdateCart) {
+		return this.put<ICart>(`/${id}`, data);
 	}
 
 	async addItemToWishlist(data: IAddItemToWishlist) {

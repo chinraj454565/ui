@@ -69,7 +69,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
 					<AddAGiftMessage />
 				</div>
 				<div className='xl:flex flex-col hidden  gap-6 mb-5'>
-					<CostSummary cart={cart} />
+					<CostSummary cart={cart as ICart} />
 					<BeautyInsiderBenefits />
 				</div>
 			</div>
@@ -117,7 +117,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
 				</div>
 			</div>
 			<div className='xl:hidden flex-col flex  gap-6 mb-5'>
-				<CostSummary cart={cart} />
+				<CostSummary cart={cart as ICart} />
 				<BeautyInsiderBenefits />
 			</div>
 		</>
