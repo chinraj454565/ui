@@ -4,7 +4,6 @@ import BackToTop from '@/modules/core/components/back-to-top';
 import Toaster from '@/modules/core/components/toaster';
 import { MantineProvider } from '@mantine/core';
 import { QueryClient } from '@tanstack/react-query';
-import { MedusaProvider } from 'medusa-react';
 import { Suspense, type FC, type ReactNode } from 'react';
 
 interface BaseProviderProps {
@@ -41,7 +40,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
 				primaryColor: 'primary',
 			}}
 		>
-			<MedusaProvider
+			{/* <MedusaProvider
 				queryClientProviderProps={{
 					client: queryClient,
 				}}
@@ -49,15 +48,15 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
 				publishableApiKey={
 					process.env.NEXT_PUBLIC_MEDUSA_PUBLISHABLE_API_KEY as string
 				}
-			>
-				<Toaster />
+			> */}
+			<Toaster />
 
-				<Suspense>
-					{children}
-					<AuthModal />
-					<BackToTop />
-				</Suspense>
-			</MedusaProvider>
+			<Suspense>
+				{children}
+				<AuthModal />
+				<BackToTop />
+			</Suspense>
+			{/* </MedusaProvider> */}
 		</MantineProvider>
 	);
 };
