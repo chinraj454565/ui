@@ -4,7 +4,6 @@ import BackToTop from '@/modules/core/components/back-to-top';
 import Toaster from '@/modules/core/components/toaster';
 import { MantineProvider } from '@mantine/core';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { MedusaProvider } from 'medusa-react';
 import { Suspense, type FC, type ReactNode } from 'react';
 
 interface BaseProviderProps {
