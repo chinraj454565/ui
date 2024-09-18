@@ -1,17 +1,12 @@
 import { api } from '@/api';
 import { IApiError, IApiResponse } from '@/api/types';
 import { useSession } from '@/modules/auth/queries/use-session';
-import { ICart, ILineItem, IProductVariant } from '@/modules/types/cart';
-import {
-	QueryKey,
-	useMutation,
-	useQuery,
-	useQueryClient,
-} from '@tanstack/react-query';
+import { ICart, ILineItem } from '@/modules/types/cart';
+import { IProduct, IProductVariant } from '@/modules/types/product';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AxiosResponse } from 'axios';
 import { useEffect, useState } from 'react';
 import { toast } from 'react-toastify';
-import { IProduct } from '@/modules/types/product';
 
 const LOCAL_STORAGE_CART_KEY = 'guestCart';
 
@@ -21,7 +16,7 @@ export const useCartManager = () => {
 	const [isInitialized, setIsInitialized] = useState(false);
 	const [cart, setCart] = useState<ICart | undefined | null>(null);
 
-	const queryKey: any = customer ? ['cart', customer?.id] : ['cart'];
+	const queryKey: any = customer?.id ? ['cart', customer?.id] : ['cart'];
 
 	const { data: cartResponse, isLoading: isCartLoading } = useQuery({
 		queryKey: queryKey,
@@ -30,12 +25,12 @@ export const useCartManager = () => {
 	});
 
 	useEffect(() => {
-		if (customer?.id && cartResponse?.data?.data) {
+		if (customer?.id && cartResponse?.data?.data && !isCartLoading) {
 			setCart(cartResponse?.data?.data as ICart);
-		} else {
+		} else if (!customer?.id && !isCartLoading) {
 			setCart(getGuestCart());
 		}
-	}, [customer, cartResponse]);
+	}, [customer, cartResponse, isCartLoading]);
 
 	const createCartMutation = useMutation({
 		mutationFn: () => api.cart.create({}),
@@ -151,8 +146,8 @@ export const useCartManager = () => {
 			const itemPrice = item?.productVariant?.price?.d[0];
 			if (itemPrice) {
 				subtotal += itemPrice * item.quantity;
-				total_items += item.quantity;
 			}
+			total_items += item.quantity;
 		});
 
 		return {
@@ -195,11 +190,12 @@ export const useCartManager = () => {
 		quantity: number
 	) => {
 		console.log('userrr', customer);
-		console.log('variant', variant);
+		console.log('variant in addd item to cart', variant);
 
 		const variantId =
 			typeof variant === 'string' ? variant : variant?.selectedVariant?.id;
 
+		console.log(variantId, 'variantId');
 		if (customer) {
 			await addItemToCartMutation.mutateAsync({
 				variantId,
@@ -215,10 +211,10 @@ export const useCartManager = () => {
 			)?.selectedVariant;
 
 			const lineItem: ILineItem = {
-				id: product?.id ?? '',
+				id: `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
 				title: product?.title ?? '',
 				cartId: '',
-				variantId: product?.id ?? '',
+				variantId: selectedVariant?.id ?? '',
 				quantity: quantity,
 				allowDiscounts: false,
 				isReturn: false,
@@ -233,21 +229,40 @@ export const useCartManager = () => {
 					manageInventory: selectedVariant.manageInventory ?? false,
 					variantRank: selectedVariant.variantRank ?? undefined,
 					inventory: selectedVariant.inventory ?? undefined,
-					metadata: selectedVariant.metadata ?? undefined,
+					metadata: selectedVariant.metadata ?? null,
 					createdAt: selectedVariant.createdAt ?? undefined,
 					updatedAt: selectedVariant.updatedAt ?? undefined,
 					thumbnail: selectedVariant.thumbnail ?? undefined,
 					images: selectedVariant.images ?? undefined,
-					createdById: selectedVariant.createdById ?? undefined,
+					//TODO: add product variant thumbnail
+					// productThumbnail: selectedVariant.productThumbnail ?? undefined,
+					// productThumbnail: {
+					// 	url: selectedVariant?.productThumbnail?.url ?? '',
+					// 	alt: selectedVariant?.productThumbnail?.alt ?? '',
+					// 	id: selectedVariant?.productThumbnail?.id ?? '',
+					// 	createdAt: selectedVariant?.productThumbnail?.createdAt ?? '',
+					// 	updatedAt: selectedVariant?.productThumbnail?.updatedAt ?? '',
+					// },
+					productThumbnail: {
+						url: product?.productThumbnail?.url ?? '',
+						alt: product?.productThumbnail?.alt ?? '',
+						id: product?.productThumbnail?.id ?? '',
+						createdAt: product?.productThumbnail?.createdAt ?? '',
+						updatedAt: product?.productThumbnail?.updatedAt ?? '',
+					},
+					createdById: selectedVariant.createdById ?? null,
 				},
 			};
 
 			const existingItem = guestCart?.lineItems?.find(
-				(item) => item?.id === variantId
+				(item) => item?.variantId === variantId
 			);
 
-			if (existingItem && existingItem.quantity + quantity <= 10) {
+			if (existingItem) {
 				existingItem.quantity += quantity;
+				if (existingItem.quantity > 10) {
+					existingItem.quantity = 10;
+				}
 			} else if (!existingItem) {
 				if (typeof variant !== 'string') {
 					lineItem.quantity = quantity;
@@ -274,9 +289,9 @@ export const useCartManager = () => {
 				localStorage.removeItem(LOCAL_STORAGE_CART_KEY);
 			}
 		};
-		// if (customer && isInitialized) {
-		syncGuestCartWithUserCart();
-		// }
+		if (customer && isInitialized) {
+			syncGuestCartWithUserCart();
+		}
 	}, [customer, cart, isInitialized]);
 
 	useEffect(() => {

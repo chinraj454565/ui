@@ -29,7 +29,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
 
 	return (
 		<div className='flex gap-4'>
-			<div className='w-[100px] hidden lg:block'>
+			<div className='w-[100px] hidden lg:OImageblock'>
 				<Swiper
 					modules={[Navigation]}
 					navigation={true}

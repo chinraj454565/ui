@@ -63,41 +63,63 @@ interface IProductCollection {
 	// Define properties based on your needs
 }
 
-interface IProductVariant {
+export interface IProductVariant {
 	id: string;
 	productId: string;
 	title: string;
-	sku: string | null;
-	barcode: string | null;
-	ean: string | null;
-	upc: string | null;
-	inventoryQuantity: number;
-	allowBackOrder: boolean;
-	manageInventory: boolean;
-	hsCode: string | null;
-	originCountry: string | null;
-	midCode: string | null;
-	material: string | null;
-	weight: number | null;
-	height: number | null;
-	length: number | null;
-	width: number | null;
-	variantRank: number;
-	price: {
+	sku?: string | null;
+	barcode?: string | null;
+	ean?: string | null;
+	upc?: string | null;
+	inventoryQuantity?: number;
+	allowBackOrder?: boolean;
+	manageInventory?: boolean;
+	hsCode?: string | null;
+	originCountry?: string | null;
+	midCode?: string | null;
+	material?: string | null;
+	weight?: number | null;
+	height?: number | null;
+	length?: number | null;
+	width?: number | null;
+	variantRank?: number;
+	price?: {
 		s: number;
 		e: number;
 		d: number[];
 	};
-	inventory: number;
+	inventory?: number;
+	metadata?: Record<string, unknown> | null;
+	createdAt?: string;
+	deletedAt?: string | null;
+	updatedAt?: string;
+	thumbnail?: string | null;
+	productThumbnail?: IProductThumbnail;
+	images?: string[];
+	createdById?: string | null;
+	optionValues?: IProductOptionValue[];
+}
+export interface IProductOption {
+	id: string;
+	productId: string;
+	title: string;
 	metadata: Record<string, unknown> | null;
 	createdAt: string;
-	deletedAt: string | null;
 	updatedAt: string;
-	thumbnail: string | null;
-	images: string[];
+	deletedAt: string | null;
 	createdById: string | null;
+	values: IProductOptionValue[];
 }
 
-interface IProductOption {
-	// Define properties based on your needs
+export interface IProductOptionValue {
+	id: string;
+	optionId: string;
+	value: string;
+	metadata: Record<string, unknown> | null;
+	variantId: string;
+	createdAt: string;
+	updatedAt: string;
+	deletedAt: string | null;
+	createdById: string | null;
+	productOption: IProductOption;
 }

@@ -1,10 +1,14 @@
 'use client';
-import { cn } from '@/libs/cn';
-import { ILineItem, IProductVariant } from '@/modules/types/cart';
+import { useSession } from '@/modules/auth/queries/use-session';
+import OImage from '@/modules/common/components/o-image';
+import {
+	IProduct,
+	IProductOptionValue,
+	IProductVariant,
+} from '@/modules/types/product';
 import {
 	ActionIcon,
 	Button,
-	ColorSwatch,
 	Divider,
 	NativeSelect,
 	Rating,
@@ -15,9 +19,7 @@ import { FaCheck } from 'react-icons/fa6';
 import { IoChevronDown, IoHeart } from 'react-icons/io5';
 import { useCartManager } from '../../cart/queries/use-cart-manager';
 import { useProduct } from '../provider/product-provider';
-import { useSession } from '@/modules/auth/queries/use-session';
 import Amount from './amount';
-import { IProduct } from '@/modules/types/product';
 
 interface ProductDetailProps {}
 
@@ -25,10 +27,46 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 	const { product } = useProduct();
 	const { user } = useSession();
 	const [quantity, setQuantity] = useState('1');
+	const { addItemToCart } = useCartManager();
+	const [selectedOptions, setSelectedOptions] = useState<
+		Record<string, string>
+	>({});
+
+	const [hoverVariant, setHoverVariant] = useState<IProductVariant | null>(
+		null
+	);
+
 	const [selectedVariant, setSelectedVariant] = useState<IProductVariant>(
 		product?.variants[0] as unknown as IProductVariant
 	);
-	const { addItemToCart } = useCartManager();
+
+	const renderOptionValues = (variant: IProductVariant | null) => {
+		if (!variant) return null;
+
+		return variant?.optionValues?.map((optionValue: IProductOptionValue) => (
+			<div key={optionValue.id} className='mb-2'>
+				<p className='text-sm text-gray-500 font-medium'>
+					{optionValue.productOption.title}:
+					<span className='ml-2 text-gray-700'>{optionValue.value}</span>
+				</p>
+			</div>
+		));
+	};
+
+	useEffect(() => {
+		if (selectedVariant) {
+			const newSelectedOptions: Record<string, string> = {};
+			product?.options.forEach((option) => {
+				const value = option.values.find(
+					(v) => v.variantId === selectedVariant.id
+				);
+				if (value) {
+					newSelectedOptions[option.title] = value.value;
+				}
+			});
+			setSelectedOptions(newSelectedOptions);
+		}
+	}, [selectedVariant, product?.options]);
 
 	useEffect(() => {
 		if (!selectedVariant && product?.variants?.length) {
@@ -80,33 +118,63 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 				<Amount variant={selectedVariant} />
 			</div>
 
-			<div>
-				<p className='text-sm text-gray-500 font-medium'>Shades</p>
-				<div className='flex gap-2 mt-2'>
-					{product?.variants.map((variant) => (
-						<div key={variant.id} className='relative'>
-							<ColorSwatch
-								onClick={() =>
-									setSelectedVariant(variant as unknown as IProductVariant)
-								}
-								color={variant.title as string}
-								className={cn('cursor-pointer', {
-									'ring-4 ring-primary/50': selectedVariant?.id === variant?.id,
-								})}
-							/>
-							<div
-								className={cn(
-									'absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2  opacity-0',
-									{
-										'opacity-100': selectedVariant?.id === variant.id,
-									}
-								)}
-							>
-								<FaCheck className='w-4 h-4 text-gray-200' />
-							</div>
-						</div>
-					))}
+			<div className='mt-4'>
+				<div className='flex gap-2'>
+					{renderOptionValues(hoverVariant || selectedVariant)}
 				</div>
+
+				{/* <div className='flex gap-2'>
+					{product?.options
+						.find((option) => option.title.toLowerCase() === 'color')
+						?.values.map((value) => (
+							<ColorSwatch
+								key={value.id}
+								color={value.value}
+								size={24}
+								className={cn(
+									'cursor-pointer border-2',
+									selectedOptions['Color'] === value.value
+										? 'border-primary'
+										: 'border-transparent'
+								)}
+								onClick={() => handleOptionChange('Color', value.value)}
+							/>
+						))}
+				</div> */}
+			</div>
+
+			<div className='mt-4 flex gap-2'>
+				{product?.variants?.map((variant) => (
+					<div
+						key={variant?.id}
+						className='relative cursor-pointer'
+						onMouseEnter={() => setHoverVariant(variant)}
+						onMouseLeave={() => setHoverVariant(null)}
+						onClick={() => setSelectedVariant(variant)}
+					>
+						<div
+							className={`w-12 h-12 rounded border-2 ${
+								selectedVariant?.id === variant?.id
+									? 'border-primary'
+									: 'border-gray-200'
+							}`}
+						>
+							<OImage
+								width={100}
+								src={product?.productThumbnail?.url || '/no-image.jpg'}
+								height={100}
+								className='rounded-lg w-full h-full object-cover'
+								alt={variant?.title}
+								quality={100}
+							/>
+						</div>
+						{selectedVariant?.id === variant?.id && (
+							<div className='absolute top-0 right-0 bg-primary text-white rounded-full p-1'>
+								<FaCheck size={8} />
+							</div>
+						)}
+					</div>
+				))}
 			</div>
 
 			<div className='md:flex items-center justify-between hidden'>
