@@ -214,19 +214,19 @@ export const useCartManager = () => {
 				productVariant: {
 					id: selectedVariant?.id ?? '',
 					productId: product?.id ?? '',
-					title: selectedVariant.title ?? '',
-					sku: selectedVariant.sku ?? '',
-					price: selectedVariant.price ?? { s: 0, e: 0, d: [] },
-					inventoryQuantity: selectedVariant.inventoryQuantity ?? 0,
-					allowBackOrder: selectedVariant.allowBackOrder ?? false,
-					manageInventory: selectedVariant.manageInventory ?? false,
-					variantRank: selectedVariant.variantRank ?? undefined,
-					inventory: selectedVariant.inventory ?? undefined,
-					metadata: selectedVariant.metadata ?? null,
-					createdAt: selectedVariant.createdAt ?? undefined,
-					updatedAt: selectedVariant.updatedAt ?? undefined,
-					thumbnail: selectedVariant.thumbnail ?? undefined,
-					images: selectedVariant.images ?? undefined,
+					title: selectedVariant?.title ?? '',
+					sku: selectedVariant?.sku ?? '',
+					price: selectedVariant?.price ?? { s: 0, e: 0, d: [] },
+					inventoryQuantity: selectedVariant?.inventoryQuantity ?? 0,
+					allowBackOrder: selectedVariant?.allowBackOrder ?? false,
+					manageInventory: selectedVariant?.manageInventory ?? false,
+					variantRank: selectedVariant?.variantRank ?? undefined,
+					inventory: selectedVariant?.inventory ?? undefined,
+					metadata: selectedVariant?.metadata ?? null,
+					createdAt: selectedVariant?.createdAt ?? undefined,
+					updatedAt: selectedVariant?.updatedAt ?? undefined,
+					thumbnail: selectedVariant?.thumbnail ?? undefined,
+					images: selectedVariant?.images ?? undefined,
 					//TODO: add product variant thumbnail
 					// productThumbnail: selectedVariant.productThumbnail ?? undefined,
 					// productThumbnail: {
@@ -243,7 +243,7 @@ export const useCartManager = () => {
 						createdAt: product?.productThumbnail?.createdAt ?? '',
 						updatedAt: product?.productThumbnail?.updatedAt ?? '',
 					},
-					createdById: selectedVariant.createdById ?? null,
+					createdById: selectedVariant?.createdById ?? null,
 				},
 			};
 
@@ -292,15 +292,15 @@ export const useCartManager = () => {
 			if (customer?.id && cart?.id && cartResponse?.data?.data?.id) {
 				const guestCart = getGuestCart();
 
-				const promises = guestCart.lineItems.map((item) => {
+				const promises = guestCart?.lineItems?.map((item) => {
 					return api.cart.addLineItem(cart?.id as string, {
-						variantId: item.variantId as string,
-						quantity: item.quantity,
+						variantId: item?.variantId as string,
+						quantity: item?.quantity,
 					});
 				});
 
 				const results = await Promise.all(promises);
-				const lastApiResponse = results[results.length - 1];
+				const lastApiResponse = results[results?.length - 1];
 				setIsSynced(true);
 				queryClient.setQueryData(queryKey, () => ({
 					data: {
