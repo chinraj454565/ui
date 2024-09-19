@@ -8,7 +8,7 @@ export const shippingAddressFormSchema = z.object({
 	additionalInfo: z.string().optional(),
 	zipCode: z.string().min(5, 'Valid ZIP code is required'),
 	city: z.string().min(1, 'City is required'),
-	state: z.string().min(1, 'State is required'),
+	// state: z.string().min(1, 'State is required'),
 	isDefault: z.boolean(),
 });
 
