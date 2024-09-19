@@ -5,7 +5,7 @@ import { ICart, ILineItem } from '@/modules/types/cart';
 import { IProduct, IProductVariant } from '@/modules/types/product';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { AxiosResponse } from 'axios';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { toast } from 'react-toastify';
 
 const LOCAL_STORAGE_CART_KEY = 'guestCart';
@@ -15,7 +15,7 @@ export const useCartManager = () => {
 	const queryClient = useQueryClient();
 	const [isInitialized, setIsInitialized] = useState(false);
 	const [cart, setCart] = useState<ICart | undefined | null>(null);
-
+	const [isSynced, setIsSynced] = useState(false);
 	const queryKey: any = customer?.id ? ['cart', customer?.id] : ['cart'];
 
 	const { data: cartResponse, isLoading: isCartLoading } = useQuery({
@@ -35,19 +35,14 @@ export const useCartManager = () => {
 	const createCartMutation = useMutation({
 		mutationFn: () => api.cart.create({}),
 		onSuccess: (response) => {
-			queryClient.setQueryData(
-				queryKey,
-				(oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-					if (!oldData) return oldData;
-					return {
-						...oldData,
-						data: {
-							...oldData.data,
-							data: response?.data?.data,
-						},
-					};
-				}
-			);
+			console.log('logs 9999 response in createCartMutation', response);
+			queryClient.setQueryData(queryKey, () => {
+				return {
+					data: {
+						data: response?.data?.data,
+					},
+				};
+			});
 		},
 	});
 
@@ -60,11 +55,10 @@ export const useCartManager = () => {
 			queryClient.setQueryData(
 				queryKey,
 				(oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-					if (!oldData) return oldData;
 					return {
 						...oldData,
 						data: {
-							...oldData.data,
+							...oldData?.data,
 							data: response?.data?.data,
 						},
 					};
@@ -103,11 +97,10 @@ export const useCartManager = () => {
 			queryClient.setQueryData(
 				queryKey,
 				(oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-					if (!oldData) return oldData;
 					return {
 						...oldData,
 						data: {
-							...oldData.data,
+							...oldData?.data,
 							data: response?.data?.data,
 						},
 					};
@@ -275,45 +268,59 @@ export const useCartManager = () => {
 	};
 
 	useEffect(() => {
+		const initializeCart = async () => {
+			if (customer?.id && !isCartLoading && !cartResponse?.data?.data) {
+				await createCartMutation.mutateAsync();
+			}
+			setIsInitialized(true);
+		};
+
+		if (!isInitialized && !isCartLoading) {
+			initializeCart();
+		}
+	}, [customer, isCartLoading, cartResponse, isInitialized]);
+
+	useEffect(() => {
+		console.log('logs 9999 syncGuestCartWithUserCart ref', isSynced);
 		const syncGuestCartWithUserCart = async () => {
-			console.log('logs 99999 cart', cart, 'customer', customer);
-			if (customer?.id && cart?.id) {
+			console.log(
+				'logs 99999 cart',
+				cartResponse?.data?.data,
+				'customer',
+				customer
+			);
+			if (customer?.id && cart?.id && cartResponse?.data?.data?.id) {
 				const guestCart = getGuestCart();
-				for (const item of guestCart.lineItems) {
-					console.log('logs 9999 item adding to cart from localstorage', item);
-					await addItemToCartMutation.mutateAsync({
-						variantId: item.id as string,
+
+				const promises = guestCart.lineItems.map((item) => {
+					return api.cart.addLineItem(cart?.id as string, {
+						variantId: item.variantId as string,
 						quantity: item.quantity,
 					});
-				}
+				});
+
+				const results = await Promise.all(promises);
+				const lastApiResponse = results[results.length - 1];
+				setIsSynced(true);
+				queryClient.setQueryData(queryKey, () => ({
+					data: {
+						data: lastApiResponse?.data?.data || cartResponse?.data?.data,
+					},
+				}));
 				localStorage.removeItem(LOCAL_STORAGE_CART_KEY);
 			}
 		};
-		if (customer && isInitialized) {
+
+		if (customer?.id && cartResponse?.data?.data?.id && !isSynced) {
 			syncGuestCartWithUserCart();
 		}
-	}, [customer, cart, isInitialized]);
-
-	useEffect(() => {
-		console.log('is loading', isCartLoading);
-		console.log('cartResponse', cartResponse);
-		const initializeCart = async () => {
-			if (customer && !isCartLoading && !cartResponse?.data?.data) {
-				await createCartMutation.mutateAsync();
-			}
-		};
-
-		initializeCart();
-	}, [customer, isCartLoading, cartResponse]);
+	}, [customer, cart, isSynced, cartResponse]);
 
 	return {
 		cart,
 		addItemToCart,
 		updateCartItemQuantity,
 		removeCartItem,
-		isLoading:
-			!isInitialized ||
-			createCartMutation.isLoading ||
-			addItemToCartMutation.isLoading,
+		isLoading: createCartMutation.isLoading || addItemToCartMutation.isLoading,
 	};
 };

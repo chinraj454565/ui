@@ -5,12 +5,12 @@ import CartSummary from '../components/cart-summary';
 import Delivery from '../sections/delivery';
 import PaymentMethod from '../sections/payment-method';
 import ShippingDetail from '../sections/shipping-detail';
-import { useCart } from '@/modules/cart/queries/use-cart';
+import { useCartManager } from '@/modules/cart/queries/use-cart-manager';
 
 interface CheckoutTemplateProps {}
 
 const CheckoutTemplate: FC<CheckoutTemplateProps> = () => {
-	const { cart } = useCart();
+	const { cart } = useCartManager();
 
 	if (!cart) {
 		return <div>Loading...</div>;
