@@ -1,4 +1,3 @@
-import { useCart } from '@/modules/cart/queries/use-cart';
 import CartTemplate from '@/modules/cart/template';
 import type { FC } from 'react';
 

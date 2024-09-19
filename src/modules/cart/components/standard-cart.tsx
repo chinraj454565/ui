@@ -1,10 +1,8 @@
-import { useSession } from '@/modules/auth/queries/use-session';
+import { ICart } from '@/modules/types/cart';
 import { Card } from '@mantine/core';
 import type { FC } from 'react';
 import { IconStandardCart } from '../../../components/icons';
-import { useCart } from '../queries/use-cart';
 import CartProduct from './cart-product';
-import { ICart } from '@/modules/types/cart';
 
 interface StandardCartProps {
 	cart: ICart | null | undefined;
