@@ -2,6 +2,7 @@
 import { api } from '@/api';
 import { IApiError, IApiResponse } from '@/api/types';
 import FloatingInput from '@/components/common/floating-input';
+import { useSession } from '@/modules/auth/queries/use-session';
 import { populateError } from '@/modules/core/lib/error';
 import { IAddress, ICart } from '@/modules/types/cart';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -15,50 +16,53 @@ import { toast } from 'react-toastify';
 import { ShippingAddressFormSchema, shippingAddressFormSchema } from './schema';
 
 interface ShippingAddressFormProps {
-	shippingAddress: IAddress | null | undefined;
+	selectedAddress: IAddress | null | undefined;
 	cartId: string;
 	onClose: () => void;
 }
 
 const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
-	shippingAddress,
-	cartId,
+	selectedAddress,
 	onClose,
 }) => {
 	const form = useForm<ShippingAddressFormSchema>({
 		defaultValues: {
-			firstName: shippingAddress?.firstName || 'Aman',
-			lastName: shippingAddress?.lastName || 'Test',
-			phone: shippingAddress?.phone || '8123402929',
-			street: shippingAddress?.address1 || 'Near Abd',
-			additionalInfo: shippingAddress?.address2 || 'Door 2',
-			zipCode: shippingAddress?.postalCode || '380021',
-			city: shippingAddress?.city || 'Ahmedabad',
-			state: shippingAddress?.country || 'Gujarat',
-			isDefault: shippingAddress?.isDefault || false,
+			firstName: selectedAddress?.firstName || '',
+			lastName: selectedAddress?.lastName || '',
+			phone: selectedAddress?.phone || '',
+			street: selectedAddress?.address1 || '',
+			additionalInfo: selectedAddress?.address2 || '',
+			zipCode: selectedAddress?.postalCode || '',
+			city: selectedAddress?.city || '',
+			// state: selectedAddress?.province || '',
+			isDefault: selectedAddress?.isDefault || false,
 		},
 		resolver: zodResolver(shippingAddressFormSchema),
 	});
+
+	const { user } = useSession();
 
 	const queryClient = useQueryClient();
 
 	const mutation = useMutation({
 		mutationFn: (data: ShippingAddressFormSchema) => {
-			return api.cart.update(cartId, {
-				shipping_address: {
-					id: shippingAddress?.id,
-					first_name: data.firstName,
-					last_name: data.lastName,
-					phone: data.phone,
-					address_1: data.street,
-					address_2: data.additionalInfo,
-					city: data.city,
-					province: data.state,
-					postal_code: data.zipCode,
-					metadata: {},
-					is_default: data.isDefault,
-				},
-			});
+			const addressData = {
+				firstName: data.firstName,
+				lastName: data.lastName,
+				phone: data.phone,
+				address1: data.street,
+				address2: data.additionalInfo,
+				city: data.city,
+				postalCode: data.zipCode,
+				metadata: {},
+				isDefault: data.isDefault,
+			};
+
+			if (selectedAddress?.id) {
+				return api.customer.updateAddress(selectedAddress.id, addressData);
+			} else {
+				return api.customer.createAddress(addressData);
+			}
 		},
 		onSuccess: (response) => {
 			toast.success('Shipping address updated successfully.');
@@ -67,14 +71,13 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 			queryClient.setQueryData(
 				['cart'],
 				(oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-					if (!oldData) return oldData;
 					return {
 						...oldData,
 						data: {
-							...oldData.data,
+							...oldData?.data,
 							data: response?.data?.data,
 						},
-					};
+					} as AxiosResponse<IApiResponse<ICart>>;
 				}
 			);
 		},
@@ -86,6 +89,8 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 	const onSubmit = (data: ShippingAddressFormSchema) => {
 		mutation.mutate(data);
 	};
+
+	console.log('form.formState.errors', form.formState.errors);
 
 	return (
 		<form
@@ -179,6 +184,7 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 				<Button loading={mutation.isLoading} variant='filled' type='submit'>
 					Save & Continue
 				</Button>
+				-
 				<Button onClick={onClose} variant='subtle'>
 					Cancel
 				</Button>

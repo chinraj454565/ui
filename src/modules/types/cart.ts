@@ -89,17 +89,16 @@ export interface ICustomer {
 
 export interface IAddress {
 	id: string;
-	customerId: string;
+	customerId?: string;
 	company?: string | null;
-	firstName: string;
-	lastName: string;
-	address1: string;
+	firstName?: string | null;
+	lastName?: string | null;
+	address1?: string | null;
 	address2?: string | null;
-	city: string;
-	isDefault?: boolean;
-	country: string;
+	city?: string | null;
+	isDefault?: boolean | null;
 	province?: string | null;
-	postalCode: string;
+	postalCode?: string | null;
 	phone?: string | null;
 	metadata?: Record<string, any> | null;
 }
@@ -127,5 +126,20 @@ export interface IShippingMethod {
 	name: string;
 	price: number;
 	estimatedDeliveryTime?: string | null;
+	metadata?: Record<string, any> | null;
+}
+
+export interface ICreateAddress {
+	company?: string | null;
+	firstName?: string | null;
+	lastName?: string | null;
+	address1?: string | null;
+	address2?: string | null;
+	city?: string | null;
+	isDefault?: boolean | null;
+	country?: string | null;
+	province?: string | null;
+	postalCode?: string | null;
+	phone?: string | null;
 	metadata?: Record<string, any> | null;
 }
