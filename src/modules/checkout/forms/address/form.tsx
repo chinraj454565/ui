@@ -5,7 +5,7 @@ import FloatingInput from '@/components/common/floating-input';
 import { populateError } from '@/modules/core/lib/error';
 import { IAddress, ICart } from '@/modules/types/cart';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { Button, Select } from '@mantine/core';
+import { Button } from '@mantine/core';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { AxiosResponse } from 'axios';
 import type { FC } from 'react';
@@ -35,6 +35,7 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 			zipCode: shippingAddress?.postalCode || '380021',
 			city: shippingAddress?.city || 'Ahmedabad',
 			state: shippingAddress?.country || 'Gujarat',
+			isDefault: shippingAddress?.isDefault || false,
 		},
 		resolver: zodResolver(shippingAddressFormSchema),
 	});
@@ -45,6 +46,7 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 		mutationFn: (data: ShippingAddressFormSchema) => {
 			return api.cart.update(cartId, {
 				shipping_address: {
+					id: shippingAddress?.id,
 					first_name: data.firstName,
 					last_name: data.lastName,
 					phone: data.phone,
@@ -54,12 +56,14 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 					province: data.state,
 					postal_code: data.zipCode,
 					metadata: {},
+					is_default: data.isDefault,
 				},
 			});
 		},
 		onSuccess: (response) => {
 			toast.success('Shipping address updated successfully.');
 			onClose?.();
+			queryClient.invalidateQueries({ queryKey: ['customer'] });
 			queryClient.setQueryData(
 				['cart'],
 				(oldData?: AxiosResponse<IApiResponse<ICart>>) => {

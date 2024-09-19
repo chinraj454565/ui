@@ -16,7 +16,7 @@ import {
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { type FC } from 'react';
+import { use, type FC } from 'react';
 import { useForm } from 'react-hook-form';
 import { PasswordInput, TextInput } from 'react-hook-form-mantine';
 import { ImInfo } from 'react-icons/im';
@@ -25,12 +25,15 @@ import {
 	SigninEmailFormSchema,
 	signinEmailFormSchema,
 } from './schema/sign-in-email';
+import { useAuthModalStore } from '../../store';
 
 interface SignInEmailFormProps {}
 
 const SignInEmailForm: FC<SignInEmailFormProps> = () => {
 	const router = useRouter();
 	const queryClient = useQueryClient();
+	const { setCurrentView } = useAuthModalStore();
+
 	const form = useForm<SigninEmailFormSchema>({
 		defaultValues: {
 			email: '',

@@ -77,6 +77,7 @@ export interface ICustomer {
 	providerId?: string | null;
 	password: string;
 	avatarUrl?: string | null;
+	addresses?: IAddress[];
 	metadata?: Record<string, any> | null;
 	createdAt: Date;
 	updatedAt: Date;

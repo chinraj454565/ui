@@ -67,15 +67,11 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
 				{product?.variants && product.variants.length > 0
 					? product.variants.length > 1
 						? `Rs. ${Math.floor(
-								Math.min(...product.variants.map((v) => v.price?.d?.[0] ?? 0)) /
-									100
+								Math.min(...product.variants.map((v) => v.price?.d?.[0] ?? 0))
 						  )} - Rs. ${Math.floor(
-								Math.max(...product.variants.map((v) => v.price?.d?.[0] ?? 0)) /
-									100
+								Math.max(...product.variants.map((v) => v.price?.d?.[0] ?? 0))
 						  )}`
-						: `Rs. ${Math.floor(
-								(product.variants[0]?.price?.d?.[0] ?? 0) / 100
-						  )}`
+						: `Rs. ${Math.floor(product.variants[0]?.price?.d?.[0] ?? 0)}`
 					: 'Price not available'}
 			</p>
 		</Link>

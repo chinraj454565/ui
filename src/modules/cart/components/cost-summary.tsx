@@ -139,8 +139,8 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 				Shipping and taxes calculated during checkout.
 			</p>
 			<Button
-				component={Link}
-				href='/checkout'
+				// component={Link}
+				onClick={handleCheckout}
 				className='mt-4 hidden md:block w-full'
 				radius='xl'
 			>
