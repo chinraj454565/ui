@@ -61,7 +61,7 @@ export const useCartManager = () => {
 							...oldData?.data,
 							data: response?.data?.data,
 						},
-					};
+					} as AxiosResponse<IApiResponse<ICart>>;
 				}
 			);
 		},
@@ -103,7 +103,7 @@ export const useCartManager = () => {
 							...oldData?.data,
 							data: response?.data?.data,
 						},
-					};
+					} as AxiosResponse<IApiResponse<ICart>>;
 				}
 			);
 		},

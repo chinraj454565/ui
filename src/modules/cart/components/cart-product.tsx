@@ -39,14 +39,14 @@ const CartProduct: FC<CartProductProps> = (props) => {
 			toast.success('Item added to wishlist successfully');
 			queryClient.setQueryData(
 				['cart', user?.id],
-				(oldData?: AxiosResponse<IApiResponse<ICart>>) => {
+				(oldData: AxiosResponse<IApiResponse<ICart>> | undefined) => {
 					return {
 						...oldData,
 						data: {
 							...oldData?.data,
 							data: response?.data?.data,
 						},
-					};
+					} as AxiosResponse<IApiResponse<ICart>>;
 				}
 			);
 		},

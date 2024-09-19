@@ -5,6 +5,7 @@ import { useDisclosure } from '@mantine/hooks';
 import { type FC } from 'react';
 import { PiInfoLight, PiPackageThin } from 'react-icons/pi';
 
+import { ICart } from '@/modules/types/cart';
 import { Navigation } from 'swiper/modules';
 import { Swiper, SwiperSlide } from 'swiper/react';
 import AddAGiftMessage from '../components/add-a-gift-message';
@@ -13,9 +14,7 @@ import CostSummary from '../components/cost-summary';
 import RelatedProductCard from '../components/related-product-card';
 import StandardCart from '../components/standard-cart';
 import FreeReturnsModal from '../models/free-returns-modal';
-import { useCart } from '../queries/use-cart';
 import { useCartManager } from '../queries/use-cart-manager';
-import { ICart } from '@/modules/types/cart';
 
 interface CartTemplateProps {}
 
