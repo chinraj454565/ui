@@ -5,6 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
 import IconHeart from '../../../components/icons/icon-heart';
+import OImage from '@/modules/common/components/o-image';
 
 interface SearchCardProps {
 	product: IProduct;
@@ -14,9 +15,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 	return (
 		<Link href={`/product/${product?.handle}`} className='group'>
 			<div className='relative'>
-				<Image
+				<OImage
 					className='w-full h-full'
-					src={product?.thumbnail as string}
+					src={product?.productThumbnail?.url ?? ''}
 					alt={product?.title as string}
 					width={100}
 					height={100}
@@ -37,29 +38,13 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 				<Rating readOnly size='xs' color='pink' value={4.5} fractions={2} />
 			</div>
 			<p className='font-bold'>
-				{/* {product?.variants.length > 1
+				{product?.variants.length > 1
 					? `Rs. ${Math.floor(
-							Math.min(
-								...product.variants.map(
-									(v) =>
-										v.prices.find((p: MoneyAmount) => p.currency_code === 'inr')
-											?.amount || 0
-								)
-							) / 100
+							Math.min(...product?.variants?.map((v) => v?.price?.d[0] || 0))
 					  )} - Rs. ${Math.floor(
-							Math.max(
-								...product.variants.map(
-									(v) =>
-										v.prices.find((p: MoneyAmount) => p.currency_code === 'inr')
-											?.amount || 0
-								)
-							) / 100
+							Math.max(...product?.variants?.map((v) => v?.price?.d[0] || 0))
 					  )}`
-					: `Rs. ${Math.floor(
-							(product?.variants[0]?.prices.find(
-								(price: MoneyAmount) => price.currency_code === 'inr'
-							)?.amount || 0) / 100
-					  )}`} */}
+					: `Rs. ${Math.floor(product?.variants[0]?.price?.d[0] || 0)}`}
 			</p>
 		</Link>
 	);

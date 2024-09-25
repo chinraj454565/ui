@@ -23,6 +23,8 @@ export const AddressList = ({
 			<Radio.Group
 				value={selectedAddress?.id}
 				onChange={(value) => {
+					console.log('valueee', value);
+					console.log('addresses', addresses);
 					const address = addresses.find((address) => address?.id === value);
 					setSelectedAddress(address as IAddress);
 				}}

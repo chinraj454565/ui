@@ -1,6 +1,4 @@
-import { getProductByHandle } from '@/libs/data';
 import ProductTemplate from '@/modules/product/templates';
-import { notFound } from 'next/navigation';
 import type { FC } from 'react';
 
 interface ProductPageProps {
@@ -10,14 +8,7 @@ interface ProductPageProps {
 }
 
 const ProductPage: FC<ProductPageProps> = async ({ params }) => {
-	const { handler } = params
-	// const product = await getProductByHandle(handler)
-
-	// if (!product) {
-	//   return notFound()
-	// }
-
-	// console.log(handler, product)
+	const { handler } = params;
 
 	return (
 		<div className=' mb-10'>

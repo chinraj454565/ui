@@ -16,6 +16,7 @@ interface ShippingDetailProps {
 
 const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 	const [isEditing, setIsEditing] = useState(false);
+	const [isAddingNewAddress, setIsAddingNewAddress] = useState(false);
 	const [showAddressList, setShowAddressList] = useState(false);
 	const [selectedAddress, setSelectedAddress] = useState<
 		IAddress | undefined | null
@@ -28,6 +29,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 
 	const handleClose = () => {
 		setIsEditing(false);
+		setIsAddingNewAddress(false);
 	};
 
 	useEffect(() => {
@@ -54,8 +56,8 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 	};
 
 	const handleAddNewAddress = () => {
-		setSelectedAddress(null);
-		setIsEditing(true);
+		// setIsEditing(true);
+		setIsAddingNewAddress(true);
 	};
 
 	const renderShippingAddress = () => {
@@ -121,9 +123,11 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 			<Title order={2} mb='md'>
 				Shipping Address
 			</Title>
-			{isEditing ? (
+			{isEditing || isAddingNewAddress ? (
 				<ShippingAddressForm
-					selectedAddress={selectedAddress as IAddress}
+					selectedAddress={
+						isAddingNewAddress ? null : (selectedAddress as IAddress)
+					}
 					onClose={handleClose}
 					cartId={cart?.id as string}
 				/>
@@ -135,7 +139,9 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 						onRemove={handleRemove}
 						setSelectedAddress={setSelectedAddress}
 						handleAddNewAddress={handleAddNewAddress}
-						selectedAddress={selectedAddress as IAddress}
+						selectedAddress={
+							isAddingNewAddress ? null : (selectedAddress as IAddress)
+						}
 					/>
 					<div className='mt-4'>
 						<Text>Ship to FedEx Pickup Location</Text>

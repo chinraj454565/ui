@@ -1,14 +1,19 @@
-import CategoryTemplate from "@/modules/categories/templates/single"
-import type { FC } from "react"
+import CategoryTemplate from '@/modules/categories/templates/single';
+import type { FC } from 'react';
 
-interface PageProps {}
-
-const Page: FC<PageProps> = () => {
-  return (
-    <>
-      <CategoryTemplate />
-    </>
-  )
+interface PageProps {
+	params: {
+		handler: string;
+	};
 }
 
-export default Page
+const Page: FC<PageProps> = ({ params }) => {
+	const { handler } = params;
+	return (
+		<>
+			<CategoryTemplate type='products' handler={handler} />
+		</>
+	);
+};
+
+export default Page;
