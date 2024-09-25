@@ -20,6 +20,7 @@ import { IoChevronDown, IoHeart } from 'react-icons/io5';
 import { useCartManager } from '../../cart/queries/use-cart-manager';
 import { useProduct } from '../provider/product-provider';
 import Amount from './amount';
+import { useAverageRating } from '@/modules/product-review/queries/use-average-rating';
 
 interface ProductDetailProps {}
 
@@ -32,12 +33,13 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 		Record<string, string>
 	>({});
 
-	const [hoverVariant, setHoverVariant] = useState<IProductVariant | null>(
-		null
+	const { data: averageRatingData, isLoading } = useAverageRating(
+		product?.id as string
 	);
 
-	const [selectedVariant, setSelectedVariant] = useState<IProductVariant>(
-		product?.variants[0] as unknown as IProductVariant
+	const { currentVariant, setCurrentVariant } = useProduct();
+	const [hoverVariant, setHoverVariant] = useState<IProductVariant | null>(
+		null
 	);
 
 	const renderOptionValues = (variant: IProductVariant | null) => {
@@ -54,11 +56,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 	};
 
 	useEffect(() => {
-		if (selectedVariant) {
+		if (currentVariant) {
 			const newSelectedOptions: Record<string, string> = {};
 			product?.options.forEach((option) => {
 				const value = option.values.find(
-					(v) => v.variantId === selectedVariant.id
+					(v) => v.variantId === currentVariant.id
 				);
 				if (value) {
 					newSelectedOptions[option.title] = value.value;
@@ -66,23 +68,23 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 			});
 			setSelectedOptions(newSelectedOptions);
 		}
-	}, [selectedVariant, product?.options]);
+	}, [currentVariant, product?.options]);
 
 	useEffect(() => {
-		if (!selectedVariant && product?.variants?.length) {
-			setSelectedVariant(product?.variants[0] as unknown as IProductVariant);
+		if (!currentVariant && product?.variants?.length) {
+			setCurrentVariant(product?.variants[0] as unknown as IProductVariant);
 		}
-	}, [selectedVariant, product]);
+	}, [currentVariant, product]);
 
 	console.log('product', product);
-	console.log('selectedVariant', selectedVariant);
+	console.log('currentVariant', currentVariant);
 
 	const handleAddToBasket = () => {
 		addItemToCart(
 			user?.id
-				? selectedVariant?.id
+				? (currentVariant?.id as unknown as string)
 				: {
-						selectedVariant,
+						selectedVariant: currentVariant as unknown as IProductVariant,
 						product: product as IProduct,
 				  },
 			parseInt(quantity)
@@ -94,9 +96,13 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 			<div className='flex flex-col gap-2'>
 				<h1 className='text-2xl font-bold'>{product?.title}</h1>
 				<div className='flex items-center gap-2'>
-					<Rating value={4.9} fractions={2} readOnly />
-					<p className='text-sm text-gray-500'>4.9/5.0</p>
-					<p className='text-sm text-gray-500'>(169 ratings)</p>
+					<Rating value={averageRatingData?.averageRating || 0} readOnly />
+					<p className='text-sm text-gray-500'>
+						{averageRatingData?.averageRating || 0}/5.0
+					</p>
+					<p className='text-sm text-gray-500'>
+						({averageRatingData?.totalReviews || 0} ratings)
+					</p>
 				</div>
 				<p className='text-sm text-gray-500 font-medium'>
 					Highly rated by customers for:{' '}
@@ -115,12 +121,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 				</div>
 			</div>
 			<div className='flex max-w-md flex-col gap-2'>
-				<Amount variant={selectedVariant} />
+				<Amount variant={currentVariant} />
 			</div>
 
 			<div className='mt-4'>
 				<div className='flex gap-2'>
-					{renderOptionValues(hoverVariant || selectedVariant)}
+					{renderOptionValues(hoverVariant || currentVariant)}
 				</div>
 
 				{/* <div className='flex gap-2'>
@@ -150,11 +156,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 						className='relative cursor-pointer'
 						onMouseEnter={() => setHoverVariant(variant)}
 						onMouseLeave={() => setHoverVariant(null)}
-						onClick={() => setSelectedVariant(variant)}
+						onClick={() => setCurrentVariant(variant)}
 					>
 						<div
 							className={`w-12 h-12 rounded border-2 ${
-								selectedVariant?.id === variant?.id
+								currentVariant?.id === variant?.id
 									? 'border-primary'
 									: 'border-gray-200'
 							}`}
@@ -168,7 +174,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 								quality={100}
 							/>
 						</div>
-						{selectedVariant?.id === variant?.id && (
+						{currentVariant?.id === variant?.id && (
 							<div className='absolute top-0 right-0 bg-primary text-white rounded-full p-1'>
 								<FaCheck size={8} />
 							</div>

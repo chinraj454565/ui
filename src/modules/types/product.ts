@@ -1,3 +1,6 @@
+import { IImage } from './image';
+import { IUser } from './user';
+
 export interface IProduct {
 	id: string;
 	title: string;
@@ -44,19 +47,30 @@ interface IProductImages {
 	createdAt: string;
 	updatedAt: string;
 	createdById: string | null;
-	image: IProductImage;
+	image: IImage;
 }
 
-interface IProductImage {
+export interface IProductCategory {
 	id: string;
-	url: string;
-	alt: string;
-	createdAt: string;
-	updatedAt: string;
-}
+	name: string;
+	description: string | null;
+	handle: string;
+	imageId: string | null;
+	parentId: string | null;
+	createdAt: Date;
+	updatedAt: Date;
+	deletedAt: Date | null;
+	rank: number;
+	metadata: Record<string, any> | null;
 
-interface IProductCategory {
-	// Define properties based on your needs
+	parent: IProductCategory | null;
+	children: IProductCategory[];
+	products: IProduct[];
+
+	createdById: string | null;
+	createdBy: IUser | null;
+
+	image: IImage | null;
 }
 
 interface IProductCollection {

@@ -41,4 +41,8 @@ export class CartClient extends CrudClient<ICart> {
 	) {
 		return this.post<ICart>(`/${cartId}/line-items`, data);
 	}
+
+	async completeCart(cartId: string) {
+		return this.post<ICart>(`/${cartId}/complete`);
+	}
 }

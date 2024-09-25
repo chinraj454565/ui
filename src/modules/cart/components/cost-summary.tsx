@@ -10,6 +10,7 @@ import { calculateFinalPrice } from '../utils';
 import { useAuthModalStore } from '@/modules/auth/store';
 import { useRouter } from 'next/navigation';
 import { useSession } from '@/modules/auth/queries/use-session';
+import { toast } from 'react-toastify';
 
 interface CostSummaryProps {
 	cart: ICart;
@@ -67,7 +68,12 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 
 	const handleCheckout = () => {
 		if (user?.id) {
-			router.push('/checkout');
+			if (cart?.lineItems.length <= 0) {
+				toast.error('Please add items to basket');
+				// router.push('/checkout');
+			} else {
+				router.push('/checkout');
+			}
 		} else {
 			setCurrentView('sign-in-email');
 		}
@@ -139,7 +145,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 				Shipping and taxes calculated during checkout.
 			</p>
 			<Button
-				// component={Link}
+				disabled={cart?.lineItems.length <= 0}
 				onClick={handleCheckout}
 				className='mt-4 hidden md:block w-full'
 				radius='xl'
@@ -178,7 +184,12 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 						</td>
 					</tr>
 				</table>
-				<Button onClick={handleCheckout} className='w-full' radius='xl'>
+				<Button
+					disabled={cart?.lineItems.length <= 0}
+					onClick={handleCheckout}
+					className='w-full'
+					radius='xl'
+				>
 					Checkout
 				</Button>
 			</div>

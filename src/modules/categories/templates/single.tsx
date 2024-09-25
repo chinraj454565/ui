@@ -14,29 +14,14 @@ import {
 } from '@mantine/core';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useSearchParams } from 'next/navigation';
-import type { FC } from 'react';
+import { usePathname, useSearchParams } from 'next/navigation';
+import { useState, type FC } from 'react';
 import { LuChevronDown, LuChevronRight } from 'react-icons/lu';
 
-interface CategoryTemplateProps {}
-
-const items = [
-	{ title: 'Makeup', href: '/makeup' },
-	{ title: 'Cheek', href: '/makeup/cheek' },
-	{ title: 'Blush', href: '/makeup/cheek/blush' },
-].map((item, index) => (
-	<Anchor
-		size='xs'
-		className={cn('text-gray-500', {
-			'text-black': index === 2,
-		})}
-		component={Link}
-		href={item.href}
-		key={index}
-	>
-		{item.title}
-	</Anchor>
-));
+interface CategoryTemplateProps {
+	handler: string;
+	type: 'brands' | 'products';
+}
 
 const filterOptionsForCategory = [
 	{
@@ -91,10 +76,62 @@ export const browseProductsInfo = [
 	'Self Tanners (52)',
 ];
 
-const CategoryTemplate: FC<CategoryTemplateProps> = () => {
+const CategoryTemplate: FC<CategoryTemplateProps> = ({ handler, type }) => {
 	const searchParams = useSearchParams();
-	const search = searchParams.get('q') as string;
-	const { products } = useProducts({});
+	const [sortBy, setSortBy] = useState('relevance');
+
+	const pathname = usePathname();
+
+	const breadcrumbs = pathname
+		?.split('/')
+		?.filter(Boolean)
+		?.map((segment, index, array) => ({
+			title: segment?.charAt(0)?.toUpperCase() + segment?.slice(1),
+			href: '/' + array?.slice(0, index + 1)?.join('/'),
+		}));
+
+	const items = breadcrumbs?.map((item, index) => (
+		<Anchor
+			size='xs'
+			className={cn('text-gray-500', {
+				'text-black': index === 2,
+			})}
+			component={Link}
+			href={item.href}
+			key={index}
+		>
+			{item.title}
+		</Anchor>
+	));
+
+	const { products } = useProducts({
+		searchFields:
+			handler === 'all'
+				? ''
+				: type === 'brands'
+				? 'brand.handle'
+				: 'productCategory.handle',
+		search: handler === 'all' ? '' : handler,
+		sort: sortBy,
+	});
+
+	const handleSortChange = (value: string) => {
+		setSortBy(value);
+	};
+
+	const getSortLabel = (value: string) => {
+		switch (value) {
+			case 'price:asc':
+				return 'Price: Low to High';
+			case 'varaint.price:desc':
+				return 'Price: High to Low';
+			case 'createdAt:desc':
+				return 'New';
+			default:
+				return value.charAt(0).toUpperCase() + value.slice(1);
+		}
+	};
+
 	return (
 		<>
 			<div className='container mb-10'>
@@ -140,18 +177,31 @@ const CategoryTemplate: FC<CategoryTemplateProps> = () => {
 										className='text-black font-normal'
 										rightSection={<LuChevronDown size={12} />}
 									>
-										Sort By: <strong>Relevance</strong>
+										Sort By: <strong>{getSortLabel(sortBy)}</strong>
 									</Button>
 								</Menu.Target>
 
 								<Menu.Dropdown>
-									<Menu.Item>Relevance</Menu.Item>
-									<Menu.Item>Best Selling</Menu.Item>
-									<Menu.Item>Top Rated</Menu.Item>
-									<Menu.Item>Price: Low to High</Menu.Item>
-									<Menu.Item>Price: High to Low</Menu.Item>
-
-									<Menu.Item>New</Menu.Item>
+									<Menu.Item onClick={() => handleSortChange('relevance')}>
+										Relevance
+									</Menu.Item>
+									<Menu.Item onClick={() => handleSortChange('best_selling')}>
+										Best Selling
+									</Menu.Item>
+									<Menu.Item onClick={() => handleSortChange('top_rated')}>
+										Top Rated
+									</Menu.Item>
+									<Menu.Item onClick={() => handleSortChange('price:asc')}>
+										Price: Low to High
+									</Menu.Item>
+									<Menu.Item
+										onClick={() => handleSortChange('variant.price:desc')}
+									>
+										Price: High to Low
+									</Menu.Item>
+									<Menu.Item onClick={() => handleSortChange('createdAt:desc')}>
+										New
+									</Menu.Item>
 								</Menu.Dropdown>
 							</Menu>
 						</div>
