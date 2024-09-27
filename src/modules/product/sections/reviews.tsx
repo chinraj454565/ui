@@ -1,120 +1,110 @@
-'use client';
-import { useSession } from '@/modules/auth/queries/use-session';
-import { useAverageRating } from '@/modules/product-review/queries/use-average-rating';
-import { useCheckReview } from '@/modules/product-review/queries/use-check-review';
-import {
-	ActionIcon,
-	Anchor,
-	Button,
-	Pagination,
-	ScrollArea,
-} from '@mantine/core';
-import Image from 'next/image';
-import { useRouter } from 'next/navigation';
-import { useState, type FC } from 'react';
-import { FaChevronDown, FaStar } from 'react-icons/fa';
-import { IoSearchOutline } from 'react-icons/io5';
-import { Navigation } from 'swiper/modules';
-import { Swiper, SwiperSlide } from 'swiper/react';
-import ReviewProgress from '../components/progress';
-import ReviewCard from '../components/review-card';
-import { useProduct } from '../provider/product-provider';
-import { useProductReviews } from '@/modules/product-review/queries/use-product-reviews';
+"use client"
+import { useSession } from "@/modules/auth/queries/use-session"
+import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
+import { useCheckReview } from "@/modules/product-review/queries/use-check-review"
+import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
+import { Anchor, Pagination } from "@mantine/core"
+import { useRouter } from "next/navigation"
+import { useState, type FC } from "react"
+import { FaStar } from "react-icons/fa"
+import ReviewProgress from "../components/progress"
+import ReviewCard from "../components/review-card"
+import { useProduct } from "../provider/product-provider"
 
 interface ReviewsProps {
-	handler: string;
+  handler: string
 }
 
 const Reviews: FC<ReviewsProps> = ({ handler }) => {
-	const router = useRouter();
-	const { product } = useProduct();
-	const { user } = useSession();
-	const { data: hasReviewed } = useCheckReview(
-		product?.id as string,
-		user?.id as string
-	);
-	const [page, setPage] = useState(1);
-	const { averageRating, isLoading: isLoadingAverageRating } = useAverageRating(
-		product?.id as string
-	);
+  const router = useRouter()
+  const { product } = useProduct()
+  const { customer } = useSession()
+  const { data: hasReviewed } = useCheckReview(
+    product?.id as string,
+    customer?.id as string
+  )
+  const [page, setPage] = useState(1)
+  const { averageRating, isLoading: isLoadingAverageRating } = useAverageRating(
+    product?.id as string
+  )
 
-	const params = {
-		page: page,
-		limit: 10,
-		search: '',
-		searchFields: '',
-		sort: '',
-	};
+  const params = {
+    page: page,
+    limit: 10,
+    search: "",
+    searchFields: "",
+    sort: "",
+  }
 
-	const {
-		reviews,
-		isLoading: isLoadingReviews,
-		meta,
-	} = useProductReviews(product?.id as string, params);
+  const {
+    reviews,
+    isLoading: isLoadingReviews,
+    meta,
+  } = useProductReviews(product?.id as string, params)
 
-	const handleWriteReviewClick = () => {
-		const queryString = new URLSearchParams({
-			page: params.page.toString(),
-			limit: params.limit.toString(),
-		}).toString();
-		router.push(`/product/${handler}/review?${queryString}`);
-	};
+  const handleWriteReviewClick = () => {
+    const queryString = new URLSearchParams({
+      page: params.page.toString(),
+      limit: params.limit.toString(),
+    }).toString()
+    router.push(`/product/${handler}/review?${queryString}`)
+  }
 
-	return (
-		<>
-			<div className='space-y-2 '>
-				<h2 className='text-xl font-bold'>Ratings & Reviews</h2>
-				{!hasReviewed ? (
-					<p onClick={handleWriteReviewClick} className='text-blue-500 text-sm'>
-						Write a review
-					</p>
-				) : null}
-			</div>
-			<div className='max-w-4xl mx-auto grid md:grid-cols-2'>
-				<div className='md:border-r pr-10'>
-					<div>
-						<p className='text-sm mb-3'>Summary</p>
-						<div className='flex items-center gap-5'>
-							<div className='space-y-3 flex-1'>
-								<ReviewProgress
-									value={averageRating?.ratingCounts[5] || 0}
-									label='5'
-								/>
-								<ReviewProgress
-									value={averageRating?.ratingCounts[4] || 0}
-									label='4'
-								/>
-								<ReviewProgress
-									value={averageRating?.ratingCounts[3] || 0}
-									label='3'
-								/>
-								<ReviewProgress
-									value={averageRating?.ratingCounts[2] || 0}
-									label='2'
-								/>
-								<ReviewProgress
-									value={averageRating?.ratingCounts[1] || 0}
-									label='1'
-								/>
-							</div>
-							<div className='flex flex-1 md:flex-none justify-center items-center flex-col'>
-								<p className='text-2xl flex items-center gap-1 font-bold'>
-									{averageRating?.averageRating?.toFixed(1)} <FaStar />
-								</p>
-								<p className='text-sm'>{averageRating?.totalReviews} reviews</p>
-							</div>
-						</div>
-					</div>
-				</div>
-				<div className=' items-center p-5 text-xs mt-10 md:mt-0'>
-					Product reviews are managed by a third party to verify authenticity
-					and compliance with our{' '}
-					<Anchor className='text-blue-500 text-xs' href='/'>
-						Ratings & Reviews Guidelines
-					</Anchor>
-				</div>
-			</div>
-			{/* <div className='mt-10'>
+  return (
+    <>
+      <div className='space-y-2 '>
+        <h2 className='text-xl font-bold'>Ratings & Reviews</h2>
+        {!hasReviewed ? (
+          <p onClick={handleWriteReviewClick} className='text-blue-500 text-sm'>
+            Write a review
+          </p>
+        ) : null}
+      </div>
+      <div className='max-w-4xl mx-auto grid md:grid-cols-2'>
+        <div className='md:border-r pr-10'>
+          <div>
+            <p className='text-sm mb-3'>Summary</p>
+            <div className='flex items-center gap-5'>
+              <div className='space-y-3 flex-1'>
+                <ReviewProgress
+                  value={averageRating?.ratingCounts[5] || 0}
+                  label='5'
+                />
+                <ReviewProgress
+                  value={averageRating?.ratingCounts[4] || 0}
+                  label='4'
+                />
+                <ReviewProgress
+                  value={averageRating?.ratingCounts[3] || 0}
+                  label='3'
+                />
+                <ReviewProgress
+                  value={averageRating?.ratingCounts[2] || 0}
+                  label='2'
+                />
+                <ReviewProgress
+                  value={averageRating?.ratingCounts[1] || 0}
+                  label='1'
+                />
+              </div>
+              <div className='flex flex-1 md:flex-none justify-center items-center flex-col'>
+                <p className='text-2xl flex items-center gap-1 font-bold'>
+                  {averageRating?.averageRating?.toFixed(1)} <FaStar />
+                </p>
+                <p className='text-sm'>{averageRating?.totalReviews} reviews</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div className=' items-center p-5 text-xs mt-10 md:mt-0'>
+          Product reviews are managed by a third party to verify authenticity
+          and compliance with our{" "}
+          <Anchor className='text-blue-500 text-xs' href='/'>
+            Ratings & Reviews Guidelines
+          </Anchor>
+        </div>
+      </div>
+      {/* <div className='mt-10'>
 				<div className='text-sm'>Images From Reviews</div>
 				<Swiper
 					modules={[Navigation]}
@@ -139,8 +129,8 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
 					))}
 				</Swiper>
 			</div> */}
-			<div className='mt-4'>
-				{/* <ScrollArea h={60} className='w-full'>
+      <div className='mt-4'>
+        {/* <ScrollArea h={60} className='w-full'>
 					<div className='flex container gap-2'>
 						<ActionIcon
 							variant='filled'
@@ -250,29 +240,29 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
 						</Button>
 					</div>
 				</ScrollArea> */}
-				<div>
-					<p className='text-xs font-light'>Viewing 1-6 of 1k reviews</p>
-					<div className='divide-y-8 lg:divide-y'>
-						{reviews?.map((review) => (
-							<ReviewCard key={review.id} review={review} />
-						))}
-					</div>
-				</div>
+        <div>
+          <p className='text-xs font-light'>Viewing 1-6 of 1k reviews</p>
+          <div className='divide-y-8 lg:divide-y'>
+            {reviews?.map((review) => (
+              <ReviewCard key={review.id} review={review} />
+            ))}
+          </div>
+        </div>
 
-				<Pagination
-					className='mt-10 mb-10'
-					total={meta?.lastPage as number}
-					classNames={{
-						control: '!border-none font-bold',
-					}}
-					onChange={(page) => {
-						setPage(page);
-					}}
-					color='primary'
-				/>
-			</div>
-		</>
-	);
-};
+        <Pagination
+          className='mt-10 mb-10'
+          total={meta?.lastPage as number}
+          classNames={{
+            control: "!border-none font-bold",
+          }}
+          onChange={(page) => {
+            setPage(page)
+          }}
+          color='primary'
+        />
+      </div>
+    </>
+  )
+}
 
-export default Reviews;
+export default Reviews

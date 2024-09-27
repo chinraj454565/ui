@@ -1,7 +1,10 @@
 "use client"
+import SignedIn from "@/modules/auth/components/signed-in"
+import SignedOut from "@/modules/auth/components/signed-out"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import { Button } from "@mantine/core"
+import UserDropdown from "@/modules/common/components/user-dropdown"
+import { Button, Skeleton } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useSearchParams } from "next/navigation"
@@ -78,23 +81,40 @@ const Navbar: FC<NavbarProps> = () => {
             </div>
           </div>
           <div className=' flex items-center md:gap-4'>
-            <button
-              onClick={() => setCurrentView("sign-in-email")}
-              className='md:flex hidden group px-2 py-2 items-center md:gap-2'
+            <SignedOut>
+              {/* <button
+                onClick={() => setCurrentView("sign-in-email")}
+                className='md:flex hidden group px-2 py-2 items-center md:gap-2'
+              >
+                <Image
+                  src='https://www.sephora.com/img/ufe/icons/me32.svg'
+                  alt='user'
+                  width={32}
+                  height={32}
+                />
+                <div className='flex flex-col'>
+                  <span className='text-xs font-bold text-left'>Sign In</span>
+                  <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
+                    for FREE Shipping🚌
+                  </span>
+                </div>
+              </button> */}
+              <UserDropdown />
+            </SignedOut>
+
+            <SignedIn
+              loader={
+                <div className='flex items-center justify-center gap-2'>
+                  <Skeleton height={32} radius='xl' width={32} />
+                  <div className='flex flex-col gap-1'>
+                    <Skeleton height={16} width={60} />
+                    <Skeleton height={16} width={60} />
+                  </div>
+                </div>
+              }
             >
-              <Image
-                src='https://www.sephora.com/img/ufe/icons/me32.svg'
-                alt='user'
-                width={32}
-                height={32}
-              />
-              <div className='flex flex-col'>
-                <span className='text-xs font-bold text-left'>Sign In</span>
-                <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                  for FREE Shipping🚌
-                </span>
-              </div>
-            </button>
+              {({ customer }) => <UserDropdown customer={customer} />}
+            </SignedIn>
 
             <Link href='/wish-list' className='md:px-2 p-1 md:py-2'>
               <IconHeart className='md:w-6 md:h-6 w-5 h-5' />

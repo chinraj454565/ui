@@ -1,3 +1,4 @@
+import { ForgotPasswordEmailFormSchema } from "@/modules/auth/forgot-password/form/schema"
 import { SigninEmailFormSchema } from "@/modules/auth/sign-in/form/schema/sign-in-email"
 import { SignUpEmailFormSchema } from "@/modules/auth/sign-up/form/email/schema"
 import { ISession } from "@/modules/types/auth"
@@ -30,5 +31,12 @@ export class AuthClient extends BaseClient {
       `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/store/auth/login/google`,
       "_blank"
     )
+  }
+
+  async forgotPasswordEmail(data: ForgotPasswordEmailFormSchema) {
+    return await this.post("/forgot-password/email", {
+      email: data.email,
+      type: "web",
+    })
   }
 }

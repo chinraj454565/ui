@@ -1,5 +1,6 @@
 import { CloseButton, Modal } from "@mantine/core"
 import { useMemo, type FC } from "react"
+import EmailForgotPasswordTemplate from "../forgot-password/templates/email-forgot-password"
 import EmailSignInTemplate from "../sign-in/templates/email"
 import PhoneSignInTemplate from "../sign-in/templates/phone"
 import PhoneOtpTemplate from "../sign-in/templates/phone-otp"
@@ -20,6 +21,8 @@ const AuthModal: FC<AuthModalProps> = () => {
         return <PhoneOtpTemplate />
       case "sign-up-email":
         return <EmailSignUpTemplate />
+      case "forgot-password-email":
+        return <EmailForgotPasswordTemplate />
       default:
         return null
     }
