@@ -1,0 +1,153 @@
+import { api } from "@/api"
+import { IApiError } from "@/api/types"
+import FloatingInput from "@/components/common/floating-input"
+
+import { useAuthModalStore } from "@/modules/auth/store"
+import { populateError } from "@/modules/core/lib/error"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Button, Divider } from "@mantine/core"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { type FC } from "react"
+import { useForm } from "react-hook-form"
+import { PasswordInput, TextInput } from "react-hook-form-mantine"
+import { toast } from "react-toastify"
+import { signUpEmailFormSchema, SignUpEmailFormSchema } from "./schema"
+
+interface SignUpEmailFormProps {}
+
+const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
+  const router = useRouter()
+  const queryClient = useQueryClient()
+  const { setCurrentView } = useAuthModalStore()
+
+  const form = useForm<SignUpEmailFormSchema>({
+    defaultValues: {
+      email: "",
+      password: "",
+      firstName: "",
+      lastName: "",
+      phone: "",
+    },
+    resolver: zodResolver(signUpEmailFormSchema),
+  })
+
+  const mutation = useMutation({
+    mutationFn: (data: SignUpEmailFormSchema) =>
+      api.auth.registerWithEmail(data),
+    onSuccess: (response) => {
+      console.log("response", response)
+      toast.success("You're now registered successfully.")
+      router.push("/")
+      window.location.reload()
+    },
+    onError: (error: IApiError) => {
+      populateError(form, error)
+    },
+  })
+
+  const onSubmit = (data: SignUpEmailFormSchema) => {
+    mutation.mutate(data)
+  }
+
+  return (
+    <form
+      onSubmit={form.handleSubmit(onSubmit)}
+      className='flex flex-col gap-4'
+    >
+      <div className='flex flex-col gap-2'>
+        <div className='grid grid-cols-2 gap-2'>
+          <FloatingInput
+            withAsterisk
+            label='First Name'
+            placeholder='First Name'
+            renderInput={(props) => (
+              <TextInput name='firstName' control={form.control} {...props} />
+            )}
+          />
+          <FloatingInput
+            label='Last Name'
+            withAsterisk
+            placeholder='Last Name'
+            renderInput={(props) => (
+              <TextInput name='lastName' control={form.control} {...props} />
+            )}
+          />
+        </div>
+        <FloatingInput
+          label='Phone'
+          placeholder='Phone'
+          renderInput={(props) => (
+            <TextInput name='phone' control={form.control} {...props} />
+          )}
+        />
+        <FloatingInput
+          label='Email'
+          withAsterisk
+          placeholder='Email'
+          renderInput={(props) => (
+            <TextInput
+              withAsterisk
+              name='email'
+              control={form.control}
+              {...props}
+            />
+          )}
+        />
+        <FloatingInput
+          withAsterisk
+          label='Password'
+          placeholder='Password'
+          renderInput={({ ...props }) => (
+            <PasswordInput name='password' control={form.control} {...props} />
+          )}
+        />
+      </div>
+
+      <div className='text-xs text-gray-500 max-w-[80%]'>
+        By clicking &quot;Sign In&quot;, you (1) agree to the current version of
+        our{" "}
+        <Link
+          className='text-primary uppercase font-semibold underline'
+          href='#'
+        >
+          TERMS OF USE
+        </Link>
+        , and (2) have read Beauty Bran{" "}
+        <Link
+          className='text-primary uppercase font-semibold underline'
+          href='#'
+        >
+          Privacy Policy
+        </Link>
+      </div>
+      <div className='w-full'>
+        <Button
+          // loading={mutation.isPending}
+          type='submit'
+          radius='xl'
+          color='primary'
+          className=' w-1/2'
+        >
+          Sign Up
+        </Button>
+      </div>
+
+      <Divider />
+      <p className='text-sm font-bold'>Already have an account? </p>
+      <div>
+        <Button
+          variant='outline'
+          onClick={() => setCurrentView("sign-in-email")}
+          color='primary'
+          radius='xl'
+        >
+          Sign In
+        </Button>
+      </div>
+    </form>
+  )
+}
+
+export default SignUpEmailForm

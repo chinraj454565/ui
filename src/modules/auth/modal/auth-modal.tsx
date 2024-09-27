@@ -3,6 +3,7 @@ import { useMemo, type FC } from "react"
 import EmailSignInTemplate from "../sign-in/templates/email"
 import PhoneSignInTemplate from "../sign-in/templates/phone"
 import PhoneOtpTemplate from "../sign-in/templates/phone-otp"
+import EmailSignUpTemplate from "../sign-up/templates/email"
 import { useAuthModalStore } from "../store"
 
 interface AuthModalProps {}
@@ -17,6 +18,8 @@ const AuthModal: FC<AuthModalProps> = () => {
         return <PhoneSignInTemplate />
       case "sign-in-otp":
         return <PhoneOtpTemplate />
+      case "sign-up-email":
+        return <EmailSignUpTemplate />
       default:
         return null
     }

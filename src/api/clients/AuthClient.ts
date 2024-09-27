@@ -1,22 +1,34 @@
-import { AxiosRequestConfig } from 'axios';
-import { BaseClient } from './templates/BaseClient';
-import { ISession } from '@/modules/types/auth';
-import { SigninEmailFormSchema } from '@/modules/auth/sign-in/form/schema/sign-in-email';
+import { SigninEmailFormSchema } from "@/modules/auth/sign-in/form/schema/sign-in-email"
+import { SignUpEmailFormSchema } from "@/modules/auth/sign-up/form/email/schema"
+import { ISession } from "@/modules/types/auth"
+import { AxiosRequestConfig } from "axios"
+import { BaseClient } from "./templates/BaseClient"
 
 export class AuthClient extends BaseClient {
-	constructor() {
-		super('store/auth');
-	}
+  constructor() {
+    super("store/auth")
+  }
 
-	async loginWithEmail(data: SigninEmailFormSchema) {
-		return await this.post('/login/email', data);
-	}
+  async loginWithEmail(data: SigninEmailFormSchema) {
+    return await this.post("/login/email", data)
+  }
 
-	async logout() {
-		return await this.post('/logout');
-	}
+  async logout() {
+    return await this.post("/logout")
+  }
 
-	async session(options?: AxiosRequestConfig) {
-		return await this.get<ISession>('/session', options);
-	}
+  async session(options?: AxiosRequestConfig) {
+    return await this.get<ISession>("/session", options)
+  }
+
+  async registerWithEmail(data: SignUpEmailFormSchema) {
+    return await this.post("/register/email", data)
+  }
+
+  async loginWithGoogle() {
+    return window.open(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/store/auth/login/google`,
+      "_blank"
+    )
+  }
 }

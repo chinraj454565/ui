@@ -1,15 +1,15 @@
-import { api } from '@/api';
-import { useQuery } from '@tanstack/react-query';
+import { api } from "@/api"
+import { useQuery } from "@tanstack/react-query"
 
 export const useSession = () => {
-	const { data, isLoading } = useQuery({
-		queryKey: ['session'],
-		queryFn: () => api.auth.session(),
-	});
+  const { data, isLoading } = useQuery({
+    queryKey: ["session"],
+    queryFn: () => api.auth.session(),
+  })
 
-	return {
-		user: data?.data?.data?.customer,
-		isAuthenticated: data?.data?.data?.customer !== null,
-		isLoading,
-	};
-};
+  return {
+    customer: data?.data?.data?.customer,
+    isAuthenticated: data?.data?.data?.customer !== null,
+    isLoading,
+  }
+}

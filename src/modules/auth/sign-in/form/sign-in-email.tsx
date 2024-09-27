@@ -1,160 +1,156 @@
-import { api } from '@/api';
-import { IApiError } from '@/api/types';
-import FloatingInput from '@/components/common/floating-input';
-import { populateError } from '@/modules/core/lib/error';
-import { setQueryDataOnCreate } from '@/modules/core/lib/set-query-data';
-import { IUser } from '@/modules/types/user';
-import { zodResolver } from '@hookform/resolvers/zod';
+import { api } from "@/api"
+import { IApiError } from "@/api/types"
+import FloatingInput from "@/components/common/floating-input"
+import { populateError } from "@/modules/core/lib/error"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Anchor, Button, Checkbox, Divider, Popover, Text } from "@mantine/core"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { type FC } from "react"
+import { useForm } from "react-hook-form"
+import { PasswordInput, TextInput } from "react-hook-form-mantine"
+import { ImInfo } from "react-icons/im"
+import { toast } from "react-toastify"
+import { useAuthModalStore } from "../../store"
 import {
-	Anchor,
-	Button,
-	Checkbox,
-	Divider,
-	Popover,
-	Text,
-} from '@mantine/core';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import Link from 'next/link';
-import { useRouter } from 'next/navigation';
-import { use, type FC } from 'react';
-import { useForm } from 'react-hook-form';
-import { PasswordInput, TextInput } from 'react-hook-form-mantine';
-import { ImInfo } from 'react-icons/im';
-import { toast } from 'react-toastify';
-import {
-	SigninEmailFormSchema,
-	signinEmailFormSchema,
-} from './schema/sign-in-email';
-import { useAuthModalStore } from '../../store';
+  SigninEmailFormSchema,
+  signinEmailFormSchema,
+} from "./schema/sign-in-email"
 
 interface SignInEmailFormProps {}
 
 const SignInEmailForm: FC<SignInEmailFormProps> = () => {
-	const router = useRouter();
-	const queryClient = useQueryClient();
-	const { setCurrentView } = useAuthModalStore();
+  const router = useRouter()
+  const queryClient = useQueryClient()
+  const { setCurrentView } = useAuthModalStore()
 
-	const form = useForm<SigninEmailFormSchema>({
-		defaultValues: {
-			email: '',
-			password: '',
-		},
-		resolver: zodResolver(signinEmailFormSchema),
-	});
+  const form = useForm<SigninEmailFormSchema>({
+    defaultValues: {
+      email: "",
+      password: "",
+    },
+    resolver: zodResolver(signinEmailFormSchema),
+  })
 
-	const mutation = useMutation({
-		mutationFn: (data: SigninEmailFormSchema) => api.auth.loginWithEmail(data),
-		onSuccess: (response) => {
-			console.log('response', response);
-			toast.success("You're now logged in successfully.");
-			router.push('/');
-			window.location.reload();
-		},
-		onError: (error: IApiError) => {
-			populateError(form, error);
-		},
-	});
+  const mutation = useMutation({
+    mutationFn: (data: SigninEmailFormSchema) => api.auth.loginWithEmail(data),
+    onSuccess: (response) => {
+      console.log("response", response)
+      toast.success("You're now logged in successfully.")
+      router.push("/")
+      window.location.reload()
+    },
+    onError: (error: IApiError) => {
+      populateError(form, error)
+    },
+  })
 
-	const onSubmit = (data: SigninEmailFormSchema) => {
-		console.log('dataaaa submit', data);
-		mutation.mutate(data);
-	};
+  const onSubmit = (data: SigninEmailFormSchema) => {
+    console.log("dataaaa submit", data)
+    mutation.mutate(data)
+  }
 
-	return (
-		<form
-			onSubmit={form.handleSubmit(onSubmit)}
-			className='flex flex-col gap-4'
-		>
-			<div className='flex flex-col gap-2'>
-				<FloatingInput
-					label='Email'
-					placeholder='Email'
-					renderInput={(props) => (
-						<TextInput name='email' control={form.control} {...props} />
-					)}
-				/>
-				<FloatingInput
-					label='Password'
-					placeholder='Password'
-					renderInput={({ ...props }) => (
-						<PasswordInput name='password' control={form.control} {...props} />
-					)}
-				/>
-			</div>
-			<div className='flex items-center gap-2 justify-between'>
-				<div className='flex items-center gap-1'>
-					<Checkbox
-						classNames={{
-							label: 'font-semibold',
-						}}
-						label='Keep me signed in'
-					/>
-					<Popover width={300} position='bottom' withArrow shadow='md'>
-						<Popover.Target>
-							<button type='button'>
-								<ImInfo />
-							</button>
-						</Popover.Target>
-						<Popover.Dropdown
-							classNames={{
-								dropdown: 'bg-primary text-white border-primary',
-								arrow: 'bg-primary border-primary',
-							}}
-						>
-							<Text size='xs'>
-								Selecting this option means you won&apos;t have to sign in as
-								often on this device. For your security, we recommended only
-								doing this on your personal devices
-							</Text>
-						</Popover.Dropdown>
-					</Popover>
-				</div>
-				<Anchor
-					component={Link}
-					href='#'
-					className='text-sm font-semibold text-primary'
-				>
-					Forgot password?
-				</Anchor>
-			</div>
-			<div className='text-xs text-gray-500 max-w-[80%]'>
-				By clicking &quot;Sign In&quot;, you (1) agree to the current version of
-				our{' '}
-				<Link
-					className='text-primary uppercase font-semibold underline'
-					href='#'
-				>
-					TERMS OF USE
-				</Link>
-				, and (2) have read Beauty Bran{' '}
-				<Link
-					className='text-primary uppercase font-semibold underline'
-					href='#'
-				>
-					Privacy Policy
-				</Link>
-			</div>
-			<div className='w-full'>
-				<Button
-					// loading={mutation.isPending}
-					type='submit'
-					radius='xl'
-					color='primary'
-					className=' w-1/2'
-				>
-					Sign In
-				</Button>
-			</div>
+  return (
+    <form
+      onSubmit={form.handleSubmit(onSubmit)}
+      className='flex flex-col gap-4'
+    >
+      <div className='flex flex-col gap-2'>
+        <FloatingInput
+          label='Email'
+          placeholder='Email'
+          renderInput={(props) => (
+            <TextInput name='email' control={form.control} {...props} />
+          )}
+        />
+        <FloatingInput
+          label='Password'
+          placeholder='Password'
+          renderInput={({ ...props }) => (
+            <PasswordInput name='password' control={form.control} {...props} />
+          )}
+        />
+      </div>
+      <div className='flex items-center gap-2 justify-between'>
+        <div className='flex items-center gap-1'>
+          <Checkbox
+            classNames={{
+              label: "font-semibold",
+            }}
+            label='Keep me signed in'
+          />
+          <Popover width={300} position='bottom' withArrow shadow='md'>
+            <Popover.Target>
+              <button type='button'>
+                <ImInfo />
+              </button>
+            </Popover.Target>
+            <Popover.Dropdown
+              classNames={{
+                dropdown: "bg-primary text-white border-primary",
+                arrow: "bg-primary border-primary",
+              }}
+            >
+              <Text size='xs'>
+                Selecting this option means you won&apos;t have to sign in as
+                often on this device. For your security, we recommended only
+                doing this on your personal devices
+              </Text>
+            </Popover.Dropdown>
+          </Popover>
+        </div>
+        <Anchor
+          component={Link}
+          href='#'
+          className='text-sm font-semibold text-primary'
+        >
+          Forgot password?
+        </Anchor>
+      </div>
+      <div className='text-xs text-gray-500 max-w-[80%]'>
+        By clicking &quot;Sign In&quot;, you (1) agree to the current version of
+        our{" "}
+        <Link
+          className='text-primary uppercase font-semibold underline'
+          href='#'
+        >
+          TERMS OF USE
+        </Link>
+        , and (2) have read Beauty Bran{" "}
+        <Link
+          className='text-primary uppercase font-semibold underline'
+          href='#'
+        >
+          Privacy Policy
+        </Link>
+      </div>
+      <div className='w-full'>
+        <Button
+          // loading={mutation.isPending}
+          type='submit'
+          radius='xl'
+          color='primary'
+          className=' w-1/2'
+        >
+          Sign In
+        </Button>
+      </div>
 
-			<Divider />
-			<p className='text-sm font-bold'>New to Beauty Barn? </p>
-			<div>
-				<Button variant='outline' color='primary' radius='xl'>
-					Create an account
-				</Button>
-			</div>
-		</form>
-	);
-};
+      <Divider />
+      <p className='text-sm font-bold'>New to Beauty Barn? </p>
+      <div>
+        <Button
+          variant='outline'
+          onClick={() => setCurrentView("sign-up-email")}
+          color='primary'
+          radius='xl'
+        >
+          Create an account
+        </Button>
+      </div>
+    </form>
+  )
+}
 
-export default SignInEmailForm;
+export default SignInEmailForm
