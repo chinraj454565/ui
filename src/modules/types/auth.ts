@@ -1,8 +1,8 @@
-import { IUser } from './user';
+import { ICustomer } from "./customer"
 
 export interface ISession {
-	customer: IUser & {
-		iat: number;
-		exp: number;
-	};
+  customer: ICustomer & {
+    iat: number
+    exp: number
+  }
 }

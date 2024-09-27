@@ -1,4 +1,5 @@
 import type { FC } from "react"
+import SocialLogin from "../../components/social-login"
 import SignInEmailForm from "../form/sign-in-email"
 
 interface EmailSignInTemplateProps {}
@@ -13,6 +14,7 @@ const EmailSignInTemplate: FC<EmailSignInTemplateProps> = () => {
           orders
         </p>
       </div>
+      <SocialLogin />
       <SignInEmailForm />
     </>
   )
