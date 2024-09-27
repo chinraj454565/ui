@@ -8,6 +8,7 @@ type AuthView =
   | "forgot-password-message"
   | "sign-in-phone"
   | "sign-in-otp"
+  | "forgot-password-email"
 
 interface IAuthModalStore {
   isModalOpened: boolean
@@ -22,3 +23,9 @@ export const useAuthModalStore = create<IAuthModalStore>((set) => ({
   setIsModalOpened: (isModalOpened) => set({ isModalOpened }),
   setCurrentView: (view) => set({ currentView: view, isModalOpened: true }),
 }))
+
+export type AuthModalView =
+  | "sign-in-email"
+  | "sign-up-email"
+  | "forgot-password-email"
+// ... other existing views ...

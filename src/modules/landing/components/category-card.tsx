@@ -1,9 +1,9 @@
-import { ProductCategory } from "@medusajs/medusa"
+import { IProductCategory } from "@/modules/types/product"
 import Image from "next/image"
 import type { FC } from "react"
 
 interface CategoryCardProps {
-  category: ProductCategory
+  category: IProductCategory
 }
 
 const CategoryCard: FC<CategoryCardProps> = ({ category }) => {

@@ -14,6 +14,7 @@ import {
   NativeSelect,
   Rating,
 } from "@mantine/core"
+
 import { useEffect, useState, type FC } from "react"
 import { CiHeart } from "react-icons/ci"
 import { FaCheck } from "react-icons/fa6"
@@ -26,7 +27,7 @@ interface ProductDetailProps {}
 
 const ProductDetail: FC<ProductDetailProps> = () => {
   const { product } = useProduct()
-  const { user } = useSession()
+  const { customer } = useSession()
   const [quantity, setQuantity] = useState("1")
   const { addItemToCart } = useCartManager()
   const [selectedOptions, setSelectedOptions] = useState<
@@ -79,7 +80,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 
   const handleAddToBasket = () => {
     addItemToCart(
-      user?.id
+      customer?.id
         ? (currentVariant?.id as unknown as string)
         : {
             selectedVariant: currentVariant as unknown as IProductVariant,

@@ -9,25 +9,28 @@ interface SignedInProps {
   children:
     | React.ReactNode
     | (({ customer }: { customer: ICustomer }) => ReactElement)
+  loader?: React.ReactNode
 }
 
-const SignedIn: FC<SignedInProps> = ({ children }) => {
+const SignedIn: FC<SignedInProps> = ({ children, loader }) => {
   const { customer, isAuthenticated, isLoading } = useSession()
 
-  if (!isAuthenticated) return null
+  console.log(isAuthenticated, isLoading, customer)
+
+  if (!isAuthenticated && !isLoading) return null
 
   if (isLoading)
     return (
-      <div className='flex items-center justify-center h-screen'>
-        <Loader size='lg' />
+      <div className='flex items-center justify-center'>
+        {loader ?? <Loader size='lg' />}
       </div>
     )
 
   if (typeof children === "function") {
     return <>{children({ customer: customer as ICustomer })}</>
+  } else {
+    return <>{children}</>
   }
-
-  return <>{children}</>
 }
 
 export default SignedIn

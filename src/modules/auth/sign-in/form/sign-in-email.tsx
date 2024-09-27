@@ -3,7 +3,7 @@ import { IApiError } from "@/api/types"
 import FloatingInput from "@/components/common/floating-input"
 import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Anchor, Button, Checkbox, Divider, Popover, Text } from "@mantine/core"
+import { Button, Checkbox, Divider, Popover, Text } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -100,13 +100,14 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
             </Popover.Dropdown>
           </Popover>
         </div>
-        <Anchor
-          component={Link}
-          href='#'
-          className='text-sm font-semibold text-primary'
+        <Button
+          variant='subtle'
+          onClick={() => setCurrentView("forgot-password-email")}
+          color='primary'
+          size='sm'
         >
           Forgot password?
-        </Anchor>
+        </Button>
       </div>
       <div className='text-xs text-gray-500 max-w-[80%]'>
         By clicking &quot;Sign In&quot;, you (1) agree to the current version of
