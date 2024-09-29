@@ -12,7 +12,6 @@ import type { FC } from "react"
 import { IoTrashOutline } from "react-icons/io5"
 import { toast } from "react-toastify"
 import { useCartManager } from "../queries/use-cart-manager"
-import { calculateFinalPrice } from "../utils"
 
 interface CartProductProps {
   lineItem: ILineItem
@@ -93,7 +92,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
               <p className='text-xs'>Color: Taming Wind</p>
 
               <p className='mt-3 '>
-                <strong>{calculateFinalPrice(variant?.price)}</strong>
+                <strong>{variant?.currentPrice}</strong>
               </p>
             </div>
             <div className=' mt-auto hidden lg:flex justify-between items-center'>

@@ -38,11 +38,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       <p className='font-bold'>
         {product?.variants.length > 1
           ? `Rs. ${Math.floor(
-              Math.min(...product?.variants?.map((v) => v?.price?.d[0] || 0))
+              Math.min(...product?.variants?.map((v) => v?.currentPrice || 0))
             )} - Rs. ${Math.floor(
-              Math.max(...product?.variants?.map((v) => v?.price?.d[0] || 0))
+              Math.max(...product?.variants?.map((v) => v?.currentPrice || 0))
             )}`
-          : `Rs. ${Math.floor(product?.variants[0]?.price?.d[0] || 0)}`}
+          : `Rs. ${Math.floor(product?.variants[0]?.currentPrice || 0)}`}
       </p>
     </Link>
   )

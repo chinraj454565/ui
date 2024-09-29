@@ -1,130 +1,124 @@
-'use client';
+"use client"
 
-import { api } from '@/api';
-import { IApiResponse } from '@/api/types';
-import OImage from '@/modules/common/components/o-image';
-import { ICart } from '@/modules/types/cart';
-import { Anchor, Box, Button, Card, Radio, Select } from '@mantine/core';
-import { useMutation, useQueryClient } from '@tanstack/react-query';
-import { AxiosResponse } from 'axios';
-import Image from 'next/image';
-import type { FC } from 'react';
-import { HiInformationCircle } from 'react-icons/hi2';
-import { toast } from 'react-toastify';
+import OImage from "@/modules/common/components/o-image"
+import { ICart } from "@/modules/types/cart"
+import { Anchor, Box, Button, Card, Radio, Select } from "@mantine/core"
+import type { FC } from "react"
+import { HiInformationCircle } from "react-icons/hi2"
 
 interface DeliveryProps {
-	cart: ICart;
-	onPlaceOrder: () => void;
+  cart: ICart
+  onPlaceOrder: () => void
 }
 
 const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
-	return (
-		<div className=' py-4 flex flex-col gap-4'>
-			<h2 className='text-lg md:text-xl font-bold'>Items and Delivery</h2>
-			<Box
-				p='sm'
-				mt='lg'
-				className='rounded-sm bg-secondary border-l-8 border-primary gap-3 flex flex-col'
-			>
-				<div className='flex items-center gap-2'>
-					<HiInformationCircle className='w-7 h-7 text-gray-400' />
-					<p className='text-base font-bold'>
-						One Time Password required at time of delivery
-					</p>
-				</div>
-				<p className='text-sm'>
-					Please ensure someone will be available to receive this delivery.
-					<Anchor className='text-sm' href='/'>
-						Learn More.
-					</Anchor>
-				</p>
-			</Box>
+  return (
+    <div className=' py-4 flex flex-col gap-4'>
+      <h2 className='text-lg md:text-xl font-bold'>Items and Delivery</h2>
+      <Box
+        p='sm'
+        mt='lg'
+        className='rounded-sm bg-secondary border-l-8 border-primary gap-3 flex flex-col'
+      >
+        <div className='flex items-center gap-2'>
+          <HiInformationCircle className='w-7 h-7 text-gray-400' />
+          <p className='text-base font-bold'>
+            One Time Password required at time of delivery
+          </p>
+        </div>
+        <p className='text-sm'>
+          Please ensure someone will be available to receive this delivery.
+          <Anchor className='text-sm' href='/'>
+            Learn More.
+          </Anchor>
+        </p>
+      </Box>
 
-			{cart?.lineItems?.map((item) => (
-				<Card withBorder key={item.id}>
-					<div>
-						<p className='text-green-600 font-semibold'>
-							Guaranteed Delivery: 29 Jan 2024
-						</p>
-						<p className='text-xs'>
-							If you order in the next 20 hours and 54 minutes (
-							<Anchor className='text-xs'>Details</Anchor>)
-						</p>
-					</div>
-					<div className='grid md:grid-cols-2 gap-4 mt-2'>
-						<div className='flex items-center gap-2'>
-							<div className='w-24 h-24'>
-								<OImage
-									src={
-										item?.productVariant?.productThumbnail?.url ||
-										'/review-img.jpeg'
-									}
-									alt={item.title || ''}
-									width={80}
-									className='w-full h-full object-cover'
-									height={80}
-								/>
-							</div>
-							<div className='flex flex-col gap-0.5 text-xs font-bold'>
-								<p>{item?.title}</p>
-								<p>Size: {item?.productVariant?.title}</p>
-								<p>₹{item?.productVariant?.price?.d[0]}</p>
-								<Select
-									size='xs'
-									data={['1', '2', '3', '4', '5']}
-									placeholder='Quantity'
-									value={item?.quantity.toString()}
-								/>
-							</div>
-						</div>
-						<div>
-							<p className='text-sm font-bold'>Delivery Options</p>
-							<Radio.Group className='mt-2'>
-								<div className=' pb-5'>
-									<Radio
-										value='free'
-										label={
-											<div className='flex flex-col text-sm'>
-												<p className='font-bold text-xs'>FREE - Standard</p>
-												<p className='text-emerald-600 font-bold text-xs'>
-													Delivery by Mon, Aug 12
-												</p>
-											</div>
-										}
-									/>
-								</div>
-							</Radio.Group>
-						</div>
-					</div>
-				</Card>
-			))}
+      {cart?.lineItems?.map((item) => (
+        <Card withBorder key={item.id}>
+          <div>
+            <p className='text-green-600 font-semibold'>
+              Guaranteed Delivery: 29 Jan 2024
+            </p>
+            <p className='text-xs'>
+              If you order in the next 20 hours and 54 minutes (
+              <Anchor className='text-xs'>Details</Anchor>)
+            </p>
+          </div>
+          <div className='grid md:grid-cols-2 gap-4 mt-2'>
+            <div className='flex items-center gap-2'>
+              <div className='w-24 h-24'>
+                <OImage
+                  src={
+                    item?.productVariant?.productThumbnail?.url ||
+                    "/review-img.jpeg"
+                  }
+                  alt={item.title || ""}
+                  width={80}
+                  className='w-full h-full object-cover'
+                  height={80}
+                />
+              </div>
+              <div className='flex flex-col gap-0.5 text-xs font-bold'>
+                <p>{item?.title}</p>
+                <p>Size: {item?.productVariant?.title}</p>
+                <p>₹{item?.productVariant?.currentPrice}</p>
+                <Select
+                  size='xs'
+                  data={["1", "2", "3", "4", "5"]}
+                  placeholder='Quantity'
+                  value={item?.quantity.toString()}
+                />
+              </div>
+            </div>
+            <div>
+              <p className='text-sm font-bold'>Delivery Options</p>
+              <Radio.Group className='mt-2'>
+                <div className=' pb-5'>
+                  <Radio
+                    value='free'
+                    label={
+                      <div className='flex flex-col text-sm'>
+                        <p className='font-bold text-xs'>FREE - Standard</p>
+                        <p className='text-emerald-600 font-bold text-xs'>
+                          Delivery by Mon, Aug 12
+                        </p>
+                      </div>
+                    }
+                  />
+                </div>
+              </Radio.Group>
+            </div>
+          </div>
+        </Card>
+      ))}
 
-			<Card
-				withBorder
-				className='fixed lg:static bottom-0 w-full left-0 bg-white z-[100] h-auto'
-			>
-				<div className='flex flex-col lg:flex-row items-center gap-4'>
-					<Button
-						radius='xl'
-						size='sm'
-						className='block w-full lg:w-auto '
-						color='primary'
-						onClick={onPlaceOrder}
-					>
-						Place your order
-					</Button>
-					<div className='flex flex-col gap-0.5'>
-						<p className='text-sm font-semibold'>Order Total: ₹{cart?.total}</p>
-						<p className='text-xs'>
-							By placing your order, you agree to BeautyBarn{' '}
-							<Anchor className='text-xs'>privacy notice</Anchor> and{' '}
-							<Anchor className='text-xs'>conditions of use.</Anchor>
-						</p>
-					</div>
-				</div>
-			</Card>
-		</div>
-	);
-};
+      <Card
+        withBorder
+        className='fixed lg:static bottom-0 w-full left-0 bg-white z-[100] h-auto'
+      >
+        <div className='flex flex-col lg:flex-row items-center gap-4'>
+          <Button
+            radius='xl'
+            size='sm'
+            className='block w-full lg:w-auto '
+            color='primary'
+            onClick={onPlaceOrder}
+          >
+            Place your order
+          </Button>
+          <div className='flex flex-col gap-0.5'>
+            <p className='text-sm font-semibold'>Order Total: ₹{cart?.total}</p>
+            <p className='text-xs'>
+              By placing your order, you agree to BeautyBarn{" "}
+              <Anchor className='text-xs'>privacy notice</Anchor> and{" "}
+              <Anchor className='text-xs'>conditions of use.</Anchor>
+            </p>
+          </div>
+        </div>
+      </Card>
+    </div>
+  )
+}
 
-export default Delivery;
+export default Delivery
