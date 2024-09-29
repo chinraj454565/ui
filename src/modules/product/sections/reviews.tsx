@@ -4,6 +4,7 @@ import { useAverageRating } from "@/modules/product-review/queries/use-average-r
 import { useCheckReview } from "@/modules/product-review/queries/use-check-review"
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
 import { Anchor, Pagination } from "@mantine/core"
+import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState, type FC } from "react"
 import { FaStar } from "react-icons/fa"
@@ -42,22 +43,17 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
     meta,
   } = useProductReviews(product?.id as string, params)
 
-  const handleWriteReviewClick = () => {
-    const queryString = new URLSearchParams({
-      page: params.page.toString(),
-      limit: params.limit.toString(),
-    }).toString()
-    router.push(`/product/${handler}/review?${queryString}`)
-  }
-
   return (
     <>
       <div className='space-y-2 '>
         <h2 className='text-xl font-bold'>Ratings & Reviews</h2>
         {!hasReviewed ? (
-          <p onClick={handleWriteReviewClick} className='text-blue-500 text-sm'>
+          <Link
+            href={`/product/${product?.handle}/review`}
+            className='text-blue-500 text-sm'
+          >
             Write a review
-          </p>
+          </Link>
         ) : null}
       </div>
       <div className='max-w-4xl mx-auto grid md:grid-cols-2'>

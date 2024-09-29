@@ -12,6 +12,9 @@ export interface IProductReview {
   updatedAt: Date
   deletedAt: Date | null
 
+  firstName: string
+  lastName: string
+
   customer?: ICustomer
   product?: IProduct
 }
