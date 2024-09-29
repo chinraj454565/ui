@@ -136,7 +136,7 @@ export const useCartManager = () => {
     let total_items = 0
 
     cart?.lineItems?.forEach((item: ILineItem) => {
-      const itemPrice = item?.productVariant?.price?.d[0]
+      const itemPrice = item?.productVariant?.currentPrice
       if (itemPrice) {
         subtotal += itemPrice * item.quantity
       }
@@ -216,7 +216,7 @@ export const useCartManager = () => {
           productId: product?.id ?? "",
           title: selectedVariant?.title ?? "",
           sku: selectedVariant?.sku ?? "",
-          price: selectedVariant?.price ?? { s: 0, e: 0, d: [] },
+          currentPrice: selectedVariant?.currentPrice ?? 0,
           inventoryQuantity: selectedVariant?.inventoryQuantity ?? 0,
           allowBackOrder: selectedVariant?.allowBackOrder ?? false,
           manageInventory: selectedVariant?.manageInventory ?? false,
