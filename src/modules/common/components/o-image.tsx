@@ -1,64 +1,64 @@
-import { cn } from '@/modules/core/lib/cn';
-import { ImageLoaderProps, wsrvLoader } from '@/modules/core/lib/image-loader';
-import { Box, Image } from '@mantine/core';
-import NextImage from 'next/image';
-import type { FC } from 'react';
+import { cn } from "@/modules/core/lib/cn"
+import { ImageLoaderProps, wsrvLoader } from "@/modules/core/lib/image-loader"
+import { Box, Image } from "@mantine/core"
+import NextImage from "next/image"
+import type { FC } from "react"
 
 interface OImageProps extends ImageLoaderProps {
-	alt: string;
-	className?: string;
-	notCld?: boolean;
-	notModal?: boolean;
-	ref?: React.RefObject<HTMLImageElement>;
-	onMouseEnter?: (e: React.MouseEvent<HTMLImageElement>) => void;
-	onMouseLeave?: (e: React.MouseEvent<HTMLImageElement>) => void;
-	onLoad?: (e: React.MouseEvent<HTMLImageElement>) => void;
-	onMouseMove?: (e: React.MouseEvent<HTMLImageElement>) => void;
+  alt: string
+  className?: string
+  notCld?: boolean
+  notModal?: boolean
+  ref?: React.RefObject<HTMLImageElement>
+  onMouseEnter?: (e: React.MouseEvent<HTMLImageElement>) => void
+  onMouseLeave?: (e: React.MouseEvent<HTMLImageElement>) => void
+  onLoad?: (e: React.MouseEvent<HTMLImageElement>) => void
+  onMouseMove?: (e: React.MouseEvent<HTMLImageElement>) => void
 }
 
 const OImage: FC<OImageProps> = ({
-	src,
-	ref,
-	width,
-	onLoad,
-	quality,
-	height,
-	alt,
-	fit,
-	a,
-	blur,
-	output,
-	className,
-	notCld,
-	onMouseEnter,
-	onMouseLeave,
-	onMouseMove,
+  src,
+  ref,
+  width,
+  onLoad,
+  quality,
+  height,
+  alt,
+  fit,
+  a,
+  blur,
+  output,
+  className,
+  notCld,
+  onMouseEnter,
+  onMouseLeave,
+  onMouseMove,
 }) => {
-	const url = notCld ? src : process.env.NEXT_PUBLIC_ASSETS_URL + '/' + src;
-	return (
-		<>
-			<Box className={className}>
-				<Image
-					component={NextImage}
-					src={url}
-					ref={ref}
-					width={width}
-					alt={alt}
-					className={cn('w-full h-full rounded-md', className)}
-					height={height}
-					loader={({ src, width, quality }) =>
-						wsrvLoader({ src, width, quality, height, fit, a, blur, output })
-					}
-					objectFit={fit}
-					objectPosition={a}
-					onMouseEnter={onMouseEnter}
-					onMouseLeave={onMouseLeave}
-					onMouseMove={onMouseMove}
-					onLoad={onLoad}
-				></Image>
-			</Box>
-		</>
-	);
-};
+  const url = notCld ? src : process.env.NEXT_PUBLIC_ASSETS_URL + "/" + src
+  return (
+    <>
+      <Box className={className}>
+        <Image
+          component={NextImage}
+          src={url}
+          ref={ref}
+          width={width}
+          alt={alt}
+          className={cn("w-full h-full rounded-md", className)}
+          height={height}
+          loader={({ src, width, quality }) =>
+            wsrvLoader({ src, width, quality, height, fit, a, blur, output })
+          }
+          objectFit={fit}
+          objectPosition={a}
+          onMouseEnter={onMouseEnter}
+          onMouseLeave={onMouseLeave}
+          onMouseMove={onMouseMove}
+          onLoad={onLoad}
+        ></Image>
+      </Box>
+    </>
+  )
+}
 
-export default OImage;
+export default OImage

@@ -3,15 +3,16 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
+import OImage from "@/modules/common/components/o-image"
 import { usePagination } from "@/modules/common/hooks/usePagination"
 import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Button, Divider, Rating, Text } from "@mantine/core"
+import { Badge, Button, Input, Skeleton } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import React from "react"
 import { useForm } from "react-hook-form"
-import { Textarea } from "react-hook-form-mantine"
+import { Rating, Textarea } from "react-hook-form-mantine"
 import { toast } from "react-toastify"
 import { useProduct } from "../../product/queries/use-product"
 import { ReviewFormValues, reviewSchema } from "../schema"
@@ -23,7 +24,7 @@ interface ProductReviewTemplateProps {
 const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   handler,
 }) => {
-  const { product } = useProduct(handler)
+  const { product, isLoading } = useProduct(handler)
   const { customer } = useSession()
   const router = useRouter()
 
@@ -34,8 +35,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   const form = useForm<ReviewFormValues>({
     defaultValues: {
       rating: 0,
-      review:
-        "Hello this is new reviewwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwwww",
+      review: "",
     },
     resolver: zodResolver(reviewSchema),
   })
@@ -78,7 +78,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         queryKey: ["averageRating", product?.id],
       })
 
-      router.push(`/product/${handler}`)
+      router.push(`/product/${handler}/review/success`)
     },
     onError: (error: IApiError) => {
       populateError(form, error)
@@ -93,41 +93,49 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
       <div className='max-w-6xl mx-auto w-full p-4'>
-        <h2 className='text-2xl text-center font-bold mb-4'>Rate & Review</h2>
-        <Divider className='border-gray-300' />
+        <h2 className='text-lg uppercase font-semibold mb-4'>Rate & Review</h2>
 
-        <div className='my-7'>
-          <p className='font-medium'>{product?.title}</p>
-          <p className='font-medium'>{product?.productCategory?.name}</p>
-          <p className='text-sm'>
-            Size: {product?.variants?.[0]?.optionValues?.[0]?.value}
-          </p>
-        </div>
-
-        <Divider className='border-gray-300' />
-
-        <div className='my-4'>
-          <p className='font-semibold text-sm mb-2'>Rate this product</p>
-          <div className='flex'>
-            <Rating
-              size={"xl"}
-              name='rating'
-              value={form.watch("rating")}
-              onChange={handleRatingChange}
+        <div className='flex items-center'>
+          {!isLoading && product?.thumbnail && (
+            <OImage
+              src={product?.productThumbnail?.url || ""}
+              alt={product?.title}
+              width={300}
+              height={300}
             />
-            {form.formState.errors.rating && (
-              <Text color='red' size='sm' mt={5}>
-                {form?.formState?.errors?.rating?.message}
-              </Text>
+          )}
+          {isLoading && <Skeleton height={100} width={100} />}
+          <div className='ml-3'>
+            <p className='font-medium'>
+              {!isLoading ? (
+                product?.title
+              ) : (
+                <Skeleton height={10} width={200} />
+              )}
+            </p>
+            {product?.productCategory && (
+              <Badge>{product?.productCategory?.name}</Badge>
             )}
+
+            <div className='my-3'>
+              <Input.Wrapper
+                label='Rate this product'
+                error={form.formState.errors.rating?.message}
+              >
+                <Rating
+                  control={form.control}
+                  size='xl'
+                  color='pink'
+                  name='rating'
+                />
+              </Input.Wrapper>
+            </div>
           </div>
         </div>
 
-        <div className='mb-4'>
-          <label htmlFor='review' className='font-semibold block mb-2'>
-            Review
-          </label>
+        <div className='mb-4 max-w-md'>
           <Textarea
+            label='Review'
             name='review'
             placeholder='Write your review'
             control={form.control}
@@ -135,7 +143,13 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
           <p className='text-sm text-gray-500 text-end'>Min. 50 Characters</p>
         </div>
 
-        <Button fullWidth color='primary' type='submit' className='w-1/6'>
+        <Button
+          loading={mutation.isPending}
+          fullWidth
+          color='primary'
+          type='submit'
+          className='w-1/6'
+        >
           Save
         </Button>
       </div>

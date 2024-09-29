@@ -2,7 +2,7 @@
 
 git add .
 git commit -m "update"
-git pull --force
+git pull origin main
 yarn
 yarn build
 

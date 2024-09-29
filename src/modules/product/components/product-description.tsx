@@ -1,37 +1,60 @@
-import { Accordion } from '@mantine/core';
-import type { FC } from 'react';
-import { useProduct } from '../provider/product-provider';
+import { Accordion } from "@mantine/core"
+import type { FC } from "react"
+import { useProduct } from "../provider/product-provider"
 
 interface ProductDescriptionProps {}
 
 const ProductDescription: FC<ProductDescriptionProps> = () => {
-	const { product } = useProduct();
+  const { product } = useProduct()
 
-	return (
-		<div className='mt-10'>
-			<h2 className='text-2xl text-primary'>Product Description</h2>
+  return (
+    <div className='mt-10'>
+      <h2 className='text-2xl text-primary'>Product Description</h2>
 
-			<Accordion defaultValue='details'>
-				<Accordion.Item value='details'>
-					<Accordion.Control
-						classNames={{
-							control: '!border !border-primary',
-						}}
-					>
-						Details
-					</Accordion.Control>
-					<Accordion.Panel
-						classNames={{
-							content: '!px-0',
-							panel: 'border-t',
-						}}
-					>
-						<div
-							dangerouslySetInnerHTML={{ __html: product?.description || '' }}
-						/>
-					</Accordion.Panel>
-				</Accordion.Item>
-				{/* <Accordion.Item value='ingredient'>
+      <Accordion defaultValue='details'>
+        <Accordion.Item value='details'>
+          <Accordion.Control
+            classNames={{
+              control: "!border !border-primary",
+            }}
+          >
+            Details
+          </Accordion.Control>
+          <Accordion.Panel
+            classNames={{
+              content: "!px-0",
+              panel: "border-t",
+            }}
+          >
+            <div
+              className='prose prose-sm p-4'
+              dangerouslySetInnerHTML={{ __html: product?.description || "" }}
+            />
+          </Accordion.Panel>
+        </Accordion.Item>
+        {product?.tabs?.map((tab) => (
+          <Accordion.Item value={tab.title} key={tab.id}>
+            <Accordion.Control
+              classNames={{
+                control: "!border !border-primary",
+              }}
+            >
+              {tab.title}
+            </Accordion.Control>
+            <Accordion.Panel
+              classNames={{
+                content: "!px-0",
+                panel: "border-t",
+              }}
+            >
+              <div
+                className='prose prose-sm p-4'
+                dangerouslySetInnerHTML={{ __html: tab.content }}
+              />
+            </Accordion.Panel>
+          </Accordion.Item>
+        ))}
+        {/* <Accordion.Item value='ingredient'>
 					<Accordion.Control
 						classNames={{
 							control: '!border !border-primary',
@@ -69,7 +92,7 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
 						</ul>
 					</Accordion.Panel>
 				</Accordion.Item> */}
-				{/* <Accordion.Item value='how-to-use'>
+        {/* <Accordion.Item value='how-to-use'>
 					<Accordion.Control
 						classNames={{
 							control: '!border !border-primary',
@@ -107,9 +130,9 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
 						</ul>
 					</Accordion.Panel>
 				</Accordion.Item> */}
-			</Accordion>
-		</div>
-	);
-};
+      </Accordion>
+    </div>
+  )
+}
 
-export default ProductDescription;
+export default ProductDescription
