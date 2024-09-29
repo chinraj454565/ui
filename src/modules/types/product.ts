@@ -30,6 +30,8 @@ export interface IProduct {
   variants: IProductVariant[]
   options: IProductOption[]
   tabs: IProductTab[]
+  priceStart: number
+  priceEnd: number | null
 }
 
 interface IProductTab {
@@ -108,11 +110,10 @@ export interface IProductVariant {
   length?: number | null
   width?: number | null
   variantRank?: number
-  price?: {
-    s: number
-    e: number
-    d: number[]
-  }
+  currentPrice?: number
+  originalPrice?: number
+  specialPrice?: number | null
+  salePrices?: { [key: string]: number }
   inventory?: number
   metadata?: Record<string, unknown> | null
   createdAt?: string

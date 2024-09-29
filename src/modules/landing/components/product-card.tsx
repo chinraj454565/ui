@@ -62,15 +62,11 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
         <p className='text-sm text-gray-500'>{product?.subtitle}</p>
       </div>
       <p className='text-sm font-bold justify-self-end mt-auto'>
-        {product?.variants && product.variants.length > 0
-          ? product.variants.length > 1
-            ? `Rs. ${Math.floor(
-                Math.min(...product.variants.map((v) => v.price?.d?.[0] ?? 0))
-              )} - Rs. ${Math.floor(
-                Math.max(...product.variants.map((v) => v.price?.d?.[0] ?? 0))
-              )}`
-            : `Rs. ${Math.floor(product.variants[0]?.price?.d?.[0] ?? 0)}`
-          : "Price not available"}
+        {product?.priceStart && product?.priceEnd
+          ? `Rs. ${product.priceStart} - Rs. ${product.priceEnd}`
+          : product?.priceStart
+          ? `Rs. ${product.priceStart}`
+          : "Price not set"}
       </p>
     </Link>
   )
