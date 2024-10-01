@@ -8,7 +8,7 @@ interface PageProps {
 }
 
 const Page: FC<PageProps> = ({ searchParams }) => {
-  return <SearchTemplate search={searchParams.q} />
+  return <SearchTemplate />
 }
 
 export default Page

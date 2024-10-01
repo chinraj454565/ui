@@ -1,4 +1,4 @@
-import OImage from "@/modules/common/components/o-image"
+import ProductImage from "@/modules/product/components/product-image"
 import { IProduct } from "@/modules/types/product"
 import { ActionIcon, Rating } from "@mantine/core"
 import Link from "next/link"
@@ -13,12 +13,12 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   return (
     <Link href={`/product/${product?.handle}`} className='group'>
       <div className='relative'>
-        <OImage
+        <ProductImage
           className='w-full h-full'
-          src={product?.productThumbnail?.url ?? ""}
+          product={product}
           alt={product?.title as string}
-          width={100}
-          height={100}
+          width={300}
+          height={300}
         />
 
         <ActionIcon

@@ -90,11 +90,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
                   {lineItem?.product?.title}
                 </strong>
               </Link>
-              {variant?.weight && (
-                <p className='text-gray-400 text-xs'>
-                  SIZE {variant?.weight ? `${variant.weight} oz` : "N/A"}
-                </p>
-              )}
+
               {renderOptionValues(variant)}
 
               <p className='mt-3 '>

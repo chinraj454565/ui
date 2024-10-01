@@ -3,9 +3,10 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
-import OImage from "@/modules/common/components/o-image"
 import { usePagination } from "@/modules/common/hooks/usePagination"
 import { populateError } from "@/modules/core/lib/error"
+import ProductImage from "@/modules/product/components/product-image"
+import { IProduct } from "@/modules/types/product"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Badge, Button, Input, Skeleton } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -96,12 +97,12 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         <h2 className='text-lg uppercase font-semibold mb-4'>Rate & Review</h2>
 
         <div className='flex items-center'>
-          {!isLoading && product?.thumbnail && (
-            <OImage
-              src={product?.productThumbnail?.url || ""}
+          {!isLoading && product && (
+            <ProductImage
+              product={product as IProduct}
               alt={product?.title}
-              width={300}
-              height={300}
+              width={150}
+              height={150}
             />
           )}
           {isLoading && <Skeleton height={100} width={100} />}
