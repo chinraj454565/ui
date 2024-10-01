@@ -233,6 +233,8 @@ export const useCartManager = () => {
           thumbnail: selectedVariant?.thumbnail ?? undefined,
           images: selectedVariant?.images ?? undefined,
 
+          optionValues: selectedVariant?.optionValues ?? undefined,
+
           productThumbnail: {
             url: product?.productThumbnail?.url ?? "",
             alt: product?.productThumbnail?.alt ?? "",
