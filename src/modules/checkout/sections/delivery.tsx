@@ -1,7 +1,8 @@
 "use client"
 
-import OImage from "@/modules/common/components/o-image"
+import ProductImage from "@/modules/product/components/product-image"
 import { ICart } from "@/modules/types/cart"
+import { IProduct, IProductVariant } from "@/modules/types/product"
 import { Anchor, Box, Button, Card, Radio, Select } from "@mantine/core"
 import type { FC } from "react"
 import { HiInformationCircle } from "react-icons/hi2"
@@ -48,15 +49,13 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
           <div className='grid md:grid-cols-2 gap-4 mt-2'>
             <div className='flex items-center gap-2'>
               <div className='w-24 h-24'>
-                <OImage
-                  src={
-                    item?.productVariant?.productThumbnail?.url ||
-                    "/review-img.jpeg"
-                  }
+                <ProductImage
+                  product={item?.product as IProduct}
+                  currentVariant={item?.productVariant as IProductVariant}
                   alt={item.title || ""}
-                  width={80}
+                  width={150}
                   className='w-full h-full object-cover'
-                  height={80}
+                  height={150}
                 />
               </div>
               <div className='flex flex-col gap-0.5 text-xs font-bold'>

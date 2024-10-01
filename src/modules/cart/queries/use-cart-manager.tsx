@@ -35,7 +35,6 @@ export const useCartManager = () => {
   const createCartMutation = useMutation({
     mutationFn: () => api.cart.create({}),
     onSuccess: (response) => {
-      console.log("logs 9999 response in createCartMutation", response)
       queryClient.setQueryData(queryKey, () => {
         return {
           data: {
@@ -83,15 +82,18 @@ export const useCartManager = () => {
             data: response?.data?.data,
           },
         }
-        console.log("dafter uuuuuuuuuuuuuuuuuuuu", d)
+
         return d
       })
     },
   })
 
   const addItemToCartMutation = useMutation({
-    mutationFn: (data: { variantId: string; quantity: number }) =>
-      api.cart.addLineItem(cart?.id as string, data),
+    mutationFn: (data: {
+      variantId: string
+      quantity: number
+      productId: string
+    }) => api.cart.addLineItem(cart?.id as string, data),
     onSuccess: (response) => {
       toast.success("Item added to cart successfully")
       queryClient.setQueryData(
@@ -180,11 +182,9 @@ export const useCartManager = () => {
 
   const addItemToCart = async (
     variant: { selectedVariant: IProductVariant; product: IProduct } | string,
+    productId: string,
     quantity: number
   ) => {
-    console.log("userrr", customer)
-    console.log("variant in addd item to cart", variant)
-
     const variantId =
       typeof variant === "string" ? variant : variant?.selectedVariant?.id
 
@@ -193,11 +193,11 @@ export const useCartManager = () => {
       await addItemToCartMutation.mutateAsync({
         variantId,
         quantity,
+        productId,
       })
     } else {
       const guestCart = getGuestCart()
-      console.log("guestCart", guestCart)
-      console.log("variantId", variantId)
+
       const product = (variant as { product: IProduct })?.product
       const selectedVariant = (
         variant as { selectedVariant: IProductVariant; product: IProduct }
@@ -211,6 +211,11 @@ export const useCartManager = () => {
         quantity: quantity,
         allowDiscounts: false,
         isReturn: false,
+        productId: product?.id ?? "",
+        thumbnail: selectedVariant?.thumbnail ?? "",
+        productThumbnail: product?.productThumbnail ?? null,
+        productImages: product?.productImages ?? null,
+        productHandle: product?.handle ?? null,
         productVariant: {
           id: selectedVariant?.id ?? "",
           productId: product?.id ?? "",
@@ -227,15 +232,7 @@ export const useCartManager = () => {
           updatedAt: selectedVariant?.updatedAt ?? undefined,
           thumbnail: selectedVariant?.thumbnail ?? undefined,
           images: selectedVariant?.images ?? undefined,
-          //TODO: add product variant thumbnail
-          // productThumbnail: selectedVariant.productThumbnail ?? undefined,
-          // productThumbnail: {
-          // 	url: selectedVariant?.productThumbnail?.url ?? '',
-          // 	alt: selectedVariant?.productThumbnail?.alt ?? '',
-          // 	id: selectedVariant?.productThumbnail?.id ?? '',
-          // 	createdAt: selectedVariant?.productThumbnail?.createdAt ?? '',
-          // 	updatedAt: selectedVariant?.productThumbnail?.updatedAt ?? '',
-          // },
+
           productThumbnail: {
             url: product?.productThumbnail?.url ?? "",
             alt: product?.productThumbnail?.alt ?? "",
@@ -244,6 +241,13 @@ export const useCartManager = () => {
             updatedAt: product?.productThumbnail?.updatedAt ?? "",
           },
           createdById: selectedVariant?.createdById ?? null,
+        },
+        product: {
+          id: product?.id ?? "",
+          title: product?.title ?? "",
+          handle: product?.handle ?? "",
+          productThumbnail: product?.productThumbnail ?? null,
+          productImages: product?.productImages ?? null,
         },
       }
 
@@ -278,17 +282,11 @@ export const useCartManager = () => {
     if (!isInitialized && !isCartLoading) {
       initializeCart()
     }
-  }, [customer, isCartLoading, cartResponse, isInitialized])
+  }, [customer, isCartLoading, cartResponse, isInitialized, createCartMutation])
 
   useEffect(() => {
-    console.log("logs 9999 syncGuestCartWithUserCart ref", isSynced)
     const syncGuestCartWithUserCart = async () => {
-      console.log(
-        "logs 99999 cart",
-        cartResponse?.data?.data,
-        "customer",
-        customer
-      )
+      console.log(cartResponse?.data?.data, "customer", customer)
       if (customer?.id && cart?.id && cartResponse?.data?.data?.id) {
         const guestCart = getGuestCart()
 
@@ -296,6 +294,7 @@ export const useCartManager = () => {
           return api.cart.addLineItem(cart?.id as string, {
             variantId: item?.variantId as string,
             quantity: item?.quantity,
+            productId: item?.productId as string,
           })
         })
 
@@ -314,7 +313,7 @@ export const useCartManager = () => {
     if (customer?.id && cartResponse?.data?.data?.id && !isSynced) {
       syncGuestCartWithUserCart()
     }
-  }, [customer, cart, isSynced, cartResponse])
+  }, [customer, cart, isSynced, cartResponse, queryClient, queryKey])
 
   return {
     cart,

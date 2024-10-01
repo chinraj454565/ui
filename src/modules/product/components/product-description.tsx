@@ -27,7 +27,7 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
             }}
           >
             <div
-              className='prose prose-sm p-4'
+              className='prose max-w-7xl prose-sm p-4'
               dangerouslySetInnerHTML={{ __html: product?.description || "" }}
             />
           </Accordion.Panel>
@@ -48,7 +48,7 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
               }}
             >
               <div
-                className='prose prose-sm p-4'
+                className='prose max-w-7xl prose-sm p-4'
                 dangerouslySetInnerHTML={{ __html: tab.content }}
               />
             </Accordion.Panel>
