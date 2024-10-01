@@ -9,6 +9,7 @@ export class ProductClient extends KyCrudClient<IProduct> {
 
   async one(id: string): Promise<IApiResponse<IProduct>> {
     return this.get<IProduct>(`/${id}`, {
+      cache: "no-store",
       next: {
         revalidate: 3600,
         tags: [`product/${id}`],
