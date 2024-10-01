@@ -1,5 +1,4 @@
 import { IProduct } from "@/modules/types/product"
-import { Options } from "ky"
 import { IApiResponse } from "../types"
 import { KyCrudClient } from "./templates/KyCrudClient"
 
@@ -8,7 +7,7 @@ export class ProductClient extends KyCrudClient<IProduct> {
     super("store/product")
   }
 
-  async one(id: string, options: Options): Promise<IApiResponse<IProduct>> {
+  async one(id: string): Promise<IApiResponse<IProduct>> {
     return this.get<IProduct>(`/${id}`, {
       next: {
         revalidate: 3600,
