@@ -9,11 +9,11 @@ const Amount: FC<AmountProps> = ({ variant }) => {
   if (!variant || !variant.currentPrice) {
     return <div>Price not available</div>
   }
-  console.log("variant price", variant.currentPrice)
+  console.log("variant price", variant)
 
   const price = variant.currentPrice ?? 0
-  const originalPrice = variant.currentPrice ?? 0
-  const salePrice = variant.currentPrice ?? null
+  const originalPrice = variant.originalPrice ?? 0
+  const salePrice = variant.salePrices?.[0] ?? null
 
   // const displayPrice = salePrice ?? price;
   // const discount = salePrice
@@ -28,12 +28,18 @@ const Amount: FC<AmountProps> = ({ variant }) => {
       <p className='text-2xl font-semibold'>
         ₹ {(displayPrice ?? 0).toFixed(2)}
       </p>
+      {originalPrice > price && (
+        <>
+          <p className='line-through text-gray-400 font-semibold'>
+            ₹ {originalPrice.toFixed(2)}
+          </p>
+        </>
+      )}
       {salePrice && salePrice < originalPrice && (
         <>
           <p className='line-through text-gray-400 font-semibold'>
             ₹ {originalPrice.toFixed(2)}
           </p>
-          <p className='text-green-500 font-semibold'>({discount}% off)</p>
         </>
       )}
     </div>

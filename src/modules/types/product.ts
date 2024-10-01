@@ -52,7 +52,7 @@ interface IProductThumbnail {
   updatedAt: string
 }
 
-interface IProductImages {
+export interface IProductImages {
   id: string
   productId: string
   imageId: string

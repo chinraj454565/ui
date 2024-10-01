@@ -45,8 +45,8 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 className='w-[100px] h-[100px] '
               >
                 <OImage
-                  width={200}
-                  height={200}
+                  width={300}
+                  height={300}
                   className='rounded-lg w-full h-full object-cover'
                   alt={product?.productThumbnail?.alt}
                   src={product?.productThumbnail?.url ?? "/no-image.jpg"}
@@ -65,8 +65,8 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 className='w-[100px] h-[100px] '
               >
                 <OImage
-                  width={100}
-                  height={100}
+                  width={200}
+                  height={200}
                   className='rounded-lg w-full h-full object-cover'
                   alt={image?.image?.alt}
                   src={image?.image?.url ?? "/no-image.jpg"}

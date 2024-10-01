@@ -1,34 +1,28 @@
 "use client"
-import { IProductVariant } from "@/modules/types/product"
+import { IProduct } from "@/modules/types/product"
 import { Divider } from "@mantine/core"
-import { useEffect, type FC } from "react"
+import { type FC } from "react"
 import ProductDescription from "../components/product-description"
 import ProductDetail from "../components/product-detail"
 import ProductImages from "../components/product-images"
 import ProductProvider, {
   useProduct as useProductContext,
 } from "../provider/product-provider"
-import { useProduct } from "../queries/use-product"
 import AboutBrand from "../sections/about-brand"
 import RelatedContent from "../sections/related-content"
 import Reviews from "../sections/reviews"
 import SimilarProducts from "../sections/similar-products"
 interface ProductTemplateProps {
   handler: string
+  product: IProduct
 }
 
-const ProductTemplate: FC<ProductTemplateProps> = ({ handler }) => {
-  const { product } = useProduct(handler)
+const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
   const { currentVariant, setCurrentVariant } = useProductContext()
-
-  useEffect(() => {
-    if (product && !currentVariant) {
-      setCurrentVariant(product.variants[0] as unknown as IProductVariant)
-    }
-  }, [product, currentVariant, setCurrentVariant])
+  console.log(product, currentVariant)
 
   return (
-    <ProductProvider product={product} variant={currentVariant}>
+    <ProductProvider product={product} variant={product?.variants[0]}>
       <div className='grid lg:grid-cols-2 container px-0 md:px-4 gap-4 grid-cols-1'>
         <ProductImages />
         <ProductDetail />

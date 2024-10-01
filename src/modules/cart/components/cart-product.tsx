@@ -2,8 +2,9 @@ import { api } from "@/api"
 import { IApiResponse } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
-import OImage from "@/modules/common/components/o-image"
+import ProductImage from "@/modules/product/components/product-image"
 import { ICart, ILineItem } from "@/modules/types/cart"
+import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { ActionIcon, Button } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { AxiosResponse } from "axios"
@@ -24,6 +25,19 @@ const CartProduct: FC<CartProductProps> = (props) => {
   const queryClient = useQueryClient()
   const { customer } = useSession()
   const { setCurrentView } = useAuthModalStore()
+
+  const renderOptionValues = (variant: IProductVariant | null) => {
+    if (!variant) return null
+
+    return variant?.optionValues?.map((optionValue: IProductOptionValue) => (
+      <div key={optionValue.id} className='mb-2'>
+        <p className='text-sm text-gray-500 font-medium'>
+          {optionValue?.productOption?.title}:
+          <span className='ml-2 text-gray-700'>{optionValue?.value}</span>
+        </p>
+      </div>
+    ))
+  }
 
   const addCartItemToWishlistMutation = useMutation({
     mutationFn: (data: { lineItemId: string; productId: string }) => {
@@ -50,49 +64,41 @@ const CartProduct: FC<CartProductProps> = (props) => {
     },
   })
 
-  console.log("carttt in product", cart)
-  console.log("lineItem", lineItem)
-
   return (
     <div className='grid md:grid-cols-[1fr_300px] w-full grid-cols-1 p-3'>
       <div className='pr-4 space-y-3'>
         <div className='flex gap-2'>
           <div className='md:w-[190px] w-[74px] h-[74px] md:h-[190px]'>
-            {/* <Image
-							className='w-full h-full object-cover'
-							src={variant?.productThumbnail?.url ?? ''}
-							alt='Product Image'
-							width={100}
-							height={100}
-						/> */}
-
-            <OImage
+            <ProductImage
+              thumbnail={lineItem?.product?.productThumbnail!}
+              images={lineItem?.product?.productImages!}
+              currentVariant={variant}
               className='rounded-lg w-full h-full object-cover'
-              // TODO: add image url when product variant image func done
-              src={variant?.productThumbnail?.url || "/no-image.jpg"}
               width={300}
               height={300}
-              alt={variant?.title}
+              alt={lineItem?.title as string}
               quality={100}
             />
           </div>
           <div className='flex flex-col justify-between flex-1'>
             <div>
-              <Link href='/product/1' className='text-sm'>
-                <strong className='text-xs md:text-sm'>{variant?.title}</strong>
-                <h3 className='text-xs md:text-sm font-medium text-gray-700'>
-                  {lineItem?.description}
-                </h3>
+              <Link
+                href={`/product/${lineItem?.product?.handle}`}
+                className='text-sm'
+              >
+                <strong className='text-xs md:text-sm'>
+                  {lineItem?.product?.title}
+                </strong>
               </Link>
               {variant?.weight && (
                 <p className='text-gray-400 text-xs'>
                   SIZE {variant?.weight ? `${variant.weight} oz` : "N/A"}
                 </p>
               )}
-              <p className='text-xs'>Color: Taming Wind</p>
+              {renderOptionValues(variant)}
 
               <p className='mt-3 '>
-                <strong>{variant?.currentPrice}</strong>
+                <strong>₹{variant?.currentPrice}</strong>
               </p>
             </div>
             <div className=' mt-auto hidden lg:flex justify-between items-center'>

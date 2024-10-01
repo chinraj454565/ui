@@ -18,7 +18,7 @@ import {
 import { useEffect, useState, type FC } from "react"
 import { CiHeart } from "react-icons/ci"
 import { FaCheck } from "react-icons/fa6"
-import { IoChevronDown, IoHeart } from "react-icons/io5"
+import { IoChevronDown } from "react-icons/io5"
 import { useCartManager } from "../../cart/queries/use-cart-manager"
 import { useProduct } from "../provider/product-provider"
 import Amount from "./amount"
@@ -86,6 +86,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             selectedVariant: currentVariant as unknown as IProductVariant,
             product: product as IProduct,
           },
+      product?.id ?? "",
       parseInt(quantity)
     )
   }
@@ -103,11 +104,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             ({averageRatingData?.totalReviews || 0} ratings)
           </p>
         </div>
-        <p className='text-sm text-gray-500 font-medium'>
+        {/* <p className='text-sm text-gray-500 font-medium'>
           Highly rated by customers for:{" "}
           <strong className='text-primary'>smell, satisfaction, frizz</strong>
-        </p>
-        <div className='flex gap-2'>
+        </p> */}
+        {/* <div className='flex gap-2'>
           <p className='text-sm text-gray-500 font-medium'>
             <button className='underline'>Ask Questions</button>
             (343 Questions)
@@ -117,7 +118,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             <IoHeart className='w-5 h-5' />
             <span className='text-sm text-gray-500 font-medium'>53K</span>
           </div>
-        </div>
+        </div> */}
       </div>
       <div className='flex max-w-md flex-col gap-2'>
         <Amount variant={currentVariant} />

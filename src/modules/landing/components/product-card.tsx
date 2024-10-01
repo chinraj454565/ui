@@ -1,4 +1,4 @@
-import OImage from "@/modules/common/components/o-image"
+import ProductImage from "@/modules/product/components/product-image"
 import { IProduct } from "@/modules/types/product"
 import { Button, Text } from "@mantine/core"
 import Link from "next/link"
@@ -17,8 +17,8 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
       className='p-2 h-full flex flex-col overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl  rounded-md'
     >
       <div className='h-[222px] w-full relative group'>
-        <OImage
-          src={product?.productThumbnail?.url ?? "/no-image.jpg"}
+        <ProductImage
+          product={product}
           alt={product?.title as string}
           quality={100}
           className='w-full object-cover h-full'

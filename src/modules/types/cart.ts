@@ -1,5 +1,6 @@
 import { ICustomer } from "./customer"
-import { IProductVariant } from "./product"
+import { IImage } from "./image"
+import { IProduct, IProductImages, IProductVariant } from "./product"
 
 export interface ICart {
   id: string
@@ -43,6 +44,7 @@ export interface ILineItem {
   cartId: string
   orderId?: string | null
   description?: string | null
+  productId: string
   thumbnail?: string | null
   allowDiscounts: boolean
   hasShipping?: boolean | null
@@ -58,7 +60,11 @@ export interface ILineItem {
   claimOrderId?: string | null
   isReturn: boolean
   originalItemId?: string | null
+  productHandle?: string | null
   productVariant: IProductVariant
+  productThumbnail?: IImage | null
+  productImages?: IProductImages[] | null
+  product: Partial<IProduct>
 }
 
 export interface IPrice {

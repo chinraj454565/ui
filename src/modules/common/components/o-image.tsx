@@ -4,7 +4,7 @@ import { Box, Image } from "@mantine/core"
 import NextImage from "next/image"
 import type { FC } from "react"
 
-interface OImageProps extends ImageLoaderProps {
+export interface OImageProps extends ImageLoaderProps {
   alt: string
   className?: string
   notCld?: boolean

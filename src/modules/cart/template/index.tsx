@@ -29,7 +29,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
 	console.log('cart useCartManager in cartTemplate', cart);
 
 	const items = cart?.lineItems;
-
+ 
 	return (
 		<>
 			<FreeReturnsModal

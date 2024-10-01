@@ -1,5 +1,6 @@
 "use client"
 import { useSession } from "@/modules/auth/queries/use-session"
+import { useAuthModalStore } from "@/modules/auth/store"
 import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
 import { useCheckReview } from "@/modules/product-review/queries/use-check-review"
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
@@ -18,6 +19,8 @@ interface ReviewsProps {
 
 const Reviews: FC<ReviewsProps> = ({ handler }) => {
   const router = useRouter()
+  const { setCurrentView } = useAuthModalStore()
+  const { isAuthenticated } = useSession()
   const { product } = useProduct()
   const { customer } = useSession()
   const { data: hasReviewed } = useCheckReview(
@@ -50,6 +53,14 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
         {!hasReviewed ? (
           <Link
             href={`/product/${product?.handle}/review`}
+            onClick={(e) => {
+              e.preventDefault()
+              if (!isAuthenticated) {
+                setCurrentView("sign-in-email")
+              } else {
+                router.push(`/product/${product?.handle}/review`)
+              }
+            }}
             className='text-blue-500 text-sm'
           >
             Write a review
