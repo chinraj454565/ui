@@ -1,4 +1,5 @@
 import { IApiParams, IApiResponse } from "@/api/types"
+import { Options } from "ky"
 import { KyBaseClient } from "./KyBaseClient"
 
 export class KyCrudClient<
@@ -13,12 +14,15 @@ export class KyCrudClient<
     this.containsImage = containsImage
   }
 
-  async all(params?: IApiParams): Promise<IApiResponse<T[]>> {
-    return this.get<T[]>("/", { searchParams: params })
+  async all(
+    params?: IApiParams,
+    options?: Options
+  ): Promise<IApiResponse<T[]>> {
+    return this.get<T[]>("/", { searchParams: params, ...options })
   }
 
-  async one(id: string): Promise<IApiResponse<T>> {
-    return this.get<T>(`/${id}`)
+  async one(id: string, options: Options): Promise<IApiResponse<T>> {
+    return this.get<T>(`/${id}`, options)
   }
 
   async create(data: C): Promise<IApiResponse<T>> {

@@ -25,20 +25,18 @@ const Amount: FC<AmountProps> = ({ variant }) => {
 
   return (
     <div className='flex gap-2'>
-      <p className='text-2xl font-semibold'>
-        ₹ {(displayPrice ?? 0).toFixed(2)}
-      </p>
+      <p className='text-2xl font-semibold'>₹ {displayPrice ?? 0}</p>
       {originalPrice > price && (
         <>
           <p className='line-through text-gray-400 font-semibold'>
-            ₹ {originalPrice.toFixed(2)}
+            ₹ {originalPrice}
           </p>
         </>
       )}
       {salePrice && salePrice < originalPrice && (
         <>
           <p className='line-through text-gray-400 font-semibold'>
-            ₹ {originalPrice.toFixed(2)}
+            ₹ {originalPrice}
           </p>
         </>
       )}
