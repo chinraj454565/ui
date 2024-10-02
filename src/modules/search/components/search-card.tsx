@@ -1,15 +1,48 @@
+import { useSession } from "@/modules/auth/queries/use-session"
+import { useAuthModalStore } from "@/modules/auth/store"
 import ProductImage from "@/modules/product/components/product-image"
 import { IProduct } from "@/modules/types/product"
+import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
+import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
+import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
 import { ActionIcon, Rating } from "@mantine/core"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import type { FC } from "react"
-import IconHeart from "../../../components/icons/icon-heart"
+import { HiHeart, HiOutlineHeart } from "react-icons/hi2"
 
 interface SearchCardProps {
   product: IProduct
 }
 
 const SearchCard: FC<SearchCardProps> = ({ product }) => {
+  const router = useRouter()
+  const { isAuthenticated } = useSession()
+  const { setCurrentView } = useAuthModalStore()
+
+  const { data: isProductInWishList } = useIsProductInWishList(product.id)
+
+  const { mutate: addToWishList, isPending: isAddingToWishList } =
+    useAddToWishList()
+
+  const { mutate: removeFromWishList, isPending: isRemovingFromWishList } =
+    useRemoveFromWishList()
+
+  const handleHeartClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    if (!isAuthenticated) {
+      setCurrentView("sign-in-email")
+      return
+    }
+    if (isProductInWishList) {
+      removeFromWishList(product.id)
+    } else {
+      addToWishList(product.id)
+    }
+    // router.push(`/wishlist?productId=${product.id}`)
+  }
+
   return (
     <Link href={`/product/${product?.handle}`} className='group'>
       <div className='relative'>
@@ -24,16 +57,26 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         <ActionIcon
           variant='subtle'
           radius='xl'
+          loading={isAddingToWishList || isRemovingFromWishList}
+          onClick={handleHeartClick}
           className='absolute top-2 right-2'
         >
-          <IconHeart className='w-5 h-5' />
+          {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
       </div>
       {/* <p className='font-semibold text-xs'>{product?.productCategory?.title}</p> */}
-      <p className='text-sm group-hover:underline'>{product?.title}</p>
-      <p className='text-sm'>11 colors</p>
+      <p className='text-sm group-hover:underline font-semibold'>
+        {product?.title}
+      </p>
+      <p className='text-sm'>{product?.variants?.length} variants</p>
       <div className='flex items-center'>
-        <Rating readOnly size='xs' color='pink' value={4.5} fractions={2} />
+        <Rating
+          readOnly
+          size='xs'
+          color='pink'
+          value={product?.averageRating ?? 0}
+          fractions={2}
+        />
       </div>
       <p className='font-bold'>
         {product?.variants.length > 1

@@ -32,6 +32,8 @@ export interface IProduct {
   tabs: IProductTab[]
   priceStart: number
   priceEnd: number | null
+
+  averageRating?: number | null
 }
 
 interface IProductTab {
