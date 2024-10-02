@@ -11,7 +11,6 @@ export class ProductClient extends KyCrudClient<IProduct> {
     return this.get<IProduct>(`/${id}`, {
       cache: "no-store",
       next: {
-        revalidate: 3600,
         tags: [`product/${id}`],
       },
     })

@@ -7,8 +7,9 @@ import UserDropdown from "@/modules/common/components/user-dropdown"
 import { Button, Skeleton } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
-import { usePathname, useSearchParams } from "next/navigation"
-import type { FC } from "react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
+
+import { useState, type FC } from "react"
 import { LuSearch } from "react-icons/lu"
 import IconBasket from "../../icons/icon-basket"
 import IconCommunity from "../../icons/icon-community"
@@ -21,8 +22,9 @@ const Navbar: FC<NavbarProps> = () => {
   const searchParams = useSearchParams()
   const { cart } = useCartManager()
   const pathname = usePathname()
-  const search = searchParams.get("q") as string
+  const [search, setSearch] = useState(searchParams.get("q") ?? "")
   const { setCurrentView } = useAuthModalStore()
+  const router = useRouter()
 
   return (
     <>
@@ -42,14 +44,18 @@ const Navbar: FC<NavbarProps> = () => {
             />
           </Link>
           <form
-            action='/search'
+            onSubmit={(e) => {
+              e.preventDefault()
+              router.push(`/search?q=${search}`)
+            }}
             className='border w-20 flex-1 items-center bg-gray-100 flex h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
           >
             <LuSearch className='w-4 h-4' />
             <input
               type='search'
               name='q'
-              defaultValue={search}
+              defaultValue={search ?? ""}
+              onChange={(e) => setSearch(e.target.value)}
               placeholder='Search'
               className='outline-none flex-1 p-2  sm:w-full  text-sm border-none bg-transparent'
             />

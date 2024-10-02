@@ -31,7 +31,7 @@ const ProductImage: FC<ProductImageProps> = ({
         thumbnail?.url ||
         images?.[0]?.image?.url ||
         product?.productThumbnail?.url ||
-        product?.productImages[0]?.image?.url ||
+        product?.productImages?.[0]?.image?.url ||
         "/no-image.jpg"
       }
       alt={alt || product?.title || ""}

@@ -1,17 +1,21 @@
-import { AuthClient } from './clients/AuthClient';
-import { BrandClient } from './clients/BrandClient';
-import { CartClient } from './clients/CartClient';
-import { CategoryClient } from './clients/CategoryClient';
-import { CustomerClient } from './clients/CustomerClient';
-import { ProductClient } from './clients/ProductClient';
-import { ProductReviewClient } from './clients/ProductReviewClient';
+import { AuthClient } from "./clients/AuthClient"
+import { BrandClient } from "./clients/BrandClient"
+import { CartClient } from "./clients/CartClient"
+import { CategoryClient } from "./clients/CategoryClient"
+import { CustomerClient } from "./clients/CustomerClient"
+import { ProductAttributeClient } from "./clients/ProductAttributeClient"
+import { ProductClient } from "./clients/ProductClient"
+import { ProductReviewClient } from "./clients/ProductReviewClient"
+import { WishListClient } from "./clients/WishListClient"
 
 export const api = {
-	cart: new CartClient(),
-	product: new ProductClient(),
-	productReview: new ProductReviewClient(),
-	category: new CategoryClient(),
-	auth: new AuthClient(),
-	customer: new CustomerClient(),
-	brand: new BrandClient(),
-};
+  cart: new CartClient(),
+  product: new ProductClient(),
+  productReview: new ProductReviewClient(),
+  category: new CategoryClient(),
+  auth: new AuthClient(),
+  customer: new CustomerClient(),
+  brand: new BrandClient(),
+  wishList: new WishListClient(),
+  productAttribute: new ProductAttributeClient(),
+}
