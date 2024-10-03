@@ -7,6 +7,7 @@ import { Anchor, Breadcrumbs } from "@mantine/core"
 import Link from "next/link"
 import type { FC } from "react"
 import { LuChevronRight } from "react-icons/lu"
+import CurrentFilter from "../components/current-filter"
 import SearchCard from "../components/search-card"
 import Sorter from "../components/sorter"
 import { useSearchProducts } from "../queries/use-search"
@@ -75,15 +76,15 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
           <div className='text-xs'>Filters</div>
           <FilterBar />
         </div>
+
         <div className=''>
+          <CurrentFilter />
           <div className='flex justify-between'>
             <p className='text-gray-500 text-sm'>
               {products?.data?.meta?.items} result
             </p>
             <Sorter />
           </div>
-
-          {/* <CurrentFilter /> */}
 
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
             {/* {Array.from({ length: 10 }).map((_, index) => (
