@@ -1,3 +1,5 @@
+"use client"
+
 import { usePagination } from "@/modules/common/hooks/usePagination"
 import type { FC } from "react"
 import { useWishLists } from "../queries/use-wish-lists"
@@ -9,10 +11,12 @@ const WishListLists: FC<WishListListsProps> = ({}) => {
   const { requestParams } = usePagination()
   const { data } = useWishLists(requestParams())
 
+  console.log(data)
+
   return (
     <div>
       {data?.data?.data?.map((item) => (
-        <WishlistProduct key={item.id} wishList={item} />
+        <WishlistProduct key={item.id} product={item} />
       ))}
     </div>
   )

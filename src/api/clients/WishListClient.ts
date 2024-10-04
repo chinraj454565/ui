@@ -1,9 +1,14 @@
-import { IUserList } from "@/modules/types/user-list"
+import { IUserList, IUserListProduct } from "@/modules/types/user-list"
+import { IApiParams } from "../types"
 import { CrudClient } from "./templates/CrudClient"
 
 export class WishListClient extends CrudClient<IUserList> {
   constructor() {
     super("store/user-list/wishlist")
+  }
+
+  products(params: IApiParams) {
+    return this.get<IUserListProduct[]>(`/products`, { params })
   }
 
   add(variantId: string) {

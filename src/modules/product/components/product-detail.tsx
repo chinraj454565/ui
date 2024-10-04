@@ -1,27 +1,17 @@
 "use client"
 import { useSession } from "@/modules/auth/queries/use-session"
-import OImage from "@/modules/common/components/o-image"
 import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
-import {
-  IProduct,
-  IProductOptionValue,
-  IProductVariant,
-} from "@/modules/types/product"
-import {
-  ActionIcon,
-  Button,
-  Divider,
-  NativeSelect,
-  Rating,
-} from "@mantine/core"
+import { IProduct, IProductVariant } from "@/modules/types/product"
+import { Button, Divider, NativeSelect, Rating } from "@mantine/core"
 
 import { useEffect, useState, type FC } from "react"
-import { CiHeart } from "react-icons/ci"
 import { FaCheck } from "react-icons/fa6"
 import { IoChevronDown } from "react-icons/io5"
 import { useCartManager } from "../../cart/queries/use-cart-manager"
+import { renderOptionValues } from "../lib/render-option-value"
 import { useProduct } from "../provider/product-provider"
 import Amount from "./amount"
+import ProductDetailWishlist from "./product-detail-wishlist"
 
 interface ProductDetailProps {}
 
@@ -40,19 +30,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 
   const { currentVariant, setCurrentVariant } = useProduct()
   const [hoverVariant, setHoverVariant] = useState<IProductVariant | null>(null)
-
-  const renderOptionValues = (variant: IProductVariant | null) => {
-    if (!variant) return null
-
-    return variant?.optionValues?.map((optionValue: IProductOptionValue) => (
-      <div key={optionValue.id} className='mb-2'>
-        <p className='text-sm text-gray-500 font-medium'>
-          {optionValue.productOption.title}:
-          <span className='ml-2 text-gray-700'>{optionValue.value}</span>
-        </p>
-      </div>
-    ))
-  }
 
   useEffect(() => {
     if (currentVariant) {
@@ -156,20 +133,22 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             onClick={() => setCurrentVariant(variant)}
           >
             <div
-              className={`w-12 h-12 rounded border-2 ${
+              className={` rounded border-2 p-2 ${
                 currentVariant?.id === variant?.id
                   ? "border-primary"
                   : "border-gray-200"
               }`}
             >
-              <OImage
-                width={100}
-                src={product?.productThumbnail?.url || "/no-image.jpg"}
-                height={100}
-                className='rounded-lg w-full h-full object-cover'
-                alt={variant?.title}
-                quality={100}
-              />
+              {currentVariant?.optionValues?.map((optionValue) => (
+                <div key={optionValue.id} className=''>
+                  <p className='text-sm text-gray-500 capitalize'>
+                    {optionValue.productOption.title}
+                  </p>
+                  <p className='text-sm text-gray-500 capitalize'>
+                    {optionValue.value}
+                  </p>
+                </div>
+              ))}
             </div>
             {currentVariant?.id === variant?.id && (
               <div className='absolute top-0 right-0 bg-primary text-white rounded-full p-1'>
@@ -210,9 +189,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             Add to Basket
           </Button>
         </div>
-        <ActionIcon variant='subtle' size='lg' color='primary'>
-          <CiHeart className='w-7 h-7' />
-        </ActionIcon>
+        <ProductDetailWishlist variantId={currentVariant?.id as string} />
       </div>
 
       <div className='bottom-[64px] md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>

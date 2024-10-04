@@ -31,7 +31,7 @@ export class CartClient extends CrudClient<ICart> {
   async addItemToWishlist(data: IAddItemToWishlist) {
     return this.post<ICart>(`/${data.id}/line-items/wishlist`, {
       lineItemId: data.lineItemId,
-      productId: data.productId,
+      variantId: data.variantId,
     })
   }
 

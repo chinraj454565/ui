@@ -1,3 +1,5 @@
+import { EmailFormSchema } from "@/modules/account/forms/email/schema"
+import { ProfileFormSchema } from "@/modules/account/forms/profile/schema"
 import { ICreateAddress } from "@/modules/types/cart"
 import { ICustomer } from "@/modules/types/customer"
 import { CrudClient } from "./templates/CrudClient"
@@ -21,6 +23,14 @@ export class CustomerClient extends CrudClient<ICustomer> {
 
   async createAddress(data: ICreateAddress) {
     return await this.post<ICustomer>("/addresses", data)
+  }
+
+  async updateProfile(data: ProfileFormSchema) {
+    return await this.put<ICustomer>("/profile", data)
+  }
+
+  async updateEmail(data: EmailFormSchema) {
+    return await this.put<ICustomer>("/profile/email", data)
   }
 
   // async getCustomerOrders(id: string) {
