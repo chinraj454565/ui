@@ -39,7 +39,7 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
     onSuccess: (response) => {
       console.log("response", response)
       toast.success("You're now registered successfully.")
-      router.push("/")
+
       window.location.reload()
     },
     onError: (error: IApiError) => {
