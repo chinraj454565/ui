@@ -1,5 +1,7 @@
 "use client"
+import SignedIn from "@/modules/auth/components/signed-in"
 import AuthModal from "@/modules/auth/modal/auth-modal"
+import VerificationHeader from "@/modules/common/components/verification-header"
 import BackToTop from "@/modules/core/components/back-to-top"
 import Toaster from "@/modules/core/components/toaster"
 import { MantineProvider } from "@mantine/core"
@@ -53,6 +55,9 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
         <Toaster />
 
         <Suspense>
+          <SignedIn loader={<></>}>
+            <VerificationHeader />
+          </SignedIn>
           {children}
           <AuthModal />
           <BackToTop />

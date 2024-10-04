@@ -129,6 +129,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
         <Menu.Divider />
         <UserDropdownItem
           icon='account'
+          href='/account/info'
           title='Account Settings'
           description='Manage your account settings'
         />

@@ -40,11 +40,11 @@ const CartProduct: FC<CartProductProps> = (props) => {
   }
 
   const addCartItemToWishlistMutation = useMutation({
-    mutationFn: (data: { lineItemId: string; productId: string }) => {
+    mutationFn: (data: { lineItemId: string; variantId: string }) => {
       return api.cart.addItemToWishlist({
         id: cart?.id as string,
         lineItemId: data.lineItemId,
-        productId: data.productId,
+        variantId: data.variantId,
       })
     },
     onSuccess: (response) => {
@@ -131,7 +131,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
                   customer?.id
                     ? addCartItemToWishlistMutation.mutate({
                         lineItemId: lineItem?.id,
-                        productId: lineItem?.productVariant?.productId,
+                        variantId: lineItem?.productVariant?.id,
                       })
                     : setCurrentView("sign-in-email")
                 }

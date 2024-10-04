@@ -1,40 +1,31 @@
+"use client"
+import { useSession } from "@/modules/auth/queries/use-session"
 import { Anchor } from "@mantine/core"
 import type { FC } from "react"
+import EmailUpdate from "../rows/email-update"
+import NameUpdate from "../rows/name-update"
 
 interface ProfileTemplateProps {}
 
 const ProfileTemplate: FC<ProfileTemplateProps> = () => {
+  const { customer } = useSession()
   return (
     <div className='overflow-x-auto'>
       <table className='w-full overflow-auto my-5 [&_td]:py-4 [&_td]:border-b [&_td]:border-gray-200 [&_td]:px-4 [&_td]:text-sm [&_td]:font-medium'>
-        <tr>
-          <td className='text-sm font-medium'>Name</td>
-          <td className='text-sm'>Tamojit Bose</td>
-          <td>
-            <Anchor href='/account/info/edit' size='sm'>
-              Edit
-            </Anchor>
-          </td>
-        </tr>
-        <tr>
-          <td className='text-sm font-medium'>Email</td>
-          <td className='text-sm'>tamojit@gmail.com</td>
-          <td>
-            <Anchor href='/account/info/edit' size='sm'>
-              Edit
-            </Anchor>
-          </td>
-        </tr>
-        <tr>
-          <td className='text-sm font-medium'>Password</td>
-          <td className='text-sm'>********</td>
-          <td>
-            <Anchor href='/account/info/edit' size='sm'>
-              Edit
-            </Anchor>
-          </td>
-        </tr>
-        <tr>
+        <NameUpdate />
+        {customer?.provider == "local" && <EmailUpdate />}
+        {customer?.provider == "local" && (
+          <tr>
+            <td className='text-sm font-medium'>Password</td>
+            <td className='text-sm'>********</td>
+            <td>
+              <Anchor href='/account/info/edit' size='sm'>
+                Edit
+              </Anchor>
+            </td>
+          </tr>
+        )}
+        {/* <tr>
           <td className='text-sm font-medium'>Birthday</td>
           <td className='text-sm'>
             <div>
@@ -50,11 +41,11 @@ const ProfileTemplate: FC<ProfileTemplateProps> = () => {
             </div>
           </td>
           <td>
-            {/* <Anchor href='/account/info/edit' size='sm'>
+            <Anchor href='/account/info/edit' size='sm'>
               Edit
-            </Anchor> */}
+            </Anchor>
           </td>
-        </tr>
+        </tr> */}
         <tr>
           <td className='text-sm font-medium'>Account Ownership</td>
           <td className='text-sm'>Your account is currently open</td>

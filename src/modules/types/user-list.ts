@@ -1,5 +1,5 @@
 import { ICustomer } from "./customer"
-import { IProduct } from "./product"
+import { IProduct, IProductVariant } from "./product"
 
 enum UserListTypeEnum {
   WISHLIST,
@@ -9,6 +9,9 @@ export interface IUserListProduct {
   id: string
   productId: string
   product: IProduct
+
+  variant: IProductVariant
+  variantId: string
 
   createdAt: Date
   updatedAt: Date

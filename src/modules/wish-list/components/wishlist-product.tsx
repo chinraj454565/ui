@@ -1,26 +1,33 @@
-import { IUserList } from "@/modules/types/user-list"
-import { ActionIcon, Button } from "@mantine/core"
-import Image from "next/image"
+import Rupee from "@/modules/common/components/rupee"
+import ProductImage from "@/modules/product/components/product-image"
+import { renderOptionValues } from "@/modules/product/lib/render-option-value"
+import { IUserListProduct } from "@/modules/types/user-list"
+import { ActionIcon, Button, Tooltip } from "@mantine/core"
+
 import Link from "next/link"
 import type { FC } from "react"
-import { IoHeartOutline } from "react-icons/io5"
+import { HiHeart } from "react-icons/hi2"
+import { useRemoveFromWishList } from "../mutations/use-remove-from-wish-list"
 
 interface WishlistProductProps {
-  wishList: IUserList
+  product: IUserListProduct
 }
 
-const WishlistProduct: FC<WishlistProductProps> = ({ wishList }) => {
+const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
+  const removeMutation = useRemoveFromWishList()
   return (
     <div className='grid lg:grid-cols-[1fr_13%_25%] sm:grid-cols-[1fr_13%] grid-cols-[1fr] justify-between pt-5'>
       <div className='flex-1'>
-        <Link href={`/product/hi`} className='group flex gap-2 items-center'>
+        <Link
+          href={`/product/${product?.product?.handle}?variant=${product?.variant?.id}`}
+          className='group flex gap-2 items-center'
+        >
           <div className='w-[97px] relative h-[97px]'>
-            <Image
-              src='/review-img.jpeg'
-              alt='product'
-              className='w-full h-full object-cover'
-              width={100}
-              height={100}
+            <ProductImage
+              product={product?.product}
+              alt={product?.product?.title as string}
+              width={97}
+              height={97}
             />
             <Button
               variant='filled'
@@ -32,26 +39,35 @@ const WishlistProduct: FC<WishlistProductProps> = ({ wishList }) => {
             </Button>
           </div>
           <div>
-            <p className='text-sm font-bold '>Summer Fridays</p>
+            <p className='text-sm font-bold '>{product?.product?.title}</p>
 
             <div className='mt-2 group-hover:underline'>
-              <p className='text-sm'>Lip Butter Balm for Hydration & Shine</p>
+              <p className='text-sm'>{product?.product?.subtitle}</p>
               <p className='text-xs text-gray-400'>
-                SIZE .5 oz/ 15 g•ITEM 2495497
+                {renderOptionValues(product?.variant)}
               </p>
-              <p className='text-xs text-gray-400'>Color: Vanilla Beige</p>
             </div>
           </div>
         </Link>
       </div>
       <div>
-        <p className='text-sm font-bold pt-3 lg:pt-0'>$24.00</p>
+        <p className='text-sm font-bold pt-3 lg:pt-0'>
+          <Rupee value={product?.variant?.currentPrice} />
+        </p>
       </div>
       <div className=' flex lg:justify-end pt-3 lg:pt-0 gap-2'>
         <Button variant='filled'>Add to Basket</Button>
-        <ActionIcon size='lg' variant='subtle' color='primary'>
-          <IoHeartOutline size={24} />
-        </ActionIcon>
+        <Tooltip label='Remove from Wishlist'>
+          <ActionIcon
+            size='lg'
+            variant='subtle'
+            loading={removeMutation.isPending}
+            color='primary'
+            onClick={() => removeMutation.mutate(product?.variant?.id)}
+          >
+            <HiHeart size={24} />
+          </ActionIcon>
+        </Tooltip>
       </div>
     </div>
   )

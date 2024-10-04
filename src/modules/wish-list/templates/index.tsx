@@ -1,4 +1,5 @@
 import type { FC } from "react"
+import WishListLists from "../components/lists"
 
 interface WistlistTemplateProps {}
 
@@ -10,6 +11,7 @@ const WistlistTemplate: FC<WistlistTemplateProps> = () => {
         {/* <SortDropdown /> */}
       </div>
       <div className='py-5 flex gap-5 flex-col divide-y'>
+        <WishListLists />
         {/* <WishlistProduct />
         <WishlistProduct />
         <WishlistProduct /> */}

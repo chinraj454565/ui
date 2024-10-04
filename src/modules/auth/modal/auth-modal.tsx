@@ -1,16 +1,19 @@
 import { CloseButton, Modal } from "@mantine/core"
-import { useMemo, type FC } from "react"
+import { useQueryState } from "nuqs"
+import { useEffect, useMemo, type FC } from "react"
 import EmailForgotPasswordTemplate from "../forgot-password/templates/email-forgot-password"
 import EmailSignInTemplate from "../sign-in/templates/email"
 import PhoneSignInTemplate from "../sign-in/templates/phone"
 import PhoneOtpTemplate from "../sign-in/templates/phone-otp"
 import EmailSignUpTemplate from "../sign-up/templates/email"
-import { useAuthModalStore } from "../store"
+import { AuthModalView, useAuthModalStore } from "../store"
 
 interface AuthModalProps {}
 
 const AuthModal: FC<AuthModalProps> = () => {
-  const { isModalOpened, currentView, setIsModalOpened } = useAuthModalStore()
+  const [view, setView] = useQueryState("view")
+  const { isModalOpened, currentView, setIsModalOpened, setCurrentView } =
+    useAuthModalStore()
   const currentTemplate = useMemo(() => {
     switch (currentView) {
       case "sign-in-email":
@@ -27,6 +30,13 @@ const AuthModal: FC<AuthModalProps> = () => {
         return null
     }
   }, [currentView])
+
+  useEffect(() => {
+    if (view) {
+      setCurrentView(view as AuthModalView)
+    }
+  }, [view, setCurrentView])
+
   return (
     <Modal
       opened={isModalOpened}

@@ -15,6 +15,9 @@ export const useAddToWishList = () => {
         queryClient.invalidateQueries({
           queryKey: ["product-in-wishlist", productId],
         })
+        queryClient.invalidateQueries({
+          queryKey: ["wish-lists"],
+        })
         toast.success("Product added to wish list")
       }
     },
