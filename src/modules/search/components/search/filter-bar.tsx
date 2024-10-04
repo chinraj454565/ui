@@ -212,7 +212,7 @@ const FilterBar: FC<FilterBarProps> = () => {
                     <Checkbox
                       key={value.id}
                       label={value.value}
-                      value={value.id}
+                      value={value.value}
                       color='primary'
                     />
                   ))}
