@@ -23,7 +23,6 @@ const CartTemplate: FC<CartTemplateProps> = () => {
   ] = useDisclosure(false)
 
   const { cart } = useCartManager()
-  console.log("cart useCartManager in cartTemplate", cart)
 
   const items = cart?.lineItems
 

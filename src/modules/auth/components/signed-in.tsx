@@ -15,8 +15,6 @@ interface SignedInProps {
 const SignedIn: FC<SignedInProps> = ({ children, loader }) => {
   const { customer, isAuthenticated, isLoading } = useSession()
 
-  console.log(isAuthenticated, isLoading, customer)
-
   if (!isAuthenticated && !isLoading) return null
 
   if (isLoading)

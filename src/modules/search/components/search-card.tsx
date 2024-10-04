@@ -20,13 +20,17 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
 
-  const { data: isProductInWishList } = useIsProductInWishList(product.id)
+  const { data: isProductInWishList } = useIsProductInWishList(
+    product?.variants[0]?.id
+  )
 
   const { mutate: addToWishList, isPending: isAddingToWishList } =
     useAddToWishList()
 
   const { mutate: removeFromWishList, isPending: isRemovingFromWishList } =
     useRemoveFromWishList()
+
+  console.log(product)
 
   const handleHeartClick = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -36,9 +40,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       return
     }
     if (isProductInWishList) {
-      removeFromWishList(product.id)
+      removeFromWishList(product?.variants[0]?.id)
     } else {
-      addToWishList(product.id)
+      addToWishList(product?.variants[0]?.id)
     }
     // router.push(`/wishlist?productId=${product.id}`)
   }

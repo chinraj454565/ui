@@ -9,6 +9,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 
+import ProtectedLink from "@/modules/common/components/protected-link"
 import { useState, type FC } from "react"
 import { LuSearch } from "react-icons/lu"
 import IconBasket from "../../icons/icon-basket"
@@ -122,9 +123,9 @@ const Navbar: FC<NavbarProps> = () => {
               {({ customer }) => <UserDropdown customer={customer} />}
             </SignedIn>
 
-            <Link href='/wish-list' className='md:px-2 p-1 md:py-2'>
+            <ProtectedLink href='/wish-list' className='md:px-2 p-1 md:py-2'>
               <IconHeart className='md:w-6 md:h-6 w-5 h-5' />
-            </Link>
+            </ProtectedLink>
 
             <Link href='/cart' className='px-2 py-2 relative'>
               <IconBasket className='md:w-6 md:h-6 w-5 h-5' />

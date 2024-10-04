@@ -1,11 +1,11 @@
 "use client"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
+import ProtectedLink from "@/modules/common/components/protected-link"
 import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
 import { useCheckReview } from "@/modules/product-review/queries/use-check-review"
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
 import { Anchor, Pagination } from "@mantine/core"
-import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState, type FC } from "react"
 import { FaStar } from "react-icons/fa"
@@ -51,20 +51,12 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
       <div className='space-y-2 '>
         <h2 className='text-xl font-bold'>Ratings & Reviews</h2>
         {!hasReviewed ? (
-          <Link
+          <ProtectedLink
             href={`/product/${product?.handle}/review`}
-            onClick={(e) => {
-              e.preventDefault()
-              if (!isAuthenticated) {
-                setCurrentView("sign-in-email")
-              } else {
-                router.push(`/product/${product?.handle}/review`)
-              }
-            }}
             className='text-blue-500 text-sm'
           >
             Write a review
-          </Link>
+          </ProtectedLink>
         ) : null}
       </div>
       <div className='max-w-4xl mx-auto grid md:grid-cols-2'>

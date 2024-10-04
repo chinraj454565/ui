@@ -6,15 +6,15 @@ export class WishListClient extends CrudClient<IUserList> {
     super("store/user-list/wishlist")
   }
 
-  add(productId: string) {
-    return this.post<IUserList>(`/product/${productId}`)
+  add(variantId: string) {
+    return this.post<IUserList>(`/product/${variantId}`)
   }
 
-  isProductInWishlist(productId: string) {
-    return this.get<{ inWishlist: boolean }>(`/product/${productId}`)
+  isProductInWishlist(variantId: string) {
+    return this.get<{ inWishlist: boolean }>(`/product/${variantId}`)
   }
 
-  removeFromWishlist(productId: string) {
-    return this.delete<IUserList>(`/product/${productId}`)
+  removeFromWishlist(variantId: string) {
+    return this.delete<IUserList>(`/product/${variantId}`)
   }
 }

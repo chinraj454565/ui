@@ -9,7 +9,6 @@ const Amount: FC<AmountProps> = ({ variant }) => {
   if (!variant || !variant.currentPrice) {
     return <div>Price not available</div>
   }
-  console.log("variant price", variant)
 
   const price = variant.currentPrice ?? 0
   const originalPrice = variant.originalPrice ?? 0

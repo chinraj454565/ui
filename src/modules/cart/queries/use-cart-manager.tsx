@@ -110,7 +110,6 @@ export const useCartManager = () => {
       )
     },
     onError: (error: IApiError) => {
-      console.log("error", error)
       toast.error(
         error?.response?.data?.message || "Failed to add item to basket"
       )
@@ -188,7 +187,6 @@ export const useCartManager = () => {
     const variantId =
       typeof variant === "string" ? variant : variant?.selectedVariant?.id
 
-    console.log(variantId, "variantId")
     if (customer) {
       await addItemToCartMutation.mutateAsync({
         variantId,
@@ -288,7 +286,6 @@ export const useCartManager = () => {
 
   useEffect(() => {
     const syncGuestCartWithUserCart = async () => {
-      console.log(cartResponse?.data?.data, "customer", customer)
       if (customer?.id && cart?.id && cartResponse?.data?.data?.id) {
         const guestCart = getGuestCart()
 

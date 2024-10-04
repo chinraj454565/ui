@@ -24,8 +24,6 @@ const ProductImages: FC<ProductImagesProps> = () => {
     }
   }
 
-  console.log("product", product)
-
   return (
     <div className='flex gap-4'>
       <div className='w-[100px] hidden lg:block'>

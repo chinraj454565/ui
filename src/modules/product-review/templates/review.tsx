@@ -87,7 +87,6 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   })
 
   const onSubmit = (data: ReviewFormValues) => {
-    console.log("data", data)
     mutation.mutate(data)
   }
 

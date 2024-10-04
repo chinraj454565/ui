@@ -13,7 +13,6 @@ export class KyBaseClient {
     path: string,
     options?: KyOptions
   ): Promise<IApiResponse<T>> {
-    console.log(this.prefix + path)
     const response = await kf
       .get(this.prefix + path, options)
       .json<IApiResponse<T>>()

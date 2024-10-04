@@ -1,12 +1,15 @@
+import { IUserList } from "@/modules/types/user-list"
 import { ActionIcon, Button } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import type { FC } from "react"
 import { IoHeartOutline } from "react-icons/io5"
 
-interface WishlistProductProps {}
+interface WishlistProductProps {
+  wishList: IUserList
+}
 
-const WishlistProduct: FC<WishlistProductProps> = () => {
+const WishlistProduct: FC<WishlistProductProps> = ({ wishList }) => {
   return (
     <div className='grid lg:grid-cols-[1fr_13%_25%] sm:grid-cols-[1fr_13%] grid-cols-[1fr] justify-between pt-5'>
       <div className='flex-1'>
