@@ -75,9 +75,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     }
   }, [currentVariant, product])
 
-  console.log("product", product)
-  console.log("currentVariant", currentVariant)
-
   const handleAddToBasket = () => {
     addItemToCart(
       customer?.id

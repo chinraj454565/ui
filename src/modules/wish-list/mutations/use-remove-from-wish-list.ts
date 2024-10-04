@@ -9,7 +9,6 @@ export const useRemoveFromWishList = () => {
       return api.wishList.removeFromWishlist(productId)
     },
     onSuccess: (res) => {
-      console.log(res)
       if (res?.data?.data) {
         const path = res?.data?.path.split("/")
         const productId = path[path.length - 1]

@@ -90,8 +90,6 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
     mutation.mutate(data)
   }
 
-  console.log("form.formState.errors", form.formState.errors)
-
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}

@@ -19,7 +19,6 @@ interface ProductTemplateProps {
 
 const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
   const { currentVariant, setCurrentVariant } = useProductContext()
-  console.log(product, currentVariant)
 
   return (
     <ProductProvider product={product} variant={product?.variants[0]}>

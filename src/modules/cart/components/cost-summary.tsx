@@ -59,7 +59,6 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   const { customer } = useSession()
   const { setCurrentView } = useAuthModalStore()
 
-  console.log("cart", cart)
   const { subtotal, shipping_total, discount_total, tax_total, total } =
     cart ?? {}
 

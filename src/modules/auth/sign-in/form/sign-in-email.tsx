@@ -36,7 +36,6 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
   const mutation = useMutation({
     mutationFn: (data: SigninEmailFormSchema) => api.auth.loginWithEmail(data),
     onSuccess: (response) => {
-      console.log("response", response)
       toast.success("You're now logged in successfully.")
       router.push("/")
       window.location.reload()
@@ -47,7 +46,6 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
   })
 
   const onSubmit = (data: SigninEmailFormSchema) => {
-    console.log("dataaaa submit", data)
     mutation.mutate(data)
   }
 

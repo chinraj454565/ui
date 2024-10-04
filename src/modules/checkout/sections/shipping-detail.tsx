@@ -32,12 +32,9 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     setIsAddingNewAddress(false)
   }
 
-  useEffect(() => {
-    console.log("selectedAddress in useEffect", selectedAddress)
-  }, [selectedAddress])
+  useEffect(() => {}, [selectedAddress])
 
   const handleEdit = (address: IAddress) => {
-    console.log("address", address)
     setSelectedAddress(address)
     setIsEditing(true)
   }
@@ -61,7 +58,6 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
   }
 
   const renderShippingAddress = () => {
-    console.log("cart?.shippingAddres in func", cart?.shippingAddress)
     return (
       <div className='flex items-center justify-between'>
         <div className='text-sm flex flex-col gap-1'>
@@ -104,19 +100,16 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
           } as AxiosResponse<IApiResponse<ICart>>
         }
       )
-      console.log("cart?.shippingAddress in queryClient func", response)
+
       setShowAddressList(false)
     },
   })
 
   const handleSaveAndContinue = () => {
-    console.log("selectedAddress", selectedAddress)
     if (selectedAddress?.id) {
       updateCartMutation.mutate(selectedAddress.id)
     }
   }
-
-  console.log("cart shipping address in render", cart?.shippingAddress)
 
   return (
     <Box>
