@@ -4,6 +4,7 @@ import { renderOptionValues } from "@/modules/product/lib/render-option-value"
 import { IUserListProduct } from "@/modules/types/user-list"
 import { ActionIcon, Button, Tooltip } from "@mantine/core"
 
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import Link from "next/link"
 import type { FC } from "react"
 import { HiHeart } from "react-icons/hi2"
@@ -15,8 +16,9 @@ interface WishlistProductProps {
 
 const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
   const removeMutation = useRemoveFromWishList()
+  const { addItemToCart } = useCartManager()
   return (
-    <div className='grid lg:grid-cols-[1fr_13%_25%] sm:grid-cols-[1fr_13%] grid-cols-[1fr] justify-between pt-5'>
+    <div className='grid border-b pb-14 lg:grid-cols-[1fr_13%_25%] sm:grid-cols-[1fr_13%] grid-cols-[1fr] justify-between pt-5'>
       <div className='flex-1'>
         <Link
           href={`/product/${product?.product?.handle}?variant=${product?.variant?.id}`}
@@ -29,14 +31,14 @@ const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
               width={97}
               height={97}
             />
-            <Button
+            {/* <Button
               variant='filled'
               color='primary'
               size='compact-xs'
               className='absolute bottom-0 left-0 right-0 w-full  hidden group-hover:block transition-opacity duration-300'
             >
               Quick Look
-            </Button>
+            </Button> */}
           </div>
           <div>
             <p className='text-sm font-bold '>{product?.product?.title}</p>
@@ -56,7 +58,14 @@ const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
         </p>
       </div>
       <div className=' flex lg:justify-end pt-3 lg:pt-0 gap-2'>
-        <Button variant='filled'>Add to Basket</Button>
+        <Button
+          variant='filled'
+          onClick={() =>
+            addItemToCart(product?.variant?.id, product?.product?.id, 1)
+          }
+        >
+          Add to Basket
+        </Button>
         <Tooltip label='Remove from Wishlist'>
           <ActionIcon
             size='lg'

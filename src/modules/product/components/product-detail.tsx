@@ -133,15 +133,15 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             onClick={() => setCurrentVariant(variant)}
           >
             <div
-              className={` rounded border-2 p-2 ${
+              className={` rounded border-2 divide-y ${
                 currentVariant?.id === variant?.id
                   ? "border-primary"
                   : "border-gray-200"
               }`}
             >
               {currentVariant?.optionValues?.map((optionValue) => (
-                <div key={optionValue.id} className=''>
-                  <p className='text-sm text-gray-500 capitalize'>
+                <div key={optionValue.id} className='py-1 px-1'>
+                  <p className='text-sm text-gray-500  capitalize'>
                     {optionValue.productOption.title}
                   </p>
                   <p className='text-sm text-gray-500 capitalize'>

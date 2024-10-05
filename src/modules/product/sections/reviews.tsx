@@ -1,12 +1,10 @@
 "use client"
 import { useSession } from "@/modules/auth/queries/use-session"
-import { useAuthModalStore } from "@/modules/auth/store"
 import ProtectedLink from "@/modules/common/components/protected-link"
 import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
 import { useCheckReview } from "@/modules/product-review/queries/use-check-review"
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
 import { Anchor, Pagination } from "@mantine/core"
-import { useRouter } from "next/navigation"
 import { useState, type FC } from "react"
 import { FaStar } from "react-icons/fa"
 import ReviewProgress from "../components/progress"
@@ -18,9 +16,6 @@ interface ReviewsProps {
 }
 
 const Reviews: FC<ReviewsProps> = ({ handler }) => {
-  const router = useRouter()
-  const { setCurrentView } = useAuthModalStore()
-  const { isAuthenticated } = useSession()
   const { product } = useProduct()
   const { customer } = useSession()
   const { data: hasReviewed } = useCheckReview(
@@ -240,7 +235,11 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
 					</div>
 				</ScrollArea> */}
         <div>
-          <p className='text-xs font-light'>Viewing 1-6 of 1k reviews</p>
+          {reviews?.length!! > 0 && (
+            <p className='text-xs font-light'>
+              Viewing {reviews?.length || 0} of {meta?.total || 0} reviews
+            </p>
+          )}
           <div className='divide-y-8 lg:divide-y'>
             {reviews?.map((review) => (
               <ReviewCard key={review.id} review={review} />

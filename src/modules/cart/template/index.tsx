@@ -5,8 +5,9 @@ import { useDisclosure } from "@mantine/hooks"
 import { type FC } from "react"
 import { PiInfoLight, PiPackageThin } from "react-icons/pi"
 
+import SignedOut from "@/modules/auth/components/signed-out"
+import { useSession } from "@/modules/auth/queries/use-session"
 import { ICart } from "@/modules/types/cart"
-import AddAGiftMessage from "../components/add-a-gift-message"
 import BeautyInsiderBenefits from "../components/beauty-insider-benefits"
 import CostSummary from "../components/cost-summary"
 import StandardCart from "../components/standard-cart"
@@ -17,6 +18,7 @@ interface CartTemplateProps {}
 
 const CartTemplate: FC<CartTemplateProps> = () => {
   const { setCurrentView } = useAuthModalStore()
+  const { isAuthenticated } = useSession()
   const [
     freeReturnsModalOpened,
     { close: closeFreeReturnsModal, open: openFreeReturnsModal },
@@ -38,20 +40,22 @@ const CartTemplate: FC<CartTemplateProps> = () => {
             Shipping and Delivery Basket ({items?.length})
           </h1>
           <div className='flex flex-col gap-2'>
-            <div className='bg-secondary flex items-center justify-between py-3 px-4'>
-              <p className='text-sm'>
-                Beauty Insiders enjoy <strong>FREE Standard Shipping</strong> on
-                all orders.
-              </p>
-              <Button
-                color='primary'
-                onClick={() => setCurrentView("sign-in-email")}
-                radius='xl'
-                size='sm'
-              >
-                Sign In
-              </Button>
-            </div>
+            <SignedOut>
+              <div className='bg-secondary flex items-center justify-between py-3 px-4'>
+                <p className='text-sm'>
+                  Beauty Insiders enjoy <strong>FREE Standard Shipping</strong>{" "}
+                  on all orders.
+                </p>
+                <Button
+                  color='primary'
+                  onClick={() => setCurrentView("sign-in-email")}
+                  radius='xl'
+                  size='sm'
+                >
+                  Sign In
+                </Button>
+              </div>
+            </SignedOut>
             <div className='bg-secondary flex items-center gap-2 py-3 px-4'>
               <PiPackageThin className='w-6 h-6' />
               <p className='text-sm'>Free returns on all purchases*</p>
@@ -61,7 +65,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
             </div>
           </div>
           <StandardCart cart={cart} />
-          <AddAGiftMessage />
+          {/* <AddAGiftMessage /> */}
         </div>
         <div className='xl:flex flex-col hidden  gap-6 mb-5'>
           <CostSummary cart={cart as ICart} />

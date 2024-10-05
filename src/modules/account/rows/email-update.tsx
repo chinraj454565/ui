@@ -14,9 +14,11 @@ const EmailUpdate: FC<EmailUpdateProps> = ({}) => {
       <td className='text-sm font-medium'>Email</td>
       <td className='text-sm'>{customer?.email}</td>
       <td>
-        <Anchor onClick={open} size='sm'>
-          Edit
-        </Anchor>
+        {customer?.provider === "local" && (
+          <Anchor onClick={open} size='sm'>
+            Edit
+          </Anchor>
+        )}
         <EmailUpdateModal open={editOpen} onClose={close} />
       </td>
     </tr>

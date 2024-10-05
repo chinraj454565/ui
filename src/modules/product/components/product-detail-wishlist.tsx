@@ -1,6 +1,7 @@
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
+import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
 import { ActionIcon } from "@mantine/core"
 import type { FC } from "react"
@@ -17,12 +18,17 @@ const ProductDetailWishlist: FC<ProductDetailWishlistProps> = ({
   const { setCurrentView } = useAuthModalStore()
   const { data } = useIsProductInWishList(variantId)
   const { mutate: addToWishlist } = useAddToWishList()
+  const { mutate: removeFromWishlist } = useRemoveFromWishList()
   return (
     <>
       <ActionIcon
         onClick={() => {
           if (isAuthenticated) {
-            addToWishlist(variantId)
+            if (data) {
+              removeFromWishlist(variantId)
+            } else {
+              addToWishlist(variantId)
+            }
           } else {
             setCurrentView("sign-in-email")
           }

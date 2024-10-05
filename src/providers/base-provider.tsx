@@ -6,6 +6,7 @@ import BackToTop from "@/modules/core/components/back-to-top"
 import Toaster from "@/modules/core/components/toaster"
 import { MantineProvider } from "@mantine/core"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar"
 import { Suspense, type FC, type ReactNode } from "react"
 
@@ -63,6 +64,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
           <BackToTop />
           <ProgressBar color='#D9407D' />
         </Suspense>
+        <ReactQueryDevtools />
       </QueryClientProvider>
     </MantineProvider>
   )

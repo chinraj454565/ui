@@ -37,7 +37,7 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
     mutationFn: (data: SigninEmailFormSchema) => api.auth.loginWithEmail(data),
     onSuccess: (response) => {
       toast.success("You're now logged in successfully.")
-      router.push("/")
+
       window.location.reload()
     },
     onError: (error: IApiError) => {

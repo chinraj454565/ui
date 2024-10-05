@@ -4,6 +4,7 @@ import { Anchor } from "@mantine/core"
 import type { FC } from "react"
 import EmailUpdate from "../rows/email-update"
 import NameUpdate from "../rows/name-update"
+import PasswordUpdate from "../rows/password-update"
 
 interface ProfileTemplateProps {}
 
@@ -13,18 +14,8 @@ const ProfileTemplate: FC<ProfileTemplateProps> = () => {
     <div className='overflow-x-auto'>
       <table className='w-full overflow-auto my-5 [&_td]:py-4 [&_td]:border-b [&_td]:border-gray-200 [&_td]:px-4 [&_td]:text-sm [&_td]:font-medium'>
         <NameUpdate />
-        {customer?.provider == "local" && <EmailUpdate />}
-        {customer?.provider == "local" && (
-          <tr>
-            <td className='text-sm font-medium'>Password</td>
-            <td className='text-sm'>********</td>
-            <td>
-              <Anchor href='/account/info/edit' size='sm'>
-                Edit
-              </Anchor>
-            </td>
-          </tr>
-        )}
+        <EmailUpdate />
+        {customer?.provider == "local" && <PasswordUpdate />}
         {/* <tr>
           <td className='text-sm font-medium'>Birthday</td>
           <td className='text-sm'>

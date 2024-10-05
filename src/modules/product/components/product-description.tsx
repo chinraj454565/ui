@@ -9,8 +9,6 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
 
   return (
     <div className='mt-10'>
-      <h2 className='text-2xl text-primary'>Product Description</h2>
-
       <Accordion defaultValue='details'>
         <Accordion.Item value='details'>
           <Accordion.Control
@@ -18,7 +16,7 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
               control: "!border !border-primary",
             }}
           >
-            Details
+            <p className='font-semibold'>Details</p>
           </Accordion.Control>
           <Accordion.Panel
             classNames={{
@@ -39,7 +37,7 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
                 control: "!border !border-primary",
               }}
             >
-              {tab.title}
+              <p className='font-semibold'>{tab.title}</p>
             </Accordion.Control>
             <Accordion.Panel
               classNames={{
