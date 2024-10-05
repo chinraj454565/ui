@@ -25,7 +25,9 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
             <Image src='/me-active.svg' alt='user' width={32} height={32} />
             <div className='flex flex-col'>
               <span className='text-xs font-bold text-left'>
-                Hi, {customer.firstName}
+                Happy{" "}
+                {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
+                {customer.firstName}
               </span>
               <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
                 Points 0
