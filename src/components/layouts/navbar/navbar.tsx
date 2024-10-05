@@ -9,13 +9,13 @@ import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter, useSearchParams } from "next/navigation"
 
-import ProtectedLink from "@/modules/common/components/protected-link"
+import { useWishListsCount } from "@/modules/wish-list/queries/use-wish-list-count"
 import { useState, type FC } from "react"
 import { LuSearch } from "react-icons/lu"
 import IconBasket from "../../icons/icon-basket"
 import IconCommunity from "../../icons/icon-community"
-import IconHeart from "../../icons/icon-heart"
 import IconStore from "../../icons/icon-store"
+import WishlistDropdown from "./wishlist-dropdown/wishlist-dropdown"
 
 interface NavbarProps {}
 
@@ -26,11 +26,12 @@ const Navbar: FC<NavbarProps> = () => {
   const [search, setSearch] = useState(searchParams.get("q") ?? "")
   const { setCurrentView } = useAuthModalStore()
   const router = useRouter()
+  const { data, isLoading } = useWishListsCount()
 
   return (
     <>
       <header className=' bg-white shadow-card z-10'>
-        <div className='container lg:py-5 py-3 flex items-center gap-2 sm:gap-5'>
+        <div className='container  flex items-center gap-2 sm:gap-5 py-3'>
           <Link
             href='/'
             className='text-base sm:text-lg  md:text-2xl tracking-[5px] font-medium'
@@ -89,23 +90,6 @@ const Navbar: FC<NavbarProps> = () => {
           </div>
           <div className=' flex items-center md:gap-4'>
             <SignedOut>
-              {/* <button
-                onClick={() => setCurrentView("sign-in-email")}
-                className='md:flex hidden group px-2 py-2 items-center md:gap-2'
-              >
-                <Image
-                  src='https://www.sephora.com/img/ufe/icons/me32.svg'
-                  alt='user'
-                  width={32}
-                  height={32}
-                />
-                <div className='flex flex-col'>
-                  <span className='text-xs font-bold text-left'>Sign In</span>
-                  <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                    for FREE Shipping🚌
-                  </span>
-                </div>
-              </button> */}
               <UserDropdown />
             </SignedOut>
 
@@ -123,9 +107,7 @@ const Navbar: FC<NavbarProps> = () => {
               {({ customer }) => <UserDropdown customer={customer} />}
             </SignedIn>
 
-            <ProtectedLink href='/wish-list' className='md:px-2 p-1 md:py-2'>
-              <IconHeart className='md:w-6 md:h-6 w-5 h-5' />
-            </ProtectedLink>
+            <WishlistDropdown />
 
             <Link href='/cart' className='px-2 py-2 relative'>
               <IconBasket className='md:w-6 md:h-6 w-5 h-5' />

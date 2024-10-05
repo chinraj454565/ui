@@ -49,6 +49,10 @@ const CartProduct: FC<CartProductProps> = (props) => {
     },
     onSuccess: (response) => {
       toast.success("Item added to wishlist successfully")
+      queryClient.invalidateQueries({
+        queryKey: ["wish-lists"],
+        refetchType: "all",
+      })
       queryClient.setQueryData(
         ["cart", customer?.id],
         (oldData: AxiosResponse<IApiResponse<ICart>> | undefined) => {

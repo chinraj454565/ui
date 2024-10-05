@@ -1,4 +1,5 @@
 import { EmailFormSchema } from "@/modules/account/forms/email/schema"
+import { PasswordUpdateSchema } from "@/modules/account/forms/password/schema"
 import { ProfileFormSchema } from "@/modules/account/forms/profile/schema"
 import { ICreateAddress } from "@/modules/types/cart"
 import { ICustomer } from "@/modules/types/customer"
@@ -31,6 +32,10 @@ export class CustomerClient extends CrudClient<ICustomer> {
 
   async updateEmail(data: EmailFormSchema) {
     return await this.put<ICustomer>("/profile/email", data)
+  }
+
+  async updatePassword(data: PasswordUpdateSchema) {
+    return await this.put<ICustomer>("/profile/password", data)
   }
 
   // async getCustomerOrders(id: string) {

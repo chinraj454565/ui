@@ -22,4 +22,10 @@ export class WishListClient extends CrudClient<IUserList> {
   removeFromWishlist(variantId: string) {
     return this.delete<IUserList>(`/product/${variantId}`)
   }
+
+  count() {
+    return this.get<{
+      count: string
+    }>("/product/count")
+  }
 }

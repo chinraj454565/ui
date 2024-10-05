@@ -20,7 +20,7 @@ const ProtectedLink: FC<ProtectedLinkProps> = ({
   const { setCurrentView } = useAuthModalStore()
   return (
     <Link
-      href={href}
+      href={isAuthenticated ? href : "#"}
       onClick={(e) => {
         e.preventDefault()
         if (!isAuthenticated) {

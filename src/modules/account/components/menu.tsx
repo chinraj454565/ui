@@ -9,11 +9,9 @@ interface AccountMenuProps {}
 
 const menuItems = [
   { href: "/account/info", label: "Account Information" },
-  { href: "/account/replenish", label: "Auto Replenish" },
-  { href: "/account/unlimited", label: "Same-Day Unlimited" },
   { href: "/account/orders?tab=orders", label: "Recent Orders" },
-  { href: "/account/reservations", label: "Reservations" },
-  { href: "/account/addresses", label: "Saved Addresses" },
+  { href: "/account/rewards", label: "Rewards" },
+  { href: "/account/affiliates", label: "Affiliates" },
   { href: "/account/payments", label: "Payments & Credits" },
   { href: "/account/email", label: "Email & Mail Preferences" },
 ]

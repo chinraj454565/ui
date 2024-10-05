@@ -1,0 +1,65 @@
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import ProductImage from "@/modules/product/components/product-image"
+import { renderOptionValues } from "@/modules/product/lib/render-option-value"
+import { IUserListProduct } from "@/modules/types/user-list"
+import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
+import { Button, Menu } from "@mantine/core"
+import Link from "next/link"
+import type { FC } from "react"
+
+interface WishlistItemProps {
+  product: IUserListProduct
+}
+
+const WishlistItem: FC<WishlistItemProps> = ({ product }) => {
+  const removeMutation = useRemoveFromWishList()
+  const { addItemToCart } = useCartManager()
+  return (
+    <Menu.Item>
+      <div className='grid lg:grid-cols-[1fr_13%_25%] sm:grid-cols-[1fr_13%] grid-cols-[1fr] justify-between'>
+        <div className='flex-1'>
+          <Link
+            href={`/product/${product?.product?.handle}?variant=${product?.variant?.id}`}
+            className='group flex gap-2 items-center'
+          >
+            <div className='w-[97px] relative h-[97px]'>
+              <ProductImage
+                product={product?.product}
+                alt={product?.product?.title as string}
+                width={50}
+                className='object-cover'
+                height={50}
+              />
+            </div>
+            <div>
+              <p className='text-xs font-semibold '>
+                {product?.product?.title}
+              </p>
+
+              <div className='mt-2 group-hover:underline'>
+                <p className='text-[10px]'>{product?.product?.subtitle}</p>
+                <p className='text-[10px] text-gray-400'>
+                  {renderOptionValues(product?.variant)}
+                </p>
+              </div>
+            </div>
+          </Link>
+        </div>
+        <div className=' '>
+          <Button
+            onClick={() => {
+              addItemToCart(product?.variantId, product?.productId, 1)
+            }}
+            variant='outline'
+            className=' items-center flex justify-center'
+            size='xs'
+          >
+            Add to Basket
+          </Button>
+        </div>
+      </div>
+    </Menu.Item>
+  )
+}
+
+export default WishlistItem
