@@ -12,9 +12,9 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useWishListsCount } from "@/modules/wish-list/queries/use-wish-list-count"
 import { useState, type FC } from "react"
 import { LuSearch } from "react-icons/lu"
-import IconBasket from "../../icons/icon-basket"
 import IconCommunity from "../../icons/icon-community"
 import IconStore from "../../icons/icon-store"
+import CartDropdown from "./cart-dropdown/cart-dropdown"
 import WishlistDropdown from "./wishlist-dropdown/wishlist-dropdown"
 
 interface NavbarProps {}
@@ -109,14 +109,7 @@ const Navbar: FC<NavbarProps> = () => {
 
             <WishlistDropdown />
 
-            <Link href='/cart' className='px-2 py-2 relative'>
-              <IconBasket className='md:w-6 md:h-6 w-5 h-5' />
-              {cart?.total_items ? (
-                <div className='absolute top-0 right-0 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center'>
-                  {cart?.total_items}
-                </div>
-              ) : null}
-            </Link>
+            <CartDropdown />
           </div>
         </div>
       </header>

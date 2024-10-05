@@ -1,0 +1,33 @@
+"use client"
+
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import Rupee from "@/modules/common/components/rupee"
+import { Button } from "@mantine/core"
+import type { FC } from "react"
+import CartItem from "./cart-item"
+
+interface CartListsProps {}
+
+const CartLists: FC<CartListsProps> = ({}) => {
+  const { cart } = useCartManager()
+
+  return (
+    <div className='divide-y'>
+      <div className='overflow-y-auto max-h-[300px]'>
+        {cart?.lineItems?.map((item) => (
+          <CartItem key={item.id} lineItem={item} />
+        ))}
+      </div>
+      <div>
+        <div className='flex justify-between items-center py-3 px-4'>
+          <p className='text-sm font-bold'>
+            Subtotal ({cart?.total_items} items)
+          </p>
+          <Rupee value={cart?.subtotal} />
+        </div>
+        <Button fullWidth>Checkout</Button>
+      </div>
+    </div>
+  )
+}
+export default CartLists

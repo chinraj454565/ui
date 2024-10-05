@@ -5,6 +5,7 @@ import { useAuthModalStore } from "@/modules/auth/store"
 import ProductImage from "@/modules/product/components/product-image"
 import { ICart, ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
+import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
 import { ActionIcon, Button } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { AxiosResponse } from "axios"
@@ -25,6 +26,10 @@ const CartProduct: FC<CartProductProps> = (props) => {
   const queryClient = useQueryClient()
   const { customer } = useSession()
   const { setCurrentView } = useAuthModalStore()
+
+  const { data: isProductInWishList } = useIsProductInWishList(
+    lineItem?.variantId
+  )
 
   const renderOptionValues = (variant: IProductVariant | null) => {
     if (!variant) return null
@@ -129,23 +134,25 @@ const CartProduct: FC<CartProductProps> = (props) => {
                   <IoTrashOutline className=' w-4 h-4' />
                 </ActionIcon>
               </div>
-              <Button
-                className=''
-                onClick={(e) =>
-                  customer?.id
-                    ? addCartItemToWishlistMutation.mutate({
-                        lineItemId: lineItem?.id,
-                        variantId: lineItem?.productVariant?.id,
-                      })
-                    : setCurrentView("sign-in-email")
-                }
-                variant='outline'
-                color='gray'
-                size='compact-xs'
-                radius='xl'
-              >
-                Move to loves
-              </Button>
+              {!isProductInWishList && (
+                <Button
+                  className=''
+                  onClick={(e) =>
+                    customer?.id
+                      ? addCartItemToWishlistMutation.mutate({
+                          lineItemId: lineItem?.id,
+                          variantId: lineItem?.productVariant?.id,
+                        })
+                      : setCurrentView("sign-in-email")
+                  }
+                  variant='outline'
+                  color='gray'
+                  size='compact-xs'
+                  radius='xl'
+                >
+                  Move to loves
+                </Button>
+              )}
             </div>
           </div>
         </div>
