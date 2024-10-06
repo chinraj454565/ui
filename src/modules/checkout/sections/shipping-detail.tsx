@@ -1,13 +1,13 @@
 "use client"
 import { api } from "@/api"
-import { IApiResponse } from "@/api/types"
-import { IAddress, ICart } from "@/modules/types/cart"
+import AddressForm from "@/modules/account/forms/address/form"
+import useAddresses from "@/modules/account/queries/use-addresses"
+import { IAddress } from "@/modules/types/address"
+import { ICart } from "@/modules/types/cart"
 import { Anchor, Box, Button, Text, Title } from "@mantine/core"
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { AxiosResponse } from "axios"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import React, { useEffect, useState } from "react"
 import { toast } from "react-toastify"
-import ShippingAddressForm from "../forms/address/form"
 import { AddressList } from "./address-list"
 
 interface ShippingDetailProps {
@@ -16,23 +16,28 @@ interface ShippingDetailProps {
 
 const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
   const [isEditing, setIsEditing] = useState(false)
+  const { data: addresses } = useAddresses()
   const [isAddingNewAddress, setIsAddingNewAddress] = useState(false)
   const [showAddressList, setShowAddressList] = useState(false)
   const [selectedAddress, setSelectedAddress] = useState<
     IAddress | undefined | null
-  >(cart?.shippingAddress)
+  >(null)
 
-  const { data: customerResponse } = useQuery({
-    queryKey: ["customer"],
-    queryFn: () => api.customer.getCurrentCustomer(),
-  })
+  useEffect(() => {
+    const defaultAddress = addresses?.data?.data?.find(
+      (address) => address.isDefault
+    )
+    if (defaultAddress) {
+      setSelectedAddress(defaultAddress)
+    } else {
+      setShowAddressList(true)
+    }
+  }, [addresses?.data?.data])
 
   const handleClose = () => {
     setIsEditing(false)
     setIsAddingNewAddress(false)
   }
-
-  useEffect(() => {}, [selectedAddress])
 
   const handleEdit = (address: IAddress) => {
     setSelectedAddress(address)
@@ -44,7 +49,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
   const deleteAddressMutation = useMutation({
     mutationFn: (addressId: string) => api.customer.deleteAddress(addressId),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["customer"] })
+      queryClient.invalidateQueries({ queryKey: ["addresses"] })
     },
   })
 
@@ -61,19 +66,13 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     return (
       <div className='flex items-center justify-between'>
         <div className='text-sm flex flex-col gap-1'>
-          <Text>{`${cart?.shippingAddress?.firstName} ${cart?.shippingAddress?.lastName}`}</Text>
-          {cart?.shippingAddress?.address1 && (
-            <Text>{cart?.shippingAddress?.address1}</Text>
-          )}
-          {cart?.shippingAddress?.address2 && (
-            <Text>{cart?.shippingAddress?.address2}</Text>
-          )}
-          <Text>{`${cart?.shippingAddress?.city}, ${
-            cart?.shippingAddress?.province
-              ? cart?.shippingAddress?.province
-              : ""
-          } ${cart?.shippingAddress?.postalCode}`}</Text>
-          <Text>{cart?.shippingAddress?.phone}</Text>
+          <Text>{`${selectedAddress?.firstName} ${selectedAddress?.lastName}`}</Text>
+          {selectedAddress?.street && <Text>{selectedAddress?.street}</Text>}
+          {selectedAddress?.city && <Text>{selectedAddress?.city}</Text>}
+          <Text>{`${selectedAddress?.city}, ${
+            selectedAddress?.countryCode ? selectedAddress?.countryCode : ""
+          } ${selectedAddress?.zipCode}`}</Text>
+          <Text>{selectedAddress?.phone}</Text>
         </div>
         <Anchor size='sm' onClick={() => setShowAddressList(true)}>
           Change
@@ -89,17 +88,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
       }),
     onSuccess: (response) => {
       toast.success("Shipping address updated successfully.")
-      queryClient.setQueryData(
-        ["cart", customerResponse?.data?.data?.id],
-        (oldData: AxiosResponse<IApiResponse<ICart>> | undefined) => {
-          return {
-            ...oldData,
-            data: {
-              data: response?.data?.data,
-            },
-          } as AxiosResponse<IApiResponse<ICart>>
-        }
-      )
+      queryClient.invalidateQueries({ queryKey: ["cart"] })
 
       setShowAddressList(false)
     },
@@ -107,7 +96,9 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 
   const handleSaveAndContinue = () => {
     if (selectedAddress?.id) {
+      // setShippingAddressId(selectedAddress.id)
       updateCartMutation.mutate(selectedAddress.id)
+      setShowAddressList(false)
     }
   }
 
@@ -117,17 +108,17 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         Shipping Address
       </Title>
       {isEditing || isAddingNewAddress ? (
-        <ShippingAddressForm
-          selectedAddress={
-            isAddingNewAddress ? null : (selectedAddress as IAddress)
+        <AddressForm
+          address={
+            isAddingNewAddress ? undefined : (selectedAddress as IAddress)
           }
-          onClose={handleClose}
-          cartId={cart?.id as string}
+          onCancel={handleClose}
+          onSuccess={handleClose}
         />
       ) : showAddressList ? (
         <div className=''>
           <AddressList
-            addresses={customerResponse?.data?.data?.addresses as IAddress[]}
+            addresses={addresses?.data?.data as IAddress[]}
             onEdit={handleEdit}
             onRemove={handleRemove}
             setSelectedAddress={setSelectedAddress}
@@ -136,11 +127,8 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
               isAddingNewAddress ? null : (selectedAddress as IAddress)
             }
           />
-          <div className='mt-4'>
-            <Text>Ship to FedEx Pickup Location</Text>
-            <Anchor size='sm'>Select a location near you</Anchor>
-          </div>
-          <Button onClick={handleSaveAndContinue} className='mt-4'>
+
+          <Button onClick={handleSaveAndContinue} className='mt-4 block'>
             Save & Continue
           </Button>
         </div>

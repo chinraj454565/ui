@@ -1,16 +1,12 @@
 "use client"
 import { cn } from "@/libs/cn"
-import FilterBar from "@/modules/search/components/search/filter-bar"
-import FilterNav from "@/modules/search/components/search/filter-nav"
 import { ISearchProductsParams } from "@/modules/types/search"
-import { Anchor, Breadcrumbs } from "@mantine/core"
+import { Anchor } from "@mantine/core"
 import Link from "next/link"
 import type { FC } from "react"
-import { LuChevronRight } from "react-icons/lu"
-import CurrentFilter from "../components/current-filter"
-import SearchCard from "../components/search-card"
-import Sorter from "../components/sorter"
+import { SearchProvider } from "../providers/search-provider"
 import { useSearchProducts } from "../queries/use-search"
+import SearchPage from "./search-page"
 
 interface SearchBoilerplateProps extends ISearchProductsParams {}
 
@@ -45,7 +41,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   minRating,
   sortBy,
 }) => {
-  const { data: products, isLoading } = useSearchProducts({
+  const { data: searchResponse, isLoading } = useSearchProducts({
     q: q ?? undefined,
     brands: brands ?? undefined,
     categories: categories ?? undefined,
@@ -60,55 +56,23 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   })
 
   return (
-    <div className='container mb-10'>
-      <div>
-        <Breadcrumbs
-          separator={<LuChevronRight size={12} />}
-          separatorMargin='5'
-          mt='xs'
-        >
-          {items}
-        </Breadcrumbs>
-      </div>
-      <FilterNav />
-      <div className='md:grid relative lg:grid-cols-[208px_1fr]  gap-[40px] mt-4'>
-        <div className='hidden lg:block  overflow-auto'>
-          <div className='text-xs'>Filters</div>
-          <FilterBar />
-        </div>
-
-        <div className=''>
-          <CurrentFilter />
-          <div className='flex justify-between'>
-            <p className='text-gray-500 text-sm'>
-              {products?.data?.meta?.items} result
-            </p>
-            <Sorter />
-          </div>
-
-          <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
-            {/* {Array.from({ length: 10 }).map((_, index) => (
-              <SearchCard
-                product={products[index]}
-                image='/product2.webp'
-                title='Soft Pinch Liquid Blush'
-                label='Rare Beauty by Selena Gomez'
-                price='₹14 - ₹23'
-                rating={4.5}
-                colors={12}
-                key={index}
-                ratingValue='11.3K'
-                reviews={100}
-              />
-            ))} */}
-
-            {products?.data?.data?.map((product, index) => (
-              <SearchCard product={product} key={index} />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
+    <SearchProvider
+      products={searchResponse?.data?.data?.products ?? []}
+      brands={searchResponse?.data?.data?.brands ?? []}
+      attributes={searchResponse?.data?.data?.attributes ?? []}
+      ratingsCounts={searchResponse?.data?.data?.ratingsCounts ?? {}}
+      meta={
+        searchResponse?.data?.meta ?? {
+          total: 0,
+          items: 0,
+          perPage: 0,
+          currentPage: 0,
+          lastPage: 0,
+        }
+      }
+    >
+      <SearchPage />
+    </SearchProvider>
   )
 }
 

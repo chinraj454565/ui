@@ -12,6 +12,7 @@ const menuItems = [
   { href: "/account/orders?tab=orders", label: "Recent Orders" },
   { href: "/account/rewards", label: "Rewards" },
   { href: "/account/affiliates", label: "Affiliates" },
+  { href: "/account/addresses", label: "Addresses" },
   { href: "/account/payments", label: "Payments & Credits" },
   { href: "/account/email", label: "Email & Mail Preferences" },
 ]

@@ -25,9 +25,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
             <Image src='/me-active.svg' alt='user' width={32} height={32} />
             <div className='flex flex-col'>
               <span className='text-xs font-bold text-left'>
-                Happy{" "}
-                {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
-                {customer.firstName}
+                Hi, {customer.firstName}
               </span>
               <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
                 Points 0
@@ -71,7 +69,9 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
             )}
             <div className='flex flex-col gap-0.5'>
               <p className='text-sm font-bold leading-tight '>
-                Hi, {customer.firstName}
+                Happy{" "}
+                {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
+                {customer.firstName}
               </p>
               <p className='text-sm'>{customer.email}</p>
             </div>

@@ -1,18 +1,13 @@
 "use client"
-import { api } from "@/api"
-import { IApiError, IApiResponse } from "@/api/types"
 import FloatingInput from "@/components/common/floating-input"
 import { useSession } from "@/modules/auth/queries/use-session"
-import { populateError } from "@/modules/core/lib/error"
-import { IAddress, ICart } from "@/modules/types/cart"
+import { IAddress } from "@/modules/types/address"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@mantine/core"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { AxiosResponse } from "axios"
+import { useQueryClient } from "@tanstack/react-query"
 import type { FC } from "react"
 import { useForm } from "react-hook-form"
 import { Checkbox, TextInput } from "react-hook-form-mantine"
-import { toast } from "react-toastify"
 import { ShippingAddressFormSchema, shippingAddressFormSchema } from "./schema"
 
 interface ShippingAddressFormProps {
@@ -30,9 +25,9 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
       firstName: selectedAddress?.firstName || "",
       lastName: selectedAddress?.lastName || "",
       phone: selectedAddress?.phone || "",
-      street: selectedAddress?.address1 || "",
-      additionalInfo: selectedAddress?.address2 || "",
-      zipCode: selectedAddress?.postalCode || "",
+      // street: selectedAddress?.address1 || "",
+      // additionalInfo: selectedAddress?.address2 || "",
+      // zipCode: selectedAddress?.postalCode || "",
       city: selectedAddress?.city || "",
       // state: selectedAddress?.province || '',
       isDefault: selectedAddress?.isDefault || false,
@@ -44,50 +39,50 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
 
   const queryClient = useQueryClient()
 
-  const mutation = useMutation({
-    mutationFn: (data: ShippingAddressFormSchema) => {
-      const addressData = {
-        firstName: data.firstName,
-        lastName: data.lastName,
-        phone: data.phone,
-        address1: data.street,
-        address2: data.additionalInfo,
-        city: data.city,
-        postalCode: data.zipCode,
-        metadata: {},
-        isDefault: data.isDefault,
-      }
+  // const mutation = useMutation({
+  //   mutationFn: (data: ShippingAddressFormSchema) => {
+  //     const addressData = {
+  //       firstName: data.firstName,
+  //       lastName: data.lastName,
+  //       phone: data.phone,
+  //       address1: data.street,
+  //       address2: data.additionalInfo,
+  //       city: data.city,
+  //       postalCode: data.zipCode,
+  //       metadata: {},
+  //       isDefault: data.isDefault,
+  //     }
 
-      if (selectedAddress?.id) {
-        return api.customer.updateAddress(selectedAddress.id, addressData)
-      } else {
-        return api.customer.createAddress(addressData)
-      }
-    },
-    onSuccess: (response) => {
-      toast.success("Shipping address updated successfully.")
-      onClose?.()
-      queryClient.invalidateQueries({ queryKey: ["customer"] })
-      queryClient.setQueryData(
-        ["cart"],
-        (oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-          return {
-            ...oldData,
-            data: {
-              ...oldData?.data,
-              data: response?.data?.data,
-            },
-          } as AxiosResponse<IApiResponse<ICart>>
-        }
-      )
-    },
-    onError: (error: IApiError) => {
-      populateError(form, error)
-    },
-  })
+  //     if (selectedAddress?.id) {
+  //       return api.customer.updateAddress(selectedAddress.id, addressData)
+  //     } else {
+  //       // return api.customer.createAddress(addressData)
+  //     }
+  //   },
+  //   onSuccess: (response) => {
+  //     toast.success("Shipping address updated successfully.")
+  //     onClose?.()
+  //     queryClient.invalidateQueries({ queryKey: ["customer"] })
+  //     queryClient.setQueryData(
+  //       ["cart"],
+  //       (oldData?: AxiosResponse<IApiResponse<ICart>>) => {
+  //         return {
+  //           ...oldData,
+  //           data: {
+  //             ...oldData?.data,
+  //             data: response?.data?.data,
+  //           },
+  //         } as AxiosResponse<IApiResponse<ICart>>
+  //       }
+  //     )
+  //   },
+  //   onError: (error: IApiError) => {
+  //     populateError(form, error)
+  //   },
+  // })
 
   const onSubmit = (data: ShippingAddressFormSchema) => {
-    mutation.mutate(data)
+    // mutation.mutate(data)
   }
 
   return (
@@ -179,7 +174,7 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
         control={form.control}
       />
       <div className='flex justify-between mt-4'>
-        <Button loading={mutation.isPending} variant='filled' type='submit'>
+        <Button variant='filled' type='submit'>
           Save & Continue
         </Button>
         -

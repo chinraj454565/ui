@@ -1,5 +1,5 @@
 "use client"
-import { IAddress } from "@/modules/types/cart"
+import { IAddress } from "@/modules/types/address"
 import { Anchor, Button, Group, Radio, Text } from "@mantine/core"
 
 export const AddressList = ({
@@ -41,12 +41,12 @@ export const AddressList = ({
                       <Text>{`${address?.firstName} ${address?.lastName}${
                         address?.isDefault ? " (Default)" : ""
                       }`}</Text>
-                      {address?.address1 && <Text>{address?.address1}</Text>}
-                      {address?.address2 && <Text>{address?.address2}</Text>}
+                      {address?.street && <Text>{address?.street}</Text>}
+                      {address?.state && <Text>{address?.state}</Text>}
                       <Text>{`${address?.city}, ${
-                        address?.province ? address?.province : ""
-                      } ${address?.postalCode}`}</Text>
-                      {/* <Text>{address?.province}</Text> */}
+                        address?.zipCode ? address?.zipCode : ""
+                      }`}</Text>
+                      <Text>{address?.countryCode}</Text>
                       <Text>{address?.phone}</Text>
                     </div>
                   }

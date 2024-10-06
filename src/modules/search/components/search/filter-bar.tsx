@@ -1,5 +1,4 @@
 "use client"
-import { useBrands } from "@/modules/brands/queries/use-brands"
 import { useProductAttributes } from "@/modules/product/queries/use-product-attributes"
 import {
   Accordion,
@@ -11,8 +10,10 @@ import {
 } from "@mantine/core"
 import { usePathname } from "next/navigation"
 import { useQueryState } from "nuqs"
-import type { FC } from "react"
+import { useEffect, useState, type FC } from "react"
 import { LuSearch } from "react-icons/lu"
+import { useSearch } from "../../providers/search-provider"
+import BrandListModal from "./brand-list-modal" // We'll create this component next
 
 interface FilterBarProps {}
 
@@ -25,9 +26,19 @@ const FilterBar: FC<FilterBarProps> = () => {
 
   const pathname = usePathname()
 
-  const { data: brands, isLoading: isBrandsLoading } = useBrands({
-    limit: 10,
-  })
+  const { brands, attributes, ratingsCounts } = useSearch()
+
+  const [brandSearch, setBrandSearch] = useState("")
+  const [filteredBrands, setFilteredBrands] = useState(brands)
+  const [showAllBrandsModal, setShowAllBrandsModal] = useState(false)
+
+  useEffect(() => {
+    setFilteredBrands(
+      brands.filter((brand) =>
+        brand.name.toLowerCase().includes(brandSearch.toLowerCase())
+      )
+    )
+  }, [brandSearch, brands])
 
   const { data: productAttributes, isLoading: isProductAttributesLoading } =
     useProductAttributes({
@@ -97,7 +108,9 @@ const FilterBar: FC<FilterBarProps> = () => {
                 label={
                   <div className='flex items-center gap-1'>
                     <Rating readOnly value={4} size='xs' color='primary' />
-                    <p className='text-sm whitespace-nowrap'>4 & up</p>
+                    <p className='text-sm whitespace-nowrap'>
+                      4 & up ({ratingsCounts?.[4]})
+                    </p>
                   </div>
                 }
               />
@@ -106,7 +119,9 @@ const FilterBar: FC<FilterBarProps> = () => {
                 label={
                   <div className='flex items-center gap-1'>
                     <Rating readOnly value={3} size='xs' color='primary' />
-                    <p className='text-sm whitespace-nowrap'>3 & up</p>
+                    <p className='text-sm whitespace-nowrap'>
+                      3 & up ({ratingsCounts?.[3]})
+                    </p>
                   </div>
                 }
               />
@@ -115,7 +130,9 @@ const FilterBar: FC<FilterBarProps> = () => {
                 label={
                   <div className='flex items-center gap-1'>
                     <Rating readOnly value={2} size='xs' color='primary' />
-                    <p className='text-sm whitespace-nowrap'>2 & up</p>
+                    <p className='text-sm whitespace-nowrap'>
+                      2 & up ({ratingsCounts?.[2]})
+                    </p>
                   </div>
                 }
               />
@@ -124,7 +141,9 @@ const FilterBar: FC<FilterBarProps> = () => {
                 label={
                   <div className='flex items-center gap-1'>
                     <Rating readOnly value={1} size='xs' color='primary' />
-                    <p className='text-sm whitespace-nowrap'>1 & up</p>
+                    <p className='text-sm whitespace-nowrap'>
+                      1 & up ({ratingsCounts?.[1]})
+                    </p>
                   </div>
                 }
               />
@@ -148,12 +167,14 @@ const FilterBar: FC<FilterBarProps> = () => {
               radius='xl'
               leftSection={<LuSearch />}
               placeholder='Search brand'
+              value={brandSearch}
+              onChange={(e) => setBrandSearch(e.target.value)}
             />
             <div className='flex flex-col gap-2 mt-4'>
-              {brands?.map((brand) => (
+              {filteredBrands.slice(0, 10).map((brand) => (
                 <Checkbox
                   key={brand.id}
-                  label={`${brand?.title} (${brand.productCount})`}
+                  label={`${brand?.name} (${brand.productCount})`}
                   color='primary'
                   onChange={(event) => {
                     if (event.target.checked) {
@@ -179,13 +200,20 @@ const FilterBar: FC<FilterBarProps> = () => {
                 />
               ))}
             </div>
-            <button className='text-sm text-blue-600 mt-2'>Show more</button>
+            {brands.length > 5 && (
+              <button
+                className='text-sm text-blue-600 mt-2'
+                onClick={() => setShowAllBrandsModal(true)}
+              >
+                Show all
+              </button>
+            )}
           </Accordion.Panel>
         </Accordion.Item>
       )}
 
-      {productAttributes?.data?.data?.map((attribute) => (
-        <Accordion.Item key={attribute.id} value={attribute.code}>
+      {attributes?.map((attribute) => (
+        <Accordion.Item key={attribute.code} value={attribute.code}>
           <Accordion.Control
             classNames={{
               label: "text-sm !font-bold hover:underline",
@@ -208,10 +236,10 @@ const FilterBar: FC<FilterBarProps> = () => {
                 }
               >
                 <div className='space-y-2'>
-                  {attribute.productAttributeValues.map((value) => (
+                  {attribute.values.map((value) => (
                     <Checkbox
-                      key={value.id}
-                      label={value.value}
+                      key={value.value}
+                      label={`${value.value} (${value.productCount})`}
                       value={value.value}
                       color='primary'
                     />
@@ -301,6 +329,27 @@ const FilterBar: FC<FilterBarProps> = () => {
           </Radio.Group>
         </Accordion.Panel>
       </Accordion.Item>
+
+      <BrandListModal
+        isOpen={showAllBrandsModal}
+        onClose={() => setShowAllBrandsModal(false)}
+        brands={filteredBrands}
+        selectedBrands={brandsQuery?.split(",") || []}
+        onBrandToggle={(brandHandle) => {
+          setBrandsQuery((prev) => {
+            if (prev?.includes(brandHandle)) {
+              return (
+                prev
+                  .split(",")
+                  .filter((b) => b !== brandHandle)
+                  .join(",") || null
+              )
+            } else {
+              return prev ? `${prev},${brandHandle}` : brandHandle
+            }
+          })
+        }}
+      />
     </Accordion>
   )
 }

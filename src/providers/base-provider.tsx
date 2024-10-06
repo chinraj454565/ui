@@ -5,6 +5,7 @@ import VerificationHeader from "@/modules/common/components/verification-header"
 import BackToTop from "@/modules/core/components/back-to-top"
 import Toaster from "@/modules/core/components/toaster"
 import { MantineProvider } from "@mantine/core"
+import { ModalsProvider } from "@mantine/modals"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar"
@@ -52,20 +53,22 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
         primaryColor: "primary",
       }}
     >
-      <QueryClientProvider client={queryClient}>
-        <Toaster />
+      <ModalsProvider>
+        <QueryClientProvider client={queryClient}>
+          <Toaster />
 
-        <Suspense>
-          <SignedIn loader={<></>}>
-            <VerificationHeader />
-          </SignedIn>
-          {children}
-          <AuthModal />
-          <BackToTop />
-          <ProgressBar color='#D9407D' />
-        </Suspense>
-        <ReactQueryDevtools />
-      </QueryClientProvider>
+          <Suspense>
+            <SignedIn loader={<></>}>
+              <VerificationHeader />
+            </SignedIn>
+            {children}
+            <AuthModal />
+            <BackToTop />
+            <ProgressBar color='#D9407D' />
+          </Suspense>
+          <ReactQueryDevtools />
+        </QueryClientProvider>
+      </ModalsProvider>
     </MantineProvider>
   )
 }

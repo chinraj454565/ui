@@ -3,6 +3,27 @@ import { IProduct } from "@/modules/types/product"
 import { ISearchProductsParams } from "@/modules/types/search"
 import { CrudClient } from "./templates/CrudClient"
 
+export interface ISearchProductsResponse {
+  products: IProduct[]
+  brands: {
+    id: string
+    name: string
+    handle: string
+    productCount: number
+  }[]
+  ratingsCounts: {
+    [key: number]: number
+  }
+  attributes: {
+    title: string
+    code: string
+    values: {
+      value: string
+      productCount: number
+    }[]
+  }[]
+}
+
 export class ProductClient extends CrudClient<IProduct> {
   constructor() {
     super("store/product")
@@ -13,6 +34,6 @@ export class ProductClient extends CrudClient<IProduct> {
   }
 
   search(params: ISearchProductsParams) {
-    return this.get<IProduct[]>("/search", { params })
+    return this.get<ISearchProductsResponse>("/search", { params })
   }
 }
