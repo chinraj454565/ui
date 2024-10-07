@@ -1,4 +1,4 @@
-import { IAddress } from "./cart"
+import { IAddress } from "./address"
 
 export interface ICustomer {
   id: string
