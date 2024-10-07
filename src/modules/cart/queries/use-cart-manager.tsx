@@ -319,6 +319,7 @@ export const useCartManager = () => {
     addItemToCart,
     updateCartItemQuantity,
     removeCartItem,
+
     isLoading: createCartMutation.isPending || addItemToCartMutation.isPending,
   }
 }

@@ -3,6 +3,7 @@ import { useSearchParams } from "next/navigation"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
 import { LuX } from "react-icons/lu"
+import { useSearch } from "../providers/search-provider"
 
 const keyMap = {
   brands: "Brand",
@@ -28,6 +29,8 @@ const CurrentFilter: FC<CurrentFilterProps> = () => {
   const [, setAttributesQuery] = useQueryState("attributes")
   const [, setMinPriceQuery] = useQueryState("minPrice")
   const [, setMaxPriceQuery] = useQueryState("maxPrice")
+
+  const { brands } = useSearch() // Get brands from the search context
 
   const removeFilter = (key: string, value: string) => {
     if (key === "attributes") {
@@ -94,6 +97,11 @@ const CurrentFilter: FC<CurrentFilterProps> = () => {
     return ""
   }
 
+  const getBrandName = (handle: string) => {
+    const brand = brands.find((b) => b.handle === handle)
+    return brand ? brand.name : handle
+  }
+
   return (
     <div className='flex flex-wrap gap-2 mb-3'>
       {filtered
@@ -148,6 +156,16 @@ const CurrentFilter: FC<CurrentFilterProps> = () => {
                 onRemove={() => removeFilter(key, value)}
               />
             )
+          } else if (key === "brands") {
+            return value
+              .split(",")
+              .map((brandHandle) => (
+                <FilterTag
+                  key={`brand-${brandHandle}`}
+                  label={getBrandName(brandHandle)}
+                  onRemove={() => removeFilter(key, brandHandle)}
+                />
+              ))
           } else {
             return (
               <FilterTag

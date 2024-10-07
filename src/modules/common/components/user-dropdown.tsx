@@ -69,7 +69,9 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
             )}
             <div className='flex flex-col gap-0.5'>
               <p className='text-sm font-bold leading-tight '>
-                Hi, {customer.firstName}
+                Happy{" "}
+                {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
+                {customer.firstName}
               </p>
               <p className='text-sm'>{customer.email}</p>
             </div>

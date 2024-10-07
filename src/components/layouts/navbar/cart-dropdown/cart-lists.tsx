@@ -3,6 +3,7 @@
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import Rupee from "@/modules/common/components/rupee"
 import { Button } from "@mantine/core"
+import Link from "next/link"
 import type { FC } from "react"
 import CartItem from "./cart-item"
 
@@ -25,7 +26,9 @@ const CartLists: FC<CartListsProps> = ({}) => {
           </p>
           <Rupee value={cart?.subtotal} />
         </div>
-        <Button fullWidth>Checkout</Button>
+        <Button component={Link} href='/cart' fullWidth>
+          Checkout
+        </Button>
       </div>
     </div>
   )

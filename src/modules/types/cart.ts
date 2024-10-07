@@ -1,3 +1,4 @@
+import { IAddress } from "./address"
 import { ICustomer } from "./customer"
 import { IImage } from "./image"
 import { IProduct, IProductImages, IProductVariant } from "./product"
@@ -36,6 +37,7 @@ export interface ICart {
   subtotal: number
   total_items: number
   refundable_amount: number
+  payment_method: "cashOnDelivery" | "card" | null
 }
 
 export interface ILineItem {
@@ -71,22 +73,6 @@ export interface IPrice {
   s: number // Standard price
   e: number // Extended price
   d: number[] // Discounts
-}
-
-export interface IAddress {
-  id: string
-  customerId?: string
-  company?: string | null
-  firstName?: string | null
-  lastName?: string | null
-  address1?: string | null
-  address2?: string | null
-  city?: string | null
-  isDefault?: boolean | null
-  province?: string | null
-  postalCode?: string | null
-  phone?: string | null
-  metadata?: Record<string, any> | null
 }
 
 export interface IDiscount {

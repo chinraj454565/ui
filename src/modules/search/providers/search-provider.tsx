@@ -1,0 +1,95 @@
+import { IProduct } from "@/modules/types/product"
+import { createContext, useContext } from "react"
+
+interface ISearchBrand {
+  id: string
+  name: string
+  handle: string
+  productCount: number
+}
+
+interface ISearchAttribute {
+  title: string
+  code: string
+  values: {
+    value: string
+    productCount: number
+  }[]
+}
+
+interface ISearchContext {
+  products: IProduct[]
+  brands: ISearchBrand[]
+  attributes: ISearchAttribute[]
+  meta: {
+    total: number
+    items: number
+    perPage: number
+    currentPage: number
+    lastPage: number
+  }
+  ratingsCounts: {
+    [key: number]: number
+  }
+}
+
+export const SearchContext = createContext<ISearchContext>({
+  products: [],
+  brands: [],
+  attributes: [],
+  meta: {
+    total: 0,
+    items: 0,
+    perPage: 0,
+    currentPage: 0,
+    lastPage: 0,
+  },
+  ratingsCounts: {
+    4: 0,
+    3: 0,
+    2: 0,
+    1: 0,
+  },
+})
+
+interface ISearchProviderProps {
+  children: React.ReactNode
+  products: IProduct[]
+  brands: ISearchBrand[]
+  attributes: ISearchAttribute[]
+  meta: {
+    total: number
+    items: number
+    perPage: number
+    currentPage: number
+    lastPage: number
+  }
+  ratingsCounts: {
+    [key: number]: number
+  }
+}
+
+export const SearchProvider = ({
+  children,
+  products,
+  brands,
+  attributes,
+  meta,
+  ratingsCounts,
+}: ISearchProviderProps) => {
+  return (
+    <SearchContext.Provider
+      value={{ products, brands, attributes, meta, ratingsCounts }}
+    >
+      {children}
+    </SearchContext.Provider>
+  )
+}
+
+export const useSearch = () => {
+  const context = useContext(SearchContext)
+  if (!context) {
+    throw new Error("useSearch must be used within a SearchProvider")
+  }
+  return context
+}

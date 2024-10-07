@@ -54,8 +54,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           className='w-full h-full'
           product={product}
           alt={product?.title as string}
-          width={300}
-          height={300}
+          width={238}
+          height={318}
         />
 
         <ActionIcon

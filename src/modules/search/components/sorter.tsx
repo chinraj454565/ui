@@ -3,6 +3,15 @@ import { useQueryState } from "nuqs"
 import type { FC } from "react"
 import { LuChevronDown } from "react-icons/lu"
 
+export const sortByOptions = [
+  { label: "Relevance", value: "relevance" },
+  { label: "Best Selling", value: "best-selling" },
+  { label: "Top Rated", value: "top-rated" },
+  { label: "Price: Low to High", value: "price-asc" },
+  { label: "Price: High to Low", value: "price-desc" },
+  { label: "New", value: "new" },
+]
+
 interface SorterProps {}
 
 const Sorter: FC<SorterProps> = ({}) => {
@@ -15,7 +24,11 @@ const Sorter: FC<SorterProps> = ({}) => {
           className='text-black font-normal'
           rightSection={<LuChevronDown size={12} />}
         >
-          Sort By: <strong>{sortBy ?? "Relevance"}</strong>
+          Sort By:{" "}
+          <strong>
+            {sortByOptions.find((option) => option.value === sortBy)?.label ??
+              "Relevance"}
+          </strong>
         </Button>
       </Menu.Target>
 

@@ -1,7 +1,8 @@
+import { AddressFormSchema } from "@/modules/account/forms/address/schema"
 import { EmailFormSchema } from "@/modules/account/forms/email/schema"
 import { PasswordUpdateSchema } from "@/modules/account/forms/password/schema"
 import { ProfileFormSchema } from "@/modules/account/forms/profile/schema"
-import { ICreateAddress } from "@/modules/types/cart"
+import { IAddress } from "@/modules/types/address"
 import { ICustomer } from "@/modules/types/customer"
 import { CrudClient } from "./templates/CrudClient"
 
@@ -14,16 +15,20 @@ export class CustomerClient extends CrudClient<ICustomer> {
     return await this.get<ICustomer>("")
   }
 
+  async addresses() {
+    return await this.get<IAddress[]>("/addresses")
+  }
+
   async deleteAddress(addressId: string) {
-    return await this.delete<ICustomer>(`/addresses/${addressId}`)
+    return await this.delete<IAddress>(`/addresses/${addressId}`)
   }
 
-  async updateAddress(addressId: string, data: Partial<ICreateAddress>) {
-    return await this.put<ICustomer>(`/addresses/${addressId}`, data)
+  async updateAddress(addressId: string, data: Partial<AddressFormSchema>) {
+    return await this.put<IAddress>(`/addresses/${addressId}`, data)
   }
 
-  async createAddress(data: ICreateAddress) {
-    return await this.post<ICustomer>("/addresses", data)
+  async createAddress(data: AddressFormSchema) {
+    return await this.post<IAddress>("/addresses", data)
   }
 
   async updateProfile(data: ProfileFormSchema) {
