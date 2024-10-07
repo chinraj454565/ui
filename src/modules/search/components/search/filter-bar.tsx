@@ -203,7 +203,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                   />
                 ))}
               </div>
-              {brands.length > 5 && (
+              {brands.length > 10 && (
                 <button
                   className='text-sm text-blue-600 mt-2'
                   onClick={() => {
