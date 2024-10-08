@@ -19,16 +19,16 @@ const LowerNavbar: FC = () => {
     () => [
       {
         label: "Shop All",
-        href: "/",
+        href: "/search",
 
         subItems: [
           {
             label: "Shop",
-            href: "/",
+            href: "/search",
             subItems: [
-              { label: "All Products", href: "/" },
-              { label: "New Arrivals", href: "/" },
-              { label: "Best Sellers", href: "/" },
+              { label: "All Products", href: "/search" },
+              { label: "New Arrivals", href: "/search?sortBy=new" },
+              { label: "Best Sellers", href: "/search?sortBy=top-rated" },
             ],
           },
           {
