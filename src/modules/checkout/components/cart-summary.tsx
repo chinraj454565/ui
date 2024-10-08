@@ -14,11 +14,7 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
     <>
       <div className='flex flex-col gap-4'>
         <div className='lg:flex flex-col gap-2 hidden'>
-          <Button
-            disabled={!cart.shippingAddressId || !cart.payment_method}
-            fullWidth
-            onClick={onPlaceOrder}
-          >
+          <Button fullWidth onClick={onPlaceOrder}>
             Place Your Order
           </Button>{" "}
           <p className='text-xs'>
