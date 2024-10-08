@@ -1,5 +1,6 @@
 import { Button, Divider } from "@mantine/core"
 import Image from "next/image"
+import Link from "next/link"
 import type { FC } from "react"
 import { FaChevronRight } from "react-icons/fa"
 import { GoCheckCircle } from "react-icons/go"
@@ -24,16 +25,16 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = () => {
                   <p className='text-xs font-medium'>
                     Confirmation will be sent to your email.
                   </p>
-                  <p className='text-xs font-medium'>
+                  {/* <p className='text-xs font-medium'>
                     Shipping to tomojit bose, 5/2 N.C banerjee Road Baidyabati
                     hooghly, Baidyabati, West Bengal, 712222, India
-                  </p>
+                  </p> */}
                   <Divider />
                   <div className='max-w-lg flex justify-between'>
-                    <div className='flex flex-col gap-1'>
+                    {/* <div className='flex flex-col gap-1'>
                       <p className='text-sm font-bold'>Sunday, 4 Feb</p>
                       <p className='text-xs'>Delivery Date</p>
-                    </div>
+                    </div> */}
                     <div className='w-10 h-10'>
                       <Image
                         src='/review-img.jpeg'
@@ -47,11 +48,13 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = () => {
                   <div className='mt-3'>
                     <Button
                       px='0'
+                      component={Link}
+                      href='/'
                       size='compact-xs'
                       variant='subtle'
                       rightSection={<FaChevronRight size='10' />}
                     >
-                      Review and edit your recent order
+                      Continue Shopping
                     </Button>
                   </div>
                 </div>
