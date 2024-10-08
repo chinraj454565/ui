@@ -18,6 +18,11 @@ const CartLists: FC<CartListsProps> = ({}) => {
         {cart?.lineItems?.map((item) => (
           <CartItem key={item.id} lineItem={item} />
         ))}
+        {cart?.lineItems?.length === 0 && (
+          <div className='flex justify-center items-center h-full'>
+            <p className='text-sm text-gray-500'>Your cart is empty</p>
+          </div>
+        )}
       </div>
       <div>
         <div className='flex justify-between items-center py-3 px-4'>
@@ -27,7 +32,7 @@ const CartLists: FC<CartListsProps> = ({}) => {
           <Rupee value={cart?.subtotal} />
         </div>
         <Button component={Link} href='/cart' fullWidth>
-          Checkout
+          View Basket & Checkout
         </Button>
       </div>
     </div>
