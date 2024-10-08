@@ -1,4 +1,5 @@
 import { IImage } from "./image"
+import { IProductAttribute, IProductAttributeValue } from "./product-attributes"
 import { IUser } from "./user"
 
 export interface IProduct {
@@ -27,6 +28,12 @@ export interface IProduct {
   productImages: IProductImages[]
   productCategory: IProductCategory | null
   productCollections: IProductCollection[]
+
+  productAttributeForValues: {
+    productAttribute: IProductAttribute
+    productAttributeValue: IProductAttributeValue
+  }[]
+
   variants: IProductVariant[]
   options: IProductOption[]
   tabs: IProductTab[]

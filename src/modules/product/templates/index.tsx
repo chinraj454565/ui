@@ -9,7 +9,6 @@ import ProductProvider, {
   useProduct as useProductContext,
 } from "../provider/product-provider"
 import AboutBrand from "../sections/about-brand"
-import RelatedContent from "../sections/related-content"
 import Reviews from "../sections/reviews"
 import SimilarProducts from "../sections/similar-products"
 interface ProductTemplateProps {
@@ -38,7 +37,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         {/* <Reallife /> */}
         {/* <Divider className='mt-10' /> */}
         <AboutBrand handle={handler} />
-        <RelatedContent />
+        {/* <RelatedContent /> */}
       </div>
     </ProductProvider>
   )
