@@ -19,16 +19,16 @@ const LowerNavbar: FC = () => {
     () => [
       {
         label: "Shop All",
-        href: "/shop/all",
+        href: "/",
 
         subItems: [
           {
             label: "Shop",
-            href: "/shop",
+            href: "/",
             subItems: [
-              { label: "All Products", href: "/shop/all-products" },
-              { label: "New Arrivals", href: "/shop/new-arrivals" },
-              { label: "Best Sellers", href: "/shop/best-sellers" },
+              { label: "All Products", href: "/" },
+              { label: "New Arrivals", href: "/" },
+              { label: "Best Sellers", href: "/" },
             ],
           },
           {
@@ -37,22 +37,40 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Double Cleansing Products",
-                href: "/shop/skin-care/double-cleansing",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Double%20Cleansing%20Products%22]}",
               },
-              { label: "Exfoliators", href: "/shop/skin-care/exfoliators" },
-              { label: "Toners", href: "/shop/skin-care/toners" },
-              { label: "Essences", href: "/shop/skin-care/essences" },
+              {
+                label: "Exfoliators",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Exfoliators%22]}",
+              },
+              {
+                label: "Toners",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Toners%22]}",
+              },
+              {
+                label: "Essences",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Essences%22]}",
+              },
               {
                 label: "Serums & Ampoules",
-                href: "/shop/skin-care/serums-ampoules",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Serums%20%26%20Ampoules%22]}",
               },
-              { label: "Masks", href: "/shop/skin-care/masks" },
+              {
+                label: "Masks",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Masks%22]}",
+              },
               {
                 label: "Eye Creams & Serums",
-                href: "/shop/skin-care/eye-creams-serums",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Eye%20Creams%20%26%20Serums%22]}",
               },
-              { label: "Moisturizers", href: "/shop/skin-care/moisturizers" },
-              { label: "Sunscreen", href: "/shop/skin-care/sunscreen" },
+              {
+                label: "Moisturizers",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Moisturizers%22]}",
+              },
+              {
+                label: "Sunscreen",
+                href: "/search?q=&attributes={%22SK_CON%22:[%22Sunscreen%22]}",
+              },
             ],
           },
           {
@@ -61,35 +79,35 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Effective Skin Care Products",
-                href: "/shop/skin-concern/effective-skin-care",
+                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Effective%20Skin%20Care%20Products%22]}",
               },
               {
                 label: "Best Anti-Aging Products Online",
-                href: "/shop/skin-concern/anti-aging",
+                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Best%20Anti-Aging%20Products%20Online%22]}",
               },
               {
                 label: "Hydrating Dry Skin Care Products",
-                href: "/shop/skin-concern/dry-skin",
+                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Hydrating%20Dry%20Skin%20Care%20Products%22]}",
               },
               {
                 label: "Oily Skin Care Products",
-                href: "/shop/skin-concern/oily-skin",
+                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Oily%20Skin%20Care%20Products%22]}",
               },
               {
                 label: "Acne Control Skin Care Products",
-                href: "/shop/skin-concern/acne-control",
+                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Acne%20Control%20Skin%20Care%20Products%22]}",
               },
               {
                 label: "Pigmentation Skin Care Products",
-                href: "/shop/skin-concern/pigmentation",
+                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Pigmentation%20Skin%20Care%20Products%22]}",
               },
               {
                 label: "Facial Redness Reducing Products",
-                href: "/shop/skin-concern/redness",
+                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Facial%20Redness%20Reducing%20Products%22]}",
               },
               {
                 label: "Sensitive Skin Products",
-                href: "/shop/skin-concern/sensitive-skin",
+                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Sensitive%20Skin%20Products%22]}",
               },
             ],
           },
@@ -97,10 +115,22 @@ const LowerNavbar: FC = () => {
             label: "Skin Type",
             href: "/shop/skin-type",
             subItems: [
-              { label: "Oily", href: "/shop/skin-type/oily" },
-              { label: "Dry", href: "/shop/skin-type/dry" },
-              { label: "Combination", href: "/shop/skin-type/combination" },
-              { label: "Normal", href: "/shop/skin-type/normal" },
+              {
+                label: "Oily",
+                href: "/search?q=&attributes={%22SKIN_TY%22:[%22Oily%22]}",
+              },
+              {
+                label: "Dry",
+                href: "/search?q=&attributes={%22SKIN_TY%22:[%22Dry%22]}",
+              },
+              {
+                label: "Combination",
+                href: "/search?q=&attributes={%22SKIN_TY%22:[%22Combination%22]}",
+              },
+              {
+                label: "Normal",
+                href: "/search?q=&attributes={%22SKIN_TY%22:[%22Normal%22]}",
+              },
             ],
           },
         ],
@@ -126,7 +156,7 @@ const LowerNavbar: FC = () => {
         subItems: [
           {
             label: "Featured Brands",
-            href: "/brands/featured",
+            href: "/brands",
             subItems: [
               { label: "By Wishtrend", href: "/brands/by-wishtrend" },
               { label: "COSRX", href: "/brands/cosrx" },
@@ -138,7 +168,7 @@ const LowerNavbar: FC = () => {
           },
           {
             label: "More Brands",
-            href: "/brands/more",
+            href: "/brands",
             subItems: [
               { label: "Rovectin", href: "/brands/rovectin" },
               { label: "Skin&Lab", href: "/brands/skin-and-lab" },
