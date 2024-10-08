@@ -16,6 +16,10 @@ export class CartClient extends CrudClient<ICart> {
     return this.delete<ICart>(`/${id}/line-items/${line_id}`)
   }
 
+  async applyDiscounts(id: string, code: string) {
+    return this.post<ICart>(`/${id}/apply-discounts`, { code })
+  }
+
   async updateCartItemQuantityById(
     id: string,
     lineId: string,

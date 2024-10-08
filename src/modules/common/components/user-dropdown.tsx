@@ -113,11 +113,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
           </div>
         )}
         <Menu.Divider />
-        <UserDropdownItem
-          icon='subscription'
-          title='Subscription'
-          description='Manage your subscription'
-        />
+
         <UserDropdownItem
           icon='track'
           title='Orders'
