@@ -1,9 +1,8 @@
 import { cn } from "@/libs/cn"
-import { Anchor, Breadcrumbs } from "@mantine/core"
+import { Anchor } from "@mantine/core"
 import Link from "next/link"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
-import { LuChevronRight } from "react-icons/lu"
 import CurrentFilter from "../components/current-filter"
 import SearchCard from "../components/search-card"
 import FilterBar from "../components/search/filter-bar"
@@ -37,15 +36,7 @@ const SearchPage: FC<SearchPageProps> = ({}) => {
 
   return (
     <div className='container mb-10'>
-      <div>
-        <Breadcrumbs
-          separator={<LuChevronRight size={12} />}
-          separatorMargin='5'
-          mt='xs'
-        >
-          {items}
-        </Breadcrumbs>
-      </div>
+      <div></div>
       <FilterNav />
       <div className='md:grid relative lg:grid-cols-[208px_1fr]  gap-[40px] mt-4'>
         <div className='hidden lg:block  overflow-auto'>

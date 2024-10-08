@@ -1,6 +1,6 @@
 "use client"
 import { useAuthModalStore } from "@/modules/auth/store"
-import { Button } from "@mantine/core"
+import { Button, Card } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import { type FC } from "react"
 import { PiInfoLight, PiPackageThin } from "react-icons/pi"
@@ -11,6 +11,7 @@ import { ICart } from "@/modules/types/cart"
 import BeautyInsiderBenefits from "../components/beauty-insider-benefits"
 import CostSummary from "../components/cost-summary"
 import StandardCart from "../components/standard-cart"
+import DiscountForm from "../forms/discount-form"
 import FreeReturnsModal from "../models/free-returns-modal"
 import { useCartManager } from "../queries/use-cart-manager"
 
@@ -69,7 +70,11 @@ const CartTemplate: FC<CartTemplateProps> = () => {
         </div>
         <div className='xl:flex flex-col hidden  gap-6 mb-5'>
           <CostSummary cart={cart as ICart} />
-          {/* <BeautyInsiderBenefits /> */}
+          <Card withBorder className='space-y-2'>
+            <p className='text-sm'>Have a promo code?</p>
+            <DiscountForm />
+          </Card>
+          {/* <BeautyInsiderBenefits /> */}{" "}
         </div>
       </div>
 
