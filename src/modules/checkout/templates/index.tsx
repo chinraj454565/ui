@@ -41,6 +41,9 @@ const CheckoutTemplate: FC<CheckoutTemplateProps> = () => {
           } as AxiosResponse<IApiResponse<ICart>>
         }
       )
+      queryClient.invalidateQueries({
+        queryKey: ["cart"],
+      })
       router.push("/order/success")
     },
     onError: (error) => {
