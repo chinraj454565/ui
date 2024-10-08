@@ -50,7 +50,7 @@ const PaymentMethod: FC<PaymentMethodProps> = () => {
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
     "cashOnDelivery" | null
   >(null)
-  const [isEditing, setIsEditing] = useState(false)
+  const [isEditing, setIsEditing] = useState(true)
   return (
     <div className=' py-4'>
       <div className='flex justify-between items-center'>
