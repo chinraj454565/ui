@@ -4,6 +4,8 @@ import { PasswordUpdateSchema } from "@/modules/account/forms/password/schema"
 import { ProfileFormSchema } from "@/modules/account/forms/profile/schema"
 import { IAddress } from "@/modules/types/address"
 import { ICustomer } from "@/modules/types/customer"
+import { IRewardTransaction } from "@/modules/types/reward-transaction"
+import { IApiParams } from "../types"
 import { CrudClient } from "./templates/CrudClient"
 
 export class CustomerClient extends CrudClient<ICustomer> {
@@ -41,6 +43,12 @@ export class CustomerClient extends CrudClient<ICustomer> {
 
   async updatePassword(data: PasswordUpdateSchema) {
     return await this.put<ICustomer>("/profile/password", data)
+  }
+
+  async rewardTransactions(query: IApiParams) {
+    return await this.get<IRewardTransaction[]>("/reward-transactions", {
+      params: query,
+    })
   }
 
   // async getCustomerOrders(id: string) {
