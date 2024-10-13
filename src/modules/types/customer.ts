@@ -20,3 +20,9 @@ export interface ICustomer {
   bannedReason?: string | null
   verifiedAt?: Date | null
 }
+
+export interface ICustomerWithReward extends ICustomer {
+  rewardAccount?: {
+    points: number
+  }
+}
