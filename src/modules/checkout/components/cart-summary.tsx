@@ -1,4 +1,5 @@
 "use client"
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Button, Card, Divider } from "@mantine/core"
 import type { FC } from "react"
@@ -10,11 +11,16 @@ interface CartSummaryProps {
 }
 
 const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
+  const { isEligibleForCheckout } = useCartManager()
   return (
     <>
       <div className='flex flex-col gap-4'>
         <div className='lg:flex flex-col gap-2 hidden'>
-          <Button fullWidth onClick={onPlaceOrder}>
+          <Button
+            fullWidth
+            disabled={!isEligibleForCheckout}
+            onClick={onPlaceOrder}
+          >
             Place Your Order
           </Button>{" "}
           <p className='text-xs'>

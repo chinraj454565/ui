@@ -34,7 +34,7 @@ const cards = [
 interface PaymentMethodProps {}
 
 const PaymentMethod: FC<PaymentMethodProps> = () => {
-  const { cart } = useCartManager()
+  const { cart, setPaymentMethod } = useCartManager()
   const queryClient = useQueryClient()
   const updatePaymentMethodMutation = useMutation({
     mutationFn: (paymentMethod: "cashOnDelivery" | "card") => {
@@ -42,7 +42,8 @@ const PaymentMethod: FC<PaymentMethodProps> = () => {
         payment_method: paymentMethod,
       })
     },
-    onSuccess: () => {
+    onSuccess: (_, variables) => {
+      setPaymentMethod(variables)
       toast.success("Payment method updated successfully")
       queryClient.invalidateQueries({ queryKey: ["cart"] })
     },

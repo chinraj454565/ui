@@ -2,6 +2,7 @@
 import { api } from "@/api"
 import AddressForm from "@/modules/account/forms/address/form"
 import useAddresses from "@/modules/account/queries/use-addresses"
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { IAddress } from "@/modules/types/address"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Box, Button, Text, Title } from "@mantine/core"
@@ -16,6 +17,7 @@ interface ShippingDetailProps {
 
 const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
   const [isEditing, setIsEditing] = useState(false)
+  const { setShippingAddressId } = useCartManager()
   const { data: addresses } = useAddresses()
   const [isAddingNewAddress, setIsAddingNewAddress] = useState(false)
   const [showAddressList, setShowAddressList] = useState(false)
@@ -29,6 +31,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     )
     if (defaultAddress) {
       setSelectedAddress(defaultAddress)
+      setShippingAddressId(defaultAddress.id)
     } else {
       setShowAddressList(true)
     }
@@ -41,6 +44,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 
   const handleEdit = (address: IAddress) => {
     setSelectedAddress(address)
+
     setIsEditing(true)
   }
 
@@ -96,7 +100,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 
   const handleSaveAndContinue = () => {
     if (selectedAddress?.id) {
-      // setShippingAddressId(selectedAddress.id)
+      setShippingAddressId(selectedAddress.id)
       updateCartMutation.mutate(selectedAddress.id)
       setShowAddressList(false)
     }

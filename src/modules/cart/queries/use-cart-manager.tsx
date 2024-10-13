@@ -1,90 +1,130 @@
 import { api } from "@/api"
-import { IApiError, IApiResponse } from "@/api/types"
+import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { ICart, ILineItem } from "@/modules/types/cart"
 import { IProduct, IProductVariant } from "@/modules/types/product"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
-import { AxiosResponse } from "axios"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo } from "react"
 import { toast } from "react-toastify"
+import { create } from "zustand"
 
 const LOCAL_STORAGE_CART_KEY = "guestCart"
+
+interface CartState {
+  cart: ICart | null
+  paymentMethod: string | null
+  shippingAddressId: string | null
+  isEligibleForCheckout: boolean
+  setCart: (cart: ICart | null) => void
+  setPaymentMethod: (method: string | null) => void
+  setShippingAddressId: (id: string | null) => void
+  updateEligibility: () => void
+}
+
+const useCartStore = create<CartState>((set) => ({
+  cart: null,
+  paymentMethod: null,
+  shippingAddressId: null,
+  isEligibleForCheckout: false,
+  setCart: (cart) => set({ cart }),
+  setPaymentMethod: (method) => set({ paymentMethod: method }),
+  setShippingAddressId: (id) => set({ shippingAddressId: id }),
+  updateEligibility: () =>
+    set((state) => ({
+      isEligibleForCheckout: !!state.paymentMethod && !!state.shippingAddressId,
+    })),
+}))
 
 export const useCartManager = () => {
   const { customer } = useSession()
   const queryClient = useQueryClient()
-  const [isInitialized, setIsInitialized] = useState(false)
-  const [cart, setCart] = useState<ICart | undefined | null>(null)
-  const [isSynced, setIsSynced] = useState(false)
-  const queryKey: any = customer?.id ? ["cart", customer?.id] : ["cart"]
+  const {
+    cart,
+    setCart,
+    paymentMethod,
+    shippingAddressId,
+    isEligibleForCheckout,
+    setPaymentMethod,
+    setShippingAddressId,
+    updateEligibility,
+  } = useCartStore()
+
+  const queryKey = useMemo(
+    () => (customer?.id ? ["cart", customer.id] : ["cart"]),
+    [customer?.id]
+  )
 
   const { data: cartResponse, isLoading: isCartLoading } = useQuery({
-    queryKey: queryKey,
+    queryKey,
     queryFn: () => api.cart.findByCustomerId(),
     enabled: !!customer,
   })
 
-  useEffect(() => {
-    if (customer?.id && cartResponse?.data?.data && !isCartLoading) {
-      setCart(cartResponse?.data?.data as ICart)
-    } else if (!customer?.id && !isCartLoading) {
-      setCart(getGuestCart())
-    }
-  }, [customer, cartResponse, isCartLoading])
-
   const createCartMutation = useMutation({
     mutationFn: () => api.cart.create({}),
     onSuccess: (response) => {
-      queryClient.setQueryData(queryKey, () => {
-        return {
-          data: {
-            data: response?.data?.data,
-          },
-        }
+      queryClient.setQueryData(queryKey, {
+        data: { data: response?.data?.data },
       })
     },
   })
 
-  const deleteMutation = useMutation({
-    mutationFn: (id: string) => {
-      return api.cart.deleteCartItem(cart?.id as string, id)
+  const updateCartInState = useCallback(
+    (updatedCart: ICart) => {
+      if (customer?.id) {
+        setCart(updatedCart)
+      } else {
+        const calculatedCart = calculateSubtotals(updatedCart)
+        localStorage.setItem(
+          LOCAL_STORAGE_CART_KEY,
+          JSON.stringify(calculatedCart)
+        )
+        setCart(calculatedCart)
+      }
     },
+    [customer?.id, setCart]
+  )
+
+  const calculateSubtotals = useCallback((cart: ICart): ICart => {
+    let subtotal = 0
+    let total_items = 0
+
+    cart?.lineItems?.forEach((item: ILineItem) => {
+      const itemPrice = item?.productVariant?.currentPrice
+      if (itemPrice) {
+        subtotal += itemPrice * item.quantity
+        total_items += item.quantity
+      }
+    })
+
+    return { ...cart, subtotal, total: subtotal, total_items }
+  }, [])
+
+  const getGuestCart = useCallback((): ICart => {
+    const storedCart = localStorage.getItem(LOCAL_STORAGE_CART_KEY)
+    return storedCart
+      ? JSON.parse(storedCart)
+      : { lineItems: [], totalItems: 0 }
+  }, [])
+
+  const deleteMutation = useMutation({
+    mutationFn: (id: string) => api.cart.deleteCartItem(cart?.id as string, id),
     onSuccess: (response) => {
       toast.success("Item deleted successfully")
-      queryClient.setQueryData(
-        queryKey,
-        (oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-          return {
-            ...oldData,
-            data: {
-              ...oldData?.data,
-              data: response?.data?.data,
-            },
-          } as AxiosResponse<IApiResponse<ICart>>
-        }
-      )
+      updateCartInState(response?.data?.data as ICart)
     },
   })
 
   const updateCartItemQuantityMutation = useMutation({
-    mutationFn: (data: { lineId: string; quantity: number }) => {
-      return api.cart.updateCartItemQuantityById(
+    mutationFn: (data: { lineId: string; quantity: number }) =>
+      api.cart.updateCartItemQuantityById(
         cart?.id as string,
         data.lineId,
         data.quantity
-      )
-    },
+      ),
     onSuccess: (response) => {
       toast.success("Item quantity updated successfully")
-      queryClient.setQueryData(queryKey, () => {
-        const d = {
-          data: {
-            data: response?.data?.data,
-          },
-        }
-
-        return d
-      })
+      updateCartInState(response?.data?.data as ICart)
     },
   })
 
@@ -96,18 +136,7 @@ export const useCartManager = () => {
     }) => api.cart.addLineItem(cart?.id as string, data),
     onSuccess: (response) => {
       toast.success("Item added to cart successfully")
-      queryClient.setQueryData(
-        queryKey,
-        (oldData?: AxiosResponse<IApiResponse<ICart>>) => {
-          return {
-            ...oldData,
-            data: {
-              ...oldData?.data,
-              data: response?.data?.data,
-            },
-          } as AxiosResponse<IApiResponse<ICart>>
-        }
-      )
+      updateCartInState(response?.data?.data as ICart)
     },
     onError: (error: IApiError) => {
       toast.error(
@@ -116,210 +145,201 @@ export const useCartManager = () => {
     },
   })
 
-  const getGuestCart = (): ICart => {
-    const storedCart = localStorage.getItem(LOCAL_STORAGE_CART_KEY)
-    return storedCart
-      ? JSON.parse(storedCart)
-      : { lineItems: [], totalItems: 0 }
-  }
-
-  const saveGuestCart = (cart: ICart) => {
-    const updatedCart = calculateSubtotals(cart)
-
-    localStorage.setItem(LOCAL_STORAGE_CART_KEY, JSON.stringify(updatedCart))
-    queryClient.setQueryData(queryKey, () => {
-      return updatedCart
-    })
-  }
-
-  const calculateSubtotals = (cart: ICart): ICart => {
-    let subtotal = 0
-    let total_items = 0
-
-    cart?.lineItems?.forEach((item: ILineItem) => {
-      const itemPrice = item?.productVariant?.currentPrice
-      if (itemPrice) {
-        subtotal += itemPrice * item.quantity
+  const updateCartItemQuantity = useCallback(
+    async (lineId: string, quantity: number) => {
+      if (customer?.id) {
+        await updateCartItemQuantityMutation.mutateAsync({ lineId, quantity })
+      } else {
+        const guestCart = getGuestCart()
+        const item = guestCart.lineItems.find((item) => item?.id === lineId)
+        if (item) {
+          item.quantity = quantity
+          updateCartInState(guestCart)
+        }
+        toast.success("Item quantity updated successfully")
       }
-      total_items += item.quantity
-    })
+    },
+    [
+      customer?.id,
+      updateCartItemQuantityMutation,
+      getGuestCart,
+      updateCartInState,
+    ]
+  )
 
-    return {
-      ...cart,
-      subtotal,
-      total: subtotal,
-      total_items,
-    }
-  }
-
-  const updateCartItemQuantity = async (lineId: string, quantity: number) => {
-    if (customer) {
-      await updateCartItemQuantityMutation.mutateAsync({ lineId, quantity })
-    } else {
-      const guestCart = getGuestCart()
-      const item = guestCart.lineItems.find((item) => item?.id === lineId)
-      if (item) {
-        item.quantity = quantity
-        saveGuestCart(guestCart)
+  const removeCartItem = useCallback(
+    async (itemId: string) => {
+      if (customer?.id) {
+        await deleteMutation.mutateAsync(itemId)
+      } else {
+        const guestCart = getGuestCart()
+        guestCart.lineItems = guestCart.lineItems.filter(
+          (item) => item?.id !== itemId
+        )
+        updateCartInState(guestCart)
+        toast.success("Item removed from cart successfully")
       }
-      toast.success("Item quantity updated successfully")
-    }
-  }
+    },
+    [customer?.id, deleteMutation, getGuestCart, updateCartInState]
+  )
 
-  const removeCartItem = async (itemId: string) => {
-    if (customer) {
-      await deleteMutation.mutateAsync(itemId)
-    } else {
-      const guestCart = getGuestCart()
-      guestCart.lineItems = guestCart.lineItems.filter(
-        (item) => item?.id !== itemId
-      )
-      saveGuestCart(guestCart)
-      toast.success("Item removed from cart successfully")
-    }
-  }
+  const addItemToCart = useCallback(
+    async (
+      variant: { selectedVariant: IProductVariant; product: IProduct } | string,
+      productId: string,
+      quantity: number
+    ) => {
+      const variantId =
+        typeof variant === "string" ? variant : variant?.selectedVariant?.id
 
-  const addItemToCart = async (
-    variant: { selectedVariant: IProductVariant; product: IProduct } | string,
-    productId: string,
-    quantity: number
-  ) => {
-    const variantId =
-      typeof variant === "string" ? variant : variant?.selectedVariant?.id
+      if (customer?.id) {
+        await addItemToCartMutation.mutateAsync({
+          variantId,
+          quantity,
+          productId,
+        })
+      } else {
+        const guestCart = getGuestCart()
+        const product = (variant as { product: IProduct })?.product
+        const selectedVariant = (
+          variant as { selectedVariant: IProductVariant; product: IProduct }
+        )?.selectedVariant
 
-    if (customer) {
-      await addItemToCartMutation.mutateAsync({
-        variantId,
-        quantity,
-        productId,
-      })
-    } else {
-      const guestCart = getGuestCart()
-
-      const product = (variant as { product: IProduct })?.product
-      const selectedVariant = (
-        variant as { selectedVariant: IProductVariant; product: IProduct }
-      )?.selectedVariant
-
-      const lineItem: ILineItem = {
-        id: `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
-        title: product?.title ?? "",
-        cartId: "",
-        variantId: selectedVariant?.id ?? "",
-        quantity: quantity,
-        allowDiscounts: false,
-        isReturn: false,
-        productId: product?.id ?? "",
-        thumbnail: selectedVariant?.thumbnail ?? "",
-        productThumbnail: product?.productThumbnail ?? null,
-        productImages: product?.productImages ?? null,
-        productHandle: product?.handle ?? null,
-        productVariant: {
-          id: selectedVariant?.id ?? "",
-          productId: product?.id ?? "",
-          title: selectedVariant?.title ?? "",
-          sku: selectedVariant?.sku ?? "",
-          currentPrice: selectedVariant?.currentPrice ?? 0,
-          inventoryQuantity: selectedVariant?.inventoryQuantity ?? 0,
-          allowBackOrder: selectedVariant?.allowBackOrder ?? false,
-          manageInventory: selectedVariant?.manageInventory ?? false,
-          variantRank: selectedVariant?.variantRank ?? undefined,
-          inventory: selectedVariant?.inventory ?? undefined,
-          metadata: selectedVariant?.metadata ?? null,
-          createdAt: selectedVariant?.createdAt ?? undefined,
-          updatedAt: selectedVariant?.updatedAt ?? undefined,
-          thumbnail: selectedVariant?.thumbnail ?? undefined,
-          images: selectedVariant?.images ?? undefined,
-
-          optionValues: selectedVariant?.optionValues ?? undefined,
-
-          productThumbnail: {
-            url: product?.productThumbnail?.url ?? "",
-            alt: product?.productThumbnail?.alt ?? "",
-            id: product?.productThumbnail?.id ?? "",
-            createdAt: product?.productThumbnail?.createdAt ?? "",
-            updatedAt: product?.productThumbnail?.updatedAt ?? "",
-          },
-          createdById: selectedVariant?.createdById ?? null,
-        },
-        product: {
-          id: product?.id ?? "",
+        const lineItem: ILineItem = {
+          id: `guest_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
           title: product?.title ?? "",
-          handle: product?.handle ?? "",
+          cartId: "",
+          variantId: selectedVariant?.id ?? "",
+          quantity: quantity,
+          allowDiscounts: false,
+          isReturn: false,
+          productId: product?.id ?? "",
+          thumbnail: selectedVariant?.thumbnail ?? "",
           productThumbnail: product?.productThumbnail ?? null,
           productImages: product?.productImages ?? null,
-        },
-      }
-
-      const existingItem = guestCart?.lineItems?.find(
-        (item) => item?.variantId === variantId
-      )
-
-      if (existingItem) {
-        existingItem.quantity += quantity
-        if (existingItem.quantity > 10) {
-          existingItem.quantity = 10
+          productHandle: product?.handle ?? null,
+          productVariant: {
+            id: selectedVariant?.id ?? "",
+            productId: product?.id ?? "",
+            title: selectedVariant?.title ?? "",
+            sku: selectedVariant?.sku ?? "",
+            currentPrice: selectedVariant?.currentPrice ?? 0,
+            inventoryQuantity: selectedVariant?.inventoryQuantity ?? 0,
+            allowBackOrder: selectedVariant?.allowBackOrder ?? false,
+            manageInventory: selectedVariant?.manageInventory ?? false,
+            variantRank: selectedVariant?.variantRank ?? undefined,
+            inventory: selectedVariant?.inventory ?? undefined,
+            metadata: selectedVariant?.metadata ?? null,
+            createdAt: selectedVariant?.createdAt ?? undefined,
+            updatedAt: selectedVariant?.updatedAt ?? undefined,
+            thumbnail: selectedVariant?.thumbnail ?? undefined,
+            images: selectedVariant?.images ?? undefined,
+            optionValues: selectedVariant?.optionValues ?? undefined,
+            productThumbnail: {
+              url: product?.productThumbnail?.url ?? "",
+              alt: product?.productThumbnail?.alt ?? "",
+              id: product?.productThumbnail?.id ?? "",
+              createdAt: product?.productThumbnail?.createdAt ?? "",
+              updatedAt: product?.productThumbnail?.updatedAt ?? "",
+            },
+            createdById: selectedVariant?.createdById ?? null,
+          },
+          product: {
+            id: product?.id ?? "",
+            title: product?.title ?? "",
+            handle: product?.handle ?? "",
+            productThumbnail: product?.productThumbnail ?? null,
+            productImages: product?.productImages ?? null,
+          },
         }
-      } else if (!existingItem) {
-        if (typeof variant !== "string") {
-          lineItem.quantity = quantity
+
+        const existingItem = guestCart?.lineItems?.find(
+          (item) => item?.variantId === variantId
+        )
+
+        if (existingItem) {
+          existingItem.quantity = Math.min(existingItem.quantity + quantity, 10)
+        } else {
+          guestCart?.lineItems?.push(lineItem as unknown as ILineItem)
         }
-        guestCart?.lineItems?.push(lineItem as unknown as ILineItem)
+        toast.success("Item added to cart successfully")
+        updateCartInState(guestCart)
       }
-      toast.success("Item added to cart successfully")
-      saveGuestCart(guestCart)
+    },
+    [customer?.id, addItemToCartMutation, getGuestCart, updateCartInState]
+  )
+
+  useEffect(() => {
+    if (customer?.id && cartResponse?.data?.data && !isCartLoading) {
+      setCart(cartResponse?.data?.data as ICart)
+    } else if (!customer?.id && !isCartLoading) {
+      setCart(getGuestCart())
     }
-  }
+  }, [customer, cartResponse, isCartLoading, setCart, getGuestCart])
 
   useEffect(() => {
     const initializeCart = async () => {
       if (customer?.id && !isCartLoading && !cartResponse?.data?.data) {
         await createCartMutation.mutateAsync()
       }
-      setIsInitialized(true)
     }
 
-    if (!isInitialized && !isCartLoading) {
+    if (!isCartLoading) {
       initializeCart()
     }
-  }, [customer, isCartLoading, cartResponse, isInitialized, createCartMutation])
+  }, [customer, isCartLoading, cartResponse, createCartMutation])
 
   useEffect(() => {
     const syncGuestCartWithUserCart = async () => {
       if (customer?.id && cart?.id && cartResponse?.data?.data?.id) {
         const guestCart = getGuestCart()
 
-        const promises = guestCart?.lineItems?.map((item) => {
-          return api.cart.addLineItem(cart?.id as string, {
+        const promises = guestCart?.lineItems?.map((item) =>
+          api.cart.addLineItem(cart?.id as string, {
             variantId: item?.variantId as string,
             quantity: item?.quantity,
             productId: item?.productId as string,
           })
-        })
+        )
 
         const results = await Promise.all(promises)
         const lastApiResponse = results[results?.length - 1]
-        setIsSynced(true)
-        queryClient.setQueryData(queryKey, () => ({
-          data: {
-            data: lastApiResponse?.data?.data || cartResponse?.data?.data,
-          },
-        }))
+        updateCartInState(
+          lastApiResponse?.data?.data || cartResponse?.data?.data
+        )
         localStorage.removeItem(LOCAL_STORAGE_CART_KEY)
       }
     }
 
-    if (customer?.id && cartResponse?.data?.data?.id && !isSynced) {
+    if (customer?.id && cartResponse?.data?.data?.id) {
       syncGuestCartWithUserCart()
     }
-  }, [customer, cart, isSynced, cartResponse, queryClient, queryKey])
+  }, [
+    customer,
+    cart,
+    cartResponse,
+    queryClient,
+    queryKey,
+    getGuestCart,
+    updateCartInState,
+  ])
 
   return {
     cart,
     addItemToCart,
     updateCartItemQuantity,
     removeCartItem,
-
+    paymentMethod,
+    shippingAddressId,
+    isEligibleForCheckout,
+    setPaymentMethod: (method: string | null) => {
+      setPaymentMethod(method)
+      updateEligibility()
+    },
+    setShippingAddressId: (id: string | null) => {
+      setShippingAddressId(id)
+      updateEligibility()
+    },
     isLoading: createCartMutation.isPending || addItemToCartMutation.isPending,
   }
 }
