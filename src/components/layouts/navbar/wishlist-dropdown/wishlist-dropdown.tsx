@@ -19,6 +19,7 @@ const WishlistDropdown: FC<WishlistDropdownProps> = ({}) => {
   return (
     <Menu
       trigger='hover'
+      disabled={pathname === "/wish-list"}
       transitionProps={{ transition: "fade-up", duration: 300 }}
     >
       <Menu.Target>

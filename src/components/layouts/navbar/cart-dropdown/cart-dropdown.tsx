@@ -4,6 +4,7 @@ import IconBasket from "@/components/icons/icon-basket"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { Anchor, Indicator, Menu, UnstyledButton } from "@mantine/core"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useState, type FC } from "react"
 import CartLists from "./cart-lists"
 
@@ -12,10 +13,12 @@ interface CartDropdownProps {}
 const CartDropdown: FC<CartDropdownProps> = ({}) => {
   const { cart } = useCartManager()
   const [hovered, setHovered] = useState(false)
+  const pathname = usePathname()
 
   return (
     <Menu
       trigger='hover'
+      disabled={pathname === "/cart"}
       transitionProps={{ transition: "fade-up", duration: 300 }}
     >
       <Menu.Target>

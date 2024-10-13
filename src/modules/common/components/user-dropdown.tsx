@@ -1,6 +1,6 @@
 import { useSignOut } from "@/modules/auth/mutations/use-sign-out"
 import { useAuthModalStore } from "@/modules/auth/store"
-import { ICustomer } from "@/modules/types/customer"
+import { ICustomerWithReward } from "@/modules/types/customer"
 import { Button, Menu } from "@mantine/core"
 import Image from "next/image"
 import type { FC } from "react"
@@ -8,7 +8,7 @@ import OImage from "./o-image"
 import UserDropdownItem from "./user-dropdown-item"
 
 interface UserDropdownProps {
-  customer?: ICustomer
+  customer?: ICustomerWithReward
 }
 
 const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
@@ -28,7 +28,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                 Hi, {customer.firstName}
               </span>
               <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                Points 0
+                Points {customer.rewardAccount?.points}
               </span>
             </div>
           </button>
