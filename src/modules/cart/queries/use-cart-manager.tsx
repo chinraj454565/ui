@@ -1,6 +1,9 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
+import { useAddressMutations } from "@/modules/checkout/mutations/use-address-mutations"
+import { useCheckoutStore } from "@/modules/checkout/store/use-checkout-store"
+import { IAddress } from "@/modules/types/address"
 import { ICart, ILineItem } from "@/modules/types/cart"
 import { IProduct, IProductVariant } from "@/modules/types/product"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
@@ -269,6 +272,11 @@ export const useCartManager = () => {
     [customer?.id, addItemToCartMutation, getGuestCart, updateCartInState]
   )
 
+  const { deleteAddress, updateCartShippingAddress } = useAddressMutations(
+    cart?.id || ""
+  )
+  const { setAddressValid, setCurrentStep } = useCheckoutStore()
+
   useEffect(() => {
     if (customer?.id && cartResponse?.data?.data && !isCartLoading) {
       setCart(cartResponse?.data?.data as ICart)
@@ -324,6 +332,26 @@ export const useCartManager = () => {
     updateCartInState,
   ])
 
+  const handleAddressSelection = useCallback(
+    (address: IAddress) => {
+      setCart((prevCart) => ({
+        ...prevCart,
+        shippingAddressId: address.id,
+      }))
+      updateCartShippingAddress.mutate(address.id)
+      setAddressValid(true)
+      setCurrentStep("payment")
+    },
+    [updateCartShippingAddress, setAddressValid, setCurrentStep, setCart]
+  )
+
+  const removeAddress = useCallback(
+    (addressId: string) => {
+      deleteAddress.mutate(addressId)
+    },
+    [deleteAddress]
+  )
+
   return {
     cart,
     addItemToCart,
@@ -341,5 +369,10 @@ export const useCartManager = () => {
       updateEligibility()
     },
     isLoading: createCartMutation.isPending || addItemToCartMutation.isPending,
+    handleAddressSelection,
+    removeAddress,
+    updateCartShippingAddress,
+    setAddressValid,
+    setCurrentStep,
   }
 }

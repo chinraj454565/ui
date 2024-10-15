@@ -9,11 +9,15 @@ import { AddressFormSchema } from "./schema"
 
 interface AddressFormProps {
   onCancel?: () => void
-  onSuccess?: () => void
+  onSuccess?: (address: IAddress) => void
   address?: IAddress
 }
 
-const AddressForm: FC<AddressFormProps> = ({ onCancel, address }) => {
+const AddressForm: FC<AddressFormProps> = ({
+  onCancel,
+  address,
+  onSuccess,
+}) => {
   const form = useForm<AddressFormSchema>({
     defaultValues: {
       countryCode: address?.countryCode || "IN",
@@ -35,14 +39,16 @@ const AddressForm: FC<AddressFormProps> = ({ onCancel, address }) => {
       updateMutation.mutate(
         { id: address.id, data },
         {
-          onSuccess: () => {
+          onSuccess: (res) => {
+            onSuccess?.(res.data?.data as IAddress)
             onCancel?.()
           },
         }
       )
     } else {
       createMutation.mutate(data, {
-        onSuccess: () => {
+        onSuccess: (res) => {
+          onSuccess?.(res.data?.data as IAddress)
           onCancel?.()
         },
       })

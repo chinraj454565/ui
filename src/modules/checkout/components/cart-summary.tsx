@@ -4,6 +4,7 @@ import { ICart } from "@/modules/types/cart"
 import { Anchor, Button, Card, Divider } from "@mantine/core"
 import type { FC } from "react"
 import { FaChevronDown } from "react-icons/fa"
+import { useCheckoutStore } from "../store/use-checkout-store"
 
 interface CartSummaryProps {
   cart: ICart
@@ -12,17 +13,45 @@ interface CartSummaryProps {
 
 const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
   const { isEligibleForCheckout } = useCartManager()
+  const { currentStep, isAddressValid, isPaymentValid } = useCheckoutStore()
+
+  const getButtonText = () => {
+    switch (currentStep) {
+      case "shipping":
+        return "Use this address"
+      case "payment":
+        return "Use this payment method"
+      case "review":
+        return "Place your order"
+      default:
+        return "Proceed to checkout"
+    }
+  }
+
+  const isButtonDisabled = () => {
+    switch (currentStep) {
+      case "shipping":
+        return !isAddressValid
+      case "payment":
+        return !isPaymentValid
+      case "review":
+        return !isEligibleForCheckout
+      default:
+        return false
+    }
+  }
+
   return (
     <>
       <div className='flex flex-col gap-4'>
         <div className='lg:flex flex-col gap-2 hidden'>
           <Button
             fullWidth
-            disabled={!isEligibleForCheckout}
+            disabled={isButtonDisabled()}
             onClick={onPlaceOrder}
           >
-            Place Your Order
-          </Button>{" "}
+            {getButtonText()}
+          </Button>
           <p className='text-xs'>
             By placing your order, you agree to BeautyBarn{" "}
             <Anchor className='text-xs'>privacy notice</Anchor> and{" "}
@@ -59,7 +88,12 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
         <Divider />
         <div className=''>
           <p className='text-sm font-semibold'>
-            Your Savings: ₹ {cart?.discount_total} (38%)
+            Your Savings: ₹ {cart?.discount_total} (
+            {(
+              ((cart?.discount_total ?? 0) / (cart?.subtotal ?? 1)) *
+              100
+            ).toFixed(2)}
+            %)
           </p>
           <ul>
             <li className='text-xs'>Free Delivery</li>
