@@ -28,7 +28,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                 Hi, {customer.firstName}
               </span>
               <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                Points {customer.rewardAccount?.points}
+                Points {customer.rewardAccount?.points || 0}
               </span>
             </div>
           </button>
