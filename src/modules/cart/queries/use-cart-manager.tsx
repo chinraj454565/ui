@@ -29,9 +29,9 @@ const useCartStore = create<CartState>((set) => ({
   paymentMethod: null,
   shippingAddressId: null,
   isEligibleForCheckout: false,
-  setCart: (cart) => set({ cart }),
-  setPaymentMethod: (method) => set({ paymentMethod: method }),
-  setShippingAddressId: (id) => set({ shippingAddressId: id }),
+  setCart: (cart: ICart | null) => set({ cart }),
+  setPaymentMethod: (method: string | null) => set({ paymentMethod: method }),
+  setShippingAddressId: (id: string | null) => set({ shippingAddressId: id }),
   updateEligibility: () =>
     set((state) => ({
       isEligibleForCheckout: !!state.paymentMethod && !!state.shippingAddressId,
@@ -334,10 +334,10 @@ export const useCartManager = () => {
 
   const handleAddressSelection = useCallback(
     (address: IAddress) => {
-      setCart((prevCart) => ({
-        ...prevCart,
+      setCart({
+        ...cart,
         shippingAddressId: address.id,
-      }))
+      } as ICart)
       updateCartShippingAddress.mutate(address.id)
       setAddressValid(true)
       setCurrentStep("payment")
