@@ -72,7 +72,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         <div className='flex items-center gap-2'>
           <Rating value={averageRatingData?.averageRating || 0} readOnly />
           <p className='text-sm text-gray-500'>
-            {averageRatingData?.averageRating || 0}/5.0
+            {averageRatingData?.averageRating?.toFixed(1) || 0}/5.0
           </p>
           <p className='text-sm text-gray-500'>
             ({averageRatingData?.totalReviews || 0} ratings)
