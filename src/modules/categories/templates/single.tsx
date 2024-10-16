@@ -76,6 +76,7 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({ handler, type }) => {
   const [limit] = useQueryState("limit")
   const [minRating] = useQueryState("minRating")
   const [brands] = useQueryState("brands")
+  const [sortBy] = useQueryState("sortBy")
   const pathname = usePathname()
 
   const { category } = useCategory(handler)
@@ -153,6 +154,7 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({ handler, type }) => {
               ))}
             </div>
           }
+          sortBy={sortBy}
           categories={handler}
           collections={collections}
           attributes={attributes}
