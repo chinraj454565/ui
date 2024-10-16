@@ -7,7 +7,7 @@ export class OrderClient extends CrudClient<IOrder> {
     super("store/order")
   }
 
-  all(params: FindAllOrderParams) {
+  getAll(params: FindAllOrderParams) {
     return this.get<IOrder[]>("/", { params })
   }
 }

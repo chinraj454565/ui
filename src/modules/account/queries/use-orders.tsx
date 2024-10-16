@@ -35,6 +35,6 @@ export interface FindAllOrderParams {
 export const useOrders = (params: FindAllOrderParams) => {
   return useQuery({
     queryKey: ["orders", params],
-    queryFn: () => api.order.all(params),
+    queryFn: () => api.order.getAll(params),
   })
 }
