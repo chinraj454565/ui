@@ -3,12 +3,15 @@ import { cn } from "@/libs/cn"
 import { ISearchProductsParams } from "@/modules/types/search"
 import { Anchor } from "@mantine/core"
 import Link from "next/link"
-import type { FC } from "react"
+import type { FC, ReactNode } from "react"
 import { SearchProvider } from "../providers/search-provider"
 import { useSearchProducts } from "../queries/use-search"
 import SearchPage from "./search-page"
 
-interface SearchBoilerplateProps extends ISearchProductsParams {}
+interface SearchBoilerplateProps extends ISearchProductsParams {
+  sidebarContent?: ReactNode
+  headerContent?: ReactNode
+}
 
 const items = [
   { title: "Makeup", href: "/makeup" },
@@ -29,6 +32,8 @@ const items = [
 ))
 
 const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
+  sidebarContent,
+  headerContent,
   q,
   brands,
   categories,
@@ -71,7 +76,10 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
         }
       }
     >
-      <SearchPage />
+      <SearchPage
+        sidebarContent={sidebarContent}
+        headerContent={headerContent}
+      />
     </SearchProvider>
   )
 }

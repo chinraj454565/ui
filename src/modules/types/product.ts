@@ -2,6 +2,11 @@ import { IImage } from "./image"
 import { IProductAttribute, IProductAttributeValue } from "./product-attributes"
 import { IUser } from "./user"
 
+export interface IBreadcrumb {
+  label: string
+  handle: string
+}
+
 export interface IProduct {
   id: string
   title: string
@@ -9,6 +14,9 @@ export interface IProduct {
   description: string | null
   images: string[]
   thumbnail: string | null
+
+  breadCrumbs: IBreadcrumb[]
+
   productThumbnail: IProductThumbnail | null
   handle: string | null
   weight: number | null
@@ -28,6 +36,8 @@ export interface IProduct {
   productImages: IProductImages[]
   productCategory: IProductCategory | null
   productCollections: IProductCollection[]
+
+  tags: string[]
 
   productAttributeForValues: {
     productAttribute: IProductAttribute
@@ -84,6 +94,8 @@ export interface IProductCategory {
   deletedAt: Date | null
   rank: number
   metadata: Record<string, any> | null
+
+  fullPath: string | null
 
   parent: IProductCategory | null
   children: IProductCategory[]

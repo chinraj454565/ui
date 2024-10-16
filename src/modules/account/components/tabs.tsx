@@ -1,40 +1,54 @@
 "use client"
 
-import { Tabs } from "@mantine/core"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
-import type { FC } from "react"
-import BuyAgain from "../order-tabs/buy-again"
-import CancelledOrder from "../order-tabs/cancelled"
-import NotShipped from "../order-tabs/not-shipped"
-import OrderTabs from "../order-tabs/order"
+import { Pagination, Tabs } from "@mantine/core"
+import { useQueryState } from "nuqs"
+import { type FC } from "react"
+import { useOrderProvider } from "../providers/order-provider"
+import OrderLists from "./orders/order-lists"
 
 interface TabsPageProps {
   tab?: string
 }
 
 const TabsPage: FC<TabsPageProps> = ({ tab }) => {
-  const router = useRouter()
-  const pathname = usePathname()
-  const searchParams = useSearchParams()
+  const { ordersData } = useOrderProvider()
+  const [page, setPage] = useQueryState("page", {
+    shallow: true,
+    defaultValue: "1",
+  })
+  const [currentTab, setCurrentTab] = useQueryState("tab", {
+    shallow: true,
+    defaultValue: tab ?? "orders",
+  })
+  const [status, setStatus] = useQueryState("status", {
+    defaultValue: "all",
+  })
   return (
-    <Tabs
-      className='mt-5'
-      defaultValue={tab}
-      value={tab}
-      onChange={(value) => {
-        const newParams = new URLSearchParams(searchParams.toString())
-        newParams.set("tab", value ?? "")
-        router.push(`${pathname}?${newParams.toString()}`)
-      }}
-    >
-      <Tabs.List>
-        <Tabs.Tab value='orders'>Orders</Tabs.Tab>
-        <Tabs.Tab value='buy_again'>Buy Again</Tabs.Tab>
-        <Tabs.Tab value='not_shipped'>Not Yet Shipped</Tabs.Tab>
-        <Tabs.Tab value='cancelled'>Cancelled Orders</Tabs.Tab>
-      </Tabs.List>
+    <>
+      <Tabs
+        className='mt-5'
+        value={currentTab}
+        onChange={(value) => {
+          setCurrentTab(value)
+          if (value === "orders") {
+            setStatus("all")
+          } else if (value === "buy_again") {
+            setStatus("buy-again")
+          } else if (value === "not_shipped") {
+            setStatus("not-shipped")
+          } else if (value === "cancelled") {
+            setStatus("cancelled")
+          }
+        }}
+      >
+        <Tabs.List>
+          <Tabs.Tab value='orders'>Orders</Tabs.Tab>
+          <Tabs.Tab value='buy_again'>Buy Again</Tabs.Tab>
+          <Tabs.Tab value='not_shipped'>Not Yet Shipped</Tabs.Tab>
+          <Tabs.Tab value='cancelled'>Cancelled Orders</Tabs.Tab>
+        </Tabs.List>
 
-      <Tabs.Panel value='orders'>
+        {/* <Tabs.Panel value='orders'>
         <OrderTabs />
       </Tabs.Panel>
       <Tabs.Panel value='buy_again'>
@@ -45,8 +59,18 @@ const TabsPage: FC<TabsPageProps> = ({ tab }) => {
       </Tabs.Panel>
       <Tabs.Panel value='cancelled'>
         <CancelledOrder />
-      </Tabs.Panel>
-    </Tabs>
+      </Tabs.Panel> */}
+      </Tabs>
+      <OrderLists />
+
+      <Pagination
+        total={ordersData?.data?.meta?.lastPage ?? 0}
+        value={ordersData?.data?.meta?.currentPage ?? 1}
+        onChange={(page) => {
+          setPage(page.toString())
+        }}
+      />
+    </>
   )
 }
 

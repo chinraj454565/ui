@@ -118,11 +118,13 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
           icon='track'
           title='Orders'
           description='View and track your orders'
+          href='/account/orders'
         />
         <UserDropdownItem
           icon='heart'
           title='Loves'
           description='View saved products'
+          href='/wish-list'
         />
         <Menu.Divider />
         <UserDropdownItem
