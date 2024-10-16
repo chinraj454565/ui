@@ -3,6 +3,7 @@ import { BrandClient } from "./clients/BrandClient"
 import { CartClient } from "./clients/CartClient"
 import { CategoryClient } from "./clients/CategoryClient"
 import { CustomerClient } from "./clients/CustomerClient"
+import { OrderClient } from "./clients/OrderClient"
 import { ProductAttributeClient } from "./clients/ProductAttributeClient"
 import { ProductClient } from "./clients/ProductClient"
 import { ProductReviewClient } from "./clients/ProductReviewClient"
@@ -18,4 +19,5 @@ export const api = {
   brand: new BrandClient(),
   wishList: new WishListClient(),
   productAttribute: new ProductAttributeClient(),
+  order: new OrderClient(),
 }

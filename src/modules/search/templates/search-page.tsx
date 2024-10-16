@@ -2,7 +2,7 @@ import { cn } from "@/libs/cn"
 import { Anchor } from "@mantine/core"
 import Link from "next/link"
 import { useQueryState } from "nuqs"
-import type { FC } from "react"
+import type { FC, ReactNode } from "react"
 import CurrentFilter from "../components/current-filter"
 import SearchCard from "../components/search-card"
 import FilterBar from "../components/search/filter-bar"
@@ -10,7 +10,10 @@ import FilterNav from "../components/search/filter-nav"
 import Sorter from "../components/sorter"
 import { useSearch } from "../providers/search-provider"
 
-interface SearchPageProps {}
+interface SearchPageProps {
+  sidebarContent?: ReactNode
+  headerContent?: ReactNode
+}
 
 const items = [
   { title: "Makeup", href: "/makeup" },
@@ -30,7 +33,7 @@ const items = [
   </Anchor>
 ))
 
-const SearchPage: FC<SearchPageProps> = ({}) => {
+const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
   const [q] = useQueryState("q")
   const { products, brands, attributes, meta } = useSearch()
 
@@ -39,8 +42,9 @@ const SearchPage: FC<SearchPageProps> = ({}) => {
       <div></div>
       <FilterNav />
       <div className='md:grid relative lg:grid-cols-[208px_1fr]  gap-[40px] mt-4'>
-        <div className='hidden lg:block  overflow-auto'>
-          <div className='text-xs'>Filters</div>
+        <div className='hidden lg:block px-5  overflow-auto'>
+          {sidebarContent}
+          <div className='text-xs ml-4 text-gray-500 '>Filters</div>
           <FilterBar />
         </div>
 
@@ -52,6 +56,8 @@ const SearchPage: FC<SearchPageProps> = ({}) => {
             </p>
             <Sorter />
           </div>
+
+          {headerContent}
 
           <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
             {products?.map((product, index) => (

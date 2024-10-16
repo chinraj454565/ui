@@ -1,12 +1,16 @@
+import { IOrder } from "@/modules/types/order"
 import { Button, Card, Popover } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
+import dayjs from "dayjs"
 import type { FC } from "react"
 import { IoChevronDown } from "react-icons/io5"
-import OrderHistoryProductCard from "./order-history-product-card"
+import OrderProductCard from "./order-history-product-card"
 
-interface OrderHistoryCardProps {}
+interface OrderCardProps {
+  order: IOrder
+}
 
-const OrderHistoryCard: FC<OrderHistoryCardProps> = () => {
+const OrderCard: FC<OrderCardProps> = ({ order }) => {
   const [opened, { open, close }] = useDisclosure(false)
   return (
     <Card withBorder radius='md'>
@@ -14,11 +18,13 @@ const OrderHistoryCard: FC<OrderHistoryCardProps> = () => {
         <div className='flex flex-col md:flex-row gap-2'>
           <div className='md:w-[110px]'>
             <p className='text-xs uppercase'>Order Placed</p>
-            <p className='text-sm font-semibold'>30 Jan, 2024</p>
+            <p className='text-sm font-semibold'>
+              {dayjs(order.createdAt).format("DD MMM, YYYY")}
+            </p>
           </div>
           <div className='md:w-[80px]'>
             <p className='text-xs uppercase'>Total</p>
-            <p className='text-sm font-semibold'>₹1,499</p>
+            <p className='text-sm font-semibold'>₹{order.total}</p>
           </div>
           <div className='md:w-[110px]'>
             <p className='text-xs uppercase'>Ship To</p>
@@ -35,7 +41,7 @@ const OrderHistoryCard: FC<OrderHistoryCardProps> = () => {
                   onMouseEnter={open}
                   onMouseLeave={close}
                 >
-                  Tanmay Bhatt
+                  {order.OrderAddress?.firstName} {order.OrderAddress?.lastName}
                   <IoChevronDown />
                 </p>
               </Popover.Target>
@@ -44,25 +50,40 @@ const OrderHistoryCard: FC<OrderHistoryCardProps> = () => {
                 style={{ pointerEvents: "none" }}
               >
                 <p>
-                  <strong>Ram Sum</strong>
+                  <strong>
+                    {order.OrderAddress?.firstName}
+                    {order.OrderAddress?.lastName}
+                  </strong>
                 </p>
-                <p>16D, Winter Garden,</p>
-                <p>Cosmos Lounge Mulla Baug, Manpada,</p>
-                <p>Thane, west THANE, MAHARASHTRA 400610 India</p>
-                <p>Phone: 8369386910</p>
+                <p>
+                  {order.OrderAddress?.street},{order.OrderAddress?.city},
+                  {order.OrderAddress?.state},{order.OrderAddress?.zipCode}
+                </p>
+
+                {order.OrderAddress?.phone && (
+                  <p>Phone: {order.OrderAddress?.phone}</p>
+                )}
               </Popover.Dropdown>
             </Popover>
           </div>
         </div>
         <div>
-          <p className='text-sm font-bold'>Order # 123-4567890</p>
+          <p className='text-sm font-bold'>Order # {order.id}</p>
         </div>
       </Card.Section>
       <Card.Section className='p-3'>
         <div className='flex flex-col lg:flex-row gap-3 justify-between lg:items-center'>
           <div>
-            <p className='text-base font-bold'>Delivered 02-Aug-2024</p>
-            <p className='text-sm'>Package was handed to resident</p>
+            <p className='text-base font-bold'>
+              {order.deliveredAt
+                ? `Delivered on ${dayjs(order.deliveredAt).format(
+                    "DD-MMM-YYYY"
+                  )}`
+                : "Not Delivered"}
+            </p>
+            <p className='text-sm'>
+              Package {order.deliveredAt ? "was" : "will be"} handed to resident
+            </p>
           </div>
           <div className='w-[230px]'>
             <Button variant='default' fullWidth size='xs'>
@@ -72,8 +93,9 @@ const OrderHistoryCard: FC<OrderHistoryCardProps> = () => {
         </div>
         <div className='flex flex-col lg:flex-row gap-3  mt-3'>
           <div className='flex-1 space-y-3'>
-            <OrderHistoryProductCard />
-            <OrderHistoryProductCard />
+            {order.orderItems.map((item) => (
+              <OrderProductCard key={item.id} orderItem={item} />
+            ))}
           </div>
           <div className='md:w-[230px] flex flex-wrap lg:block space-y-2'>
             <Button variant='filled' fullWidth size='xs'>
@@ -99,4 +121,4 @@ const OrderHistoryCard: FC<OrderHistoryCardProps> = () => {
   )
 }
 
-export default OrderHistoryCard
+export default OrderCard

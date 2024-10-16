@@ -66,8 +66,8 @@ export const useCartManager = () => {
   const createCartMutation = useMutation({
     mutationFn: () => api.cart.create({}),
     onSuccess: (response) => {
-      queryClient.setQueryData(queryKey, {
-        data: { data: response?.data?.data },
+      queryClient.invalidateQueries({
+        queryKey: ["cart"],
       })
     },
   })
@@ -139,7 +139,9 @@ export const useCartManager = () => {
     }) => api.cart.addLineItem(cart?.id as string, data),
     onSuccess: (response) => {
       toast.success("Item added to cart successfully")
-      updateCartInState(response?.data?.data as ICart)
+      queryClient.invalidateQueries({
+        queryKey: ["cart"],
+      })
     },
     onError: (error: IApiError) => {
       toast.error(

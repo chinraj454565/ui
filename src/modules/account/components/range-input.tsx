@@ -1,34 +1,83 @@
 import { Button, Menu } from "@mantine/core"
-import { useState, type FC } from "react"
+import { useQueryState } from "nuqs"
+import { type FC } from "react"
 import { IoChevronDown } from "react-icons/io5"
+import { DateRange } from "../queries/use-orders"
 
 interface RangeInputProps {}
 
+const rangeOptions = [
+  {
+    label: "Today",
+    value: "today",
+  },
+  {
+    label: "Last 7 days",
+    value: "last-7-days",
+  },
+  {
+    label: "Last 30 days",
+    value: "last-30-days",
+  },
+  {
+    label: "Last 60 days",
+    value: "last-60-days",
+  },
+  {
+    label: "Last 90 days",
+    value: "last-90-days",
+  },
+  {
+    label: "2024",
+    value: "2024",
+  },
+  {
+    label: "2023",
+    value: "2023",
+  },
+  {
+    label: "2022",
+    value: "2022",
+  },
+  {
+    label: "2021",
+    value: "2021",
+  },
+  {
+    label: "Custom",
+    value: "custom",
+  },
+]
+
 const RangeInput: FC<RangeInputProps> = () => {
-  const [currentRange, setCurrentRange] = useState<string>("Last 30 days")
+  const [currentRange, setCurrentRange] = useQueryState("dateRange", {
+    defaultValue: "last-30-days" as DateRange,
+    parse: (value) => value,
+    serialize: (value) => value,
+  })
   return (
-    <Menu>
-      <Menu.Target>
-        <Button rightSection={<IoChevronDown />} variant='default' size='xs'>
-          {currentRange}
-        </Button>
-      </Menu.Target>
-      <Menu.Dropdown>
-        <Menu.Item onClick={() => setCurrentRange("Last 30 days")}>
-          Last 30 days
-        </Menu.Item>
-        <Menu.Item onClick={() => setCurrentRange("Last 60 days")}>
-          Last 60 days
-        </Menu.Item>
-        <Menu.Item onClick={() => setCurrentRange("Last 90 days")}>
-          Last 90 days
-        </Menu.Item>
-        <Menu.Item onClick={() => setCurrentRange("2024")}>2024</Menu.Item>
-        <Menu.Item onClick={() => setCurrentRange("2023")}>2023</Menu.Item>
-        <Menu.Item onClick={() => setCurrentRange("2022")}>2022</Menu.Item>
-        <Menu.Item onClick={() => setCurrentRange("2021")}>2021</Menu.Item>
-      </Menu.Dropdown>
-    </Menu>
+    <>
+      <Menu>
+        <Menu.Target>
+          <Button rightSection={<IoChevronDown />} variant='default' size='xs'>
+            {currentRange === "custom"
+              ? "Custom"
+              : rangeOptions.find((range) => range.value === currentRange)
+                  ?.label}
+          </Button>
+        </Menu.Target>
+        <Menu.Dropdown>
+          {rangeOptions.map((range) => (
+            <Menu.Item
+              key={range.value}
+              onClick={() => setCurrentRange(range.value)}
+            >
+              {range.label}
+            </Menu.Item>
+          ))}
+        </Menu.Dropdown>
+      </Menu>
+    </>
   )
 }
 

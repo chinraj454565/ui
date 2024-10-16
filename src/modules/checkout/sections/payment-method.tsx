@@ -85,8 +85,8 @@ const PaymentMethod: FC = () => {
           <div className='flex items-center justify-between'>
             <h2 className='text-lg font-semibold'>Your available balance</h2>
             <p className='text-sm'>
-              {customer?.rewardAccount.points} (₹
-              {(customer?.rewardAccount.points ?? 0) * 0.5})
+              {customer?.rewardAccount?.points} (₹
+              {(customer?.rewardAccount?.points ?? 0) * 0.5})
             </p>
           </div>
           <Divider className='my-3' />
