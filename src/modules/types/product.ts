@@ -1,5 +1,7 @@
+import { IBrand } from "./brand"
 import { IImage } from "./image"
 import { IProductAttribute, IProductAttributeValue } from "./product-attributes"
+import { IProductReview } from "./product-review"
 import { IUser } from "./user"
 
 export interface IBreadcrumb {
@@ -51,6 +53,10 @@ export interface IProduct {
   priceEnd: number | null
 
   averageRating?: number | null
+
+  reviews: IProductReview[]
+
+  brand: IBrand
 }
 
 interface IProductTab {
