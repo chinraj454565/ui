@@ -4,7 +4,7 @@ import { IProduct } from "@/modules/types/product"
 import { notFound } from "next/navigation"
 import Script from "next/script"
 import type { FC } from "react"
-import { Product, WithContext } from "schema-dts"
+import { BreadcrumbList, Product, WithContext } from "schema-dts"
 
 interface ProductPageProps {
   params: {
@@ -32,14 +32,15 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
 
   console.log(product?.data)
 
-  const jsonLd: WithContext<Product> = {
+  const productJsonLd: WithContext<Product> = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product?.data?.title,
     description: product?.data?.description as string,
     image:
-      product?.data?.productThumbnail?.url ||
-      product?.data?.productImages?.[0]?.image.url,
+      process.env.NEXT_PUBLIC_ASSETS_URL +
+      (product?.data?.productThumbnail?.url ||
+        product?.data?.productImages?.[0]?.image.url),
     brand: product?.data?.brand?.title,
     category: product?.data?.productCategory?.name,
     aggregateRating: {
@@ -47,6 +48,7 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
       ratingCount: product?.data?.reviews?.length || 0,
       ratingValue: product?.data?.averageRating || 0,
     },
+
     offers: {
       "@type": "Offer",
       price: product?.data?.variants?.[0]?.currentPrice,
@@ -64,6 +66,24 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
     })),
   }
 
+  const breadcrumbJsonLd: WithContext<BreadcrumbList> = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: product?.data?.breadCrumbs?.map((breadcrumb, index) => ({
+      "@type": "ListItem",
+      "@id":
+        process.env.NEXT_PUBLIC_BASE_URL +
+        "/product-category/" +
+        breadcrumb.handle,
+      position: index + 1,
+      name: breadcrumb.label,
+      item:
+        process.env.NEXT_PUBLIC_BASE_URL +
+        "/product-category/" +
+        breadcrumb.handle,
+    })),
+  }
+
   return (
     <div className=' mb-10'>
       <ProductTemplate handler={handler} product={product?.data as IProduct} />
@@ -71,7 +91,12 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
       <Script
         id='product-json-ld'
         type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
+      />
+      <Script
+        id='breadcrumb-json-ld'
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
       />
     </div>
   )
