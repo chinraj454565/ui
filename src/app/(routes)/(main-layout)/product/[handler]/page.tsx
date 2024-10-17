@@ -56,7 +56,7 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
     },
     review: product?.data?.reviews?.map((review) => ({
       "@type": "Review",
-      datePublished: review.createdAt.toISOString(),
+      datePublished: new Date(review.createdAt).toISOString(),
       author: review.firstName + " " + review.lastName,
       reviewRating: {
         "@type": "Rating",
