@@ -26,12 +26,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
   console.log(product.breadCrumbs)
 
   const breadCrumbsItems = useMemo(() => {
-    const items: { label: string; href: string; disabled?: boolean }[] = [
-      {
-        label: "All Categories",
-        href: "/products",
-      },
-    ]
+    const items: { label: string; href: string; disabled?: boolean }[] = []
 
     if (product?.breadCrumbs) {
       product?.breadCrumbs.forEach((breadcrumb) => {
