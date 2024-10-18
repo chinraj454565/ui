@@ -68,7 +68,7 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
           </div>
         </div>
         <div>
-          <p className='text-sm font-bold'>Order # {order.id}</p>
+          <p className='text-sm font-bold'>Order # {order.displayId}</p>
         </div>
       </Card.Section>
       <Card.Section className='p-3'>
@@ -101,9 +101,9 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
             <Button variant='filled' fullWidth size='xs'>
               Get Product Support
             </Button>
-            <Button variant='default' fullWidth size='xs'>
+            {/* <Button variant='default' fullWidth size='xs'>
               Print Packing Slip
-            </Button>
+            </Button> */}
             <Button variant='default' fullWidth size='xs'>
               Write Product Review
             </Button>
