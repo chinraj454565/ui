@@ -43,7 +43,7 @@ const TabsPage: FC<TabsPageProps> = ({ tab }) => {
       >
         <Tabs.List>
           <Tabs.Tab value='orders'>Orders</Tabs.Tab>
-          <Tabs.Tab value='buy_again'>Buy Again</Tabs.Tab>
+          {/* <Tabs.Tab value='buy_again'>Buy Again</Tabs.Tab> */}
           <Tabs.Tab value='not_shipped'>Not Yet Shipped</Tabs.Tab>
           <Tabs.Tab value='cancelled'>Cancelled Orders</Tabs.Tab>
         </Tabs.List>

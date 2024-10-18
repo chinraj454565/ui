@@ -11,14 +11,18 @@ const RelatedContent: FC<RelatedContentProps> = () => {
   return (
     <div className='py-8 border-b'>
       <div className='flex flex-wrap gap-1'>
-        <p className='text-sm font-semibold'>Category: </p>
-        <Anchor
-          component={Link}
-          className='text-sm'
-          href={`/product-category/${product?.product?.productCategory?.handle}`}
-        >
-          {product?.product?.productCategory?.name}
-        </Anchor>
+        {product?.product?.productCategory && (
+          <>
+            <p className='text-sm font-semibold'>Category: </p>
+            <Anchor
+              component={Link}
+              className='text-sm'
+              href={`/product-category/${product?.product?.productCategory?.handle}`}
+            >
+              {product?.product?.productCategory?.name}
+            </Anchor>
+          </>
+        )}
         {/* {product?.product.} */}
         {/* {relatedItems.map((item, index) => (
           <Link
@@ -32,14 +36,18 @@ const RelatedContent: FC<RelatedContentProps> = () => {
         ))} */}
       </div>
       <div className='flex flex-wrap gap-1'>
-        <p className='text-sm font-semibold'>Tags: </p>
-        <Anchor
-          component={Link}
-          className='text-sm'
-          href={`/product-category/${product?.product?.productCategory?.handle}`}
-        >
-          {product?.product?.tags?.join(", ")}
-        </Anchor>
+        {product?.product?.tags && (
+          <>
+            <p className='text-sm font-semibold'>Tags: </p>
+            <Anchor
+              component={Link}
+              className='text-sm'
+              href={`/product-category/${product?.product?.productCategory?.handle}`}
+            >
+              {product?.product?.tags?.join(", ")}
+            </Anchor>
+          </>
+        )}
         {/* {product?.product.} */}
         {/* {relatedItems.map((item, index) => (
           <Link
