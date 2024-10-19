@@ -1,3 +1,4 @@
+import { Divider } from "@mantine/core"
 import type { FC } from "react"
 import SocialLogin from "../../components/social-login"
 import SignInEmailForm from "../form/sign-in-email"
@@ -15,6 +16,7 @@ const EmailSignInTemplate: FC<EmailSignInTemplateProps> = () => {
         </p>
       </div>
       <SocialLogin />
+      <Divider my='md' label='Or Continue With' labelPosition='center' />
       <SignInEmailForm />
     </>
   )
