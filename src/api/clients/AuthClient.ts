@@ -28,8 +28,13 @@ export class AuthClient extends BaseClient {
 
   async loginWithGoogle() {
     return window.open(
-      `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/store/auth/login/google`,
-      "_blank"
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/store/auth/login/google?redirect_uri=${window.location.href}`
+    )
+  }
+
+  async loginWithApple() {
+    return window.open(
+      `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/store/auth/login/apple?redirect_uri=${window.location.href}`
     )
   }
 

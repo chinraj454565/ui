@@ -1,4 +1,6 @@
+import { Divider } from "@mantine/core"
 import type { FC } from "react"
+import SocialLogin from "../../components/social-login"
 import SignUpEmailForm from "../form/email/sign-up-email"
 
 interface EmailSignUpTemplateProps {}
@@ -13,6 +15,9 @@ const EmailSignUpTemplate: FC<EmailSignUpTemplateProps> = () => {
           orders
         </p>
       </div>
+      <SocialLogin />
+      <Divider my='md' label='Or Continue With' labelPosition='center' />
+
       <SignUpEmailForm />
     </>
   )
