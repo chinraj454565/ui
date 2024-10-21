@@ -1,6 +1,5 @@
 "use client"
 import { useSession } from "@/modules/auth/queries/use-session"
-import { Anchor } from "@mantine/core"
 import type { FC } from "react"
 import EmailUpdate from "../rows/email-update"
 import NameUpdate from "../rows/name-update"
@@ -37,7 +36,7 @@ const ProfileTemplate: FC<ProfileTemplateProps> = () => {
             </Anchor>
           </td>
         </tr> */}
-        <tr>
+        {/* <tr>
           <td className='text-sm font-medium'>Account Ownership</td>
           <td className='text-sm'>Your account is currently open</td>
           <td>
@@ -45,7 +44,7 @@ const ProfileTemplate: FC<ProfileTemplateProps> = () => {
               Close Account
             </Anchor>
           </td>
-        </tr>
+        </tr> */}
       </table>
     </div>
   )

@@ -2,6 +2,7 @@ import BaseProvider from "@/providers/base-provider"
 import "@mantine/core/styles.css"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
+import Script from "next/script"
 import "react-toastify/ReactToastify.css"
 import "swiper/css"
 import "swiper/css/navigation"
@@ -26,6 +27,12 @@ export default function RootLayout({
     <html lang='en'>
       <body className={inter.className}>
         <BaseProvider>{children}</BaseProvider>
+
+        <Script
+          id='analytics'
+          strategy='afterInteractive'
+          src='/analytics.js'
+        ></Script>
       </body>
     </html>
   )

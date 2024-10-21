@@ -20,4 +20,5 @@ export const api = {
   wishList: new WishListClient(),
   productAttribute: new ProductAttributeClient(),
   order: new OrderClient(),
+  
 }
