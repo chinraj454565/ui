@@ -128,6 +128,9 @@ export const useCartManager = () => {
     onSuccess: (response) => {
       toast.success("Item quantity updated successfully")
       updateCartInState(response?.data?.data as ICart)
+      queryClient.invalidateQueries({
+        queryKey: ["cart"],
+      })
     },
   })
 
