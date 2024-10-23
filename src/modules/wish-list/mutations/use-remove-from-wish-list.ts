@@ -17,6 +17,7 @@ export const useRemoveFromWishList = () => {
         })
         queryClient.invalidateQueries({
           queryKey: ["wish-lists"],
+          type: "all",
         })
         toast.success("Product removed from wish list")
       }

@@ -20,7 +20,10 @@ const queryClient = new QueryClient({
     queries: {
       refetchOnWindowFocus: false,
       refetchOnMount: false,
+      refetchIntervalInBackground: false,
+      refetchInterval: false,
       refetchOnReconnect: false,
+      retry: false,
     },
   },
 })

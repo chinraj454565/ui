@@ -1,23 +1,20 @@
 import { api } from "@/api"
-import { ISearchProductsResponse } from "@/api/clients/ProductClient"
-import { IApiResponse } from "@/api/types"
 import { ISearchProductsParams } from "@/modules/types/search"
-import { useQuery } from "@tanstack/react-query"
-import { AxiosResponse } from "axios"
-import { useEffect, useState } from "react"
+import { useInfiniteQuery } from "@tanstack/react-query"
 
 export const useSearchProducts = (params: ISearchProductsParams) => {
-  const [searchResult, setSearchResult] =
-    useState<AxiosResponse<IApiResponse<ISearchProductsResponse>>>()
-  const { data, isLoading, ...query } = useQuery({
+  return useInfiniteQuery({
     queryKey: ["search-products", params],
-    queryFn: () => api.product.search(params),
-    initialData: searchResult,
+    queryFn: ({ pageParam = 1 }) =>
+      api.product.search({ ...params, page: pageParam.toString() }),
+    getNextPageParam: (lastPage, allPages) => {
+      const nextPage = allPages.length + 1
+      return lastPage?.data?.meta?.items
+        ? lastPage?.data?.meta?.items < 20
+          ? undefined
+          : nextPage
+        : undefined
+    },
+    initialPageParam: 1,
   })
-  useEffect(() => {
-    if (data) {
-      setSearchResult(data)
-    }
-  }, [data])
-  return { data: searchResult, isLoading, ...query }
 }
