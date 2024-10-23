@@ -1,7 +1,7 @@
 "use client"
 import { cn } from "@/libs/cn"
 import { ISearchProductsParams } from "@/modules/types/search"
-import { Anchor } from "@mantine/core"
+import { Anchor, Button } from "@mantine/core"
 import Link from "next/link"
 import type { FC, ReactNode } from "react"
 import { SearchProvider } from "../providers/search-provider"
@@ -46,7 +46,13 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   minRating,
   sortBy,
 }) => {
-  const { data: searchResponse, isLoading } = useSearchProducts({
+  const {
+    data: searchResponse,
+    isLoading,
+    hasNextPage,
+    fetchNextPage,
+    isFetchingNextPage,
+  } = useSearchProducts({
     q: q ?? undefined,
     brands: brands ?? undefined,
     categories: categories ?? undefined,
@@ -60,14 +66,19 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     sortBy: sortBy ?? undefined,
   })
 
+  const allProducts =
+    searchResponse?.pages.flatMap((page) => page.data?.data?.products ?? []) ??
+    []
+  const lastPage = searchResponse?.pages[searchResponse.pages.length - 1]
+
   return (
     <SearchProvider
-      products={searchResponse?.data?.data?.products ?? []}
-      brands={searchResponse?.data?.data?.brands ?? []}
-      attributes={searchResponse?.data?.data?.attributes ?? []}
-      ratingsCounts={searchResponse?.data?.data?.ratingsCounts ?? {}}
+      products={allProducts}
+      brands={lastPage?.data?.data?.brands ?? []}
+      attributes={lastPage?.data?.data?.attributes ?? []}
+      ratingsCounts={lastPage?.data?.data?.ratingsCounts ?? {}}
       meta={
-        searchResponse?.data?.meta ?? {
+        lastPage?.data?.meta ?? {
           total: 0,
           items: 0,
           perPage: 0,
@@ -80,6 +91,21 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
         sidebarContent={sidebarContent}
         headerContent={headerContent}
       />
+      <p className='text-sm text-gray-500 mb-4 text-center'>
+        Showing {allProducts.length} of{" "}
+        {searchResponse?.pages[0]?.data?.meta?.total} results
+      </p>
+      {hasNextPage && (
+        <div className='text-center mb-4'>
+          <Button
+            loading={isFetchingNextPage}
+            onClick={() => fetchNextPage()}
+            disabled={isFetchingNextPage}
+          >
+            {isFetchingNextPage ? "Loading more..." : "Load more"}
+          </Button>
+        </div>
+      )}
     </SearchProvider>
   )
 }

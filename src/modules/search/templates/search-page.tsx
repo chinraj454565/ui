@@ -52,7 +52,7 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
           <CurrentFilter />
           <div className='flex justify-between'>
             <p className='text-gray-500 text-sm'>
-              {meta?.items} result {q ? `for "${q}"` : ""}
+              {meta?.total} result {q ? `for "${q}"` : ""}
             </p>
             <Sorter />
           </div>

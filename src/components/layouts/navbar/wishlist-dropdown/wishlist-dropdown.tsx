@@ -1,6 +1,5 @@
 import IconHeart from "@/components/icons/icon-heart"
 import IconHeartFill from "@/components/icons/icon-heart-fill"
-import SignedIn from "@/modules/auth/components/signed-in"
 import ProtectedLink from "@/modules/common/components/protected-link"
 import { useWishListsCount } from "@/modules/wish-list/queries/use-wish-list-count"
 
@@ -48,17 +47,15 @@ const WishlistDropdown: FC<WishlistDropdownProps> = ({}) => {
           </ProtectedLink>
         </UnstyledButton>
       </Menu.Target>
-      <SignedIn>
-        <Menu.Dropdown w={350}>
-          <div className='flex justify-between border-b items-center px-4 py-2'>
-            <p className='text-sm font-bold'>Recently Loved</p>
-            <Anchor component={Link} href='/wish-list' className='text-xs'>
-              View all
-            </Anchor>
-          </div>
-          <WishListLists />
-        </Menu.Dropdown>
-      </SignedIn>
+      <Menu.Dropdown w={350}>
+        <div className='flex justify-between border-b items-center px-4 py-2'>
+          <p className='text-sm font-bold'>Recently Loved</p>
+          <Anchor component={Link} href='/wish-list' className='text-xs'>
+            View all
+          </Anchor>
+        </div>
+        <WishListLists />
+      </Menu.Dropdown>
     </Menu>
   )
 }
