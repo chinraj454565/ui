@@ -57,6 +57,13 @@ export interface IProduct {
   reviews: IProductReview[]
 
   brand: IBrand
+
+  metaTitle: string | null
+  metaDescription: string | null
+
+  _count: {
+    lists: number
+  }
 }
 
 interface IProductTab {

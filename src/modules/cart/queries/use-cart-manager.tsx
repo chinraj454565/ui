@@ -100,7 +100,7 @@ export const useCartManager = () => {
       }
     })
 
-    return { ...cart, subtotal, total: subtotal, total_items }
+    return { ...cart, subtotal, total: subtotal, totalItems: total_items }
   }, [])
 
   const getGuestCart = useCallback((): ICart => {

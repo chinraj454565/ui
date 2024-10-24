@@ -1,6 +1,7 @@
 "use client"
 import SignedIn from "@/modules/auth/components/signed-in"
 import AuthModal from "@/modules/auth/modal/auth-modal"
+import GoogleTagManagerScript from "@/modules/common/components/google-tag-manager-script"
 import VerificationHeader from "@/modules/common/components/verification-header"
 import BackToTop from "@/modules/core/components/back-to-top"
 import Toaster from "@/modules/core/components/toaster"
@@ -24,6 +25,8 @@ const queryClient = new QueryClient({
       refetchInterval: false,
       refetchOnReconnect: false,
       retry: false,
+      retryOnMount: false,
+      retryDelay: 0,
     },
   },
 })
@@ -68,6 +71,8 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
             <AuthModal />
             <BackToTop />
             <ProgressBar color='#D9407D' />
+
+            <GoogleTagManagerScript />
           </Suspense>
           <ReactQueryDevtools />
         </QueryClientProvider>

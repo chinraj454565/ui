@@ -1,5 +1,6 @@
 "use client"
 
+import ResponseRender from "@/components/common/response-render"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import Rupee from "@/modules/common/components/rupee"
 import { Button } from "@mantine/core"
@@ -14,27 +15,34 @@ const CartLists: FC<CartListsProps> = ({}) => {
 
   return (
     <div className='divide-y'>
-      <div className='overflow-y-auto max-h-[300px]'>
-        {cart?.lineItems?.map((item) => (
-          <CartItem key={item.id} lineItem={item} />
-        ))}
-        {cart?.lineItems?.length === 0 && (
-          <div className='flex justify-center items-center h-full'>
-            <p className='text-sm text-gray-500'>Your cart is empty</p>
+      <ResponseRender
+        data={cart?.lineItems}
+        empty={
+          <div className='h-[100px] py-3 flex justify-center items-center'>
+            Your cart is empty
+          </div>
+        }
+        render={(lineItems) => (
+          <div>
+            <div className='overflow-y-auto max-h-[300px]'>
+              {lineItems.map((item) => (
+                <CartItem key={item.id} lineItem={item} />
+              ))}
+            </div>
+            <div>
+              <div className='flex justify-between items-center py-3 px-4'>
+                <p className='text-sm font-bold'>
+                  Subtotal ({cart?.totalItems} items)
+                </p>
+                <Rupee value={cart?.subtotal} />
+              </div>
+              <Button component={Link} href='/cart' fullWidth>
+                View Basket & Checkout
+              </Button>
+            </div>
           </div>
         )}
-      </div>
-      <div>
-        <div className='flex justify-between items-center py-3 px-4'>
-          <p className='text-sm font-bold'>
-            Subtotal ({cart?.total_items} items)
-          </p>
-          <Rupee value={cart?.subtotal} />
-        </div>
-        <Button component={Link} href='/cart' fullWidth>
-          View Basket & Checkout
-        </Button>
-      </div>
+      />
     </div>
   )
 }

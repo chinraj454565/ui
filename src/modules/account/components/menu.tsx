@@ -13,8 +13,8 @@ const menuItems = [
   { href: "/account/rewards", label: "Rewards" },
   { href: "/account/affiliates", label: "Affiliates" },
   { href: "/account/addresses", label: "Addresses" },
-  { href: "/account/payments", label: "Payments & Credits" },
-  { href: "/account/email", label: "Email & Mail Preferences" },
+  // { href: "/account/payments", label: "Payments & Credits" },
+  // { href: "/account/email", label: "Email & Mail Preferences" },
 ]
 
 const AccountMenu: FC<AccountMenuProps> = () => {

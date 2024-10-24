@@ -97,17 +97,6 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
               <OrderProductCard key={item.id} orderItem={item} />
             ))}
           </div>
-          <div className='md:w-[230px] flex flex-wrap lg:block space-y-2'>
-            <Button variant='filled' fullWidth size='xs'>
-              Get Product Support
-            </Button>
-            {/* <Button variant='default' fullWidth size='xs'>
-              Print Packing Slip
-            </Button> */}
-            <Button variant='default' fullWidth size='xs'>
-              Write Product Review
-            </Button>
-          </div>
         </div>
       </Card.Section>
       <Card.Section className=''>

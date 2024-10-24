@@ -7,6 +7,7 @@ import { OrderClient } from "./clients/OrderClient"
 import { ProductAttributeClient } from "./clients/ProductAttributeClient"
 import { ProductClient } from "./clients/ProductClient"
 import { ProductReviewClient } from "./clients/ProductReviewClient"
+import { StoreSettingClient } from "./clients/StoreSettingClient"
 import { WishListClient } from "./clients/WishListClient"
 
 export const api = {
@@ -20,5 +21,5 @@ export const api = {
   wishList: new WishListClient(),
   productAttribute: new ProductAttributeClient(),
   order: new OrderClient(),
-  
+  storeSetting: new StoreSettingClient(),
 }

@@ -1,5 +1,3 @@
-import SignedIn from "@/modules/auth/components/signed-in"
-
 import IconBasket from "@/components/icons/icon-basket"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { Anchor, Indicator, Menu, UnstyledButton } from "@mantine/core"
@@ -29,8 +27,8 @@ const CartDropdown: FC<CartDropdownProps> = ({}) => {
         >
           <Link href='/cart' className='px-2 py-2 relative'>
             <Indicator
-              disabled={!cart?.total_items}
-              label={cart?.total_items}
+              disabled={!cart?.totalItems}
+              label={cart?.totalItems}
               classNames={{
                 indicator: "w-5 h-5",
               }}
@@ -40,17 +38,16 @@ const CartDropdown: FC<CartDropdownProps> = ({}) => {
           </Link>
         </UnstyledButton>
       </Menu.Target>
-      <SignedIn>
-        <Menu.Dropdown w={350}>
-          <div className='flex justify-between border-b items-center px-4 py-2'>
-            <p className='text-sm font-bold'>Recently Added</p>
-            <Anchor component={Link} href='/cart' className='text-xs'>
-              View all
-            </Anchor>
-          </div>
-          <CartLists />
-        </Menu.Dropdown>
-      </SignedIn>
+
+      <Menu.Dropdown w={350}>
+        <div className='flex justify-between border-b items-center px-4 py-2'>
+          <p className='text-sm font-bold'>Recently Added</p>
+          <Anchor component={Link} href='/cart' className='text-xs'>
+            View all
+          </Anchor>
+        </div>
+        <CartLists />
+      </Menu.Dropdown>
     </Menu>
   )
 }
