@@ -155,7 +155,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
           </Accordion.Panel>
         </Accordion.Item>
 
-        {!pathname.match(/^\/brands\/.+/i) && (
+        {!pathname.match(/^\/brands\/.+/i) && filteredBrands.length > 0 && (
           <Accordion.Item value='brand' ref={ref}>
             <Accordion.Control
               classNames={{
