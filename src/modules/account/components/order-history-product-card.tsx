@@ -1,5 +1,7 @@
 import ProductImage from "@/modules/product/components/product-image"
 import { IOrderItem } from "@/modules/types/order"
+import { Button } from "@mantine/core"
+import Link from "next/link"
 import type { FC } from "react"
 
 interface OrderProductCardProps {
@@ -8,13 +10,39 @@ interface OrderProductCardProps {
 
 const OrderProductCard: FC<OrderProductCardProps> = ({ orderItem }) => {
   return (
-    <div className='flex gap-2 items-center'>
-      <ProductImage product={orderItem?.product} width={100} height={100} />
-      <div className='flex flex-col gap-1'>
-        <p className='text-sm'>{orderItem.product?.title}</p>
-        <p className='text-xs'>Variant: {orderItem.productVariant?.title}</p>
+    <div className='flex gap-2 items-center justify-between'>
+      <div className='flex gap-2 items-center'>
+        <div className='w-[100px]'>
+          <ProductImage
+            product={orderItem?.product}
+            width={150}
+            height={150}
+            className='object-contain w-full h-full'
+          />
+        </div>
+        <div className='flex flex-col gap-1'>
+          <p className='text-sm'>{orderItem.product?.title}</p>
+          <p className='text-xs'>Variant: {orderItem.productVariant?.title}</p>
 
-        <p className='text-xs text-primary'>₹ {orderItem.unitPrice}</p>
+          <p className='text-xs text-primary'>₹ {orderItem.unitPrice}</p>
+        </div>
+      </div>
+      <div className='md:w-[230px] flex flex-wrap lg:block space-y-2'>
+        <Button variant='filled' fullWidth size='xs'>
+          Get Product Support
+        </Button>
+        {/* <Button variant='default' fullWidth size='xs'>
+              Print Packing Slip
+            </Button> */}
+        <Button
+          component={Link}
+          href={`/product/${orderItem.product?.handle}/review`}
+          variant='default'
+          fullWidth
+          size='xs'
+        >
+          Write Product Review
+        </Button>
       </div>
     </div>
   )

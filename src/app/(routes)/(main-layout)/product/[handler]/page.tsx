@@ -1,6 +1,7 @@
 import { kyApi } from "@/api/ky-api"
 import ProductTemplate from "@/modules/product/templates"
 import { IProduct } from "@/modules/types/product"
+import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import Script from "next/script"
 import type { FC } from "react"
@@ -12,13 +13,15 @@ interface ProductPageProps {
   }
 }
 
-export const generateMetadata = async ({ params }: ProductPageProps) => {
+export const generateMetadata = async ({
+  params,
+}: ProductPageProps): Promise<Metadata> => {
   const { handler } = params
   const product = await kyApi.product.one(handler)
 
   return {
-    title: product?.data?.title,
-    description: product?.data?.description,
+    title: product?.data?.metaTitle || product?.data?.title,
+    description: product?.data?.metaDescription || product?.data?.description,
   }
 }
 

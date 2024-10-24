@@ -91,10 +91,13 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
         sidebarContent={sidebarContent}
         headerContent={headerContent}
       />
-      <p className='text-sm text-gray-500 mb-4 text-center'>
-        Showing {allProducts.length} of{" "}
-        {searchResponse?.pages[0]?.data?.meta?.total} results
-      </p>
+
+      {allProducts.length > 0 && (
+        <p className='text-sm text-gray-500 mb-4 text-center'>
+          Showing {allProducts.length} of{" "}
+          {searchResponse?.pages[0]?.data?.meta?.total} results
+        </p>
+      )}
       {hasNextPage && (
         <div className='text-center mb-4'>
           <Button

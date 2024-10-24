@@ -1,8 +1,10 @@
 import ProductImage from "@/modules/product/components/product-image"
 import { IProduct } from "@/modules/types/product"
 import { Button, Text } from "@mantine/core"
+import { useDisclosure } from "@mantine/hooks"
 import Link from "next/link"
 import type { FC } from "react"
+import ModalsQuickLookModal from "../modals/quick-look-modal"
 
 interface ProductCardProps {
   product: IProduct
@@ -11,12 +13,20 @@ interface ProductCardProps {
 }
 
 const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
+  const [quickLookOpen, { open, close }] = useDisclosure(false)
+
+  const handleQuickLook = (event: React.MouseEvent<HTMLButtonElement>) => {
+    event.preventDefault()
+    event.stopPropagation()
+    open()
+  }
+
   return (
-    <Link
-      href={`/product/${product.handle}/`}
-      className='p-2 h-full flex flex-col overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl  rounded-md'
-    >
-      <div className='h-[222px] w-full relative group'>
+    <div className='p-2 h-full flex group flex-col overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl rounded-md'>
+      <Link
+        href={`/product/${product.handle}/`}
+        className='h-[222px] w-full relative'
+      >
         <ProductImage
           product={product}
           alt={product?.title as string}
@@ -25,15 +35,16 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
           width={150}
           height={300}
         />
-        <Button
-          variant='filled'
-          color='primary'
-          size='compact-xs'
-          className='absolute bottom-0 left-0 right-0 w-full  opacity-0 group-hover:opacity-100 transition-opacity duration-300'
-        >
-          Quick Look
-        </Button>
-      </div>
+      </Link>
+      <Button
+        onClick={handleQuickLook}
+        variant='filled'
+        color='primary'
+        size='compact-xs'
+        className='absolute top-[205px] left-2 right-2 w-[calc(100%-1rem)] opacity-0 group-hover:opacity-100 transition-opacity duration-300'
+      >
+        Quick Look
+      </Button>
       {product?.createdAt &&
         new Date(product.createdAt).getTime() >
           new Date().getTime() - 7 * 24 * 60 * 60 * 1000 && (
@@ -55,20 +66,29 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
           </span>
         </div>
       )}
-      <div className='flex flex-col gap-1'>
+      <Link
+        href={`/product/${product.handle}/`}
+        className='flex flex-col gap-1'
+      >
         <Text lineClamp={3} className='text-sm font-bold'>
           {product?.title}
         </Text>
         <p className='text-sm text-gray-500'>{product?.subtitle}</p>
-      </div>
-      <p className='text-sm font-bold justify-self-end mt-auto'>
-        {product?.priceStart && product?.priceEnd
-          ? `Rs. ${product.priceStart} - Rs. ${product.priceEnd}`
-          : product?.priceStart
-          ? `Rs. ${product.priceStart}`
-          : "Price not set"}
-      </p>
-    </Link>
+        <p className='text-sm font-bold justify-self-end mt-auto'>
+          {product?.priceStart && product?.priceEnd
+            ? `Rs. ${product.priceStart} - Rs. ${product.priceEnd}`
+            : product?.priceStart
+            ? `Rs. ${product.priceStart}`
+            : "Price not set"}
+        </p>
+      </Link>
+
+      <ModalsQuickLookModal
+        product={product}
+        open={quickLookOpen}
+        onClose={close}
+      />
+    </div>
   )
 }
 

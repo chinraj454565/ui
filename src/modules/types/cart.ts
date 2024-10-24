@@ -26,18 +26,18 @@ export interface ICart {
   cartDiscounts: IDiscount[]
   payment?: IPayment | null
   shippingMethods: IShippingMethod[]
-  shipping_total: number
-  discount_total: number
-  raw_discount_total: number
-  item_tax_total: number
-  shipping_tax_total: number
-  tax_total: number
-  refunded_total: number
+  shippingTotal: number
+  discountTotal: number
+  rawDiscountToal: number
+  itemTaxTotal: number
+  shippingTaxTotal: number
+  taxTotal: number
+  refundedTotal: number
   total: number
   subtotal: number
-  total_items: number
-  refundable_amount: number
-  payment_method: "cashOnDelivery" | "card" | null
+  totalItems: number
+  refundableAmount: number
+  paymentMethod: "cashOnDelivery" | "card" | null
 }
 
 export interface ILineItem {

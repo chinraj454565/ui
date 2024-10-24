@@ -1,3 +1,4 @@
+import ResponseRender from "@/components/common/response-render"
 import { cn } from "@/libs/cn"
 import { Anchor } from "@mantine/core"
 import Link from "next/link"
@@ -58,12 +59,29 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
           </div>
 
           {headerContent}
-
-          <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
-            {products?.map((product, index) => (
-              <SearchCard product={product} key={index} />
-            ))}
-          </div>
+          <ResponseRender
+            data={products}
+            render={(data) => (
+              <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
+                {data?.map((product, index) => (
+                  <SearchCard product={product} key={index} />
+                ))}
+              </div>
+            )}
+            empty={
+              <div className='text-center py-10'>
+                <h2 className='text-2xl font-bold text-gray-700'>
+                  No products found
+                </h2>
+                {q && (
+                  <p className='text-gray-500 mt-2'>
+                    for the keyword:{" "}
+                    <span className='font-semibold'>{`" ${q} "`}</span>
+                  </p>
+                )}
+              </div>
+            }
+          />
         </div>
       </div>
     </div>
