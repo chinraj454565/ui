@@ -28,7 +28,7 @@ const PaymentMethod: FC = () => {
   const { setPaymentValid, setCurrentStep } = useCheckoutStore()
   const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
     "cashOnDelivery" | "card" | null
-  >(cart?.payment_method || null)
+  >(cart?.paymentMethod || null)
 
   const updatePaymentMethodMutation = useMutation({
     mutationFn: (paymentMethod: "cashOnDelivery" | "card") =>

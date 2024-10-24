@@ -88,9 +88,9 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
         <Divider />
         <div className=''>
           <p className='text-sm font-semibold'>
-            Your Savings: ₹ {cart?.discount_total} (
+            Your Savings: ₹ {cart?.discountTotal} (
             {(
-              ((cart?.discount_total ?? 0) / (cart?.subtotal ?? 1)) *
+              ((cart?.discountTotal ?? 0) / (cart?.subtotal ?? 1)) *
               100
             ).toFixed(2)}
             %)
