@@ -59,8 +59,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   const { customer } = useSession()
   const { setCurrentView } = useAuthModalStore()
 
-  const { subtotal, shipping_total, discount_total, tax_total, total } =
-    cart ?? {}
+  const { subtotal, shippingTotal, discountTotal, taxTotal, total } = cart ?? {}
 
   const router = useRouter()
 
@@ -102,18 +101,18 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
               </button>
             </td>
             <td className='text-right text-sm'>
-              {shipping_total === 0 ? (
+              {shippingTotal === 0 ? (
                 <span className='text-red-500'>FREE</span>
               ) : (
-                calculateFinalPrice({ d: [shipping_total], s: 0, e: 0 })
+                calculateFinalPrice({ d: [shippingTotal], s: 0, e: 0 })
               )}
             </td>
           </tr>
-          {discount_total > 0 && (
+          {discountTotal > 0 && (
             <tr>
               <td className='text-left text-sm'>Discount</td>
               <td className='text-right text-sm text-red-500'>
-                -{calculateFinalPrice({ d: [discount_total], s: 0, e: 0 })}
+                -{calculateFinalPrice({ d: [discountTotal], s: 0, e: 0 })}
               </td>
             </tr>
           )}
@@ -125,7 +124,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
               </button>
             </td>
             <td className='text-right text-sm'>
-              {calculateFinalPrice({ d: [tax_total], s: 0, e: 0 })}
+              {calculateFinalPrice({ d: [taxTotal], s: 0, e: 0 })}
             </td>
           </tr>
         </table>
