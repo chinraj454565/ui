@@ -79,8 +79,8 @@ const CartProduct: FC<CartProductProps> = (props) => {
         <div className='flex gap-2'>
           <div className='md:w-[190px] w-[74px] h-[74px] md:h-[190px]'>
             <ProductImage
-              thumbnail={lineItem?.product?.productThumbnail!}
-              images={lineItem?.product?.productImages!}
+              thumbnail={lineItem?.product?.thumbnail!}
+              images={lineItem?.product?.images!}
               currentVariant={variant}
               className='rounded-lg w-full h-full object-cover'
               width={300}

@@ -36,7 +36,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
           direction='vertical'
           className=' h-[415px]'
         >
-          {product?.productThumbnail && (
+          {product?.thumbnail && (
             <SwiperSlide className='w-[100px] h-[100px] hover:cursor-pointer'>
               <div
                 onClick={() => handleThumbnailClick(-1)}
@@ -46,8 +46,8 @@ const ProductImages: FC<ProductImagesProps> = () => {
                   width={300}
                   height={300}
                   className='rounded-lg w-full h-full object-cover'
-                  alt={product?.productThumbnail?.alt}
-                  src={product?.productThumbnail?.url ?? "/no-image.jpg"}
+                  alt={product?.title}
+                  src={product?.thumbnail ?? "/no-image.jpg"}
                   quality={100}
                 />
               </div>
@@ -66,8 +66,8 @@ const ProductImages: FC<ProductImagesProps> = () => {
                   width={200}
                   height={200}
                   className='rounded-lg w-full h-full object-cover'
-                  alt={image?.image?.alt}
-                  src={image?.image?.url ?? "/no-image.jpg"}
+                  alt={product?.title}
+                  src={image.image ?? "/no-image.jpg"}
                   quality={100}
                 />
               </div>
@@ -88,13 +88,13 @@ const ProductImages: FC<ProductImagesProps> = () => {
             },
           }}
         >
-          {product?.productThumbnail && (
+          {product?.thumbnail && (
             <SwiperSlide className='w-[315px] h-full aspect-square'>
               <ImageMagnifier
-                src={product?.productThumbnail?.url}
+                src={product?.thumbnail}
                 width={500}
                 height={500}
-                alt={product?.productThumbnail?.alt}
+                alt={product?.title}
                 className='border rounded border-gray-50 w-full h-full object-contain relative'
               />
             </SwiperSlide>
@@ -105,10 +105,10 @@ const ProductImages: FC<ProductImagesProps> = () => {
               className='w-[315px] h-full aspect-square'
             >
               <ImageMagnifier
-                src={image?.image?.url}
+                src={image.image}
                 width={500}
                 height={500}
-                alt={image?.image?.alt}
+                alt={product?.title}
                 className='border rounded border-gray-50 w-full h-full object-contain relative'
               />
             </SwiperSlide>

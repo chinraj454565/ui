@@ -42,8 +42,7 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
     description: product?.data?.description as string,
     image:
       process.env.NEXT_PUBLIC_ASSETS_URL +
-      (product?.data?.productThumbnail?.url ||
-        product?.data?.productImages?.[0]?.image.url),
+      (product?.data?.thumbnail || product?.data?.images?.[0]),
     brand: product?.data?.brand?.title,
     category: product?.data?.productCategory?.name,
     aggregateRating: {

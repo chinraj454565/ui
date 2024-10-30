@@ -1,17 +1,12 @@
 import OImage, { OImageProps } from "@/modules/common/components/o-image"
-import { IImage } from "@/modules/types/image"
-import {
-  IProduct,
-  IProductImages,
-  IProductVariant,
-} from "@/modules/types/product"
+import { IProduct, IProductVariant } from "@/modules/types/product"
 import type { FC } from "react"
 
 interface ProductImageProps extends Omit<OImageProps, "src" | "alt"> {
   product?: IProduct
   currentVariant?: IProductVariant
-  thumbnail?: IImage
-  images?: IProductImages[]
+  thumbnail?: string
+  images?: string[]
   alt?: string
 }
 
@@ -27,11 +22,11 @@ const ProductImage: FC<ProductImageProps> = ({
     <OImage
       {...props}
       src={
-        currentVariant?.productThumbnail?.url ||
-        thumbnail?.url ||
-        images?.[0]?.image?.url ||
-        product?.productThumbnail?.url ||
-        product?.productImages?.[0]?.image?.url ||
+        thumbnail ||
+        currentVariant?.thumbnail ||
+        images?.[0] ||
+        product?.thumbnail ||
+        product?.images?.[0] ||
         "/no-image.jpg"
       }
       alt={alt || product?.title || ""}

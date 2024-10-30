@@ -1,5 +1,4 @@
 import { IBrand } from "./brand"
-import { IImage } from "./image"
 import { IProductAttribute, IProductAttributeValue } from "./product-attributes"
 import { IProductReview } from "./product-review"
 import { IUser } from "./user"
@@ -19,7 +18,6 @@ export interface IProduct {
 
   breadCrumbs: IBreadcrumb[]
 
-  productThumbnail: IProductThumbnail | null
   handle: string | null
   weight: number | null
   height: number | null
@@ -87,12 +85,11 @@ interface IProductThumbnail {
 export interface IProductImages {
   id: string
   productId: string
-  imageId: string
   order: number
   createdAt: string
   updatedAt: string
   createdById: string | null
-  image: IImage
+  image: string
 }
 
 export interface IProductCategory {
@@ -100,7 +97,7 @@ export interface IProductCategory {
   name: string
   description: string | null
   handle: string
-  imageId: string | null
+  image: string | null
   parentId: string | null
   createdAt: Date
   updatedAt: Date
@@ -116,8 +113,6 @@ export interface IProductCategory {
 
   createdById: string | null
   createdBy: IUser | null
-
-  image: IImage | null
 }
 
 interface IProductCollection {
@@ -154,7 +149,7 @@ export interface IProductVariant {
   deletedAt?: string | null
   updatedAt?: string
   thumbnail?: string | null
-  productThumbnail?: IProductThumbnail
+
   images?: string[]
   createdById?: string | null
   optionValues?: IProductOptionValue[]
