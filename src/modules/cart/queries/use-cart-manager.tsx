@@ -223,8 +223,7 @@ export const useCartManager = () => {
           isReturn: false,
           productId: product?.id ?? "",
           thumbnail: selectedVariant?.thumbnail ?? "",
-          productThumbnail: product?.productThumbnail ?? null,
-          productImages: product?.productImages ?? null,
+          images: product?.images ?? null,
           productHandle: product?.handle ?? null,
           productVariant: {
             id: selectedVariant?.id ?? "",
@@ -243,21 +242,15 @@ export const useCartManager = () => {
             thumbnail: selectedVariant?.thumbnail ?? undefined,
             images: selectedVariant?.images ?? undefined,
             optionValues: selectedVariant?.optionValues ?? undefined,
-            productThumbnail: {
-              url: product?.productThumbnail?.url ?? "",
-              alt: product?.productThumbnail?.alt ?? "",
-              id: product?.productThumbnail?.id ?? "",
-              createdAt: product?.productThumbnail?.createdAt ?? "",
-              updatedAt: product?.productThumbnail?.updatedAt ?? "",
-            },
+
             createdById: selectedVariant?.createdById ?? null,
           },
           product: {
             id: product?.id ?? "",
             title: product?.title ?? "",
             handle: product?.handle ?? "",
-            productThumbnail: product?.productThumbnail ?? null,
-            productImages: product?.productImages ?? null,
+            thumbnail: product?.thumbnail ?? null,
+            images: product?.images ?? null,
           },
         }
 

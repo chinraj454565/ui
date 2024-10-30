@@ -1,7 +1,6 @@
 import { IAddress } from "./address"
 import { ICustomer } from "./customer"
-import { IImage } from "./image"
-import { IProduct, IProductImages, IProductVariant } from "./product"
+import { IProduct, IProductVariant } from "./product"
 
 export interface ICart {
   id: string
@@ -47,7 +46,6 @@ export interface ILineItem {
   orderId?: string | null
   description?: string | null
   productId: string
-  thumbnail?: string | null
   allowDiscounts: boolean
   hasShipping?: boolean | null
   unitPrice?: number | null
@@ -64,8 +62,8 @@ export interface ILineItem {
   originalItemId?: string | null
   productHandle?: string | null
   productVariant: IProductVariant
-  productThumbnail?: IImage | null
-  productImages?: IProductImages[] | null
+  thumbnail?: string | null
+  images?: string[] | null
   product: Partial<IProduct>
 }
 

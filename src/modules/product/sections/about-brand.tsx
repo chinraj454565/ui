@@ -27,7 +27,7 @@ const AboutBrand: FC<AboutBrandProps> = ({ handle }) => {
               <div className='max-w-[200px] max-h-[200px]'>
                 {brand?.data?.image && (
                   <OImage
-                    src={brand?.data?.image?.url}
+                    src={brand?.data?.image}
                     alt={brand?.data?.title}
                     width={200}
                     height={200}

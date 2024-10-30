@@ -27,7 +27,7 @@ const BrandsTemplate: FC<BrandsTemplateProps> = () => {
             <OImage
               width={200}
               height={200}
-              src={brand?.image?.url || ""}
+              src={brand?.image ?? ""}
               alt={`${brand?.title} logo`}
               className='w-full h-32 object-contain'
             />
