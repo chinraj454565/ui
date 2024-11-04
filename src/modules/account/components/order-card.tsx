@@ -29,7 +29,7 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
           <div className='md:w-[110px]'>
             <p className='text-xs uppercase'>Ship To</p>
             <Popover
-              width={200}
+              width={400}
               position='bottom'
               withArrow
               shadow='md'
@@ -37,11 +37,12 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
             >
               <Popover.Target>
                 <p
-                  className='text-primary flex items-center gap-0.5 text-sm'
+                  className='text-primary whitespace-nowrap flex items-center gap-0.5 text-sm'
                   onMouseEnter={open}
                   onMouseLeave={close}
                 >
-                  {order.OrderAddress?.firstName} {order.OrderAddress?.lastName}
+                  {order.shippingAddress?.firstName}{" "}
+                  {order.shippingAddress?.lastName}
                   <IoChevronDown />
                 </p>
               </Popover.Target>
@@ -51,17 +52,18 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
               >
                 <p>
                   <strong>
-                    {order.OrderAddress?.firstName}
-                    {order.OrderAddress?.lastName}
+                    {order.shippingAddress?.firstName}
+                    {order.shippingAddress?.lastName}
                   </strong>
                 </p>
                 <p>
-                  {order.OrderAddress?.street},{order.OrderAddress?.city},
-                  {order.OrderAddress?.state},{order.OrderAddress?.zipCode}
+                  {order.shippingAddress?.street},{order.shippingAddress?.city},
+                  {order.shippingAddress?.state},
+                  {order.shippingAddress?.zipCode}
                 </p>
 
-                {order.OrderAddress?.phone && (
-                  <p>Phone: {order.OrderAddress?.phone}</p>
+                {order.shippingAddress?.phone && (
+                  <p>Phone: {order.shippingAddress?.phone}</p>
                 )}
               </Popover.Dropdown>
             </Popover>

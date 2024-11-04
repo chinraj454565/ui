@@ -62,22 +62,27 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
               <div className='space-y-3 flex-1'>
                 <ReviewProgress
                   value={averageRating?.ratingCounts[5] || 0}
+                  total={averageRating?.totalReviews || 0}
                   label='5'
                 />
                 <ReviewProgress
                   value={averageRating?.ratingCounts[4] || 0}
+                  total={averageRating?.totalReviews || 0}
                   label='4'
                 />
                 <ReviewProgress
                   value={averageRating?.ratingCounts[3] || 0}
+                  total={averageRating?.totalReviews || 0}
                   label='3'
                 />
                 <ReviewProgress
                   value={averageRating?.ratingCounts[2] || 0}
+                  total={averageRating?.totalReviews || 0}
                   label='2'
                 />
                 <ReviewProgress
                   value={averageRating?.ratingCounts[1] || 0}
+                  total={averageRating?.totalReviews || 0}
                   label='1'
                 />
               </div>
