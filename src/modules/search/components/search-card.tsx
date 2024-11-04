@@ -73,7 +73,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         {product?.title}
       </p>
       <p className='text-sm'>{product?.variants?.length} variants</p>
-      <div className='flex items-center'>
+      <div className='flex items-center gap-1'>
         <Rating
           readOnly
           size='xs'
@@ -81,6 +81,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           value={product?.averageRating ?? 0}
           fractions={2}
         />
+        <p className='text-xs font-semibold'>
+          {product?.averageRating?.toFixed(1)}
+        </p>
       </div>
       <p className='font-bold'>
         {product?.variants.length > 1

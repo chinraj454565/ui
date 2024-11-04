@@ -1,11 +1,8 @@
 "use client"
 import { api } from "@/api"
-import { IApiResponse } from "@/api/types"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import { ICart } from "@/modules/types/cart"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { AxiosResponse } from "axios"
 import { useRouter } from "next/navigation"
 import { FC, useEffect } from "react"
 import { toast } from "react-toastify"
@@ -26,18 +23,17 @@ const CheckoutTemplate: FC = () => {
     mutationFn: (cartId: string) => api.cart.completeCart(cartId),
     onSuccess: (response) => {
       toast.success("Order placed successfully")
-      queryClient.setQueryData(
-        ["cart"],
-        (oldData: AxiosResponse<IApiResponse<ICart>> | undefined) =>
-          ({
-            ...oldData,
-            data: {
-              ...oldData?.data,
-              data: response?.data?.data,
-            },
-          } as AxiosResponse<IApiResponse<ICart>>)
-      )
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
+      queryClient.invalidateQueries({
+        queryKey: ["orders"],
+        refetchType: "all",
+      })
+      queryClient.invalidateQueries({
+        queryKey: ["session"],
+        refetchType: "all",
+      })
+
       const orderId = response?.data?.data?.id
       router.push(`/order/success/${orderId}`)
     },

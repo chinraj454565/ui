@@ -32,8 +32,7 @@ const WishlistDropdown: FC<WishlistDropdownProps> = ({}) => {
             className='flex items-center justify-center'
           >
             <Indicator
-              disabled={!data?.data?.data?.count}
-              label={data?.data?.data?.count}
+              label={data?.data?.data?.count || 0}
               classNames={{
                 indicator: "w-5 h-5",
               }}

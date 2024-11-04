@@ -1,4 +1,5 @@
 import IconBasket from "@/components/icons/icon-basket"
+import IconBasketFill from "@/components/icons/icon-basket-fill"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { Anchor, Indicator, Menu, UnstyledButton } from "@mantine/core"
 import Link from "next/link"
@@ -27,13 +28,16 @@ const CartDropdown: FC<CartDropdownProps> = ({}) => {
         >
           <Link href='/cart' className='px-2 py-2 relative'>
             <Indicator
-              disabled={!cart?.totalItems}
-              label={cart?.totalItems}
+              label={cart?.totalItems || 0}
               classNames={{
                 indicator: "w-5 h-5",
               }}
             >
-              <IconBasket className='md:w-6 md:h-6 w-5 h-5' />
+              {hovered || pathname === "/cart" ? (
+                <IconBasketFill className='md:w-6 md:h-6 w-5 h-5' />
+              ) : (
+                <IconBasket className='md:w-6 md:h-6 w-5 h-5' />
+              )}
             </Indicator>
           </Link>
         </UnstyledButton>
