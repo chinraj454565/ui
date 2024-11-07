@@ -15,8 +15,6 @@ interface SignedInProps {
 const SignedIn: FC<SignedInProps> = ({ children, loader }) => {
   const { customer, isAuthenticated, isLoading } = useSession()
 
-  if (!isAuthenticated && !isLoading) return null
-
   if (isLoading)
     return (
       <div className='flex items-center justify-center'>
@@ -24,6 +22,10 @@ const SignedIn: FC<SignedInProps> = ({ children, loader }) => {
       </div>
     )
 
+
+  if (!isAuthenticated && !isLoading) return null
+
+  
   if (typeof children === "function") {
     return <>{children({ customer: customer as ICustomer })}</>
   } else {

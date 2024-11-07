@@ -182,7 +182,7 @@ const Footer: FC<FooterProps> = () => {
               </Link>
               <Link
                 href='/'
-                className='hover:underline inline-flex items-center text-xs '
+                className='hover:underline flex-col md:flex-row flex-wrap inline-flex items-center text-xs '
               >
                 Your Privacy Choices
                 <Image

@@ -35,7 +35,7 @@ const FooterNavbar: FC<FooterNavbarProps> = () => {
           <p className='text-xs mt-1 font-light'>Offers</p>
         </Link>
         <Link
-          href='/'
+          href='/account/info'
           className='active:bg-gray-100 flex items-center flex-col justify-center '
         >
           <IconMe className='w-6 h-6' />

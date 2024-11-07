@@ -7,6 +7,7 @@ import { ICustomer } from "@/modules/types/customer"
 import { IRewardTransaction } from "@/modules/types/reward-transaction"
 import { IApiParams } from "../types"
 import { CrudClient } from "./templates/CrudClient"
+import { PhoneFormSchema } from "@/modules/account/forms/phone/schema"
 
 export class CustomerClient extends CrudClient<ICustomer> {
   constructor() {
@@ -39,6 +40,10 @@ export class CustomerClient extends CrudClient<ICustomer> {
 
   async updateEmail(data: EmailFormSchema) {
     return await this.put<ICustomer>("/profile/email", data)
+  }
+
+  async updatePhone(data: PhoneFormSchema) {
+    return await this.put<ICustomer>("/profile/phone", data)
   }
 
   async updatePassword(data: PasswordUpdateSchema) {

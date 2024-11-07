@@ -3,7 +3,7 @@ import { cn } from "@/libs/cn"
 import { ISearchProductsParams } from "@/modules/types/search"
 import { Anchor, Button } from "@mantine/core"
 import Link from "next/link"
-import type { FC, ReactNode } from "react"
+import { useEffect, useState, type FC, type ReactNode } from "react"
 import { SearchProvider } from "../providers/search-provider"
 import { useSearchProducts } from "../queries/use-search"
 import SearchPage from "./search-page"
@@ -53,32 +53,64 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     fetchNextPage,
     isFetchingNextPage,
   } = useSearchProducts({
-    q: q ?? undefined,
-    brands: brands ?? undefined,
-    categories: categories ?? undefined,
-    collections: collections ?? undefined,
-    attributes: attributes ?? undefined,
+    q: q || undefined,
+    brands: brands || undefined,
+    categories: categories || undefined,
+    collections: collections || undefined,
+    attributes: attributes || undefined,
     minPrice: minPrice ? String(minPrice) : undefined,
     maxPrice: maxPrice ? String(maxPrice) : undefined,
     page: page ? String(page) : undefined,
     limit: limit ? String(limit) : undefined,
     minRating: minRating ? String(minRating) : undefined,
-    sortBy: sortBy ?? undefined,
+    sortBy: sortBy || undefined,
   })
 
+  const [brandsState, setBrandsState] = useState<
+    {
+      id: string
+      handle: string
+      name: string
+      productCount: number
+    }[]
+  >([])
+  const [attributesState, setAttributesState] = useState<
+    {
+      title: string
+      code: string
+      values: {
+        value: string
+        productCount: number
+      }[]
+    }[]
+  >([])
+  const [ratingsCounts, setRatingsCounts] = useState<{
+    [key: string]: number
+  }>({})
+
   const allProducts =
-    searchResponse?.pages.flatMap((page) => page.data?.data?.products ?? []) ??
+    searchResponse?.pages.flatMap((page) => page.data?.data?.products || []) ||
     []
   const lastPage = searchResponse?.pages[searchResponse.pages.length - 1]
+  const firstPage = searchResponse?.pages[0]
+
+  useEffect(() => {
+    if (lastPage && !isLoading && !isFetchingNextPage) {
+      setBrandsState(lastPage.data?.data?.brands || [])
+      setAttributesState(lastPage.data?.data?.attributes || [])
+      setRatingsCounts(lastPage.data?.data?.ratingsCounts || {})
+    }
+  }, [lastPage, isLoading, isFetchingNextPage])
 
   return (
     <SearchProvider
       products={allProducts}
-      brands={lastPage?.data?.data?.brands ?? []}
-      attributes={lastPage?.data?.data?.attributes ?? []}
-      ratingsCounts={lastPage?.data?.data?.ratingsCounts ?? {}}
+      brands={brandsState}
+      attributes={attributesState}
+      loading={isLoading || isFetchingNextPage}
+      ratingsCounts={ratingsCounts}
       meta={
-        lastPage?.data?.meta ?? {
+        lastPage?.data?.meta || {
           total: 0,
           items: 0,
           perPage: 0,

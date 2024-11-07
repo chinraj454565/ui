@@ -6,6 +6,7 @@ import { useQueryState } from "nuqs"
 import type { FC, ReactNode } from "react"
 import CurrentFilter from "../components/current-filter"
 import SearchCard from "../components/search-card"
+import SearchCardLoader from "../components/search-card-loader"
 import FilterBar from "../components/search/filter-bar"
 import FilterNav from "../components/search/filter-nav"
 import Sorter from "../components/sorter"
@@ -36,14 +37,14 @@ const items = [
 
 const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
   const [q] = useQueryState("q")
-  const { products, brands, attributes, meta } = useSearch()
+  const { products, brands, attributes, meta, loading } = useSearch()
 
   return (
     <div className='container mb-10'>
       <div></div>
       <FilterNav />
       <div className='md:grid relative lg:grid-cols-[208px_1fr]  gap-[40px] mt-4'>
-        <div className='hidden lg:block px-5  overflow-auto'>
+        <div className='hidden lg:block  overflow-auto'>
           {sidebarContent}
           <div className='text-xs ml-4 text-gray-500 '>Filters</div>
           <FilterBar />
@@ -61,6 +62,14 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
           {headerContent}
           <ResponseRender
             data={products}
+            loading={loading}
+            loader={
+              <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
+                {Array.from({ length: 10 }).map((_, index) => (
+                  <SearchCardLoader key={index} />
+                ))}
+              </div>
+            }
             render={(data) => (
               <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
                 {data?.map((product, index) => (

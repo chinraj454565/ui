@@ -32,21 +32,24 @@ const PasswordForm: FC<PasswordFormProps> = ({ onSuccess }) => {
   }
 
   return (
-    <form onSubmit={form.handleSubmit(onSubmit)}>
+    <form className="space-y-2" onSubmit={form.handleSubmit(onSubmit)}>
       <PasswordInput
         label='Current Password'
         control={form.control}
+        radius={"xl"}
         name='currentPassword'
       />
       <PasswordInput
         label='New Password'
         control={form.control}
+        radius={"xl"}
         name='newPassword'
       />
       <PasswordInput
         label='Confirm Password'
         control={form.control}
         name='confirmPassword'
+        radius={"xl"}
       />
       <Button loading={mutation.isPending} type='submit'>
         Update Password

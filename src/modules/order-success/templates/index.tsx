@@ -33,7 +33,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
       <div className='container'>
         <div className='bg-secondary p-4 rounded-md'>
           <div className='bg-white rounded-md p-4'>
-            <div className='grid md:grid-cols-[1fr_300px] gap-4'>
+            <div className='grid md:grid-cols-[1fr_400px] gap-4'>
               <div className=''>
                 <div className='flex flex-col gap-2'>
                   <div className='flex gap-2 items-center'>
@@ -45,12 +45,21 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   <p className='text-xs font-medium'>
                     Confirmation will be sent to your email.
                   </p>
+                  <p className='text-xs font-medium'>Order ID: {order?.id}</p>
                   <p className='text-xs font-medium'>
-                    Shipping to {order?.OrderAddress?.city},{" "}
-                    {order?.OrderAddress?.countryCode},{" "}
-                    {order?.OrderAddress?.zipCode},{" "}
-                    {order?.OrderAddress?.street}
-                    {order?.OrderAddress?.state}
+                    Order Date:{" "}
+                    {order?.createdAt
+                      ? new Date(order?.createdAt).toLocaleDateString()
+                      : ""}
+                  </p>
+                  <p className='text-xs font-medium'>
+                    Shipping to {order?.shippingAddress?.firstName}{" "}
+                    {order?.shippingAddress?.lastName},{" "}
+                    {order?.shippingAddress?.city},{" "}
+                    {order?.shippingAddress?.countryCode},{" "}
+                    {order?.shippingAddress?.zipCode},{" "}
+                    {order?.shippingAddress?.street}
+                    {order?.shippingAddress?.state}
                   </p>
                   <Divider />
                   <div className='justify-between'>
@@ -133,13 +142,16 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   </div>
                 </div>
               </div>
-              <Image
-                src='/wheel.png'
-                className='w-full h-full object-cover'
-                alt='review'
-                width={300}
-                height={300}
-              />
+              <div className='flex justify-center items-center w-[400px] h-[300px]'>
+                <Image
+                  src='/wheel.png'
+                  className='w-full h-full object-cover'
+                  alt='review'
+                  quality={100}
+                  width={400}
+                  height={300}
+                />
+              </div>
             </div>
           </div>
         </div>

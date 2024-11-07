@@ -14,9 +14,19 @@ const keyMap = {
   minRating: "Rating",
 }
 
-interface CurrentFilterProps {}
+interface CurrentFilterProps {
+  children?: ({
+    removeFilter,
+    removeAllFilters,
+    filtered,
+  }: {
+    removeFilter: (key: string, value: string) => void
+    removeAllFilters: () => void
+    filtered: [string, string][]
+  }) => React.ReactNode
+}
 
-const CurrentFilter: FC<CurrentFilterProps> = () => {
+const CurrentFilter: FC<CurrentFilterProps> = ({ children }) => {
   const searchParams = useSearchParams()
   const allInObject = Object.fromEntries(searchParams.entries())
   const except = ["page", "limit", "sortBy", "q"]
@@ -102,81 +112,90 @@ const CurrentFilter: FC<CurrentFilterProps> = () => {
     return brand ? brand.name : handle
   }
 
-  return (
-    <div className='flex flex-wrap gap-2 mb-3'>
-      {filtered
-        .filter(([_, value]) => value !== "")
-        .map(([key, value]) => {
-          if (key === "attributes") {
-            const attributes = JSON.parse(value)
-            return Object.entries(attributes).map(([attrKey, attrValues]) =>
-              (attrValues as string[]).map((attrValue) => (
-                <FilterTag
-                  key={`${attrKey}-${attrValue}`}
-                  label={attrValue}
-                  onRemove={() => removeFilter("attributes", attrValue)}
-                />
-              ))
-            )
-          } else if (key === "minPrice" || key === "maxPrice") {
-            // Only render the price FilterTag once
-            if (key === "minPrice") {
-              const minPrice = allInObject["minPrice"] || null
-              const maxPrice = allInObject["maxPrice"] || null
-              const priceRange = formatPriceRange(minPrice, maxPrice)
+  const removeAllFilters = () => {
+    filtered.forEach(([key]) => {
+      removeFilter(key, "")
+    })
+  }
 
-              if (priceRange) {
-                return (
+  return (
+    <>
+      <div className='flex flex-wrap gap-2 mb-3'>
+        {filtered
+          .filter(([_, value]) => value !== "")
+          .map(([key, value]) => {
+            if (key === "attributes") {
+              const attributes = JSON.parse(value)
+              return Object.entries(attributes).map(([attrKey, attrValues]) =>
+                (attrValues as string[]).map((attrValue) => (
                   <FilterTag
-                    key='price-range'
-                    label={priceRange}
-                    onRemove={() => {
-                      setMinPriceQuery(null)
-                      setMaxPriceQuery(null)
-                    }}
+                    key={`${attrKey}-${attrValue}`}
+                    label={attrValue}
+                    onRemove={() => removeFilter("attributes", attrValue)}
                   />
-                )
-              }
-            }
-            return null
-          } else if (key === "minRating") {
-            return (
-              <FilterTag
-                key={key}
-                label={
-                  <div className='flex items-center'>
-                    <Rating
-                      value={parseInt(value)}
-                      color='primary'
-                      readOnly
-                      size='sm'
+                ))
+              )
+            } else if (key === "minPrice" || key === "maxPrice") {
+              // Only render the price FilterTag once
+              if (key === "minPrice") {
+                const minPrice = allInObject["minPrice"] || null
+                const maxPrice = allInObject["maxPrice"] || null
+                const priceRange = formatPriceRange(minPrice, maxPrice)
+
+                if (priceRange) {
+                  return (
+                    <FilterTag
+                      key='price-range'
+                      label={priceRange}
+                      onRemove={() => {
+                        setMinPriceQuery(null)
+                        setMaxPriceQuery(null)
+                      }}
                     />
-                  </div>
+                  )
                 }
-                onRemove={() => removeFilter(key, value)}
-              />
-            )
-          } else if (key === "brands") {
-            return value
-              .split(",")
-              .map((brandHandle) => (
+              }
+              return null
+            } else if (key === "minRating") {
+              return (
                 <FilterTag
-                  key={`brand-${brandHandle}`}
-                  label={getBrandName(brandHandle)}
-                  onRemove={() => removeFilter(key, brandHandle)}
+                  key={key}
+                  label={
+                    <div className='flex items-center'>
+                      <Rating
+                        value={parseInt(value)}
+                        color='primary'
+                        readOnly
+                        size='sm'
+                      />
+                    </div>
+                  }
+                  onRemove={() => removeFilter(key, value)}
                 />
-              ))
-          } else {
-            return (
-              <FilterTag
-                key={key}
-                label={value}
-                onRemove={() => removeFilter(key, value)}
-              />
-            )
-          }
-        })}
-    </div>
+              )
+            } else if (key === "brands") {
+              return value
+                .split(",")
+                .map((brandHandle) => (
+                  <FilterTag
+                    key={`brand-${brandHandle}`}
+                    label={getBrandName(brandHandle)}
+                    onRemove={() => removeFilter(key, brandHandle)}
+                  />
+                ))
+            } else {
+              return (
+                <FilterTag
+                  key={key}
+                  label={value}
+                  onRemove={() => removeFilter(key, value)}
+                />
+              )
+            }
+          })}
+      </div>
+      {children && children({ removeFilter, removeAllFilters, filtered })}
+    </>
   )
 }
 

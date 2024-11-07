@@ -3,7 +3,14 @@ import { IApiError } from "@/api/types"
 import FloatingInput from "@/components/common/floating-input"
 import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Button, Checkbox, Divider, Popover, Text } from "@mantine/core"
+import {
+  Button,
+  Checkbox,
+  Divider,
+  FocusTrap,
+  Popover,
+  Text,
+} from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -54,22 +61,35 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
       onSubmit={form.handleSubmit(onSubmit)}
       className='flex flex-col gap-4'
     >
-      <div className='flex flex-col gap-2'>
-        <FloatingInput
-          label='Email'
-          placeholder='Email'
-          renderInput={(props) => (
-            <TextInput name='email' control={form.control} {...props} />
-          )}
-        />
-        <FloatingInput
-          label='Password'
-          placeholder='Password'
-          renderInput={({ ...props }) => (
-            <PasswordInput name='password' control={form.control} {...props} />
-          )}
-        />
-      </div>
+      <FocusTrap>
+        <div className='flex flex-col gap-2'>
+          <FloatingInput
+            label='Email'
+            placeholder='Email'
+            renderInput={(props) => (
+              <TextInput
+                autoFocus
+                data-autofocus
+                errorProps={"!text-xs !px-2"}
+                name='email'
+                control={form.control}
+                {...props}
+              />
+            )}
+          />
+          <FloatingInput
+            label='Password'
+            placeholder='Password'
+            renderInput={({ ...props }) => (
+              <PasswordInput
+                name='password'
+                control={form.control}
+                {...props}
+              />
+            )}
+          />
+        </div>
+      </FocusTrap>
       <div className='flex items-center gap-2 justify-between'>
         <div className='flex items-center gap-1'>
           <Checkbox

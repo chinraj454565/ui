@@ -1,3 +1,4 @@
+import { useSession } from "@/modules/auth/queries/use-session"
 import { IAddress } from "@/modules/types/address"
 import { Button } from "@mantine/core"
 import type { FC } from "react"
@@ -18,12 +19,13 @@ const AddressForm: FC<AddressFormProps> = ({
   address,
   onSuccess,
 }) => {
+  const { customer } = useSession()
   const form = useForm<AddressFormSchema>({
     defaultValues: {
       countryCode: address?.countryCode || "IN",
-      firstName: address?.firstName || "",
-      lastName: address?.lastName || "",
-      phone: address?.phone || "",
+      firstName: address?.firstName || customer?.firstName || "",
+      lastName: address?.lastName || customer?.lastName || "",
+      phone: address?.phone || customer?.phone || "",
       street: address?.street || "",
       city: address?.city || "",
       state: address?.state || "",

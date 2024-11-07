@@ -1,6 +1,8 @@
 "use client"
 import {
   Accordion,
+  Anchor,
+  Button,
   Checkbox,
   Modal,
   NumberInput,
@@ -12,6 +14,7 @@ import { useQueryState } from "nuqs"
 import { useEffect, useState, type FC } from "react"
 import { LuSearch } from "react-icons/lu"
 import { useSearch } from "../../providers/search-provider"
+import CurrentFilter from "../current-filter"
 import { sortByOptions } from "../sorter"
 
 interface FilterModalProps {
@@ -38,6 +41,14 @@ const FilterModal: FC<FilterModalProps> = ({
   const [maxPriceQuery, setMaxPriceQuery] = useQueryState("maxPrice")
   const [sortBy, setSortBy] = useQueryState("sortBy")
 
+  const [tempBrandsQuery, setTempBrandsQuery] = useState(brandsQuery)
+  const [tempMinRatingQuery, setTempMinRatingQuery] = useState(minRatingQuery)
+  const [tempAttributesQuery, setTempAttributesQuery] =
+    useState(attributesQuery)
+  const [tempMinPriceQuery, setTempMinPriceQuery] = useState(minPriceQuery)
+  const [tempMaxPriceQuery, setTempMaxPriceQuery] = useState(maxPriceQuery)
+  const [tempSortBy, setTempSortBy] = useState(sortBy)
+
   const { brands, attributes, ratingsCounts } = useSearch()
 
   const [brandSearch, setBrandSearch] = useState("")
@@ -61,7 +72,7 @@ const FilterModal: FC<FilterModalProps> = ({
     attributeCode: string,
     value: string | string[]
   ) => {
-    setAttributesQuery((prev) => {
+    setTempAttributesQuery((prev) => {
       const currentAttributes = prev ? JSON.parse(prev) : {}
       if (Array.isArray(value)) {
         if (value.length === 0) {
@@ -98,6 +109,16 @@ const FilterModal: FC<FilterModalProps> = ({
     })
   }
 
+  const applyFilters = () => {
+    setBrandsQuery(tempBrandsQuery)
+    setMinRatingQuery(tempMinRatingQuery)
+    setAttributesQuery(tempAttributesQuery)
+    setMinPriceQuery(tempMinPriceQuery)
+    setMaxPriceQuery(tempMaxPriceQuery)
+    setSortBy(tempSortBy)
+    onClose()
+  }
+
   return (
     <Modal opened={opened} onClose={onClose} title='Filters' size='lg'>
       <Accordion multiple value={activeTabs} onChange={setActiveTabs}>
@@ -105,8 +126,8 @@ const FilterModal: FC<FilterModalProps> = ({
           <Accordion.Control>Sort By</Accordion.Control>
           <Accordion.Panel>
             <Radio.Group
-              value={sortBy || "relevance"}
-              onChange={(value) => setSortBy(value)}
+              value={tempSortBy || "relevance"}
+              onChange={(value) => setTempSortBy(value)}
             >
               <div className='space-y-2'>
                 {sortByOptions.map((option) => (
@@ -125,8 +146,8 @@ const FilterModal: FC<FilterModalProps> = ({
           <Accordion.Control>Rating</Accordion.Control>
           <Accordion.Panel>
             <Radio.Group
-              value={minRatingQuery}
-              onChange={(value) => setMinRatingQuery(value)}
+              value={tempMinRatingQuery}
+              onChange={(value) => setTempMinRatingQuery(value)}
             >
               <div className='space-y-2'>
                 {[4, 3, 2, 1].map((rating) => (
@@ -167,17 +188,17 @@ const FilterModal: FC<FilterModalProps> = ({
                 <Checkbox
                   key={brand.id}
                   label={`${brand.name} (${brand.productCount})`}
-                  checked={brandsQuery?.includes(brand.handle)}
+                  checked={tempBrandsQuery?.includes(brand.handle)}
                   onChange={(event) => {
                     if (event.target.checked) {
-                      setBrandsQuery((prev) => {
+                      setTempBrandsQuery((prev) => {
                         if (prev) {
                           return [prev, brand.handle].join(",")
                         }
                         return brand.handle
                       })
                     } else {
-                      setBrandsQuery((prev) => {
+                      setTempBrandsQuery((prev) => {
                         if (prev) {
                           return prev
                             .split(",")
@@ -200,8 +221,8 @@ const FilterModal: FC<FilterModalProps> = ({
             <Accordion.Panel>
               <Checkbox.Group
                 value={
-                  attributesQuery
-                    ? JSON.parse(attributesQuery)[attribute.code] || []
+                  tempAttributesQuery
+                    ? JSON.parse(tempAttributesQuery)[attribute.code] || []
                     : []
                 }
                 onChange={(value) =>
@@ -226,36 +247,44 @@ const FilterModal: FC<FilterModalProps> = ({
           <Accordion.Control>Price Range</Accordion.Control>
           <Accordion.Panel>
             <Radio.Group
-              value={`${minPriceQuery}${
-                maxPriceQuery ? "-" + maxPriceQuery : ""
+              value={`${tempMinPriceQuery}${
+                tempMaxPriceQuery ? "-" + tempMaxPriceQuery : ""
               }`}
               onChange={(value) => {
                 if (value === "custom") return
                 const [min, max] = value.split("-")
-                setMinPriceQuery(min)
-                setMaxPriceQuery(max === "plus" ? null : max)
+                setTempMinPriceQuery(min)
+                setTempMaxPriceQuery(max === "plus" ? null : max)
               }}
             >
               <div className='flex flex-col gap-2'>
                 <Radio
                   label='Under ₹250'
                   value='0-250'
-                  checked={minPriceQuery === "0" && maxPriceQuery === "250"}
+                  checked={
+                    tempMinPriceQuery === "0" && tempMaxPriceQuery === "250"
+                  }
                 />
                 <Radio
                   label='₹250 to ₹500'
                   value='250-500'
-                  checked={minPriceQuery === "250" && maxPriceQuery === "500"}
+                  checked={
+                    tempMinPriceQuery === "250" && tempMaxPriceQuery === "500"
+                  }
                 />
                 <Radio
                   label='₹500 to ₹1000'
                   value='500-1000'
-                  checked={minPriceQuery === "500" && maxPriceQuery === "1000"}
+                  checked={
+                    tempMinPriceQuery === "500" && tempMaxPriceQuery === "1000"
+                  }
                 />
                 <Radio
                   label='₹1000 and above'
                   value='1000'
-                  checked={minPriceQuery === "1000" && maxPriceQuery === "plus"}
+                  checked={
+                    tempMinPriceQuery === "1000" && tempMaxPriceQuery === "plus"
+                  }
                 />
 
                 <div className='flex flex-col gap-2'>
@@ -266,9 +295,13 @@ const FilterModal: FC<FilterModalProps> = ({
                       hideControls
                       min={0}
                       value={
-                        minPriceQuery ? parseInt(minPriceQuery) : undefined
+                        tempMinPriceQuery
+                          ? parseInt(tempMinPriceQuery)
+                          : undefined
                       }
-                      onChange={(value) => setMinPriceQuery(value.toString())}
+                      onChange={(value) =>
+                        setTempMinPriceQuery(value.toString())
+                      }
                     />
                     <NumberInput
                       placeholder='₹ Max'
@@ -276,9 +309,13 @@ const FilterModal: FC<FilterModalProps> = ({
                       hideControls
                       min={0}
                       value={
-                        maxPriceQuery ? parseInt(maxPriceQuery) : undefined
+                        tempMaxPriceQuery
+                          ? parseInt(tempMaxPriceQuery)
+                          : undefined
                       }
-                      onChange={(value) => setMaxPriceQuery(value.toString())}
+                      onChange={(value) =>
+                        setTempMaxPriceQuery(value.toString())
+                      }
                     />
                   </div>
                 </div>
@@ -287,6 +324,25 @@ const FilterModal: FC<FilterModalProps> = ({
           </Accordion.Panel>
         </Accordion.Item>
       </Accordion>
+
+      <div className='mt-3'>
+        <CurrentFilter>
+          {({ removeFilter, removeAllFilters, filtered }) => (
+            <>
+              {filtered.length > 0 && (
+                <div className='flex gap-2 justify-between items-center'>
+                  <Anchor className='text-xs pl-2' onClick={removeAllFilters}>
+                    Clear All
+                  </Anchor>
+                  <Button variant='filled' onClick={applyFilters}>
+                    Show Results
+                  </Button>
+                </div>
+              )}
+            </>
+          )}
+        </CurrentFilter>
+      </div>
     </Modal>
   )
 }

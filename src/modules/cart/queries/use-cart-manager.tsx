@@ -3,6 +3,8 @@ import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAddressMutations } from "@/modules/checkout/mutations/use-address-mutations"
 import { useCheckoutStore } from "@/modules/checkout/store/use-checkout-store"
+import { useActivityLog } from "@/modules/common/hooks/use-activity-log"
+import { CustomerActivityEnum } from "@/modules/types/activity-log"
 import { IAddress } from "@/modules/types/address"
 import { ICart, ILineItem } from "@/modules/types/cart"
 import { IProduct, IProductVariant } from "@/modules/types/product"
@@ -40,6 +42,7 @@ const useCartStore = create<CartState>((set) => ({
 
 export const useCartManager = () => {
   const { customer } = useSession()
+  const { log } = useActivityLog()
   const queryClient = useQueryClient()
   const {
     cart,
@@ -265,9 +268,18 @@ export const useCartManager = () => {
         }
         toast.success("Item added to cart successfully")
         updateCartInState(guestCart)
+        log({
+          activity: CustomerActivityEnum.ADD_TO_CART,
+          data: {
+            product: product?.id,
+            quantity,
+            productTitle: product?.title,
+            variantTitle: selectedVariant?.title,
+          },
+        })
       }
     },
-    [customer?.id, addItemToCartMutation, getGuestCart, updateCartInState]
+    [customer?.id, addItemToCartMutation, getGuestCart, updateCartInState, log]
   )
 
   const { deleteAddress, updateCartShippingAddress } = useAddressMutations(

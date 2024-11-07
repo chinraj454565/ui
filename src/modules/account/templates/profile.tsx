@@ -4,6 +4,7 @@ import type { FC } from "react"
 import EmailUpdate from "../rows/email-update"
 import NameUpdate from "../rows/name-update"
 import PasswordUpdate from "../rows/password-update"
+import PhoneUpdate from "../rows/phone-update"
 
 interface ProfileTemplateProps {}
 
@@ -15,7 +16,9 @@ const ProfileTemplate: FC<ProfileTemplateProps> = () => {
         <NameUpdate />
         <EmailUpdate />
         {customer?.provider == "local" && <PasswordUpdate />}
-        {/* <tr>
+        <PhoneUpdate />
+        
+          {/* <tr>
           <td className='text-sm font-medium'>Birthday</td>
           <td className='text-sm'>
             <div>
