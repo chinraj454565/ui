@@ -20,11 +20,11 @@ function ResponseRender<T>({
     return loader ? <>{loader}</> : <Loader />
   }
 
-  if (
-    (Array.isArray(data) && data.length === 0) ||
-    data === null ||
-    data === undefined
-  ) {
+  if (!data) {
+    return null
+  }
+
+  if (Array.isArray(data) && data.length === 0) {
     return empty ? <>{empty}</> : null
   }
 

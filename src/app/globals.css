@@ -68,3 +68,7 @@ select {
     @apply !pt-20 p-4;
   }
 }
+
+.mantine-InputWrapper-error {
+  @apply !px-3 !pb-2 !text-xs;
+}

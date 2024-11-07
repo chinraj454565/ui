@@ -1,3 +1,4 @@
+import { ActivityLogClient } from "./clients/ActivityLogClient"
 import { AuthClient } from "./clients/AuthClient"
 import { BrandClient } from "./clients/BrandClient"
 import { CartClient } from "./clients/CartClient"
@@ -22,4 +23,5 @@ export const api = {
   productAttribute: new ProductAttributeClient(),
   order: new OrderClient(),
   storeSetting: new StoreSettingClient(),
+  activityLog: new ActivityLogClient(),
 }

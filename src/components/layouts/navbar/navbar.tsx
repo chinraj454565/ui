@@ -40,7 +40,7 @@ const Navbar: FC<NavbarProps> = () => {
               unoptimized
               src='/logo.png'
               alt='logo'
-              className='max-w-[100px] md:max-w-[200px]'
+              className='max-w-[120px] md:max-w-[200px]'
               width={200}
               height={100}
             />
@@ -50,7 +50,7 @@ const Navbar: FC<NavbarProps> = () => {
               e.preventDefault()
               router.push(`/search?q=${search}`)
             }}
-            className='border w-20 flex-1 items-center bg-gray-100 flex h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
+            className='border w-16 flex-1 items-center bg-gray-100 flex h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
           >
             <LuSearch className='w-4 h-4' />
             <input
@@ -88,7 +88,7 @@ const Navbar: FC<NavbarProps> = () => {
               </Link>
             </div>
           </div>
-          <div className=' flex items-center md:gap-4'>
+          <div className=' flex items-center gap-2 md:gap-4'>
             <SignedOut>
               <UserDropdown />
             </SignedOut>
@@ -130,7 +130,7 @@ const Navbar: FC<NavbarProps> = () => {
             </div>
             <div>
               <Button
-                onClick={() => setCurrentView("sign-in-phone")}
+                onClick={() => setCurrentView("sign-in-email")}
                 size='xs'
                 radius='xl'
                 className=' px-6 text-white'

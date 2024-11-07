@@ -4,6 +4,7 @@ import { ICustomerWithReward } from "@/modules/types/customer"
 import { Button, Menu } from "@mantine/core"
 import Image from "next/image"
 import type { FC } from "react"
+import { useCustomerRewardPoints } from "../hooks/use-customer-reward-points"
 import OImage from "./o-image"
 import UserDropdownItem from "./user-dropdown-item"
 
@@ -14,6 +15,7 @@ interface UserDropdownProps {
 const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
   const signOutMutation = useSignOut()
   const { setCurrentView } = useAuthModalStore()
+  const rewardPoints = useCustomerRewardPoints()
   return (
     <Menu
       trigger='hover'
@@ -28,7 +30,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                 Hi, {customer.firstName}
               </span>
               <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                Points {customer.rewardAccount?.points || 0}
+                Points {rewardPoints}
               </span>
             </div>
           </button>
@@ -52,7 +54,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
           </button>
         )}
       </Menu.Target>
-      <Menu.Dropdown w={300}>
+      <Menu.Dropdown w={350}>
         {customer ? (
           <div className='flex p-2 gap-2 items-center'>
             {customer?.avatarUrl ? (
@@ -93,7 +95,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                 </p>
               </div>
             </div>
-            <div className='flex items-center gap-4'>
+            <div className='flex items-center mx-3 gap-4'>
               <Button
                 fullWidth
                 size='xs'

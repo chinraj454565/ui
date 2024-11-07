@@ -24,6 +24,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
   return (
     <div className='p-2 h-full flex group flex-col overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl rounded-md'>
       <Link
+        prefetch
         href={`/product/${product.handle}/`}
         className='h-[222px] w-full relative'
       >

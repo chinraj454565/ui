@@ -4,6 +4,7 @@ import ProtectedLink from "@/modules/common/components/protected-link"
 import { useWishListsCount } from "@/modules/wish-list/queries/use-wish-list-count"
 
 import { Anchor, Indicator, Menu, UnstyledButton } from "@mantine/core"
+import { useMediaQuery } from "@mantine/hooks"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, type FC } from "react"
@@ -15,6 +16,7 @@ const WishlistDropdown: FC<WishlistDropdownProps> = ({}) => {
   const { data, isPending } = useWishListsCount()
   const [hovered, setHovered] = useState(false)
   const pathname = usePathname()
+  const isMobile = useMediaQuery("(max-width: 768px)")
   return (
     <Menu
       trigger='hover'
@@ -23,24 +25,24 @@ const WishlistDropdown: FC<WishlistDropdownProps> = ({}) => {
     >
       <Menu.Target>
         <UnstyledButton
-          className='my-2'
+          className=' py-5'
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
         >
           <ProtectedLink
             href='/wish-list'
-            className='flex items-center justify-center'
+            className='flex items-center h-full w-full justify-center'
           >
             <Indicator
               label={data?.data?.data?.count || 0}
               classNames={{
-                indicator: "w-5 h-5",
+                indicator: "w-3 h-3 md:w-5 md:h-5 text-[11px] md:text-xs",
               }}
             >
               {hovered || pathname === "/wish-list" ? (
-                <IconHeartFill className='md:w-6 md:h-6 w-5 h-5' />
+                <IconHeartFill className='w-6 h-6' />
               ) : (
-                <IconHeart className='md:w-6 md:h-6 w-5 h-5' />
+                <IconHeart className='w-6 h-6' />
               )}
             </Indicator>
           </ProtectedLink>

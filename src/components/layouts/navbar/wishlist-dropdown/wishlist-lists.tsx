@@ -34,7 +34,7 @@ const WishListLists: FC<WishListListsProps> = ({}) => {
         )}
         empty={
           <div className='flex flex-col items-center justify-center h-full py-4'>
-            <p className='text-sm text-center font-semibold mb-4'>
+            <p className='text-sm text-center font-semibold mb-4 px-2'>
               Use your Loves list to keep track of your favorite products.
             </p>
             <SignedOut>
