@@ -87,6 +87,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
               description={slider.description || ""}
               link={slider.url || ""}
               price={"6"}
+              label={slider.label || ""}
             />
           </SwiperSlide>
         ))}

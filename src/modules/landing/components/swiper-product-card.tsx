@@ -14,6 +14,7 @@ interface SwiperProductCardProps {
   isClean?: boolean
   bgColor?: string
   textColor?: string
+  label?: string
 }
 
 const SwiperProductCard: FC<SwiperProductCardProps> = ({
@@ -25,6 +26,7 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
   isClean = false,
   bgColor,
   textColor,
+  label,
 }) => {
   return (
     <Card
@@ -54,7 +56,7 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
           href={link}
           className='uppercase hover:underline flex items-center font-bold text-xs'
         >
-          SHOP NOW
+          {label}
           <FaCaretRight className='text-xs' />
         </Link>
       </div>
