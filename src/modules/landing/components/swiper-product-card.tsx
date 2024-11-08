@@ -1,6 +1,6 @@
 import { cn } from "@/libs/cn"
+import OImage from "@/modules/common/components/o-image"
 import { Card } from "@mantine/core"
-import Image from "next/image"
 import Link from "next/link"
 import type { FC } from "react"
 import { FaCaretRight } from "react-icons/fa"
@@ -12,7 +12,8 @@ interface SwiperProductCardProps {
   price: string
   link: string
   isClean?: boolean
-  color?: string
+  bgColor?: string
+  textColor?: string
 }
 
 const SwiperProductCard: FC<SwiperProductCardProps> = ({
@@ -22,18 +23,26 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
   price,
   link,
   isClean = false,
-  color,
+  bgColor,
+  textColor,
 }) => {
   return (
-    <Card className={cn("w-full p-0 h-full", color)}>
+    <Card
+      className={cn("w-full p-0 h-full")}
+      styles={{
+        root: {
+          backgroundColor: bgColor,
+          color: textColor,
+        },
+      }}
+    >
       <Card.Section className='w-full m-0 p-0'>
-        <Image
-          unoptimized
+        <OImage
           src={image}
           className='w-full h-full'
           alt={title}
-          width={150}
-          height={100}
+          width={500}
+          height={500}
         />
       </Card.Section>
 
