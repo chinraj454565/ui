@@ -15,7 +15,7 @@ interface ProductPageProps {
 
 export const generateStaticParams = async () => {
   const products = await kyApi.product.all()
-  return products?.data?.map((product) => ({ handler: product.handle }))
+  return products?.data?.map((product) => ({ handler: product.handle })) || []
 }
 
 export const generateMetadata = async ({
