@@ -41,10 +41,10 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
       <Card.Section className='w-full m-0 p-0'>
         <OImage
           src={image}
-          className='w-full h-full'
+          className='w-full h-full aspect-[3/2] object-cover'
           alt={title}
-          width={500}
-          height={500}
+          width={600}
+          height={400}
         />
       </Card.Section>
 
@@ -54,7 +54,7 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
 
         <Link
           href={link}
-          className='uppercase hover:underline flex items-center font-bold text-xs'
+          className=' hover:underline flex items-center font-bold text-xs'
         >
           {label}
           <FaCaretRight className='text-xs' />
