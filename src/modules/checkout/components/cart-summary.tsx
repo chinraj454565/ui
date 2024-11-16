@@ -97,7 +97,7 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
                 <tr>
                   <td className='text-left'>Discount:</td>
                   <td className='text-right text-red-500'>
-                    -{formatPrice(cart.discountTotal)}
+                    -{formatPrice(cart.discountTotal - cart?.rewardPointValue)}
                   </td>
                 </tr>
               )}

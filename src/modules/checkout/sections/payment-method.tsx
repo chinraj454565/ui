@@ -3,6 +3,7 @@
 import { api } from "@/api"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
 import { Anchor, Button, Card, Divider, Radio } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import Image from "next/image"
@@ -85,6 +86,8 @@ const PaymentMethod: FC = () => {
     []
   )
 
+  const rewardPoints = useCustomerRewardPoints()
+
   return (
     <div className='py-4'>
       <div className='flex justify-between items-center'>
@@ -100,8 +103,8 @@ const PaymentMethod: FC = () => {
           <div className='flex items-center justify-between'>
             <h2 className='text-lg font-semibold'>Your available balance</h2>
             <p className='text-sm'>
-              {customer?.rewardAccount?.points} (₹
-              {(customer?.rewardAccount?.points ?? 0) * 0.5})
+              {rewardPoints} (₹
+              {(rewardPoints ?? 0) / 10})
             </p>
           </div>
           <Divider className='my-3' />

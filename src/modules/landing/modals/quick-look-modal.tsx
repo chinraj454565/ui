@@ -42,7 +42,9 @@ const ModalsQuickLookModal: FC<ModalsQuickLookModalProps> = ({
       customer?.id
         ? (selectedVariant?.id as unknown as string)
         : {
-            selectedVariant: selectedVariant as unknown as IProductVariant,
+            selectedVariant: selectedVariant as unknown as IProductVariant & {
+              price: number
+            },
             product: product as IProduct,
           },
       product?.id ?? "",

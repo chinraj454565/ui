@@ -92,7 +92,7 @@ const RewardPointForm = () => {
         </Button>
       </form>
 
-      {cart?.rewardPointsApplied && (
+      {cart?.rewardPointsApplied ? (
         <div className='flex items-center justify-between bg-gray-50 p-2 rounded'>
           <div>
             <p className='text-sm font-medium'>
@@ -113,6 +113,8 @@ const RewardPointForm = () => {
             Remove
           </Button>
         </div>
+      ) : (
+        ""
       )}
     </div>
   )

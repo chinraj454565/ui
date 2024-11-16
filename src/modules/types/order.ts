@@ -1,5 +1,4 @@
 import { ICustomer } from "./customer"
-// import { IDiscountUsage } from "./discount"
 import { IProduct, IProductVariant } from "./product"
 
 export enum OrderStatus {
@@ -28,6 +27,18 @@ export enum OrderPaymentStatus {
   FAILED = "FAILED",
 }
 
+export interface IOrderPayment {
+  id: string
+  orderId: string
+  amount: number
+  method: "cashOnDelivery" | "card"
+  status: "pending" | "completed" | "failed"
+  providerId?: string
+  data?: Record<string, any>
+  createdAt: Date
+  updatedAt: Date
+}
+
 export interface IOrderItem {
   id: string
   title?: string
@@ -36,7 +47,7 @@ export interface IOrderItem {
   thumbnail?: string
   allowDiscounts: boolean
   hasShipping?: boolean
-  unitPrice?: number
+  unitPrice: number
   variantId?: string
   productId?: string
   quantity: number
@@ -49,6 +60,7 @@ export interface IOrderItem {
   claimOrderId?: string
   isReturn: boolean
   originalItemId?: string
+  type: "PRODUCT" | "GIFT"
 
   order?: IOrder
   productVariant?: IProductVariant & {
@@ -99,21 +111,36 @@ export interface IOrder {
   canceledAt?: Date
   createdAt: Date
   updatedAt: Date
-  metadata?: Record<string, any>
+  metadata?: {
+    appliedRewardPoints?: number
+    rewardPointValue?: number
+    [key: string]: any
+  }
   idempotencyKey?: string
   noNotification?: boolean
 
-  shippingTotal?: number
-  discountTotal?: number
-  subTotal?: number
-  total?: number
+  // Payment related
+  payments: IOrderPayment[]
+  paymentStatus: OrderPaymentStatus
 
+  // Totals
+  shippingTotal: number
+  discountTotal: number
+  subTotal: number
+  total: number
+  taxTotal: number
+  refundedTotal?: number
+  refundableAmount?: number
+
+  // Relations
   shippingAddress?: IOrderAddress
   billingAddress?: IOrderAddress
-  //   discountUsages: IDiscountUsage[]
   orderItems: IOrderItem[]
 
+  // Timestamps
   deliveredAt?: Date
+  completedAt?: Date
+  refundedAt?: Date
 }
 
 export interface IUpdateOrderDto {
@@ -121,4 +148,23 @@ export interface IUpdateOrderDto {
   paymentStatus?: OrderPaymentStatus
   shippingAddress?: Partial<IOrderAddress>
   billingAddress?: Partial<IOrderAddress>
+  metadata?: Record<string, any>
+}
+
+export interface IOrderLog {
+  id: string
+  orderId: string
+  customerId: string
+  action: string
+  data?: Record<string, any>
+  createdAt: Date
+}
+
+export interface IOrderDiscount {
+  id: string
+  orderId: string
+  code: string
+  amount: number
+  type: "percentage" | "fixed_amount"
+  metadata?: Record<string, any>
 }
