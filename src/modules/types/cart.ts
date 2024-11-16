@@ -15,20 +15,29 @@ export interface ICart {
   createdAt: Date
   updatedAt: Date
   deletedAt?: Date | null
-  metadata?: Record<string, any> | null
+  metadata?: {
+    rewardPoints?: {
+      applied: number
+      value: number
+    }
+  } | null
   idempotencyKey?: string | null
   context?: any | null
   paymentAuthorizedAt?: Date | null
   billingAddress?: IAddress | null
   shippingAddress?: IAddress | null
   lineItems: ILineItem[]
-  customer: ICustomer
+  customer: ICustomer & {
+    rewardAccount?: {
+      points: number
+    }
+  }
   cartDiscounts: IDiscount[]
   payment?: IPayment | null
   shippingMethods: IShippingMethod[]
   shippingTotal: number
   discountTotal: number
-  rawDiscountToal: number
+  rawDiscountTotal: number
   itemTaxTotal: number
   shippingTaxTotal: number
   taxTotal: number
@@ -38,6 +47,8 @@ export interface ICart {
   totalItems: number
   refundableAmount: number
   paymentMethod: "cashOnDelivery" | "card" | null
+  rewardPointsApplied: number
+  rewardPointValue: number
 }
 
 export interface ILineItem {
@@ -66,6 +77,8 @@ export interface ILineItem {
   thumbnail?: string | null
   images?: string[] | null
   product: Partial<IProduct>
+  type: "PRODUCT" | "GIFT"
+  freeGiftId?: string
 }
 
 export interface IPrice {

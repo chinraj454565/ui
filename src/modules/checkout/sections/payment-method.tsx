@@ -3,13 +3,12 @@
 import { api } from "@/api"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import { Anchor, Button, Card, Divider, Radio, TextInput } from "@mantine/core"
+import { Anchor, Button, Card, Divider, Radio } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import Image from "next/image"
-import { useCallback, useMemo, useState, type FC } from "react"
+import { FC, useCallback, useMemo } from "react"
 import { CiLock } from "react-icons/ci"
 import { FaChevronRight } from "react-icons/fa"
-import { HiPlus } from "react-icons/hi2"
 import { IoAdd } from "react-icons/io5"
 import { toast } from "react-toastify"
 import { useCheckoutStore } from "../store/use-checkout-store"
@@ -22,35 +21,50 @@ const cards = [
 ]
 
 const PaymentMethod: FC = () => {
-  const { cart, setPaymentMethod } = useCartManager()
+  const { cart } = useCartManager()
   const { customer } = useSession()
   const queryClient = useQueryClient()
-  const { setPaymentValid, setCurrentStep } = useCheckoutStore()
-  const [selectedPaymentMethod, setSelectedPaymentMethod] = useState<
-    "cashOnDelivery" | "card" | null
-  >(cart?.paymentMethod || null)
+  const {
+    setPaymentValid,
+    setCurrentStep,
+    selectedPaymentMethod,
+    setSelectedPaymentMethod,
+  } = useCheckoutStore()
 
   const updatePaymentMethodMutation = useMutation({
     mutationFn: (paymentMethod: "cashOnDelivery" | "card") =>
-      api.cart.updateCartById(cart?.id!!, { payment_method: paymentMethod }),
+      api.cart.updateCartById(cart?.id!, { paymentMethod }),
     onSuccess: (_, variables) => {
-      setPaymentMethod(variables)
+      setSelectedPaymentMethod(variables)
       setPaymentValid(true)
-      setCurrentStep("review")
       toast.success("Payment method updated successfully")
       queryClient.invalidateQueries({ queryKey: ["cart"] })
     },
+    onError: (error) => {
+      toast.error("Failed to update payment method")
+      console.error("Payment method update error:", error)
+    },
   })
 
-  const handlePaymentMethodChange = useCallback((value: string) => {
-    setSelectedPaymentMethod(value as "cashOnDelivery" | "card")
-  }, [])
+  const handlePaymentMethodChange = useCallback(
+    (value: string) => {
+      setSelectedPaymentMethod(value as "cashOnDelivery" | "card")
+    },
+    [setSelectedPaymentMethod]
+  )
 
   const handleUsePaymentMethod = useCallback(() => {
     if (selectedPaymentMethod) {
-      updatePaymentMethodMutation.mutate(selectedPaymentMethod)
+      updatePaymentMethodMutation
+        .mutateAsync(selectedPaymentMethod)
+        .then(() => {
+          setCurrentStep("review")
+        })
+        .catch((error) => {
+          console.error("Error updating payment method:", error)
+        })
     }
-  }, [selectedPaymentMethod, updatePaymentMethodMutation])
+  }, [selectedPaymentMethod, updatePaymentMethodMutation, setCurrentStep])
 
   const renderCardOptions = useMemo(
     () => (
@@ -90,78 +104,68 @@ const PaymentMethod: FC = () => {
             </p>
           </div>
           <Divider className='my-3' />
-          <div className='grid md:grid-cols-2 mb-2 gap-4'>
-            {/* Additional content if needed */}
-          </div>
-          <form action='' className='flex gap-2 items-center mb-3'>
-            <HiPlus size={20} />
-            <TextInput />
-            <Button variant='default' radius='md'>
-              Apply
-            </Button>
-          </form>
-        </div>
-
-        <div>
-          <h2 className='text-lg font-semibold'>Payment Method</h2>
-          <Divider className='my-3' />
           <div>
-            <Radio.Group
-              value={selectedPaymentMethod}
-              onChange={handlePaymentMethodChange}
-              className='mt-6'
-            >
-              <div className='space-y-5 border-b pb-5'>
-                <Radio
-                  value='card'
-                  label={
-                    <div className='flex flex-col gap-2'>
-                      <p className='font-bold'>Credit or Debit Card</p>
-                      {renderCardOptions}
-                      <div className='flex md:items-center flex-col md:flex-row gap-2'>
-                        <Button
-                          variant='subtle'
-                          size='compact-xs'
-                          px='0'
-                          leftSection={<IoAdd size={20} />}
-                          rightSection={<FaChevronRight size={10} />}
-                        >
-                          Enter Card Details
-                        </Button>
+            <h2 className='text-lg font-semibold'>Payment Method</h2>
+            <Divider className='my-3' />
+            <div>
+              <Radio.Group
+                value={selectedPaymentMethod}
+                onChange={handlePaymentMethodChange}
+                className='mt-6'
+              >
+                <div className='space-y-5 border-b pb-5'>
+                  <Radio
+                    value='card'
+                    label={
+                      <div className='flex flex-col gap-2'>
+                        <p className='font-bold'>Credit or Debit Card</p>
+                        {renderCardOptions}
+                        <div className='flex md:items-center flex-col md:flex-row gap-2'>
+                          <Button
+                            variant='subtle'
+                            size='compact-xs'
+                            px='0'
+                            leftSection={<IoAdd size={20} />}
+                            rightSection={<FaChevronRight size={10} />}
+                          >
+                            Enter Card Details
+                          </Button>
+                          <p className='text-xs'>
+                            Beautybarn Accepts all debit and credit cards
+                          </p>
+                        </div>
+                      </div>
+                    }
+                  />
+
+                  <Radio
+                    value='cashOnDelivery'
+                    label={
+                      <div className='flex flex-col gap-2'>
+                        <p className='font-bold'>Cash on Delivery</p>
                         <p className='text-xs'>
-                          Beautybarn Accepts all debit and credit cards
+                          Cash, UPI and Cards accepted.{" "}
+                          <Anchor className='text-xs'>Know More</Anchor>
                         </p>
                       </div>
-                    </div>
-                  }
-                />
-
-                <Radio
-                  value='cashOnDelivery'
-                  label={
-                    <div className='flex flex-col gap-2'>
-                      <p className='font-bold'>Cash on Delivery</p>
-                      <p className='text-xs'>
-                        Cash, UPI and Cards accepted.{" "}
-                        <Anchor className='text-xs'>Know More</Anchor>
-                      </p>
-                    </div>
-                  }
-                />
-              </div>
-            </Radio.Group>
-            <Card.Section className='pb-3 bg-secondary px-3'>
-              <Button
-                onClick={handleUsePaymentMethod}
-                px='xl'
-                mt='lg'
-                radius='xl'
-                color='primary'
-                disabled={!selectedPaymentMethod}
-              >
-                Use this payment method
-              </Button>
-            </Card.Section>
+                    }
+                  />
+                </div>
+              </Radio.Group>
+              <Card.Section className='pb-3 bg-secondary px-3'>
+                <Button
+                  onClick={handleUsePaymentMethod}
+                  px='xl'
+                  mt='lg'
+                  radius='xl'
+                  color='primary'
+                  disabled={!selectedPaymentMethod}
+                  loading={updatePaymentMethodMutation.isPending}
+                >
+                  Use this payment method
+                </Button>
+              </Card.Section>
+            </div>
           </div>
         </div>
       </Card>

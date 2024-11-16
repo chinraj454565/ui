@@ -16,23 +16,24 @@ const CheckoutTemplate: FC = () => {
   const { cart } = useCartManager()
   const router = useRouter()
   const queryClient = useQueryClient()
-  const { currentStep, setCurrentStep, isAddressValid, isPaymentValid } =
-    useCheckoutStore()
+  const {
+    currentStep,
+    setCurrentStep,
+    isAddressValid,
+    isPaymentValid,
+    selectedAddress,
+    selectedPaymentMethod,
+    reset,
+  } = useCheckoutStore()
 
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) => api.cart.completeCart(cartId),
     onSuccess: (response) => {
       toast.success("Order placed successfully")
-
-      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
-      queryClient.invalidateQueries({
-        queryKey: ["orders"],
-        refetchType: "all",
-      })
-      queryClient.invalidateQueries({
-        queryKey: ["session"],
-        refetchType: "all",
-      })
+      reset() // Reset checkout state
+      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["orders"] })
+      queryClient.invalidateQueries({ queryKey: ["session"] })
 
       const orderId = response?.data?.data?.id
       router.push(`/order/success/${orderId}`)
@@ -50,9 +51,13 @@ const CheckoutTemplate: FC = () => {
   }
 
   const handleNextStep = () => {
-    if (currentStep === "shipping" && isAddressValid) {
+    if (currentStep === "shipping" && isAddressValid && selectedAddress) {
       setCurrentStep("payment")
-    } else if (currentStep === "payment" && isPaymentValid) {
+    } else if (
+      currentStep === "payment" &&
+      isPaymentValid &&
+      selectedPaymentMethod
+    ) {
       setCurrentStep("review")
     } else if (currentStep === "review") {
       handlePlaceOrder()
@@ -74,9 +79,11 @@ const CheckoutTemplate: FC = () => {
       <div className='flex lg:flex-row flex-col lg:px-6'>
         <div className='flex-1 p-6 space-y-6'>
           <h1 className='text-3xl font-serif'>Checkout</h1>
-          <ShippingDetail cart={cart} />
-          <PaymentMethod />
-          <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+          {currentStep === "shipping" && <ShippingDetail cart={cart} />}
+          {currentStep === "payment" && <PaymentMethod />}
+          {currentStep === "review" && (
+            <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+          )}
         </div>
         <div className='lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6'>
           <Card withBorder>

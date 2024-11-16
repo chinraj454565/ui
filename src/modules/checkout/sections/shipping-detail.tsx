@@ -6,6 +6,7 @@ import { IAddress } from "@/modules/types/address"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Box, Text } from "@mantine/core"
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { useCheckoutStore } from "../store/use-checkout-store"
 import { AddressList } from "./address-list"
 
 interface ShippingDetailProps {
@@ -13,15 +14,15 @@ interface ShippingDetailProps {
 }
 
 const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
-  const {
-    handleAddressSelection,
-    removeAddress,
-    updateCartShippingAddress,
-    setAddressValid,
-  } = useCartManager()
+  const { handleAddressSelection, removeAddress, updateCartShippingAddress } =
+    useCartManager()
   const { data: addresses } = useAddresses()
+  const {
+    setSelectedAddress,
+    setAddressValid,
+    selectedAddress: storeSelectedAddress,
+  } = useCheckoutStore()
 
-  const [selectedAddress, setSelectedAddress] = useState<IAddress | null>(null)
   const [showAddressList, setShowAddressList] = useState(false)
   const [isAddingOrEditing, setIsAddingOrEditing] = useState(false)
   const initialSetupDone = useRef(false)
@@ -64,43 +65,60 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     addresses?.data?.data,
     updateCartShippingAddress,
     setAddressValid,
+    setSelectedAddress,
   ])
 
   const handleLocalAddressSelection = useCallback(
     (address: IAddress) => {
       setSelectedAddress(address)
       handleAddressSelection(address)
+      setAddressValid(true)
       setShowAddressList(false)
     },
-    [handleAddressSelection]
+    [handleAddressSelection, setSelectedAddress, setAddressValid]
+  )
+
+  const handleAddressRemoval = useCallback(
+    async (addressId: string) => {
+      await removeAddress(addressId)
+      if (storeSelectedAddress?.id === addressId) {
+        setSelectedAddress(null)
+        setAddressValid(false)
+      }
+    },
+    [removeAddress, storeSelectedAddress, setSelectedAddress, setAddressValid]
   )
 
   const renderShippingAddress = useMemo(
     () => (
       <div className='flex items-center justify-between'>
         <div className='text-sm flex flex-col gap-1'>
-          <Text>{`${selectedAddress?.firstName} ${selectedAddress?.lastName}`}</Text>
-          {selectedAddress?.street && <Text>{selectedAddress.street}</Text>}
-          <Text>{`${selectedAddress?.city}, ${
-            selectedAddress?.countryCode || ""
-          } ${selectedAddress?.zipCode}`}</Text>
-          <Text>{selectedAddress?.phone}</Text>
+          <Text>{`${storeSelectedAddress?.firstName} ${storeSelectedAddress?.lastName}`}</Text>
+          {storeSelectedAddress?.street && (
+            <Text>{storeSelectedAddress.street}</Text>
+          )}
+          <Text>{`${storeSelectedAddress?.city}, ${
+            storeSelectedAddress?.countryCode || ""
+          } ${storeSelectedAddress?.zipCode}`}</Text>
+          <Text>{storeSelectedAddress?.phone}</Text>
         </div>
         <Anchor size='sm' onClick={() => setShowAddressList(true)}>
           Change
         </Anchor>
       </div>
     ),
-    [selectedAddress]
+    [storeSelectedAddress]
   )
 
   if (isAddingOrEditing) {
     return (
       <AddressForm
-        address={selectedAddress || undefined}
+        address={storeSelectedAddress || undefined}
         onCancel={() => {
           setIsAddingOrEditing(false)
-          setShowAddressList(true)
+          if (addresses?.data?.data?.length) {
+            setShowAddressList(true)
+          }
         }}
         onSuccess={(address) => {
           handleLocalAddressSelection(address)
@@ -120,13 +138,18 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
             setSelectedAddress(address)
             setIsAddingOrEditing(true)
           }}
-          onRemove={removeAddress}
+          onRemove={handleAddressRemoval}
           setSelectedAddress={handleLocalAddressSelection}
           handleAddNewAddress={() => setIsAddingOrEditing(true)}
-          selectedAddress={selectedAddress}
+          selectedAddress={storeSelectedAddress}
         />
       ) : (
-        renderShippingAddress
+        storeSelectedAddress && renderShippingAddress
+      )}
+      {!storeSelectedAddress && !showAddressList && !isAddingOrEditing && (
+        <Anchor onClick={() => setIsAddingOrEditing(true)}>
+          Add a shipping address
+        </Anchor>
       )}
     </Box>
   )
