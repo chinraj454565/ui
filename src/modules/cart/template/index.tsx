@@ -13,7 +13,7 @@ import CostSummary from "../components/cost-summary"
 import StandardCart from "../components/standard-cart"
 import DiscountForm from "../forms/discount-form"
 import FreeReturnsModal from "../models/free-returns-modal"
-import { useCartManager } from "../queries/use-cart-manager"
+import { useCart } from "../providers/CartProvider"
 
 interface CartTemplateProps {}
 
@@ -25,7 +25,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
     { close: closeFreeReturnsModal, open: openFreeReturnsModal },
   ] = useDisclosure(false)
 
-  const { cart } = useCartManager()
+  const { cart } = useCart()
 
   const items = cart?.lineItems
 

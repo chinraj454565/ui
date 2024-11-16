@@ -4,6 +4,7 @@ import { IProduct, IProductVariant } from "./product"
 
 export interface ICart {
   id: string
+  cartId?: string
   email?: string | null
   billingAddressId?: string | null
   shippingAddressId?: string | null
