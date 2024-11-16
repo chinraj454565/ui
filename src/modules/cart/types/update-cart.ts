@@ -3,8 +3,8 @@ interface IDiscount {
 }
 
 export interface IUpdateCart {
-  billing_address_id?: string
-  shipping_address_id?: string
+  billingAddressId?: string
+  shippingAddressId?: string
   discounts?: IDiscount[]
-  payment_method?: "cashOnDelivery" | "card" | null
+  paymentMethod?: "cashOnDelivery" | "card" | null
 }

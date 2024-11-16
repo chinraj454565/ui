@@ -1,7 +1,10 @@
+import { api } from "@/api"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useActivityLog } from "@/modules/common/hooks/use-activity-log"
 import { CustomerActivityEnum } from "@/modules/types/activity-log"
+import { IAddress } from "@/modules/types/address"
 import { IProductVariant } from "@/modules/types/product"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useCallback } from "react"
 import { useCart } from "../providers/CartProvider"
 
@@ -30,6 +33,7 @@ export const useCartManager = () => {
     updateRewardPoints,
     removeRewardPoints,
   } = useCart()
+  const queryClient = useQueryClient()
 
   const handleAddToCart = useCallback(
     async (
@@ -139,6 +143,35 @@ export const useCartManager = () => {
     await removeRewardPoints()
   }, [cart?.id, removeRewardPoints])
 
+  const updateCartShippingAddress = useMutation({
+    mutationFn: async (addressId: string) => {
+      return api.cart.updateCartById(cart?.id!, {
+        shippingAddressId: addressId,
+      })
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cart"] })
+    },
+  })
+
+  const handleAddressSelection = useCallback(
+    async (address: IAddress) => {
+      if (!cart?.id) return
+      await updateCartShippingAddress.mutateAsync(address.id)
+    },
+    [cart?.id, updateCartShippingAddress]
+  )
+
+  const removeAddress = useMutation({
+    mutationFn: async (addressId: string) => {
+      return api.customer.deleteAddress(addressId)
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["addresses"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"] })
+    },
+  })
+
   return {
     cart,
     isLoading,
@@ -150,5 +183,8 @@ export const useCartManager = () => {
     applyRewardPoints: handleApplyRewardPoints,
     updateRewardPoints: handleUpdateRewardPoints,
     removeRewardPoints: handleRemoveRewardPoints,
+    handleAddressSelection,
+    removeAddress: removeAddress.mutateAsync,
+    updateCartShippingAddress,
   }
 }

@@ -8,7 +8,7 @@ export interface ICart {
   email?: string | null
   billingAddressId?: string | null
   shippingAddressId?: string | null
-  customerId: string
+  customerId?: string
   paymentId?: string | null
   type: string
   completedAt?: Date | null
@@ -27,12 +27,17 @@ export interface ICart {
   billingAddress?: IAddress | null
   shippingAddress?: IAddress | null
   lineItems: ILineItem[]
-  customer: ICustomer & {
+  customer?: ICustomer & {
     rewardAccount?: {
       points: number
     }
   }
-  cartDiscounts: IDiscount[]
+  cartDiscounts: {
+    cartId: string
+    discount: IDiscount & {
+      totalAmount: number
+    }
+  }[]
   payment?: IPayment | null
   shippingMethods: IShippingMethod[]
   shippingTotal: number
@@ -90,6 +95,7 @@ export interface IPrice {
 export interface IDiscount {
   id: string
   code: string
+  name: string
   amount: number
   type: "percentage" | "fixed_amount"
   description?: string | null

@@ -6,6 +6,7 @@ import { IAddress } from "@/modules/types/address"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Box, Text } from "@mantine/core"
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import { toast } from "react-toastify"
 import { useCheckoutStore } from "../store/use-checkout-store"
 import { AddressList } from "./address-list"
 
@@ -48,9 +49,15 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         setShowAddressList(false)
       } else if (defaultAddress) {
         setSelectedAddress(defaultAddress)
-        updateCartShippingAddress.mutate(defaultAddress.id)
-        setAddressValid(true)
-        setShowAddressList(false)
+        updateCartShippingAddress.mutate(defaultAddress.id, {
+          onSuccess: () => {
+            setAddressValid(true)
+            setShowAddressList(false)
+          },
+          onError: () => {
+            toast.error("Failed to set default address")
+          },
+        })
       } else if (addresses.data.data.length > 0) {
         setShowAddressList(true)
         setAddressValid(false)
@@ -69,21 +76,29 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
   ])
 
   const handleLocalAddressSelection = useCallback(
-    (address: IAddress) => {
-      setSelectedAddress(address)
-      handleAddressSelection(address)
-      setAddressValid(true)
-      setShowAddressList(false)
+    async (address: IAddress) => {
+      try {
+        await handleAddressSelection(address)
+        setSelectedAddress(address)
+        setAddressValid(true)
+        setShowAddressList(false)
+      } catch (error) {
+        toast.error("Failed to update shipping address")
+      }
     },
     [handleAddressSelection, setSelectedAddress, setAddressValid]
   )
 
   const handleAddressRemoval = useCallback(
     async (addressId: string) => {
-      await removeAddress(addressId)
-      if (storeSelectedAddress?.id === addressId) {
-        setSelectedAddress(null)
-        setAddressValid(false)
+      try {
+        await removeAddress(addressId)
+        if (storeSelectedAddress?.id === addressId) {
+          setSelectedAddress(null)
+          setAddressValid(false)
+        }
+      } catch (error) {
+        toast.error("Failed to remove address")
       }
     },
     [removeAddress, storeSelectedAddress, setSelectedAddress, setAddressValid]

@@ -11,6 +11,7 @@ import { CiLock } from "react-icons/ci"
 import { FaChevronRight } from "react-icons/fa"
 import { IoAdd } from "react-icons/io5"
 import { toast } from "react-toastify"
+import RewardPointForm from "../forms/reward-points/form"
 import { useCheckoutStore } from "../store/use-checkout-store"
 
 const cards = [
@@ -104,6 +105,9 @@ const PaymentMethod: FC = () => {
             </p>
           </div>
           <Divider className='my-3' />
+
+          <RewardPointForm />
+
           <div>
             <h2 className='text-lg font-semibold'>Payment Method</h2>
             <Divider className='my-3' />
