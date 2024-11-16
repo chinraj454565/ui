@@ -57,7 +57,9 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       customer?.id
         ? (currentVariant?.id as unknown as string)
         : {
-            selectedVariant: currentVariant as unknown as IProductVariant,
+            selectedVariant: currentVariant as unknown as IProductVariant & {
+              price: number
+            },
             product: product as IProduct,
           },
       product?.id ?? "",

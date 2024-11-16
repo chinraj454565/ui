@@ -1,49 +1,138 @@
-import { IApiError } from "@/api/types"
-import { populateError } from "@/modules/core/lib/error"
-import { Button } from "@mantine/core"
-import type { FC } from "react"
+"use client"
+import { api } from "@/api"
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import { zodResolver } from "@hookform/resolvers/zod"
+import { Button, TextInput } from "@mantine/core"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useForm } from "react-hook-form"
-import { TextInput } from "react-hook-form-mantine"
+import { toast } from "react-toastify"
 import { z } from "zod"
-import { useApplyDiscounts } from "../mutations/use-apply-discounts"
 
-const schema = z.object({
-  code: z.string().min(1),
+const discountFormSchema = z.object({
+  code: z.string().min(1, "Coupon code is required"),
 })
 
-interface DiscountFormProps {}
+type DiscountFormData = z.infer<typeof discountFormSchema>
 
-const DiscountForm: FC<DiscountFormProps> = ({}) => {
-  const form = useForm({
-    defaultValues: {
-      code: "",
+const DiscountForm = () => {
+  const { cart } = useCartManager()
+  const queryClient = useQueryClient()
+
+  const {
+    register,
+    handleSubmit,
+    reset,
+    formState: { errors },
+  } = useForm<DiscountFormData>({
+    resolver: zodResolver(discountFormSchema),
+  })
+
+  const applyCouponMutation = useMutation({
+    mutationFn: async (code: string) => {
+      if (!cart?.id) throw new Error("Cart not found")
+      return api.cart.applyCoupon({
+        cartId: cart.id,
+        code,
+      })
+    },
+    onSuccess: () => {
+      toast.success("Coupon applied successfully")
+      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      reset() // Clear the form
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to apply coupon")
     },
   })
 
-  const applyDiscountMutation = useApplyDiscounts()
+  const removeCouponMutation = useMutation({
+    mutationFn: async () => {
+      if (!cart?.id) throw new Error("Cart not found")
+      return api.cart.removeCoupon(cart.id)
+    },
+    onSuccess: () => {
+      toast.success("Coupon removed successfully")
+      queryClient.invalidateQueries({ queryKey: ["cart"] })
+    },
+    onError: (error: any) => {
+      toast.error(error.response?.data?.message || "Failed to remove coupon")
+    },
+  })
 
-  const onSubmit = (data: z.infer<typeof schema>) => {
-    applyDiscountMutation.mutate(data.code, {
-      onError: (err) => {
-        const e = err as IApiError
-        populateError(form, e)
-      },
-    })
+  const onSubmit = async (data: DiscountFormData) => {
+    await applyCouponMutation.mutateAsync(data.code)
+  }
+
+  const handleRemoveCoupon = async () => {
+    await removeCouponMutation.mutateAsync()
   }
 
   return (
-    <form className='space-y-2' onSubmit={form.handleSubmit(onSubmit)}>
-      <TextInput
-        control={form.control}
-        name='code'
-        placeholder='Promo Code'
-        type='text'
-        className='flex-1'
-      />
-      <Button type='submit' color='primary' radius='xl'>
-        Apply
-      </Button>
-    </form>
+    <div className='space-y-4'>
+      <form onSubmit={handleSubmit(onSubmit)} className='flex gap-2'>
+        <TextInput
+          {...register("code")}
+          placeholder='Enter coupon code'
+          error={errors.code?.message}
+          className='flex-1'
+        />
+        <Button
+          type='submit'
+          loading={applyCouponMutation.isPending}
+          disabled={applyCouponMutation.isPending}
+        >
+          Apply
+        </Button>
+      </form>
+
+      {cart?.cartDiscounts?.length ? (
+        <div className='space-y-2'>
+          <p className='text-sm font-semibold'>Applied Coupons:</p>
+          {cart.cartDiscounts.map((discount) => (
+            <div
+              key={discount.cartId}
+              className='flex items-center justify-between bg-gray-50 p-2 rounded'
+            >
+              <div>
+                <p className='text-sm font-medium'>
+                  {discount.discount.code} ({discount.discount.name})
+                </p>
+                {discount.discount.type === "percentage" ? (
+                  <p className='text-xs text-gray-500'>
+                    {discount.discount.amount}% off
+                  </p>
+                ) : (
+                  <p className='text-xs text-gray-500'>
+                    ₹{discount.discount.totalAmount} off
+                  </p>
+                )}
+              </div>
+              <Button
+                variant='subtle'
+                color='red'
+                size='xs'
+                onClick={handleRemoveCoupon}
+                loading={removeCouponMutation.isPending}
+                disabled={removeCouponMutation.isPending}
+              >
+                Remove
+              </Button>
+            </div>
+          ))}
+        </div>
+      ) : (
+        ""
+      )}
+
+      {/* Show any active discounts */}
+      {cart?.discountTotal ? (
+        <div className='text-sm text-green-600'>
+          Total Savings: ₹{cart.discountTotal}
+        </div>
+      ) : (
+        ""
+      )}
+    </div>
   )
 }
 

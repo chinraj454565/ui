@@ -1,3 +1,4 @@
+import { AddItemToCartDto } from "@/modules/cart/schema/add-item-to-cart.schema"
 import { IUpdateCart } from "@/modules/cart/types/update-cart"
 import { ICart } from "@/modules/types/cart"
 import { IAddItemToWishlist } from "../../modules/cart/types/add-item.wishlist"
@@ -8,12 +9,56 @@ export class CartClient extends CrudClient<ICart> {
     super("store/carts")
   }
 
+  async mine() {
+    return this.get<ICart>("/me")
+  }
+
+  async one(id: string) {
+    return this.get<ICart>(`/one/${id}`)
+  }
+
+  async addItem(dto: AddItemToCartDto) {
+    return this.post<ICart>("/me", {
+      ...dto,
+      type: dto.type || "PRODUCT",
+      cartId: dto.cartId,
+    })
+  }
+
+  async updateItemQuantity(id: string, lineId: string, quantity: number) {
+    return this.put<ICart>(`/${id}/line-items/${lineId}`, { quantity })
+  }
+
+  async clearCart(id: string) {
+    return this.delete<ICart>(`/${id}`)
+  }
+
+  async applyCoupon(dto: { cartId: string; code: string }) {
+    return this.post<ICart>("/coupon", dto)
+  }
+
   async findByCustomerId() {
     return await this.get<ICart>(`/customer`)
   }
 
-  async deleteCartItem(id: string, line_id: string) {
+  async applyRewardPoints(id: string, points: number) {
+    return this.post<ICart>(`/${id}/reward-points`, { points })
+  }
+
+  async updateRewardPoints(id: string, points: number) {
+    return this.put<ICart>(`/${id}/reward-points`, { points })
+  }
+
+  async removeItem(id: string, line_id: string) {
     return this.delete<ICart>(`/${id}/line-items/${line_id}`)
+  }
+
+  async removeCoupon(id: string) {
+    return this.delete<ICart>(`/${id}/coupon`)
+  }
+
+  async removeRewardPoints(id: string) {
+    return this.delete<ICart>(`/${id}/reward-points`)
   }
 
   async applyDiscounts(id: string, code: string) {
@@ -48,5 +93,9 @@ export class CartClient extends CrudClient<ICart> {
 
   async completeCart(cartId: string) {
     return this.post<ICart>(`/${cartId}/complete`)
+  }
+
+  async syncCartWithLocalStorage(localStorageCartId: string) {
+    return this.post<ICart>("/sync", { localStorageCartId })
   }
 }

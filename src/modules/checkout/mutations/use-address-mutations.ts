@@ -16,7 +16,7 @@ export const useAddressMutations = (cartId: string) => {
   const updateCartShippingAddress = useMutation({
     mutationFn: (addressId: string) =>
       api.cart.updateCartById(cartId, {
-        shipping_address_id: addressId,
+        shippingAddressId: addressId,
       }),
     onSuccess: () => {
       toast.success("Shipping address updated successfully.")

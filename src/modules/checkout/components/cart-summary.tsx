@@ -1,9 +1,8 @@
 "use client"
-import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import { useCartEligibility } from "@/modules/cart/hooks/use-cart-eligibility"
 import { ICart } from "@/modules/types/cart"
-import { Anchor, Button, Card, Divider } from "@mantine/core"
-import type { FC } from "react"
-import { FaChevronDown } from "react-icons/fa"
+import { Anchor, Button, Divider } from "@mantine/core"
+import { FC } from "react"
 import { useCheckoutStore } from "../store/use-checkout-store"
 
 interface CartSummaryProps {
@@ -12,13 +11,19 @@ interface CartSummaryProps {
 }
 
 const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
-  const { isEligibleForCheckout } = useCartManager()
-  const { currentStep, isAddressValid, isPaymentValid } = useCheckoutStore()
+  const { isEligibleForCheckout } = useCartEligibility()
+  const {
+    currentStep,
+    isAddressValid,
+    isPaymentValid,
+    selectedAddress,
+    selectedPaymentMethod,
+  } = useCheckoutStore()
 
   const getButtonText = () => {
     switch (currentStep) {
       case "shipping":
-        return "Use this address"
+        return selectedAddress ? "Use this address" : "Add shipping address"
       case "payment":
         return "Use this payment method"
       case "review":
@@ -33,12 +38,23 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
       case "shipping":
         return !isAddressValid
       case "payment":
-        return !isPaymentValid
+        return !isPaymentValid || !selectedPaymentMethod
       case "review":
-        return !isEligibleForCheckout
+        return (
+          !isEligibleForCheckout || !selectedAddress || !selectedPaymentMethod
+        )
       default:
         return false
     }
+  }
+
+  const formatPrice = (amount: number) => {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount)
   }
 
   return (
@@ -62,58 +78,79 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
         <div>
           <p className='text-sm font-semibold'>Order Summary</p>
           <table className='[&_td]:text-xs [&_td]:py-1 w-full'>
-            <tr>
-              <td className='text-left'>Items:</td>
-              <td className='text-right'>₹{cart?.subtotal}</td>
-            </tr>
-            <tr>
-              <td className='text-left'>Delivery:</td>
-              <td className='text-right'>FREE</td>
-            </tr>
-            <tr>
-              <td className='text-left'>Total:</td>
-              <td className='text-right'>₹{cart?.total}</td>
-            </tr>
-            <tr>
-              <td className='text-left'>Promotion Applied:</td>
-              <td className='text-right'>None</td>
-            </tr>
+            <tbody>
+              <tr>
+                <td className='text-left'>Items:</td>
+                <td className='text-right'>
+                  {formatPrice(cart?.subtotal || 0)}
+                </td>
+              </tr>
+              <tr>
+                <td className='text-left'>Delivery:</td>
+                <td className='text-right'>
+                  {cart?.shippingTotal
+                    ? formatPrice(cart.shippingTotal)
+                    : "FREE"}
+                </td>
+              </tr>
+              {cart?.discountTotal > 0 && (
+                <tr>
+                  <td className='text-left'>Discount:</td>
+                  <td className='text-right text-red-500'>
+                    -{formatPrice(cart.discountTotal - cart?.rewardPointValue)}
+                  </td>
+                </tr>
+              )}
+              {(cart?.rewardPointsApplied || 0) > 0 && (
+                <tr>
+                  <td className='text-left'>
+                    Reward Points ({cart.rewardPointsApplied}):
+                  </td>
+                  <td className='text-right text-red-500'>
+                    -{formatPrice(cart.rewardPointValue || 0)}
+                  </td>
+                </tr>
+              )}
+              <tr>
+                <td className='text-left'>Tax:</td>
+                <td className='text-right'>
+                  {formatPrice(cart?.taxTotal || 0)}
+                </td>
+              </tr>
+            </tbody>
           </table>
         </div>
         <Divider />
         <div className='flex justify-between'>
           <p className='font-bold'>Order Total</p>
-          <p>₹{cart?.total}</p>
+          <p>{formatPrice(cart?.total || 0)}</p>
         </div>
-        <Divider />
-        <div className=''>
-          <p className='text-sm font-semibold'>
-            Your Savings: ₹ {cart?.discountTotal} (
-            {(
-              ((cart?.discountTotal ?? 0) / (cart?.subtotal ?? 1)) *
-              100
-            ).toFixed(2)}
-            %)
-          </p>
-          <ul>
-            <li className='text-xs'>Free Delivery</li>
-            <li className='text-xs '>Item Discount</li>
-          </ul>
-          <Button
-            variant='subtle'
-            size='compact-xs'
-            rightSection={<FaChevronDown size='10' />}
-          >
-            Details
-          </Button>
-        </div>
+        {currentStep === "review" && (
+          <>
+            <Divider />
+            <div>
+              <h3 className='font-semibold mb-2'>Shipping to:</h3>
+              {selectedAddress && (
+                <div className='text-sm'>
+                  <p>{`${selectedAddress.firstName} ${selectedAddress.lastName}`}</p>
+                  <p>{selectedAddress.street}</p>
+                  <p>{`${selectedAddress.city}, ${selectedAddress.zipCode}`}</p>
+                  <p>{selectedAddress.phone}</p>
+                </div>
+              )}
+            </div>
+            <Divider />
+            <div>
+              <h3 className='font-semibold mb-2'>Payment Method:</h3>
+              <p className='text-sm capitalize'>
+                {selectedPaymentMethod === "cashOnDelivery"
+                  ? "Cash on Delivery"
+                  : "Credit/Debit Card"}
+              </p>
+            </div>
+          </>
+        )}
       </div>
-      <Card.Section className='bg-secondary p-4 flex flex-col gap-1'>
-        <Anchor className='text-xs'>How is delivery cost calculated?</Anchor>
-        <Anchor className='text-xs'>
-          Why didn t I qualify for FREE Delivery?
-        </Anchor>
-      </Card.Section>
     </>
   )
 }

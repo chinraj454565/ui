@@ -1,9 +1,10 @@
 import { kyApi } from "@/api/ky-api"
 import ProductTemplate from "@/modules/product/templates"
+import { JsonLd } from "@/modules/seo/json-ld"
+import { createMetadata } from "@/modules/seo/metadata"
 import { IProduct } from "@/modules/types/product"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
-import Script from "next/script"
 import type { FC } from "react"
 import { BreadcrumbList, Product, WithContext } from "schema-dts"
 
@@ -24,10 +25,11 @@ export const generateMetadata = async ({
   const { handler } = params
   const product = await kyApi.product.one(handler)
 
-  return {
-    title: product?.data?.metaTitle || product?.data?.title,
-    description: product?.data?.metaDescription || product?.data?.description,
-  }
+  return createMetadata({
+    title: product?.data?.metaTitle || product?.data?.title || "",
+    description:
+      product?.data?.metaDescription || product?.data?.description || "",
+  })
 }
 
 const ProductPage: FC<ProductPageProps> = async ({ params }) => {
@@ -94,17 +96,8 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
   return (
     <div className=' mb-10'>
       <ProductTemplate handler={handler} product={product?.data as IProduct} />
-
-      <Script
-        id='product-json-ld'
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }}
-      />
-      <Script
-        id='breadcrumb-json-ld'
-        type='application/ld+json'
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd code={productJsonLd} />
+      <JsonLd code={breadcrumbJsonLd} />
     </div>
   )
 }
