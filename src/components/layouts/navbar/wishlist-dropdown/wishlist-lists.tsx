@@ -24,7 +24,7 @@ const WishListLists: FC<WishListListsProps> = ({}) => {
   return (
     <div className='divide-y'>
       <ResponseRender<IUserListProduct[]>
-        data={data?.data?.data!}
+        data={data?.data?.data! || []}
         render={(data) => (
           <>
             {data?.map((item) => (
