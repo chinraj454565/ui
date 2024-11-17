@@ -1,6 +1,6 @@
 import IconMe from "@/components/icons/icon-me"
 import { IProductReview } from "@/modules/types/product-review"
-import { Avatar, Rating } from "@mantine/core"
+import { Rating } from "@mantine/core"
 import type { FC } from "react"
 import { IoCheckmark } from "react-icons/io5"
 
@@ -28,13 +28,13 @@ const ReviewCard: FC<ReviewCardProps> = ({ review }) => {
       </div>
       <div className='flex-1 lg:px-5 pr-10 lg:border-r'>
         <h3 className='font-semibold mb-2 text-sm'>{review?.title}</h3>
-        <div className='flex items-center gap-2 mb-2'>
+        {/* <div className='flex items-center gap-2 mb-2'>
           <Avatar src='https://images.unsplash.com/photo-1623387641784-69f0a320a7d8?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=250&q=80' />
           <p className='text-sm'>
             {review?.customer?.firstName || review.firstName}{" "}
             {review?.customer?.lastName || review.lastName}
           </p>
-        </div>
+        </div> */}
         <p className='text-sm mb-4'>{review?.comment}</p>
         <div className='flex  lg:flex-col flex-row items-center gap-2 justify-between'>
           <div className=' gap-1 items-center lg:hidden flex'>
