@@ -12,8 +12,6 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useWishListsCount } from "@/modules/wish-list/queries/use-wish-list-count"
 import { useState, type FC } from "react"
 import { LuSearch } from "react-icons/lu"
-import IconCommunity from "../../icons/icon-community"
-import IconStore from "../../icons/icon-store"
 import CartDropdown from "./cart-dropdown/cart-dropdown"
 import WishlistDropdown from "./wishlist-dropdown/wishlist-dropdown"
 
@@ -62,7 +60,7 @@ const Navbar: FC<NavbarProps> = () => {
               className='outline-none flex-1 p-2  sm:w-full  text-sm border-none bg-transparent'
             />
           </form>
-          <div className='border-r pr-3 hidden lg:block'>
+          {/* <div className='border-r pr-3 hidden lg:block'>
             <div className='flex '>
               <Link
                 href=''
@@ -87,7 +85,7 @@ const Navbar: FC<NavbarProps> = () => {
                 </span>
               </Link>
             </div>
-          </div>
+          </div> */}
           <div className=' flex items-center gap-2 md:gap-4'>
             <SignedOut>
               <UserDropdown />
