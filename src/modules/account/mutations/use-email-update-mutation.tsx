@@ -1,5 +1,6 @@
 import { api } from "@/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "react-toastify"
 import { EmailFormSchema } from "../forms/email/schema"
 
 export const useEmailUpdateMutation = () => {
@@ -10,6 +11,7 @@ export const useEmailUpdateMutation = () => {
       return response
     },
     onSuccess: () => {
+      toast.success("Email updated successfully")
       queryClient.invalidateQueries({ queryKey: ["session"] })
     },
   })

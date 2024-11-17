@@ -34,7 +34,9 @@ const OImage: FC<OImageProps> = ({
   onMouseLeave,
   onMouseMove,
 }) => {
-  const url = notCld ? src : process.env.NEXT_PUBLIC_ASSETS_URL + "/" + src
+  const url = notCld
+    ? (process.env.NEXT_PUBLIC_LIVE_URL || window.location.origin) + src
+    : process.env.NEXT_PUBLIC_ASSETS_URL + "/" + src
   return (
     <>
       <Box className={className}>

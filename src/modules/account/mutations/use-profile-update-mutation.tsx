@@ -1,5 +1,6 @@
 import { api } from "@/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "react-toastify"
 import { ProfileFormSchema } from "../forms/profile/schema"
 
 export const useProfileUpdateMutation = () => {
@@ -10,6 +11,7 @@ export const useProfileUpdateMutation = () => {
       return response
     },
     onSuccess: () => {
+      toast.success("Profile updated successfully")
       queryClient.invalidateQueries({ queryKey: ["session"] })
     },
   })

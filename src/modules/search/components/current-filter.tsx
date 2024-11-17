@@ -24,9 +24,10 @@ interface CurrentFilterProps {
     removeAllFilters: () => void
     filtered: [string, string][]
   }) => React.ReactNode
+  onRemove?: (key: string, value: string) => void
 }
 
-const CurrentFilter: FC<CurrentFilterProps> = ({ children }) => {
+const CurrentFilter: FC<CurrentFilterProps> = ({ children, onRemove }) => {
   const searchParams = useSearchParams()
   const allInObject = Object.fromEntries(searchParams.entries())
   const except = ["page", "limit", "sortBy", "q"]
@@ -81,6 +82,7 @@ const CurrentFilter: FC<CurrentFilterProps> = ({ children }) => {
           break
       }
     }
+    onRemove?.(key, value)
   }
 
   const formatPriceRange = (
