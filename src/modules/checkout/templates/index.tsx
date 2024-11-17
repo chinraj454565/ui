@@ -79,11 +79,10 @@ const CheckoutTemplate: FC = () => {
       <div className='flex lg:flex-row flex-col lg:px-6'>
         <div className='flex-1 p-6 space-y-6'>
           <h1 className='text-3xl font-serif'>Checkout</h1>
-          {currentStep === "shipping" && <ShippingDetail cart={cart} />}
-          {currentStep === "payment" && <PaymentMethod />}
-          {currentStep === "review" && (
-            <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
-          )}
+          <ShippingDetail cart={cart} />
+          <PaymentMethod />
+
+          <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
         </div>
         <div className='lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6'>
           <Card withBorder>
