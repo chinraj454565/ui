@@ -6,7 +6,7 @@ import ProductImage from "@/modules/product/components/product-image"
 import { ICart, ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Button, Indicator } from "@mantine/core"
+import { ActionIcon, Badge, Button, Indicator } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { AxiosResponse } from "axios"
 import Link from "next/link"
@@ -107,91 +107,101 @@ const CartProduct: FC<CartProductProps> = (props) => {
               <p className='mt-3 '>
                 <strong>₹{variant?.currentPrice}</strong>
               </p>
-            </div>
-            <div className=' mt-auto hidden lg:flex justify-between items-center'>
-              <div className='items-center flex gap-2'>
-                <select
-                  value={lineItem?.quantity}
-                  onChange={(e) => {
-                    const newQuantity = parseInt(e.target.value, 10)
-                    updateCartItemQuantity(lineItem.id, newQuantity)
-                  }}
-                  className='text-xs border w-[40px] py-1 px-2 rounded-full'
-                >
-                  {Array.from({ length: 10 }, (_, i) => (
-                    <option key={i} value={i + 1}>
-                      {i + 1}
-                    </option>
-                  ))}
-                </select>
-                <ActionIcon
-                  variant='outline'
-                  onClick={(e) => {
-                    removeCartItem(lineItem?.id)
-                  }}
-                  color='gray'
-                  size='sm'
-                  radius='xl'
-                >
-                  <IoTrashOutline className=' w-4 h-4' />
-                </ActionIcon>
-              </div>
-              {!isProductInWishList && (
-                <Button
-                  className=''
-                  onClick={(e) =>
-                    customer?.id
-                      ? addCartItemToWishlistMutation.mutate({
-                          lineItemId: lineItem?.id,
-                          variantId: lineItem?.productVariant?.id,
-                        })
-                      : setCurrentView("sign-in-email")
-                  }
-                  variant='outline'
-                  color='gray'
-                  size='compact-xs'
-                  radius='xl'
-                >
-                  Move to loves
-                </Button>
+
+              {lineItem.freeGiftId && (
+                <Badge className='mt-3' color='green'>
+                  Free Gift
+                </Badge>
               )}
             </div>
+            {!lineItem.freeGiftId && (
+              <div className=' mt-auto hidden lg:flex justify-between items-center'>
+                <div className='items-center flex gap-2'>
+                  <select
+                    value={lineItem?.quantity}
+                    onChange={(e) => {
+                      const newQuantity = parseInt(e.target.value, 10)
+                      updateCartItemQuantity(lineItem.id, newQuantity)
+                    }}
+                    className='text-xs border w-[40px] py-1 px-2 rounded-full'
+                  >
+                    {Array.from({ length: 10 }, (_, i) => (
+                      <option key={i} value={i + 1}>
+                        {i + 1}
+                      </option>
+                    ))}
+                  </select>
+                  <ActionIcon
+                    variant='outline'
+                    onClick={(e) => {
+                      removeCartItem(lineItem?.id)
+                    }}
+                    color='gray'
+                    size='sm'
+                    radius='xl'
+                  >
+                    <IoTrashOutline className=' w-4 h-4' />
+                  </ActionIcon>
+                </div>
+                {!isProductInWishList && (
+                  <Button
+                    className=''
+                    onClick={(e) =>
+                      customer?.id
+                        ? addCartItemToWishlistMutation.mutate({
+                            lineItemId: lineItem?.id,
+                            variantId: lineItem?.productVariant?.id,
+                          })
+                        : setCurrentView("sign-in-email")
+                    }
+                    variant='outline'
+                    color='gray'
+                    size='compact-xs'
+                    radius='xl'
+                  >
+                    Move to loves
+                  </Button>
+                )}
+              </div>
+            )}
           </div>
         </div>
-        <div className=' mt-auto flex lg:hidden justify-between items-center'>
-          <div className='items-center flex gap-2'>
-            <select className='text-xs border w-[40px] py-1 px-2 rounded-full'>
-              {Array.from({ length: 10 }, (_, i) => (
-                <option key={i} value={i + 1}>
-                  {i + 1}
-                </option>
-              ))}
-            </select>
-            <ActionIcon variant='outline' color='gray' size='sm' radius='xl'>
-              <IoTrashOutline className=' w-4 h-4' />
-            </ActionIcon>
+        {!lineItem.freeGiftId && (
+          <div className=' mt-auto flex lg:hidden justify-between items-center'>
+            <div className='items-center flex gap-2'>
+              <select className='text-xs border w-[40px] py-1 px-2 rounded-full'>
+                {Array.from({ length: 10 }, (_, i) => (
+                  <option key={i} value={i + 1}>
+                    {i + 1}
+                  </option>
+                ))}
+              </select>
+              <ActionIcon variant='outline' color='gray' size='sm' radius='xl'>
+                <IoTrashOutline className=' w-4 h-4' />
+              </ActionIcon>
+            </div>
+            <div className='gap-3 flex'>
+              <Button
+                className=''
+                variant='outline'
+                color='gray'
+                size='compact-xs'
+                radius='xl'
+              >
+                Move to loves
+              </Button>
+              <Button
+                className=''
+                variant='outline'
+                color='gray'
+                size='compact-xs'
+                radius='xl'
+              >
+                Get it Sooner
+              </Button>
+            </div>
           </div>
-          <div className='gap-3 flex'>
-            <Button
-              className=''
-              variant='outline'
-              color='gray'
-              size='compact-xs'
-              radius='xl'
-            >
-              Move to loves
-            </Button>
-            <Button
-              className=''
-              variant='outline'
-              color='gray'
-              size='compact-xs'
-              radius='xl'
-            >
-              Get it Sooner
-            </Button>
-          </div>
-        </div>
+        )}
       </div>
       {/* <Radio.Group defaultValue='get-shipped'>
 				<div className='p-4 md:flex flex-col hidden gap-2'>

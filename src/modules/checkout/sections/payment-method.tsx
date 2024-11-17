@@ -29,6 +29,7 @@ const PaymentMethod: FC = () => {
   const {
     setPaymentValid,
     setCurrentStep,
+    isPaymentValid,
     selectedPaymentMethod,
     setSelectedPaymentMethod,
   } = useCheckoutStore()
@@ -93,6 +94,20 @@ const PaymentMethod: FC = () => {
       <div className='flex justify-between items-center'>
         <h2 className='text-lg md:text-xl font-bold'>Payment Method</h2>
         <div className='flex items-center gap-2'>
+          {selectedPaymentMethod && (
+            <p>
+              {" "}
+              {selectedPaymentMethod === "cashOnDelivery"
+                ? "Cash on Delivery"
+                : "Credit/Debit Card"}
+            </p>
+          )}
+          <Anchor
+            className='text-sm'
+            onClick={() => setSelectedPaymentMethod(null)}
+          >
+            Change
+          </Anchor>
           <CiLock size={20} />
           <p className='text-sm'>Secured</p>
         </div>
@@ -102,6 +117,7 @@ const PaymentMethod: FC = () => {
         <div>
           <div className='flex items-center justify-between'>
             <h2 className='text-lg font-semibold'>Your available balance</h2>
+
             <p className='text-sm'>
               {rewardPoints} (₹
               {(rewardPoints ?? 0) / 10})
