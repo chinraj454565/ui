@@ -1,5 +1,6 @@
 import { api } from "@/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { toast } from "react-toastify"
 import { PasswordUpdateSchema } from "../forms/password/schema"
 
 export const usePasswordUpdateMutation = () => {
@@ -10,6 +11,7 @@ export const usePasswordUpdateMutation = () => {
       return response
     },
     onSuccess: () => {
+      toast.success("Password updated successfully")
       queryClient.invalidateQueries({ queryKey: ["session"] })
     },
   })

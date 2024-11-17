@@ -49,7 +49,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 
   return (
     <Link href={`/product/${product?.handle}`} className='group'>
-      <div className='relative'>
+      <div className='relative h-[316.66px]'>
         <ProductImage
           className='w-full h-full'
           product={product}

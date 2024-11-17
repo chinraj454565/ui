@@ -6,7 +6,7 @@ import ProductImage from "@/modules/product/components/product-image"
 import { ICart, ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Button } from "@mantine/core"
+import { ActionIcon, Button, Indicator } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { AxiosResponse } from "axios"
 import Link from "next/link"
@@ -77,18 +77,20 @@ const CartProduct: FC<CartProductProps> = (props) => {
     <div className='grid md:grid-cols-[1fr_300px] w-full grid-cols-1 p-3'>
       <div className='pr-4 space-y-3'>
         <div className='flex gap-2'>
-          <div className='md:w-[190px] w-[74px] h-[74px] md:h-[190px]'>
-            <ProductImage
-              thumbnail={lineItem?.product?.thumbnail!}
-              images={lineItem?.product?.images!}
-              currentVariant={variant}
-              className='rounded-lg w-full h-full object-cover'
-              width={300}
-              height={300}
-              alt={lineItem?.title as string}
-              quality={100}
-            />
-          </div>
+          <Indicator label={lineItem?.quantity} size={20}>
+            <div className='md:w-[190px] w-[74px] h-[74px] md:h-[190px]'>
+              <ProductImage
+                thumbnail={lineItem?.product?.thumbnail!}
+                images={lineItem?.product?.images!}
+                currentVariant={variant}
+                className='rounded-lg w-full h-full object-cover'
+                width={300}
+                height={300}
+                alt={lineItem?.title as string}
+                quality={100}
+              />
+            </div>
+          </Indicator>
           <div className='flex flex-col justify-between flex-1'>
             <div>
               <Link

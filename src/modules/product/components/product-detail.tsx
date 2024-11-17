@@ -68,7 +68,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   }
 
   return (
-    <div className='flex gap-2 px-1 flex-col h-full justify-between'>
+    <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
         <h1 className='text-2xl font-bold'>{product?.title}</h1>
         <div className='flex items-center gap-2'>
@@ -167,7 +167,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             classNames={{
               wrapper: "h-full",
               input:
-                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[60px] pl-[15px] text-white",
+                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[65px] pl-[15px] text-white",
             }}
             rightSection={<IoChevronDown className='w-5 text-white h-5' />}
             variant='unstyled'

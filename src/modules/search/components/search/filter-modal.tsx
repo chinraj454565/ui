@@ -326,19 +326,75 @@ const FilterModal: FC<FilterModalProps> = ({
       </Accordion>
 
       <div className='mt-3'>
-        <CurrentFilter>
+        <CurrentFilter
+          onRemove={(key, value) => {
+            switch (key) {
+              case "brands":
+                setTempBrandsQuery((prev) =>
+                  prev
+                    ? prev
+                        .split(",")
+                        .filter((b) => b !== value)
+                        .join(",") || null
+                    : null
+                )
+                break
+              case "minRating":
+                setTempMinRatingQuery(null)
+                break
+              case "attributes":
+                setTempAttributesQuery((prev) => {
+                  if (!prev) return null
+                  const currentAttributes = JSON.parse(prev)
+                  Object.keys(currentAttributes).forEach((attrKey) => {
+                    currentAttributes[attrKey] = currentAttributes[
+                      attrKey
+                    ].filter((v: string) => v !== value)
+                    if (currentAttributes[attrKey].length === 0) {
+                      delete currentAttributes[attrKey]
+                    }
+                  })
+                  return Object.keys(currentAttributes).length > 0
+                    ? JSON.stringify(currentAttributes)
+                    : null
+                })
+                break
+              case "minPrice":
+                setTempMinPriceQuery(null)
+                break
+              case "maxPrice":
+                setTempMaxPriceQuery(null)
+                break
+              case "sortBy":
+                setTempSortBy(null)
+                break
+            }
+          }}
+        >
           {({ removeFilter, removeAllFilters, filtered }) => (
             <>
-              {filtered.length > 0 && (
-                <div className='flex gap-2 justify-between items-center'>
-                  <Anchor className='text-xs pl-2' onClick={removeAllFilters}>
+              <div className='flex gap-2 justify-between items-center'>
+                {filtered.length > 0 && (
+                  <Anchor
+                    className='text-xs pl-2'
+                    onClick={() => {
+                      // removeAllFilters()
+                      console.log("removeAllFilters")
+                      setTempBrandsQuery(null)
+                      setTempMinRatingQuery(null)
+                      setTempAttributesQuery(null)
+                      setTempMinPriceQuery(null)
+                      setTempMaxPriceQuery(null)
+                      setTempSortBy(null)
+                    }}
+                  >
                     Clear All
                   </Anchor>
-                  <Button variant='filled' onClick={applyFilters}>
-                    Show Results
-                  </Button>
-                </div>
-              )}
+                )}
+                <Button variant='filled' onClick={applyFilters}>
+                  Show Results
+                </Button>
+              </div>
             </>
           )}
         </CurrentFilter>

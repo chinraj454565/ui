@@ -21,6 +21,15 @@ const ProductImage: FC<ProductImageProps> = ({
   return (
     <OImage
       {...props}
+      notCld={
+        !(
+          thumbnail ||
+          currentVariant?.thumbnail ||
+          images?.[0] ||
+          product?.thumbnail ||
+          product?.images?.[0]
+        )
+      }
       src={
         thumbnail ||
         currentVariant?.thumbnail ||
