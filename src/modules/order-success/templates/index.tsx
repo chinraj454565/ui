@@ -29,6 +29,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
   const order = orderRes?.data?.data
 
   const formatPrice = (amount: number) => {
+    if (amount < 1) return "0"
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
       currency: "INR",
