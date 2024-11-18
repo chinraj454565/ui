@@ -202,7 +202,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             classNames={{
               wrapper: "h-full",
               input:
-                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[60px] pl-[15px] text-white",
+                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[68px] pl-[15px] text-white",
             }}
             rightSection={<IoChevronDown className='w-5 text-white h-5' />}
             variant='unstyled'

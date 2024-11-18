@@ -10,7 +10,7 @@ import {
 } from "@mantine/core"
 import { usePathname } from "next/navigation"
 import { useQueryState } from "nuqs"
-import { forwardRef, useEffect, useState } from "react"
+import { forwardRef, useState } from "react"
 import { LuSearch } from "react-icons/lu"
 import { useSearch } from "../../providers/search-provider"
 import FilterModal from "./filter-modal"
@@ -35,13 +35,15 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
     const [filteredBrands, setFilteredBrands] = useState(brands)
     const [showAllBrandsModal, setShowAllBrandsModal] = useState(false)
 
-    useEffect(() => {
-      setFilteredBrands(
-        brands.filter((brand) =>
-          brand.name.toLowerCase().includes(brandSearch.toLowerCase())
-        )
-      )
-    }, [brandSearch, brands])
+    // useEffect(() => {
+    //   if (brands.length > 0) {
+    //     setFilteredBrands(
+
+    //     )
+    //   } else {
+    //     setFilteredBrands(brands)
+    //   }
+    // }, [brandSearch, brands])
 
     const { data: productAttributes, isLoading: isProductAttributesLoading } =
       useProductAttributes({
@@ -155,68 +157,80 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
           </Accordion.Panel>
         </Accordion.Item>
 
-        {!pathname.match(/^\/brands\/.+/i) && filteredBrands.length > 0 && (
-          <Accordion.Item value='brand' ref={ref}>
-            <Accordion.Control
-              classNames={{
-                label: "text-sm !font-bold hover:underline",
-              }}
-            >
-              Brand
-            </Accordion.Control>
-            <Accordion.Panel>
-              <TextInput
-                color='primary'
-                radius='xl'
-                leftSection={<LuSearch />}
-                placeholder='Search brand'
-                value={brandSearch}
-                onChange={(e) => setBrandSearch(e.target.value)}
-              />
-              <div className='flex flex-col gap-2 mt-4'>
-                {filteredBrands.slice(0, 10).map((brand) => (
-                  <Checkbox
-                    key={brand.id}
-                    label={`${brand?.name} (${brand.productCount})`}
-                    color='primary'
-                    onChange={(event) => {
-                      if (event.target.checked) {
-                        setBrandsQuery((prev) => {
-                          if (prev) {
-                            return [prev, brand.handle].join(",")
+        {!pathname.match(/^\/brands\/.+/i) &&
+          brands
+            .filter((brand) =>
+              brand.name.toLowerCase().includes(brandSearch.toLowerCase())
+            )
+            .slice(0, 10).length > 0 && (
+            <Accordion.Item value='brand' ref={ref}>
+              <Accordion.Control
+                classNames={{
+                  label: "text-sm !font-bold hover:underline",
+                }}
+              >
+                Brand
+              </Accordion.Control>
+              <Accordion.Panel>
+                <TextInput
+                  color='primary'
+                  radius='xl'
+                  leftSection={<LuSearch />}
+                  placeholder='Search brand'
+                  value={brandSearch}
+                  onChange={(e) => setBrandSearch(e.target.value)}
+                />
+                <div className='flex flex-col gap-2 mt-4'>
+                  {brands
+                    .filter((brand) =>
+                      brand.name
+                        .toLowerCase()
+                        .includes(brandSearch.toLowerCase())
+                    )
+                    .slice(0, 10)
+                    .map((brand) => (
+                      <Checkbox
+                        key={brand.id}
+                        label={`${brand?.name} (${brand.productCount})`}
+                        color='primary'
+                        onChange={(event) => {
+                          if (event.target.checked) {
+                            setBrandsQuery((prev) => {
+                              if (prev) {
+                                return [prev, brand.handle].join(",")
+                              }
+                              return brand.handle
+                            })
+                          } else {
+                            setBrandsQuery((prev) => {
+                              if (prev) {
+                                return prev
+                                  .split(",")
+                                  .filter((b) => b !== brand.handle)
+                                  .join(",")
+                              }
+                              return null
+                            })
                           }
-                          return brand.handle
-                        })
-                      } else {
-                        setBrandsQuery((prev) => {
-                          if (prev) {
-                            return prev
-                              .split(",")
-                              .filter((b) => b !== brand.handle)
-                              .join(",")
-                          }
-                          return null
-                        })
-                      }
+                        }}
+                        checked={brandsQuery?.includes(brand.handle)}
+                      />
+                    ))}
+                </div>
+                {brands.length > 10 && (
+                  <button
+                    className='text-sm text-blue-600 mt-2'
+                    onClick={() => {
+                      setShowAllBrandsModal(true)
+                      onShowAllBrands?.()
                     }}
-                    checked={brandsQuery?.includes(brand.handle)}
-                  />
-                ))}
-              </div>
-              {brands.length > 10 && (
-                <button
-                  className='text-sm text-blue-600 mt-2'
-                  onClick={() => {
-                    setShowAllBrandsModal(true)
-                    onShowAllBrands?.()
-                  }}
-                >
-                  Show all
-                </button>
-              )}
-            </Accordion.Panel>
-          </Accordion.Item>
-        )}
+                  >
+                    Show all
+                  </button>
+                )}
+              </Accordion.Panel>
+            </Accordion.Item>
+          )}
 
         {attributes?.map((attribute) => (
           <Accordion.Item key={attribute.code} value={attribute.code}>
