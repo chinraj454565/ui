@@ -120,7 +120,7 @@ export interface IOrder {
   noNotification?: boolean
 
   // Payment related
-  payments: IOrderPayment[]
+  payments: IOrderPayment
   paymentStatus: OrderPaymentStatus
 
   // Totals
