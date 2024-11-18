@@ -1,10 +1,8 @@
 "use client"
-import { Button, TextInput } from "@mantine/core"
 import { useDebouncedValue } from "@mantine/hooks"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
 import { useEffect, useState } from "react"
-import { CiSearch } from "react-icons/ci"
 import TabsPage from "../components/tabs"
 import OrderProvider from "../providers/order-provider"
 
@@ -32,7 +30,7 @@ const OrderHistoryTemplate: FC<OrderHistoryTemplateProps> = ({ tab }) => {
     <OrderProvider>
       <div className='flex justify-between border-b-4 border-black pb-4'>
         <h1 className='text-lg md:text-2xl font-bold'>Your Orders</h1>
-        <form onSubmit={handleSubmit} className='flex items-center gap-1'>
+        {/* <form onSubmit={handleSubmit} className='flex items-center gap-1'>
           <TextInput
             placeholder='Search orders by title'
             leftSection={<CiSearch />}
@@ -42,7 +40,7 @@ const OrderHistoryTemplate: FC<OrderHistoryTemplateProps> = ({ tab }) => {
           <Button type='submit' radius='xl'>
             Search Orders
           </Button>
-        </form>
+        </form> */}
       </div>
       <TabsPage tab={tab} />
     </OrderProvider>

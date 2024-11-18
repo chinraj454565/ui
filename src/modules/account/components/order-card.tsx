@@ -2,6 +2,7 @@ import { IOrder } from "@/modules/types/order"
 import { Button, Card, Popover } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import dayjs from "dayjs"
+import Link from "next/link"
 import type { FC } from "react"
 import { IoChevronDown } from "react-icons/io5"
 import OrderProductCard from "./order-history-product-card"
@@ -70,7 +71,7 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
           </div>
         </div>
         <div>
-          <p className='text-sm font-bold'>Order # {order.displayId}</p>
+          <p className='text-sm font-bold'>Order # {order.id}</p>
         </div>
       </Card.Section>
       <Card.Section className='p-3'>
@@ -88,7 +89,14 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
             </p>
           </div>
           <div className='w-[230px]'>
-            <Button variant='default' fullWidth size='xs'>
+            <Button
+              component={Link}
+              href='https://track.beautybarn.in/'
+              target='_blank'
+              variant='default'
+              fullWidth
+              size='xs'
+            >
               Track Order
             </Button>
           </div>
@@ -101,13 +109,13 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
           </div>
         </div>
       </Card.Section>
-      <Card.Section className=''>
+      {/* <Card.Section className=''>
         <div className='border-t px-2 py-1'>
           <Button variant='subtle' size='compact-sm'>
             Archive Order
           </Button>
         </div>
-      </Card.Section>
+      </Card.Section> */}
     </Card>
   )
 }

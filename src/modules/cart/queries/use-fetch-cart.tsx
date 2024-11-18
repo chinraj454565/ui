@@ -15,10 +15,6 @@ export const useFetchCart = () => {
   const query = useQuery({
     queryKey: ["cart", isAuthenticated, localStorageCartId],
     queryFn: async () => {
-      if (!isAuthenticated && !localStorageCartId) {
-        return null
-      }
-
       try {
         if (!isAuthenticated) {
           const response = await api.cart.one(localStorageCartId!)
