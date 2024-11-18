@@ -327,6 +327,13 @@ const FilterModal: FC<FilterModalProps> = ({
 
       <div className='mt-3'>
         <CurrentFilter
+          temporaryFilters={{
+            brands: tempBrandsQuery || "",
+            minRating: tempMinRatingQuery || "",
+            attributes: tempAttributesQuery || "",
+            minPrice: tempMinPriceQuery || "",
+            maxPrice: tempMaxPriceQuery || "",
+          }}
           onRemove={(key, value) => {
             switch (key) {
               case "brands":

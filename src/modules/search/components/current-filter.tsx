@@ -25,15 +25,26 @@ interface CurrentFilterProps {
     filtered: [string, string][]
   }) => React.ReactNode
   onRemove?: (key: string, value: string) => void
+  temporaryFilters?: {
+    [key: string]: string
+  }
 }
 
-const CurrentFilter: FC<CurrentFilterProps> = ({ children, onRemove }) => {
+const CurrentFilter: FC<CurrentFilterProps> = ({
+  children,
+  onRemove,
+  temporaryFilters,
+}) => {
   const searchParams = useSearchParams()
   const allInObject = Object.fromEntries(searchParams.entries())
   const except = ["page", "limit", "sortBy", "q"]
-  const filtered = Object.entries(allInObject).filter(
-    ([key]) => !except.includes(key)
-  )
+
+  const filtered = Object.entries({
+    ...allInObject,
+    ...temporaryFilters,
+  }).filter(([key]) => !except.includes(key))
+
+  console.log(filtered)
 
   const [, setBrandsQuery] = useQueryState("brands")
   const [, setMinRatingQuery] = useQueryState("minRating")
@@ -122,7 +133,7 @@ const CurrentFilter: FC<CurrentFilterProps> = ({ children, onRemove }) => {
 
   return (
     <>
-      <div className='flex flex-wrap gap-2 mb-3'>
+      <div className='flex flex-wrap gap-2'>
         {filtered
           .filter(([_, value]) => value !== "")
           .map(([key, value]) => {
@@ -196,7 +207,18 @@ const CurrentFilter: FC<CurrentFilterProps> = ({ children, onRemove }) => {
             }
           })}
       </div>
-      {children && children({ removeFilter, removeAllFilters, filtered })}
+      {children &&
+        children({
+          removeFilter,
+          removeAllFilters: () => {
+            filtered.forEach(([key, value]) => {
+              value.split(",").forEach((v) => {
+                removeFilter(key, v)
+              })
+            })
+          },
+          filtered,
+        })}
     </>
   )
 }
