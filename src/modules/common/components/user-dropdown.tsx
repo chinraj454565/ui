@@ -3,6 +3,7 @@ import { useAuthModalStore } from "@/modules/auth/store"
 import { ICustomerWithReward } from "@/modules/types/customer"
 import { Button, Menu } from "@mantine/core"
 import Image from "next/image"
+import Link from "next/link"
 import type { FC } from "react"
 import { useCustomerRewardPoints } from "../hooks/use-customer-reward-points"
 import OImage from "./o-image"
@@ -29,9 +30,12 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
               <span className='text-xs font-bold text-left'>
                 Hi, {customer.firstName}
               </span>
-              <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
+              <Link
+                href='/account/rewards'
+                className='text-xs group-hover:border-black border-b-2 border-transparent'
+              >
                 Points {rewardPoints}
-              </span>
+              </Link>
             </div>
           </button>
         ) : (

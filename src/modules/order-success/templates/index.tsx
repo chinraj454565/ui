@@ -100,7 +100,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                     <div className='text-xs space-y-1'>
                       <p>
                         Method:{" "}
-                        {order?.payments?.[0]?.method === "cashOnDelivery"
+                        {order?.payments?.method === "cashOnDelivery"
                           ? "Cash on Delivery"
                           : "Card"}
                       </p>
