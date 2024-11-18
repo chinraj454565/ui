@@ -24,6 +24,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     Record<string, string>
   >({})
 
+  console.log(product)
+
   const { averageRating: averageRatingData, isLoading } = useAverageRating(
     product?.id as string
   )

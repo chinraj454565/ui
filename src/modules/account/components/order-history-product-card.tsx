@@ -28,7 +28,14 @@ const OrderProductCard: FC<OrderProductCardProps> = ({ orderItem }) => {
         </div>
       </div>
       <div className='md:w-[230px] flex flex-wrap lg:block space-y-2'>
-        <Button variant='filled' fullWidth size='xs'>
+        <Button
+          component={Link}
+          href={`https://web.whatsapp.com/send?phone=916009573246&text=Need help with order id: ${orderItem.orderId}`}
+          target='_blank'
+          variant='filled'
+          fullWidth
+          size='xs'
+        >
           Get Product Support
         </Button>
         {/* <Button variant='default' fullWidth size='xs'>
