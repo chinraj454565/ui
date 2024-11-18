@@ -31,12 +31,21 @@ const CheckoutTemplate: FC = () => {
     onSuccess: (response) => {
       toast.success("Order placed successfully")
       reset() // Reset checkout state
-      queryClient.invalidateQueries({ queryKey: ["cart"], type: "all" })
-      queryClient.invalidateQueries({ queryKey: ["orders"], type: "all" })
+      queryClient.invalidateQueries({
+        queryKey: ["cart"],
+        type: "all",
+        refetchType: "all",
+      })
+      queryClient.invalidateQueries({
+        queryKey: ["orders"],
+        type: "all",
+        refetchType: "all",
+      })
 
       queryClient.invalidateQueries({
         queryKey: ["rewardTransactions"],
         type: "all",
+        refetchType: "all",
       })
 
       const orderId = response?.data?.data?.id

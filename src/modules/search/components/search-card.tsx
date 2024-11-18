@@ -48,15 +48,17 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   }
 
   return (
-    <Link href={`/product/${product?.handle}`} className='group'>
+    <div className='group'>
       <div className='relative h-[316.66px]'>
-        <ProductImage
-          className='w-full h-full'
-          product={product}
-          alt={product?.title as string}
-          width={238}
-          height={318}
-        />
+        <Link href={`/product/${product?.handle}`}>
+          <ProductImage
+            className='w-full h-full'
+            product={product}
+            alt={product?.title as string}
+            width={238}
+            height={318}
+          />
+        </Link>
 
         <ActionIcon
           variant='subtle'
@@ -68,33 +70,35 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
       </div>
-      {/* <p className='font-semibold text-xs'>{product?.productCategory?.title}</p> */}
-      <p className='text-sm group-hover:underline font-semibold'>
-        {product?.title}
-      </p>
-      <p className='text-sm'>{product?.variants?.length} variants</p>
-      <div className='flex items-center gap-1'>
-        <Rating
-          readOnly
-          size='xs'
-          color='pink'
-          value={product?.averageRating ?? 0}
-          fractions={2}
-        />
-        <p className='text-xs font-semibold'>
-          {product?.averageRating?.toFixed(1)}
+      <Link href={`/product/${product?.handle}`}>
+        {/* <p className='font-semibold text-xs'>{product?.productCategory?.title}</p> */}
+        <p className='text-sm group-hover:underline font-semibold'>
+          {product?.title}
         </p>
-      </div>
-      <p className='font-bold'>
-        {product?.variants.length > 1
-          ? `Rs. ${Math.floor(
-              Math.min(...product?.variants?.map((v) => v?.currentPrice || 0))
-            )} - Rs. ${Math.floor(
-              Math.max(...product?.variants?.map((v) => v?.currentPrice || 0))
-            )}`
-          : `Rs. ${Math.floor(product?.variants[0]?.currentPrice || 0)}`}
-      </p>
-    </Link>
+        <p className='text-sm'>{product?.variants?.length} variants</p>
+        <div className='flex items-center gap-1'>
+          <Rating
+            readOnly
+            size='xs'
+            color='pink'
+            value={product?.averageRating ?? 0}
+            fractions={2}
+          />
+          <p className='text-xs font-semibold'>
+            {product?.averageRating?.toFixed(1)}
+          </p>
+        </div>
+        <p className='font-bold'>
+          {product?.variants.length > 1
+            ? `Rs. ${Math.floor(
+                Math.min(...product?.variants?.map((v) => v?.currentPrice || 0))
+              )} - Rs. ${Math.floor(
+                Math.max(...product?.variants?.map((v) => v?.currentPrice || 0))
+              )}`
+            : `Rs. ${Math.floor(product?.variants[0]?.currentPrice || 0)}`}
+        </p>
+      </Link>
+    </div>
   )
 }
 
