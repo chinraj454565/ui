@@ -186,21 +186,20 @@ const PaymentMethod: FC = () => {
                       />
                     </div>
                   </Radio.Group>
-                  {editingPaymentMethod && (
-                    <Card.Section className='pb-3 bg-secondary px-3'>
-                      <Button
-                        onClick={handleUsePaymentMethod}
-                        px='xl'
-                        mt='lg'
-                        radius='xl'
-                        color='primary'
-                        disabled={!selectedPaymentMethod}
-                        loading={updatePaymentMethodMutation.isPending}
-                      >
-                        Use this payment method
-                      </Button>
-                    </Card.Section>
-                  )}
+
+                  <Card.Section className='pb-3 bg-secondary px-3'>
+                    <Button
+                      onClick={handleUsePaymentMethod}
+                      px='xl'
+                      mt='lg'
+                      radius='xl'
+                      color='primary'
+                      disabled={!selectedPaymentMethod}
+                      loading={updatePaymentMethodMutation.isPending}
+                    >
+                      Use this payment method
+                    </Button>
+                  </Card.Section>
                 </div>
               </div>
             </div>
