@@ -21,7 +21,12 @@ const OrderProductCard: FC<OrderProductCardProps> = ({ orderItem }) => {
           />
         </div>
         <div className='flex flex-col gap-1'>
-          <p className='text-sm'>{orderItem.product?.title}</p>
+          <Link
+            href={`/product/${orderItem.product?.handle}`}
+            className='text-sm hover:underline'
+          >
+            {orderItem.product?.title}
+          </Link>
           <p className='text-xs'>Variant: {orderItem.productVariant?.title}</p>
 
           <p className='text-xs text-primary'>₹ {orderItem.unitPrice}</p>
@@ -41,15 +46,17 @@ const OrderProductCard: FC<OrderProductCardProps> = ({ orderItem }) => {
         {/* <Button variant='default' fullWidth size='xs'>
               Print Packing Slip
             </Button> */}
-        <Button
-          component={Link}
-          href={`/product/${orderItem.product?.handle}/review`}
-          variant='default'
-          fullWidth
-          size='xs'
-        >
-          Write Product Review
-        </Button>
+        {orderItem.product?.reviews?.length === 0 && (
+          <Button
+            component={Link}
+            href={`/product/${orderItem.product?.handle}/review`}
+            variant='default'
+            fullWidth
+            size='xs'
+          >
+            Write Product Review
+          </Button>
+        )}
       </div>
     </div>
   )

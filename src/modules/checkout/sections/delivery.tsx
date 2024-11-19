@@ -3,9 +3,8 @@
 import ProductImage from "@/modules/product/components/product-image"
 import { ICart } from "@/modules/types/cart"
 import { IProduct, IProductVariant } from "@/modules/types/product"
-import { Anchor, Box, Button, Card, Radio, Select } from "@mantine/core"
+import { Anchor, Button, Card, Indicator } from "@mantine/core"
 import type { FC } from "react"
-import { HiInformationCircle } from "react-icons/hi2"
 
 interface DeliveryProps {
   cart: ICart
@@ -13,10 +12,18 @@ interface DeliveryProps {
 }
 
 const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
+  const formatPrice = (amount: number) => {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount)
+  }
   return (
     <div className=' py-4 flex flex-col gap-4'>
       <h2 className='text-lg md:text-xl font-bold'>Items and Delivery</h2>
-      <Box
+      {/* <Box
         p='sm'
         mt='lg'
         className='rounded-sm bg-secondary border-l-8 border-primary gap-3 flex flex-col'
@@ -33,11 +40,11 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
             Learn More.
           </Anchor>
         </p>
-      </Box>
+      </Box> */}
 
       {cart?.lineItems?.map((item) => (
         <Card withBorder key={item.id}>
-          <div>
+          {/* <div>
             <p className='text-green-600 font-semibold'>
               Guaranteed Delivery: 29 Jan 2024
             </p>
@@ -45,32 +52,39 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
               If you order in the next 20 hours and 54 minutes (
               <Anchor className='text-xs'>Details</Anchor>)
             </p>
-          </div>
+          </div> */}
           <div className='grid md:grid-cols-2 gap-4 mt-2'>
             <div className='flex items-center gap-2'>
               <div className='w-24 h-24'>
-                <ProductImage
-                  product={item?.product as IProduct}
-                  currentVariant={item?.productVariant as IProductVariant}
-                  alt={item.title || ""}
-                  width={150}
-                  className='w-full h-full object-cover'
-                  height={150}
-                />
+                <Indicator
+                  classNames={{
+                    indicator: "w-4 h-4",
+                  }}
+                  label={item?.quantity.toString()}
+                >
+                  <ProductImage
+                    product={item?.product as IProduct}
+                    currentVariant={item?.productVariant as IProductVariant}
+                    alt={item.title || ""}
+                    width={150}
+                    className='w-full h-full object-cover'
+                    height={150}
+                  />
+                </Indicator>
               </div>
               <div className='flex flex-col gap-0.5 text-xs font-bold'>
-                <p>{item?.title}</p>
-                <p>Size: {item?.productVariant?.title}</p>
+                <p>{item?.product?.title}</p>
+                {/* <p>Size: {item?.productVariant?.title}</p> */}
                 <p>₹{item?.productVariant?.currentPrice}</p>
-                <Select
+                {/* <Select
                   size='xs'
                   data={["1", "2", "3", "4", "5"]}
                   placeholder='Quantity'
                   value={item?.quantity.toString()}
-                />
+                /> */}
               </div>
             </div>
-            <div>
+            {/* <div>
               <p className='text-sm font-bold'>Delivery Options</p>
               <Radio.Group className='mt-2'>
                 <div className=' pb-5'>
@@ -87,7 +101,7 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
                   />
                 </div>
               </Radio.Group>
-            </div>
+            </div> */}
           </div>
         </Card>
       ))}
@@ -107,7 +121,9 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
             Place your order
           </Button>
           <div className='flex flex-col gap-0.5'>
-            <p className='text-sm font-semibold'>Order Total: ₹{cart?.total}</p>
+            <p className='text-sm font-semibold'>
+              Order Total: ₹{formatPrice(cart?.total || 0)}
+            </p>
             <p className='text-xs'>
               By placing your order, you agree to BeautyBarn{" "}
               <Anchor className='text-xs'>privacy notice</Anchor> and{" "}
