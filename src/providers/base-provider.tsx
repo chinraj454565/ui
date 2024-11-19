@@ -2,6 +2,7 @@
 import SignedIn from "@/modules/auth/components/signed-in"
 import AuthModal from "@/modules/auth/modal/auth-modal"
 import { CartProvider } from "@/modules/cart/providers/CartProvider"
+import { CheckoutProvider } from "@/modules/checkout/providers/checkout-provider"
 import GoogleTagManagerScript from "@/modules/common/components/google-tag-manager-script"
 import VerificationHeader from "@/modules/common/components/verification-header"
 import BackToTop from "@/modules/core/components/back-to-top"
@@ -66,15 +67,17 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
 
           <Suspense>
             <CartProvider>
-              <SignedIn loader={<></>}>
-                <VerificationHeader />
-              </SignedIn>
-              {children}
-              <AuthModal />
-              <BackToTop />
-              <ProgressBar color='#D9407D' />
+              <CheckoutProvider>
+                <SignedIn loader={<></>}>
+                  <VerificationHeader />
+                </SignedIn>
+                {children}
+                <AuthModal />
+                <BackToTop />
+                <ProgressBar color='#D9407D' />
 
-              <GoogleTagManagerScript />
+                <GoogleTagManagerScript />
+              </CheckoutProvider>
             </CartProvider>
           </Suspense>
           <ReactQueryDevtools />

@@ -1,5 +1,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
+import { useSession } from "@/modules/auth/queries/use-session"
+import { useLocalStorage } from "@mantine/hooks"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "react-toastify"
 import { AddItemToCartDto } from "../schema/add-item-to-cart.schema"
@@ -11,6 +13,11 @@ import { UpdateRewardPointsDto } from "../schema/update-reward-points.schema"
 
 export const useCartMutations = (cartId?: string) => {
   const queryClient = useQueryClient()
+  const { isAuthenticated } = useSession()
+
+  const [getCartId, setCartId] = useLocalStorage({
+    key: "cart-id",
+  })
 
   const addItemMutation = useMutation({
     mutationFn: async (dto: AddItemToCartDto) => {
@@ -18,9 +25,14 @@ export const useCartMutations = (cartId?: string) => {
         ...dto,
         cartId: cartId!,
       })
+
       return response.data
     },
-    onSuccess: () => {
+    onSuccess: (response) => {
+      if (response?.data?.id && !isAuthenticated) {
+        setCartId(response.data.id)
+      }
+
       queryClient.invalidateQueries({ queryKey: ["cart"] })
       toast.success("Item added to cart successfully")
     },
@@ -154,6 +166,18 @@ export const useCartMutations = (cartId?: string) => {
     },
   })
 
+  const updatePaymentMethodMutation = useMutation({
+    mutationFn: (paymentMethod: "cashOnDelivery" | "card") =>
+      api.cart.updateCartById(cartId!, { paymentMethod }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["cart"] })
+    },
+    onError: (error) => {
+      toast.error("Failed to update payment method")
+      console.error("Payment method update error:", error)
+    },
+  })
+
   return {
     addItemMutation,
     removeItemMutation,
@@ -162,6 +186,7 @@ export const useCartMutations = (cartId?: string) => {
     applyCouponMutation,
     removeCouponMutation,
     removeRewardPointsMutation,
+    updatePaymentMethodMutation,
     updateRewardPointsMutation,
     applyRewardPointsMutation,
   }

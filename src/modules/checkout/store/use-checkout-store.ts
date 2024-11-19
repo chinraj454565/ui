@@ -6,24 +6,36 @@ type PaymentMethod = "cashOnDelivery" | "card" | null
 
 interface CheckoutState {
   currentStep: CheckoutStep
+  isCreatingAddress: boolean
+  editingAddress: boolean
+  editingPaymentMethod: boolean
   selectedAddress: IAddress | null
   selectedPaymentMethod: PaymentMethod
   isAddressValid: boolean
   isPaymentValid: boolean
+  tempSelectedId: string | null
   setCurrentStep: (step: CheckoutStep) => void
   setSelectedAddress: (address: IAddress | null) => void
   setSelectedPaymentMethod: (method: PaymentMethod) => void
   setAddressValid: (isValid: boolean) => void
   setPaymentValid: (isValid: boolean) => void
+  setTempSelectedId: (id: string | null) => void
+  setEditingAddress: (editing: boolean) => void
+  setEditingPaymentMethod: (editing: boolean) => void
+  setIsCreatingAddress: (creating: boolean) => void
   reset: () => void
 }
 
 const initialState = {
   currentStep: "shipping" as CheckoutStep,
+  editingAddress: false,
+  editingPaymentMethod: false,
   selectedAddress: null,
   selectedPaymentMethod: null,
   isAddressValid: false,
   isPaymentValid: false,
+  tempSelectedId: null,
+  isCreatingAddress: false,
 }
 
 export const useCheckoutStore = create<CheckoutState>((set) => ({
@@ -33,5 +45,9 @@ export const useCheckoutStore = create<CheckoutState>((set) => ({
   setSelectedPaymentMethod: (method) => set({ selectedPaymentMethod: method }),
   setAddressValid: (isValid) => set({ isAddressValid: isValid }),
   setPaymentValid: (isValid) => set({ isPaymentValid: isValid }),
+  setTempSelectedId: (id) => set({ tempSelectedId: id }),
+  setEditingAddress: (editing) => set({ editingAddress: editing }),
+  setEditingPaymentMethod: (editing) => set({ editingPaymentMethod: editing }),
+  setIsCreatingAddress: (creating) => set({ isCreatingAddress: creating }),
   reset: () => set(initialState),
 }))

@@ -87,22 +87,30 @@ const CheckoutTemplate: FC = () => {
     return <div>Loading...</div>
   }
 
+  if (cart && cart.lineItems.length === 0) {
+    router.push("/cart")
+
+    return <div>Redirecting to cart...</div>
+  }
+
   return (
     <div className='max-w-6xl mx-auto lg:px-4'>
-      <div className='flex lg:flex-row flex-col lg:px-6'>
-        <div className='flex-1 p-6 space-y-6'>
-          <h1 className='text-3xl font-serif'>Checkout</h1>
-          <ShippingDetail cart={cart} />
-          <PaymentMethod />
+      {cart && (
+        <div className='flex lg:flex-row flex-col lg:px-6'>
+          <div className='flex-1 p-6 space-y-6'>
+            <h1 className='text-3xl font-serif'>Checkout</h1>
+            <ShippingDetail cart={cart} />
+            <PaymentMethod />
 
-          <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+            <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+          </div>
+          <div className='lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6'>
+            <Card withBorder>
+              <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
+            </Card>
+          </div>
         </div>
-        <div className='lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6'>
-          <Card withBorder>
-            <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
-          </Card>
-        </div>
-      </div>
+      )}
     </div>
   )
 }

@@ -5,11 +5,8 @@ import { useQuery } from "@tanstack/react-query"
 
 export const useFetchCart = () => {
   const { isAuthenticated } = useSession()
-  const [localStorageCartId, setLocalStorageCartId] = useLocalStorage<
-    string | undefined
-  >({
+  const [localStorageCartId, setLocalStorageCartId] = useLocalStorage<string>({
     key: "cart-id",
-    defaultValue: undefined,
   })
 
   const query = useQuery({
@@ -30,7 +27,7 @@ export const useFetchCart = () => {
         return response.data
       } catch (error) {
         // If cart not found, clear localStorage
-        setLocalStorageCartId(undefined)
+
         return null
       }
     },
