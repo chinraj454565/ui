@@ -5,8 +5,9 @@ import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { IAddress } from "@/modules/types/address"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Box, Text } from "@mantine/core"
-import React, { useCallback, useEffect, useMemo, useRef, useState } from "react"
+import React, { useCallback, useEffect, useMemo, useRef } from "react"
 import { toast } from "react-toastify"
+import { useCheckout } from "../providers/checkout-provider"
 import { useCheckoutStore } from "../store/use-checkout-store"
 import { AddressList } from "./address-list"
 
@@ -17,76 +18,111 @@ interface ShippingDetailProps {
 const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
   const { handleAddressSelection, removeAddress, updateCartShippingAddress } =
     useCartManager()
-  const { data: addresses } = useAddresses()
+  const { setAddressSelected } = useCheckout()
+  const { data: addresses, isLoading: isLoadingAddresses } = useAddresses()
   const {
     setSelectedAddress,
     setAddressValid,
     selectedAddress: storeSelectedAddress,
+    setCurrentStep,
+    setEditingAddress,
+    isCreatingAddress,
+    setIsCreatingAddress,
   } = useCheckoutStore()
 
-  const [showAddressList, setShowAddressList] = useState(false)
-  const [isAddingOrEditing, setIsAddingOrEditing] = useState(false)
+  const [showAddressList, setShowAddressList] = React.useState(false)
+  const [isAddingOrEditing, setIsAddingOrEditing] = React.useState(false)
+  const [editAddressSelected, setEditAddressSelected] =
+    React.useState<IAddress | null>(null)
   const initialSetupDone = useRef(false)
 
-  const defaultAddress = useMemo(
-    () => addresses?.data?.data?.find((address) => address.isDefault),
+  const addressList = useMemo(
+    () => addresses?.data?.data || [],
     [addresses?.data?.data]
   )
 
-  const cartShippingAddress = useMemo(
-    () =>
-      addresses?.data?.data?.find(
-        (address) => address.id === cart.shippingAddressId
-      ),
-    [addresses?.data?.data, cart.shippingAddressId]
+  const defaultAddress = useMemo(
+    () => addressList.find((address) => address.isDefault),
+    [addressList]
   )
 
-  useEffect(() => {
-    if (!initialSetupDone.current && addresses?.data?.data) {
-      if (cartShippingAddress) {
-        setSelectedAddress(cartShippingAddress)
-        setAddressValid(true)
-        setShowAddressList(false)
-      } else if (defaultAddress) {
-        setSelectedAddress(defaultAddress)
-        updateCartShippingAddress.mutate(defaultAddress.id, {
-          onSuccess: () => {
-            setAddressValid(true)
-            setShowAddressList(false)
-          },
-          onError: () => {
-            toast.error("Failed to set default address")
-          },
-        })
-      } else if (addresses.data.data.length > 0) {
-        setShowAddressList(true)
-        setAddressValid(false)
-      } else {
-        setIsAddingOrEditing(true)
-      }
-      initialSetupDone.current = true
+  const cartShippingAddress = useMemo(
+    () => addressList.find((address) => address.id === cart.shippingAddressId),
+    [addressList, cart.shippingAddressId]
+  )
+
+  const handleInitialSetup = useCallback(() => {
+    if (!addressList.length) {
+      setIsAddingOrEditing(true)
+      return
     }
+
+    if (cartShippingAddress) {
+      setAddressSelected(cartShippingAddress.id)
+      setSelectedAddress(cartShippingAddress)
+      setAddressValid(true)
+      setShowAddressList(false)
+      return
+    }
+
+    if (defaultAddress) {
+      setAddressSelected(defaultAddress.id)
+      updateCartShippingAddress
+        .mutateAsync({
+          addressId: defaultAddress.id,
+          cartId: cart.id,
+        })
+        .then(() => {
+          setSelectedAddress(defaultAddress)
+          setAddressValid(true)
+          setShowAddressList(false)
+          setCurrentStep("payment")
+        })
+        .catch(() => toast.error("Failed to set default address"))
+      return
+    }
+
+    setShowAddressList(true)
+    setAddressValid(false)
   }, [
+    addressList,
     cartShippingAddress,
     defaultAddress,
-    addresses?.data?.data,
-    updateCartShippingAddress,
-    setAddressValid,
+    cart.id,
+    setAddressSelected,
     setSelectedAddress,
+    setAddressValid,
+    updateCartShippingAddress,
+    setCurrentStep,
   ])
+
+  useEffect(() => {
+    if (!initialSetupDone.current && !isLoadingAddresses) {
+      handleInitialSetup()
+      initialSetupDone.current = true
+    }
+  }, [isLoadingAddresses, handleInitialSetup])
 
   const handleLocalAddressSelection = useCallback(
     async (address: IAddress) => {
       try {
-        await handleAddressSelection(address)
         setSelectedAddress(address)
+        handleAddressSelection(address)
+        setEditingAddress(false)
         setAddressValid(true)
         setShowAddressList(false)
+        setCurrentStep("payment")
       } catch (error) {
         toast.error("Failed to update shipping address")
       }
     },
-    [handleAddressSelection, setSelectedAddress, setAddressValid]
+    [
+      setSelectedAddress,
+      setAddressValid,
+      setCurrentStep,
+      setEditingAddress,
+      handleAddressSelection,
+    ]
   )
 
   const handleAddressRemoval = useCallback(
@@ -96,6 +132,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         if (storeSelectedAddress?.id === addressId) {
           setSelectedAddress(null)
           setAddressValid(false)
+          setShowAddressList(true)
         }
       } catch (error) {
         toast.error("Failed to remove address")
@@ -125,17 +162,23 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     [storeSelectedAddress]
   )
 
+  if (isLoadingAddresses) {
+    return <Box className='border-b pb-5'>Loading addresses...</Box>
+  }
+
   if (isAddingOrEditing) {
     return (
       <AddressForm
-        address={storeSelectedAddress || undefined}
+        address={editAddressSelected || undefined}
         onCancel={() => {
+          setEditAddressSelected(null)
+          setEditingAddress(false)
+          setIsCreatingAddress(false)
           setIsAddingOrEditing(false)
-          if (addresses?.data?.data?.length) {
-            setShowAddressList(true)
-          }
+          if (addressList.length > 0) setShowAddressList(true)
         }}
         onSuccess={(address) => {
+          setIsCreatingAddress(false)
           handleLocalAddressSelection(address)
           setIsAddingOrEditing(false)
         }}
@@ -148,23 +191,36 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
       <p className='text-lg font-semibold'>Shipping Address</p>
       {showAddressList ? (
         <AddressList
-          addresses={addresses?.data?.data as IAddress[]}
+          addresses={addressList}
           onEdit={(address) => {
-            setSelectedAddress(address)
+            setEditingAddress(true)
+            setEditAddressSelected(address)
             setIsAddingOrEditing(true)
+            setIsCreatingAddress(false)
           }}
           onRemove={handleAddressRemoval}
           setSelectedAddress={handleLocalAddressSelection}
-          handleAddNewAddress={() => setIsAddingOrEditing(true)}
+          handleAddNewAddress={() => {
+            setIsAddingOrEditing(true)
+            setIsCreatingAddress(true)
+          }}
           selectedAddress={storeSelectedAddress}
         />
+      ) : storeSelectedAddress ? (
+        renderShippingAddress
       ) : (
-        storeSelectedAddress && renderShippingAddress
-      )}
-      {!storeSelectedAddress && !showAddressList && !isAddingOrEditing && (
-        <Anchor onClick={() => setIsAddingOrEditing(true)}>
-          Add a shipping address
-        </Anchor>
+        !isAddingOrEditing && (
+          <Anchor
+            onClick={() => {
+              setEditingAddress(true)
+              setEditAddressSelected(null)
+              setIsAddingOrEditing(true)
+              setIsCreatingAddress(false)
+            }}
+          >
+            Add a shipping address
+          </Anchor>
+        )
       )}
     </Box>
   )

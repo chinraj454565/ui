@@ -38,7 +38,7 @@ export const CartContext = createContext<CartContextType>({
 })
 
 export const CartProvider = ({ children }: { children: React.ReactNode }) => {
-  const { isAuthenticated } = useSession()
+  const { isAuthenticated, isLoading: isLoadingSession } = useSession()
   const {
     data: cart,
     isLoading,
@@ -62,13 +62,14 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   useEffect(() => {
     if (
       isAuthenticated &&
+      !isLoadingSession &&
       localStorageCartId &&
       localStorageCartId !== "undefined"
     ) {
       api.cart
         .syncCartWithLocalStorage(localStorageCartId)
         .then(() => {
-          setLocalStorageCartId(undefined)
+          setLocalStorageCartId("")
           refetchCart()
           toast.success("Cart synchronized successfully")
         })
@@ -76,7 +77,13 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
           toast.error("Failed to synchronize cart")
         })
     }
-  }, [isAuthenticated, localStorageCartId, setLocalStorageCartId, refetchCart])
+  }, [
+    isAuthenticated,
+    isLoadingSession,
+    localStorageCartId,
+    setLocalStorageCartId,
+    refetchCart,
+  ])
 
   const addItemToCart = useCallback(
     async (dto: AddItemToCartDto) => {

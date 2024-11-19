@@ -1,8 +1,9 @@
 "use client"
-import { cn } from "@/libs/cn"
 import { IAddress } from "@/modules/types/address"
-import { Anchor, Group, Radio } from "@mantine/core"
-import React from "react"
+import { Anchor, Button, Group, Radio, Text } from "@mantine/core"
+import React, { useEffect } from "react"
+import { AddressItem } from "../components/address-item"
+import { useCheckoutStore } from "../store/use-checkout-store"
 
 interface AddressListProps {
   addresses: IAddress[]
@@ -11,6 +12,7 @@ interface AddressListProps {
   onRemove: (addressId: string) => void
   setSelectedAddress: (address: IAddress) => void
   selectedAddress: IAddress | null
+  isLoading?: boolean
 }
 
 export const AddressList: React.FC<AddressListProps> = ({
@@ -20,88 +22,71 @@ export const AddressList: React.FC<AddressListProps> = ({
   handleAddNewAddress,
   setSelectedAddress,
   selectedAddress,
+  isLoading,
 }) => {
-  return (
-    <Radio.Group
-      value={selectedAddress?.id}
-      onChange={(value) => {
-        const address = addresses.find((address) => address?.id === value)
-        if (address) setSelectedAddress(address)
-      }}
-    >
-      <Group className='border p-3 rounded'>
-        <p className='font-semibold mb-2 border-b w-full pb-2'>Addresses</p>
-        {addresses?.map((address) => (
-          <AddressItem
-            key={address.id}
-            address={address}
-            selectedAddress={selectedAddress}
-            onEdit={onEdit}
-            onRemove={onRemove}
-            setSelectedAddress={setSelectedAddress}
-          />
-        ))}
-        <Anchor onClick={handleAddNewAddress} className='text-sm'>
-          Add new address
-        </Anchor>
-      </Group>
-    </Radio.Group>
-  )
-}
+  const { setTempSelectedId, tempSelectedId } = useCheckoutStore()
 
-interface AddressItemProps {
-  address: IAddress
-  selectedAddress: IAddress | null
-  onEdit: (address: IAddress) => void
-  onRemove: (addressId: string) => void
-  setSelectedAddress: (address: IAddress) => void
-}
+  useEffect(() => {
+    setTempSelectedId(selectedAddress?.id ?? null)
+  }, [selectedAddress, setTempSelectedId])
 
-const AddressItem: React.FC<AddressItemProps> = ({
-  address,
-  selectedAddress,
-  onEdit,
-  onRemove,
-  setSelectedAddress,
-}) => {
+  if (isLoading) {
+    return <div className='animate-pulse h-32 bg-gray-100 rounded' />
+  }
+
+  if (!addresses?.length) {
+    return (
+      <div className='border p-4 rounded text-center'>
+        <Text className='text-gray-600 mb-2'>No addresses found</Text>
+        <Anchor onClick={handleAddNewAddress}>Add your first address</Anchor>
+      </div>
+    )
+  }
+
+  const handleConfirmAddress = () => {
+    const address = addresses.find((address) => address?.id === tempSelectedId)
+    if (address) setSelectedAddress(address)
+  }
+
   return (
-    <div className='flex items-center justify-between w-full'>
-      <Radio.Card
-        checked={address.id === selectedAddress?.id}
-        onClick={() => setSelectedAddress(address)}
-        className={cn(
-          "flex p-2 gap-2 border-transparent justify-between items-center",
-          {
-            "border-primary bg-pink-50": address.id === selectedAddress?.id,
-          }
-        )}
+    <div className='space-y-3'>
+      <Radio.Group
+        value={tempSelectedId}
+        onChange={setTempSelectedId}
+        aria-label='Select delivery address'
       >
-        <div className='flex gap-2'>
-          <Radio.Indicator />
-          <div className='text-sm flex gap-1'>
-            <strong>{`${address.firstName} ${address.lastName}${
-              address.isDefault ? " (Default)" : ""
-            }`}</strong>
-            ,{address.street && <span>{address.street},</span>}
-            {address.state && <span>{address.state},</span>}
-            <span>{`${address.city}, ${address.zipCode || ""}`}</span>
-            <span>{address.countryCode}</span>
-            <span>{address.phone}</span>
+        <Group className='border p-3 rounded'>
+          <div className='flex justify-between items-center w-full border-b pb-2'>
+            <Text className='font-semibold'>Addresses</Text>
+            <Anchor
+              onClick={handleAddNewAddress}
+              className='text-sm'
+              aria-label='Add new address'
+            >
+              Add new address
+            </Anchor>
           </div>
-        </div>
-        <div>
-          <Anchor size='sm' onClick={() => onEdit(address)}>
-            Edit
-          </Anchor>
-          <Anchor
-            size='sm'
-            className='ml-2'
-            onClick={() => onRemove(address.id)}
-          >
-            Remove
-          </Anchor>
-        </div>
-      </Radio.Card>
+          <div className='w-full space-y-2'>
+            {addresses.map((address) => (
+              <AddressItem
+                key={address.id}
+                address={address}
+                selectedAddress={selectedAddress}
+                onEdit={onEdit}
+                onRemove={onRemove}
+              />
+            ))}
+          </div>
+        </Group>
+      </Radio.Group>
+
+      <Button
+        onClick={handleConfirmAddress}
+        disabled={!tempSelectedId}
+        color='primary'
+      >
+        Use this address
+      </Button>
     </div>
   )
 }

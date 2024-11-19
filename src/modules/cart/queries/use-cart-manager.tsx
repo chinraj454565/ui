@@ -6,6 +6,7 @@ import { IAddress } from "@/modules/types/address"
 import { IProductVariant } from "@/modules/types/product"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useCallback } from "react"
+import { toast } from "react-toastify"
 import { useCart } from "../providers/CartProvider"
 
 interface VariantWithProduct {
@@ -144,8 +145,15 @@ export const useCartManager = () => {
   }, [cart?.id, removeRewardPoints])
 
   const updateCartShippingAddress = useMutation({
-    mutationFn: async (addressId: string) => {
-      return api.cart.updateCartById(cart?.id!, {
+    mutationFn: async ({
+      addressId,
+      cartId,
+    }: {
+      addressId: string
+      cartId: string
+    }) => {
+      if (!cartId) return
+      return api.cart.updateCartById(cartId, {
         shippingAddressId: addressId,
       })
     },
@@ -157,9 +165,20 @@ export const useCartManager = () => {
   const handleAddressSelection = useCallback(
     async (address: IAddress) => {
       if (!cart?.id) return
-      await updateCartShippingAddress.mutateAsync(address.id)
+      await updateCartShippingAddress.mutateAsync(
+        {
+          addressId: address.id,
+          cartId: cart.id,
+        },
+        {
+          onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ["cart"] })
+            toast.success("Shipping address updated")
+          },
+        }
+      )
     },
-    [cart?.id, updateCartShippingAddress]
+    [cart?.id, updateCartShippingAddress, queryClient]
   )
 
   const removeAddress = useMutation({
