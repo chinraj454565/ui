@@ -8,7 +8,7 @@ import { populateError } from "@/modules/core/lib/error"
 import ProductImage from "@/modules/product/components/product-image"
 import { IProduct } from "@/modules/types/product"
 import { zodResolver } from "@hookform/resolvers/zod"
-import { Badge, Button, Input, Skeleton } from "@mantine/core"
+import { Badge, Button, Input, InputLabel, Skeleton } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import React from "react"
@@ -86,6 +86,8 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
     },
   })
 
+  const reviewLength = form.watch("review")?.length || 0
+
   const onSubmit = (data: ReviewFormValues) => {
     mutation.mutate(data)
   }
@@ -134,8 +136,11 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         </div>
 
         <div className='mb-4 max-w-md'>
+          <div className='flex w-full justify-between'>
+            <InputLabel>Review</InputLabel>
+            <p className='text-sm text-gray-500'>{reviewLength} characters</p>
+          </div>
           <Textarea
-            label='Review'
             name='review'
             placeholder='Write your review'
             control={form.control}

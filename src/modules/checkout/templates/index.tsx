@@ -87,12 +87,6 @@ const CheckoutTemplate: FC = () => {
     return <div>Loading...</div>
   }
 
-  if (cart && cart.lineItems.length === 0) {
-    router.push("/cart")
-
-    return <div>Redirecting to cart...</div>
-  }
-
   return (
     <div className='max-w-6xl mx-auto lg:px-4'>
       {cart && (

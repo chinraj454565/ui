@@ -6,7 +6,7 @@ import { Button, Divider, NativeSelect, Rating } from "@mantine/core"
 
 import { useEffect, useState, type FC } from "react"
 import { FaCheck } from "react-icons/fa6"
-import { IoChevronDown } from "react-icons/io5"
+import { IoChevronDown, IoHeart } from "react-icons/io5"
 import { useCartManager } from "../../cart/queries/use-cart-manager"
 import { renderOptionValues } from "../lib/render-option-value"
 import { useProduct } from "../provider/product-provider"
@@ -81,6 +81,16 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           <p className='text-sm text-gray-500'>
             ({averageRatingData?.totalReviews || 0} ratings)
           </p>
+          <Divider orientation='vertical' />
+          <div className='flex items-center'>
+            <IoHeart className='w-4 h-4 text-gray-600' />
+            <span className='ml-1 text-sm whitespace-nowrap text-gray-600'>
+              {Intl.NumberFormat("en-US", {
+                notation: "compact",
+              }).format(product?._count.lists || 0)}{" "}
+              loves
+            </span>
+          </div>
         </div>
         {/* <p className='text-sm text-gray-500 font-medium'>
           Highly rated by customers for:{" "}
