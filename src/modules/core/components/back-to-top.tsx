@@ -34,7 +34,7 @@ const BackToTop: FC<BackToTopProps> = ({ threshold = 300 }) => {
       {isVisible && (
         <Button
           onClick={scrollToTop}
-          color='black'
+          color='primary'
           size='xs'
           radius='xl'
           className='fixed z-[10] top-10 left-0 right-0 mx-auto w-fit'

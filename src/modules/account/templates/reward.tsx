@@ -1,5 +1,5 @@
 "use client"
-import { useSession } from "@/modules/auth/queries/use-session"
+import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
 import { Card, Text } from "@mantine/core"
 import type { FC } from "react"
 import CustomerRewardTransactionsTable from "../tables/reward-transactions-log/table"
@@ -7,14 +7,12 @@ import CustomerRewardTransactionsTable from "../tables/reward-transactions-log/t
 interface RewardTemplateProps {}
 
 const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
-  const { customer } = useSession()
+  const rewardPoints = useCustomerRewardPoints()
   return (
     <div>
       <Card withBorder shadow='sm' my='sm'>
         <Text fw={500}>Your Reward Balance</Text>
-        <Text className='text-2xl font-medium'>
-          {customer?.rewardAccount?.points || 0} Points
-        </Text>
+        <Text className='text-2xl font-medium'>{rewardPoints || 0} Points</Text>
       </Card>
       <CustomerRewardTransactionsTable />
     </div>

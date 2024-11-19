@@ -1,5 +1,5 @@
 import { IOrder } from "@/modules/types/order"
-import { Button, Card, Popover } from "@mantine/core"
+import { Anchor, Button, Card, Popover } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import dayjs from "dayjs"
 import Link from "next/link"
@@ -9,9 +9,10 @@ import OrderProductCard from "./order-history-product-card"
 
 interface OrderCardProps {
   order: IOrder
+  single?: boolean
 }
 
-const OrderCard: FC<OrderCardProps> = ({ order }) => {
+const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
   const [opened, { open, close }] = useDisclosure(false)
   return (
     <Card withBorder radius='md'>
@@ -71,7 +72,19 @@ const OrderCard: FC<OrderCardProps> = ({ order }) => {
           </div>
         </div>
         <div>
-          <p className='text-sm font-bold'>Order # {order.id}</p>
+          <p className='text-xs'>Order # {order.id}</p>
+          {!single && (
+            <div className='flex justify-end'>
+              <Anchor
+                component={Link}
+                className='text-xs'
+                underline='always'
+                href={`/account/orders/${order.id}`}
+              >
+                View Order
+              </Anchor>
+            </div>
+          )}
         </div>
       </Card.Section>
       <Card.Section className='p-3'>
