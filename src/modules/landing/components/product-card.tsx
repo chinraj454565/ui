@@ -1,6 +1,6 @@
 import ProductImage from "@/modules/product/components/product-image"
 import { IProduct } from "@/modules/types/product"
-import { Button, Text } from "@mantine/core"
+import { Text } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import Link from "next/link"
 import type { FC } from "react"
@@ -37,7 +37,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
           height={300}
         />
       </Link>
-      <Button
+      {/* <Button
         onClick={handleQuickLook}
         variant='filled'
         color='primary'
@@ -45,7 +45,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
         className='absolute top-[205px] left-2 right-2 w-[calc(100%-1rem)] opacity-0 group-hover:opacity-100 transition-opacity duration-300'
       >
         Quick Look
-      </Button>
+      </Button> */}
       {product?.createdAt &&
         new Date(product.createdAt).getTime() >
           new Date().getTime() - 7 * 24 * 60 * 60 * 1000 && (
