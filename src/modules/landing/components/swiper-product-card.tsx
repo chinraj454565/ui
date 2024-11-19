@@ -30,6 +30,8 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
 }) => {
   return (
     <Card
+      component={Link}
+      href={link}
       className={cn("w-full p-0 h-full")}
       styles={{
         root: {
