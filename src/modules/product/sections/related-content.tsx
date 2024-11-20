@@ -41,18 +41,16 @@ const RelatedContent: FC<RelatedContentProps> = () => {
           <>
             <p className='text-sm font-semibold'>Tags: </p>
 
-            {product?.product?.tags
-              ?.map((tag, index) => (
-                <Anchor
-                  key={`tags--${index}`}
-                  component={Link}
-                  className='text-sm'
-                  href={`/search?q=${encodeURIComponent(tag)}`}
-                >
-                  {tag}
-                </Anchor>
-              ))
-              .join(",")}
+            {product?.product?.tags?.map((tag, index) => (
+              <Anchor
+                key={`tags--${index}`}
+                component={Link}
+                className='text-sm'
+                href={`/search?q=${encodeURIComponent(tag)}`}
+              >
+                {tag} ,
+              </Anchor>
+            ))}
           </>
         )}
         {/* {product?.product.} */}
