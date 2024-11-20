@@ -48,7 +48,8 @@ const RelatedContent: FC<RelatedContentProps> = () => {
                 className='text-sm'
                 href={`/search?q=${encodeURIComponent(tag)}`}
               >
-                {tag} ,
+                {tag}
+                {index < (product?.product?.tags?.length ?? 0) - 1 && ","}
               </Anchor>
             ))}
           </>
