@@ -1,11 +1,9 @@
 import { api } from "@/api"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
-import { Button, TextInput } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import type { FC } from "react"
 import { useState } from "react"
-import { useForm } from "react-hook-form"
 import { toast } from "react-toastify"
 import { useCartManager } from "../queries/use-cart-manager"
 
@@ -18,8 +16,6 @@ const BeautyInsiderBenefits: FC<BeautyInsiderBenefitsProps> = () => {
   const queryClient = useQueryClient()
   const { cart } = useCartManager()
   const queryKey = customer ? ["cart", customer?.id] : ["cart"]
-
-
 
   const applyPromoCodeMutation = useMutation({
     mutationFn: (code: string) =>
@@ -100,13 +96,14 @@ const BeautyInsiderBenefits: FC<BeautyInsiderBenefitsProps> = () => {
           </div>
         </div>
       </div> */}
-      <div className='bg-white rounded p-3'>
-        {/* <p className='text-blue-500 text-xs'>View Featured offers</p> */}
-        <div className='text-blue-500'>Apply Discount Code</div>
-        <div className='flex gap-2 mt-3'>
+      {/* <div className='bg-white rounded p-3'> */}
+      {/* <p className='text-blue-500 text-xs'>View Featured offers</p> */}
+      {/* <div className='text-blue-500'>Apply Discount Code</div> */}
+      {/* <div className='flex gap-2 mt-3'> */}
 
-        </div>
-      </div>
+      {/* </div> */}
+      {/* </div> */}
+      {/* // </div> */}
     </div>
   )
 }

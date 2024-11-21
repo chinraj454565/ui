@@ -1,16 +1,20 @@
 "use client"
 import { ActionIcon, Button, ScrollArea } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
+import { useQueryState } from "nuqs"
 import type { FC } from "react"
 import {
   HiOutlineAdjustmentsHorizontal,
   HiOutlineChevronDown,
 } from "react-icons/hi2"
+import { sortByOptions } from "../sorter"
 import FilterModal from "./filter-modal"
 
 interface FilterNavProps {}
 
 const FilterNav: FC<FilterNavProps> = () => {
+  const [sortBy, setSortBy] = useQueryState("sortBy")
+
   const [opened, { open, close }] = useDisclosure(false)
   return (
     <ScrollArea h={60} className='w-full lg:hidden mt-4'>
@@ -26,7 +30,11 @@ const FilterNav: FC<FilterNavProps> = () => {
           color='primary'
           rightSection={<HiOutlineChevronDown size='12' />}
         >
-          Sort: Best Selling
+          Sort:{" "}
+          <strong>
+            {sortByOptions.find((option) => option.value === sortBy)?.label ??
+              "Relevance"}
+          </strong>
         </Button>
       </div>
 

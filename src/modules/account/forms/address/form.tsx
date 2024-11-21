@@ -125,7 +125,7 @@ const AddressForm: FC<AddressFormProps> = ({
           placeholder='State'
         />
       </div>
-      <div className='col-span-2 grid grid-cols-3 gap-5'>
+      <div className='col-span-2 grid grid-cols-2 md:grid-cols-3 gap-5'>
         <NumberInput
           control={form.control}
           name='zipCode'

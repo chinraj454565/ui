@@ -16,8 +16,8 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
   const [opened, { open, close }] = useDisclosure(false)
   return (
     <Card withBorder radius='md'>
-      <Card.Section className='bg-secondary px-2 py-3 flex justify-between'>
-        <div className='flex flex-col md:flex-row gap-2'>
+      <Card.Section className='bg-secondary px-2 py-3 flex flex-col md:flex-row justify-between'>
+        <div className='flex order-2 md:order-1 flex-col md:flex-row gap-2'>
           <div className='md:w-[110px]'>
             <p className='text-xs uppercase'>Order Placed</p>
             <p className='text-sm font-semibold'>
@@ -71,7 +71,7 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
             </Popover>
           </div>
         </div>
-        <div>
+        <div className='order-1 md:order-2 flex flex-wrap mb-1 md:mb-0'>
           <p className='text-xs'>Order # {order.id}</p>
           {!single && (
             <div className='flex justify-end'>

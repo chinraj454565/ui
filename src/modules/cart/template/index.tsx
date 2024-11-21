@@ -8,7 +8,6 @@ import { PiInfoLight, PiPackageThin } from "react-icons/pi"
 import SignedOut from "@/modules/auth/components/signed-out"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { ICart } from "@/modules/types/cart"
-import BeautyInsiderBenefits from "../components/beauty-insider-benefits"
 import CostSummary from "../components/cost-summary"
 import StandardCart from "../components/standard-cart"
 import DiscountForm from "../forms/discount-form"
@@ -122,7 +121,10 @@ const CartTemplate: FC<CartTemplateProps> = () => {
       </div> */}
       <div className='xl:hidden flex-col flex  gap-6 mb-5'>
         <CostSummary cart={cart as ICart} />
-        <BeautyInsiderBenefits />
+        <Card withBorder className='space-y-2'>
+          <p className='text-sm'>Have a promo code?</p>
+          <DiscountForm />
+        </Card>
       </div>
     </>
   )

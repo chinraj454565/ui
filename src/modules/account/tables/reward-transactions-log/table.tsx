@@ -1,5 +1,5 @@
 import { usePagination } from "@/modules/common/hooks/usePagination"
-import { Card, Pagination, Table, Title } from "@mantine/core"
+import { Card, Pagination, ScrollArea, Table, Title } from "@mantine/core"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
 import useRewardTransactions from "../../queries/use-reward-transactions"
@@ -12,58 +12,63 @@ const CustomerRewardTransactionsTable: FC<
   const [page, setPage] = useQueryState("page")
   const { requestParams } = usePagination()
   const { data } = useRewardTransactions(requestParams())
+
+  // Create responsive column definitions
+  const columns = [
+    { accessor: "points", title: "Points" },
+    { accessor: "type", title: "Type" },
+    { accessor: "expiresAt", title: "Expires At" },
+    { accessor: "reason", title: "Reason" },
+    { accessor: "date", title: "Date" },
+  ]
+
   return (
     <Card withBorder shadow='sm' my='sm'>
       <Title order={5} mb='sm'>
         Reward Transactions Log
       </Title>
-      <Table>
-        <thead>
-          <tr className='text-sm [&>th]:border font-medium [&>th]:px-2 [&>th]:py-1 [&>th]:text-left'>
-            <th>Points</th>
-            <th>Type</th>
-
-            <th>Expires At</th>
-            <th>Reason</th>
-            <th>Date</th>
-          </tr>
-        </thead>
-        <tbody>
-          {data?.data?.data?.map((transaction) => (
-            <tr
-              className='text-sm [&>td]:px-2 [&>td]:border [&>td]:py-2 [&>td]:text-left'
-              key={transaction.id}
-            >
-              <td>{transaction.points}</td>
-              <td>{transaction.type}</td>
-
-              <td>
-                {transaction.expiresAt
-                  ? new Date(transaction.expiresAt).toLocaleDateString(
-                      "en-US",
-                      {
-                        month: "2-digit",
-                        day: "2-digit",
-                        year: "numeric",
-                      }
-                    )
-                  : "-"}
-              </td>
-              <td>{transaction.reason}</td>
-              <td>
-                {new Date(transaction.createdAt).toLocaleDateString("en-US", {
-                  month: "2-digit",
-                  day: "2-digit",
-                  year: "numeric",
-                })}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </Table>
+      <ScrollArea>
+        <Table stickyHeader highlightOnHover>
+          <Table.Thead>
+            <Table.Tr>
+              {columns.map((column) => (
+                <Table.Th key={column.accessor}>{column.title}</Table.Th>
+              ))}
+            </Table.Tr>
+          </Table.Thead>
+          <Table.Tbody>
+            {data?.data?.data?.map((transaction) => (
+              <Table.Tr key={transaction.id}>
+                <Table.Td>{transaction.points}</Table.Td>
+                <Table.Td>{transaction.type}</Table.Td>
+                <Table.Td>
+                  {transaction.expiresAt
+                    ? new Date(transaction.expiresAt).toLocaleDateString(
+                        "en-US",
+                        {
+                          month: "2-digit",
+                          day: "2-digit",
+                          year: "numeric",
+                        }
+                      )
+                    : "-"}
+                </Table.Td>
+                <Table.Td>{transaction.reason}</Table.Td>
+                <Table.Td>
+                  {new Date(transaction.createdAt).toLocaleDateString("en-US", {
+                    month: "2-digit",
+                    day: "2-digit",
+                    year: "numeric",
+                  })}
+                </Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </ScrollArea>
 
       <Pagination
-        className='mt-3'
+        mt='md'
         onChange={(page) => {
           setPage(page.toString())
         }}
