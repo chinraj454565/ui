@@ -64,6 +64,7 @@ const TabsPage: FC<TabsPageProps> = ({ tab }) => {
       <OrderLists />
 
       <Pagination
+        className='mb-3 md:mb-0'
         total={ordersData?.data?.meta?.lastPage ?? 0}
         value={ordersData?.data?.meta?.currentPage ?? 1}
         onChange={(page) => {

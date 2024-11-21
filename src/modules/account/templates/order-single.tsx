@@ -35,19 +35,19 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
     return (
       <div>
         <h1 className='text-2xl font-bold mb-3'>Order Details</h1>
-        <div className='flex items-center gap-2 mb-2'>
+        <div className='flex flex-col md:flex-row md:items-center gap-2 mb-2'>
           <p className='text-sm text-gray-600'>
             Ordered on{" "}
             {dayjs(data?.data?.data?.createdAt).format("DD MMMM YYYY")}
           </p>
-          <Divider orientation='vertical' />
+          <Divider className='hidden md:block' orientation='vertical' />
           <p className='text-sm text-gray-600'>
             Order # {data?.data?.data?.id}
           </p>
         </div>
         <Card withBorder mb='md'>
-          <div className='grid grid-cols-[1fr_350px]'>
-            <div className='flex w-full gap-2'>
+          <div className='grid grid-cols-1 gap-4 md:grid-cols-[1fr_350px]'>
+            <div className='flex flex-col md:flex-row w-full gap-2'>
               <div className='lg:w-[200px]'>
                 <h3 className='font-semibold mb-2'>Shipping Address</h3>
                 <p>{data?.data?.data?.shippingAddress?.firstName}</p>
@@ -68,7 +68,12 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                 </p>
               </div>
             </div>
-            <Card p={0} pl='sm'>
+            <Card
+              p={0}
+              classNames={{
+                root: "p-0",
+              }}
+            >
               <p className='text-lg font-medium mb-4'>Order Summary</p>
               <Table>
                 <TableTbody>

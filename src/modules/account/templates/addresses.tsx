@@ -27,6 +27,7 @@ const AddressesTemplate: FC<AddressesTemplateProps> = () => {
       <Button
         leftSection={<IoAdd />}
         size='sm'
+        mb='sm'
         onClick={() => setShowForm(true)}
         variant='light'
       >

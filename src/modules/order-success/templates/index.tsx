@@ -43,7 +43,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
       <div className='container'>
         <div className='bg-secondary p-4 rounded-md'>
           <div className='bg-white rounded-md p-4'>
-            <div className='grid md:grid-cols-[1fr_400px] gap-4'>
+            <div className='grid md:grid-cols-[1fr_400px] grid-cols-1 gap-4'>
               <div className=''>
                 <div className='flex flex-col gap-2'>
                   <div className='flex gap-2 items-center'>
@@ -230,7 +230,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   </div>
                 </div>
               </div>
-              <div className='flex justify-center items-center w-[400px] h-[300px]'>
+              <div className='flex justify-center items-center md:w-[400px] h-[300px]'>
                 <Image
                   src='/wheel.png'
                   className='w-full h-full object-cover'
