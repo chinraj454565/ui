@@ -9,6 +9,7 @@ export interface ISearchProductsParams {
   page?: string | null
   limit?: string | null
   minRating?: string | null
+  currentPage?: string | null
   sortBy?:
     | "top-rated"
     | "best-selling"

@@ -4,11 +4,12 @@ import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { IAddress } from "@/modules/types/address"
 import { ICart } from "@/modules/types/cart"
-import { Anchor, Button, Divider } from "@mantine/core"
+import { Anchor, Divider } from "@mantine/core"
 import { FC } from "react"
 import { toast } from "react-toastify"
 import { useCheckout } from "../providers/checkout-provider"
 import { useCheckoutStore } from "../store/use-checkout-store"
+import OrderButton from "./order-button"
 
 interface CartSummaryProps {
   cart: ICart
@@ -56,7 +57,7 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
           ? "Select payment method"
           : "Select payment method"
       case "review":
-        return "Place your order"
+        return "Place your order 2"
       default:
         return "Proceed to checkout"
     }
@@ -149,15 +150,7 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
     <>
       <div className='flex flex-col gap-4'>
         <div className='lg:flex flex-col gap-2 hidden'>
-          {!isCreatingAddress && (
-            <Button
-              fullWidth
-              disabled={isButtonDisabled()}
-              onClick={handleButtonClick}
-            >
-              {getButtonText()}
-            </Button>
-          )}
+          <OrderButton cart={cart} onPlaceOrder={onPlaceOrder} />
           <p className='text-xs'>
             By placing your order, you agree to BeautyBarn{" "}
             <Anchor className='text-xs'>privacy notice</Anchor> and{" "}

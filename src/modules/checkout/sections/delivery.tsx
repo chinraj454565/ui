@@ -3,8 +3,9 @@
 import ProductImage from "@/modules/product/components/product-image"
 import { ICart } from "@/modules/types/cart"
 import { IProduct, IProductVariant } from "@/modules/types/product"
-import { Anchor, Button, Card, Indicator } from "@mantine/core"
+import { Anchor, Card, Indicator } from "@mantine/core"
 import type { FC } from "react"
+import OrderButton from "../components/order-button"
 
 interface DeliveryProps {
   cart: ICart
@@ -111,15 +112,13 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
         className='fixed lg:static bottom-0 w-full left-0 bg-white z-[100] h-auto'
       >
         <div className='flex flex-col lg:flex-row items-center gap-4'>
-          <Button
+          <OrderButton
+            cart={cart}
+            onPlaceOrder={onPlaceOrder}
             radius='xl'
             size='sm'
             className='block w-full lg:w-auto '
-            color='primary'
-            onClick={onPlaceOrder}
-          >
-            Place your order
-          </Button>
+          />
           <div className='flex flex-col gap-0.5'>
             <p className='text-sm font-semibold'>
               Order Total: ₹{formatPrice(cart?.total || 0)}

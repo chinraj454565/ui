@@ -59,6 +59,7 @@ interface ISearchProviderProps {
   products: IProduct[]
   brands: ISearchBrand[]
   attributes: ISearchAttribute[]
+  currentPage?: string | null
   meta: {
     total: number
     items: number
@@ -83,7 +84,14 @@ export const SearchProvider = ({
 }: ISearchProviderProps) => {
   return (
     <SearchContext.Provider
-      value={{ products, brands, attributes, meta, ratingsCounts, loading }}
+      value={{
+        products,
+        brands,
+        attributes,
+        meta,
+        ratingsCounts,
+        loading,
+      }}
     >
       {children}
     </SearchContext.Provider>
