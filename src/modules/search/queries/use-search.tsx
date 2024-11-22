@@ -16,6 +16,5 @@ export const useSearchProducts = (params: ISearchProductsParams) => {
         : undefined
     },
     initialPageParam: 1,
-
   })
 }

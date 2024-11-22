@@ -45,6 +45,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   limit,
   minRating,
   sortBy,
+  currentPage,
 }) => {
   const {
     data: searchResponse,
@@ -64,6 +65,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     limit: limit ? String(limit) : undefined,
     minRating: minRating ? String(minRating) : undefined,
     sortBy: sortBy || undefined,
+    currentPage,
   })
 
   const [brandsState, setBrandsState] = useState<
@@ -106,6 +108,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     <SearchProvider
       products={allProducts}
       brands={brandsState}
+      currentPage={currentPage}
       attributes={attributesState}
       loading={isLoading || isFetchingNextPage}
       ratingsCounts={ratingsCounts}

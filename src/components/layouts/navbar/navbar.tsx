@@ -111,34 +111,38 @@ const Navbar: FC<NavbarProps> = () => {
           </div>
         </div>
       </header>
-      {pathname === "/" && (
-        <div className='border-y md:hidden'>
-          <div className='container py-3 flex justify-between'>
-            <div>
-              <p className='text-sm font-bold'>Sign in for FREE Shipping 🚚</p>
-              <p className='text-xs'>
-                Don&apos;t have an account?{" "}
-                <button
-                  onClick={() => setCurrentView("sign-up-email")}
-                  className='text-blue-600 underline'
+      <SignedOut>
+        {pathname === "/" && (
+          <div className='border-y md:hidden'>
+            <div className='container py-3 flex justify-between'>
+              <div>
+                <p className='text-sm font-bold'>
+                  Sign in for FREE Shipping 🚚
+                </p>
+                <p className='text-xs'>
+                  Don&apos;t have an account?{" "}
+                  <button
+                    onClick={() => setCurrentView("sign-up-email")}
+                    className='text-blue-600 underline'
+                  >
+                    Create an account
+                  </button>
+                </p>
+              </div>
+              <div>
+                <Button
+                  onClick={() => setCurrentView("sign-in-email")}
+                  size='xs'
+                  radius='xl'
+                  className=' px-6 text-white'
                 >
-                  Create an account
-                </button>
-              </p>
-            </div>
-            <div>
-              <Button
-                onClick={() => setCurrentView("sign-in-email")}
-                size='xs'
-                radius='xl'
-                className=' px-6 text-white'
-              >
-                Sign In
-              </Button>
+                  Sign In
+                </Button>
+              </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </SignedOut>
     </>
   )
 }

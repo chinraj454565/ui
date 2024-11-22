@@ -25,6 +25,7 @@ const BrandsSearchTemplate: FC<BrandsSearchProps> = ({ brands }) => {
         minPrice={minPrice}
         maxPrice={maxPrice}
         page={page}
+        currentPage='brands'
         limit={limit}
         minRating={minRating}
         brands={brands}

@@ -1,5 +1,7 @@
+import { cn } from "@/libs/cn"
 import { usePagination } from "@/modules/common/hooks/usePagination"
-import { Card, Pagination, ScrollArea, Table, Title } from "@mantine/core"
+import { Card, Pagination, Table, Title } from "@mantine/core"
+import dayjs from "dayjs"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
 import useRewardTransactions from "../../queries/use-reward-transactions"
@@ -27,7 +29,7 @@ const CustomerRewardTransactionsTable: FC<
       <Title order={5} mb='sm'>
         Reward Transactions Log
       </Title>
-      <ScrollArea>
+      <Table.ScrollContainer className='hidden md:block' minWidth={300}>
         <Table stickyHeader highlightOnHover>
           <Table.Thead>
             <Table.Tr>
@@ -65,7 +67,55 @@ const CustomerRewardTransactionsTable: FC<
             ))}
           </Table.Tbody>
         </Table>
-      </ScrollArea>
+      </Table.ScrollContainer>
+
+      <Table.ScrollContainer className='md:hidden' minWidth={300}>
+        <Table stickyHeader highlightOnHover>
+          <Table.Tbody>
+            {data?.data?.data?.map((transaction) => (
+              <Table.Tr key={transaction.id}>
+                <Table.Td>
+                  <p>
+                    {transaction.type === "ADD" ? (
+                      <span className='text-green-500'>+</span>
+                    ) : (
+                      <span className='text-red-500'>-</span>
+                    )}
+                    <span
+                      className={cn("font-semibold", {
+                        "text-green-500": transaction.type === "ADD",
+                        "text-red-500": transaction.type === "REMOVE",
+                      })}
+                    >
+                      {transaction.points}
+                    </span>
+                  </p>
+                  <p>{transaction.reason}</p>
+                  <p>
+                    {transaction.expiresAt ? (
+                      <span>
+                        Expires:{" "}
+                        {new Date(transaction.expiresAt).toLocaleDateString(
+                          "en-US",
+                          {
+                            month: "2-digit",
+                            day: "2-digit",
+                            year: "numeric",
+                          }
+                        )}
+                      </span>
+                    ) : null}
+                  </p>
+                  <p className='text-gray-600'>
+                    Received On:{" "}
+                    {dayjs(transaction.createdAt).format("MMM D, YYYY")}
+                  </p>
+                </Table.Td>
+              </Table.Tr>
+            ))}
+          </Table.Tbody>
+        </Table>
+      </Table.ScrollContainer>
 
       <Pagination
         mt='md'

@@ -48,16 +48,15 @@ const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
               <p className='text-xs text-gray-400'>
                 {renderOptionValues(product?.variant)}
               </p>
+              <p className='text-sm font-bold pt-3 lg:pt-0'>
+                <Rupee value={product?.variant?.currentPrice} />
+              </p>
             </div>
           </div>
         </Link>
       </div>
-      <div>
-        <p className='text-sm font-bold pt-3 lg:pt-0'>
-          <Rupee value={product?.variant?.currentPrice} />
-        </p>
-      </div>
-      <div className=' flex lg:justify-end pt-3 lg:pt-0 gap-2'>
+      <div></div>
+      <div className=' flex lg:justify-end mt-3 lg:mt-0 pt-3 lg:pt-0 gap-2'>
         <Button
           variant='filled'
           onClick={() =>

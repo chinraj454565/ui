@@ -10,7 +10,7 @@ import {
 } from "@mantine/core"
 import { usePathname } from "next/navigation"
 import { useQueryState } from "nuqs"
-import { forwardRef, useState } from "react"
+import { forwardRef, useEffect, useState } from "react"
 import { LuSearch } from "react-icons/lu"
 import { useSearch } from "../../providers/search-provider"
 import FilterModal from "./filter-modal"
@@ -21,11 +21,21 @@ interface FilterBarProps {
 
 const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
   ({ onShowAllBrands }, ref) => {
-    const [brandsQuery, setBrandsQuery] = useQueryState("brands")
-    const [minRatingQuery, setMinRatingQuery] = useQueryState("minRating")
-    const [attributesQuery, setAttributesQuery] = useQueryState("attributes")
-    const [minPriceQuery, setMinPriceQuery] = useQueryState("minPrice")
-    const [maxPriceQuery, setMaxPriceQuery] = useQueryState("maxPrice")
+    const [brandsQuery, setBrandsQuery] = useQueryState("brands", {
+      clearOnDefault: true,
+    })
+    const [minRatingQuery, setMinRatingQuery] = useQueryState("minRating", {
+      clearOnDefault: true,
+    })
+    const [attributesQuery, setAttributesQuery] = useQueryState("attributes", {
+      clearOnDefault: true,
+    })
+    const [minPriceQuery, setMinPriceQuery] = useQueryState("minPrice", {
+      clearOnDefault: true,
+    })
+    const [maxPriceQuery, setMaxPriceQuery] = useQueryState("maxPrice", {
+      clearOnDefault: true,
+    })
 
     const pathname = usePathname()
 
@@ -90,6 +100,12 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
           : null
       })
     }
+
+    useEffect(() => {
+      if (!brandsQuery) {
+        setBrandSearch("")
+      }
+    }, [brandsQuery])
 
     return (
       <Accordion multiple defaultValue={["rating", "brand"]}>
@@ -204,16 +220,21 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                           } else {
                             setBrandsQuery((prev) => {
                               if (prev) {
-                                return prev
-                                  .split(",")
-                                  .filter((b) => b !== brand.handle)
-                                  .join(",")
+                                return (
+                                  prev
+                                    .split(",")
+                                    .filter((b) => b !== brand.handle)
+                                    .join(",") || null
+                                )
                               }
                               return null
                             })
                           }
                         }}
-                        checked={brandsQuery?.includes(brand.handle)}
+                        checked={
+                          brandsQuery?.split(",").includes(brand.handle) ||
+                          false
+                        }
                       />
                     ))}
                 </div>
