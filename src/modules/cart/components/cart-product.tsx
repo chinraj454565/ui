@@ -169,14 +169,29 @@ const CartProduct: FC<CartProductProps> = (props) => {
         {!lineItem.freeGiftId && (
           <div className=' mt-auto flex lg:hidden justify-between items-center'>
             <div className='items-center flex gap-2'>
-              <select className='text-xs border w-[40px] py-1 px-2 rounded-full'>
+              <select
+                value={lineItem?.quantity}
+                onChange={(e) => {
+                  const newQuantity = parseInt(e.target.value, 10)
+                  updateCartItemQuantity(lineItem.id, newQuantity)
+                }}
+                className='text-xs border w-[40px] py-1 px-2 rounded-full'
+              >
                 {Array.from({ length: 10 }, (_, i) => (
                   <option key={i} value={i + 1}>
                     {i + 1}
                   </option>
                 ))}
               </select>
-              <ActionIcon variant='outline' color='gray' size='sm' radius='xl'>
+              <ActionIcon
+                onClick={(e) => {
+                  removeCartItem(lineItem?.id)
+                }}
+                variant='outline'
+                color='gray'
+                size='sm'
+                radius='xl'
+              >
                 <IoTrashOutline className=' w-4 h-4' />
               </ActionIcon>
             </div>
@@ -187,17 +202,16 @@ const CartProduct: FC<CartProductProps> = (props) => {
                 color='gray'
                 size='compact-xs'
                 radius='xl'
+                onClick={(e) =>
+                  customer?.id
+                    ? addCartItemToWishlistMutation.mutate({
+                        lineItemId: lineItem?.id,
+                        variantId: lineItem?.productVariant?.id,
+                      })
+                    : setCurrentView("sign-in-email")
+                }
               >
                 Move to loves
-              </Button>
-              <Button
-                className=''
-                variant='outline'
-                color='gray'
-                size='compact-xs'
-                radius='xl'
-              >
-                Get it Sooner
               </Button>
             </div>
           </div>
