@@ -24,6 +24,7 @@
     "class-variance-authority": "^0.7.0",
     "dayjs": "^1.11.13",
     "embla-carousel-react": "^8.1.7",
+    "jwt-decode": "^4.0.0",
     "ky": "^1.7.2",
     "libphonenumber-js": "^1.11.12",
     "lodash.merge": "^4.6.2",
