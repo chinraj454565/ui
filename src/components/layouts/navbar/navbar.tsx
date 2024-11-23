@@ -7,10 +7,11 @@ import UserDropdown from "@/modules/common/components/user-dropdown"
 import { Button, Skeleton } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
-import { usePathname, useRouter, useSearchParams } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 
 import { useWishListsCount } from "@/modules/wish-list/queries/use-wish-list-count"
-import { useState, type FC } from "react"
+import { useQueryState } from "nuqs"
+import { type FC } from "react"
 import { LuSearch } from "react-icons/lu"
 import CartDropdown from "./cart-dropdown/cart-dropdown"
 import WishlistDropdown from "./wishlist-dropdown/wishlist-dropdown"
@@ -18,10 +19,9 @@ import WishlistDropdown from "./wishlist-dropdown/wishlist-dropdown"
 interface NavbarProps {}
 
 const Navbar: FC<NavbarProps> = () => {
-  const searchParams = useSearchParams()
   const { cart } = useCartManager()
   const pathname = usePathname()
-  const [search, setSearch] = useState(searchParams.get("q") ?? "")
+  const [search, setSearch] = useQueryState("q")
   const { setCurrentView } = useAuthModalStore()
   const router = useRouter()
   const { data, isLoading } = useWishListsCount()
@@ -54,10 +54,10 @@ const Navbar: FC<NavbarProps> = () => {
             <input
               type='search'
               name='q'
-              defaultValue={search ?? ""}
+              value={search ?? ""}
               onChange={(e) => setSearch(e.target.value)}
               placeholder='Search'
-              className='outline-none flex-1 p-2  sm:w-full  text-sm border-none bg-transparent'
+              className='outline-none flex-1 w-full p-2  sm:w-full  text-sm border-none bg-transparent'
             />
           </form>
           {/* <div className='border-r pr-3 hidden lg:block'>
