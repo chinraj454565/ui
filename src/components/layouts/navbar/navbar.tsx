@@ -21,7 +21,10 @@ interface NavbarProps {}
 const Navbar: FC<NavbarProps> = () => {
   const { cart } = useCartManager()
   const pathname = usePathname()
-  const [search, setSearch] = useQueryState("q")
+  const [search, setSearch] = useQueryState("q", {
+    clearOnDefault: true,
+    defaultValue: "",
+  })
   const { setCurrentView } = useAuthModalStore()
   const router = useRouter()
   const { data, isLoading } = useWishListsCount()
@@ -46,7 +49,7 @@ const Navbar: FC<NavbarProps> = () => {
           <form
             onSubmit={(e) => {
               e.preventDefault()
-              router.push(`/search?q=${search}`)
+              router.push(`/search?q=${search || ""}`)
             }}
             className='border w-16 flex-1 items-center bg-gray-100 flex h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
           >
