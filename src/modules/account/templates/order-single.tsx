@@ -1,7 +1,10 @@
 "use client"
+import { cn } from "@/libs/cn"
 import { formatPrice } from "@/libs/util"
 import useOrder from "@/modules/order-success/queries/use-order"
 import {
+  Anchor,
+  Breadcrumbs,
   Card,
   Divider,
   Skeleton,
@@ -20,6 +23,20 @@ interface OrderSingleTemplateProps {
   id: string
 }
 
+const items = [
+  {
+    title: "Your Account",
+    href: "/account",
+  },
+  {
+    title: "Orders",
+    href: "/account/orders",
+  },
+  {
+    title: "Order Details",
+  },
+]
+
 const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
   const { data, isLoading } = useOrder(id)
   if (isLoading) {
@@ -34,6 +51,19 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
     const order = data?.data?.data
     return (
       <div>
+        <Breadcrumbs className='mb-3'>
+          {items.map((item) => (
+            <Anchor
+              className={cn({
+                "text-gray-500": !item.href,
+              })}
+              key={item.title}
+              href={item.href}
+            >
+              {item.title}
+            </Anchor>
+          ))}
+        </Breadcrumbs>
         <h1 className='text-2xl font-bold mb-3'>Order Details</h1>
         <div className='flex flex-col md:flex-row md:items-center gap-2 mb-2'>
           <p className='text-sm text-gray-600'>

@@ -12,7 +12,7 @@ const ReviewCard: FC<ReviewCardProps> = ({ review }) => {
   return (
     <div className='flex flex-col lg:flex-row gap-3 py-3  pb-8'>
       <div className='lg:w-[200px] flex justify-between lg:flex-col space-y-3'>
-        <div className='space-y-3 flex md:flex-col'>
+        <div className='space-y-3 flex flex-col'>
           <Rating value={review?.rating} color='primary' readOnly />
           <p className='text-xs text-emerald-600 font-light'>
             Verified Purchase

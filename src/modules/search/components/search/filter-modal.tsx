@@ -55,6 +55,12 @@ const FilterModal: FC<FilterModalProps> = ({
   const [filteredBrands, setFilteredBrands] = useState(brands)
 
   useEffect(() => {
+    if (!tempBrandsQuery) {
+      setBrandSearch("")
+    }
+  }, [tempBrandsQuery])
+
+  useEffect(() => {
     setFilteredBrands(
       brands.filter((brand) =>
         brand.name.toLowerCase().includes(brandSearch.toLowerCase())
@@ -64,9 +70,25 @@ const FilterModal: FC<FilterModalProps> = ({
 
   useEffect(() => {
     if (opened) {
-      setActiveTabs([initialTab])
+      setActiveTabs([scrollTo ?? initialTab])
+      setTempBrandsQuery(brandsQuery)
+      setTempMinRatingQuery(minRatingQuery)
+      setTempAttributesQuery(attributesQuery)
+      setTempMinPriceQuery(minPriceQuery)
+      setTempMaxPriceQuery(maxPriceQuery)
+      setTempSortBy(sortBy)
     }
-  }, [opened, initialTab])
+  }, [
+    opened,
+    initialTab,
+    scrollTo,
+    brandsQuery,
+    minRatingQuery,
+    attributesQuery,
+    minPriceQuery,
+    maxPriceQuery,
+    sortBy,
+  ])
 
   const handleAttributeChange = (
     attributeCode: string,
@@ -188,7 +210,9 @@ const FilterModal: FC<FilterModalProps> = ({
                 <Checkbox
                   key={brand.id}
                   label={`${brand.name} (${brand.productCount})`}
-                  checked={tempBrandsQuery?.includes(brand.handle)}
+                  checked={
+                    tempBrandsQuery?.split(",").includes(brand.handle) || false
+                  }
                   onChange={(event) => {
                     if (event.target.checked) {
                       setTempBrandsQuery((prev) => {
@@ -200,10 +224,11 @@ const FilterModal: FC<FilterModalProps> = ({
                     } else {
                       setTempBrandsQuery((prev) => {
                         if (prev) {
-                          return prev
+                          const filtered = prev
                             .split(",")
                             .filter((b) => b !== brand.handle)
                             .join(",")
+                          return filtered || null
                         }
                         return null
                       })
@@ -371,9 +396,6 @@ const FilterModal: FC<FilterModalProps> = ({
                 break
               case "maxPrice":
                 setTempMaxPriceQuery(null)
-                break
-              case "sortBy":
-                setTempSortBy(null)
                 break
             }
           }}

@@ -58,10 +58,12 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
             <div className='flex items-center gap-2'>
               <div className='w-24 h-24'>
                 <Indicator
+                  inline
+                  size='22'
+                  label={item?.quantity}
                   classNames={{
-                    indicator: "w-4 h-4",
+                    indicator: "!z-[100]",
                   }}
-                  label={item?.quantity.toString()}
                 >
                   <ProductImage
                     product={item?.product as IProduct}
@@ -109,7 +111,7 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
 
       <Card
         withBorder
-        className='fixed lg:static bottom-0 w-full left-0 bg-white z-[100] h-auto'
+        className='fixed lg:static bottom-0 w-full left-0 bg-white z-[1000] h-auto'
       >
         <div className='flex flex-col lg:flex-row items-center gap-4'>
           <OrderButton
@@ -121,7 +123,7 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
           />
           <div className='flex flex-col gap-0.5'>
             <p className='text-sm font-semibold'>
-              Order Total: ₹{formatPrice(cart?.total || 0)}
+              Order Total: {formatPrice(cart?.total || 0)}
             </p>
             <p className='text-xs'>
               By placing your order, you agree to BeautyBarn{" "}

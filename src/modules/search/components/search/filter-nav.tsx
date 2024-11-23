@@ -1,13 +1,9 @@
 "use client"
-import { ActionIcon, Button, ScrollArea } from "@mantine/core"
+import { ActionIcon, ScrollArea } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
-import {
-  HiOutlineAdjustmentsHorizontal,
-  HiOutlineChevronDown,
-} from "react-icons/hi2"
-import { sortByOptions } from "../sorter"
+import { HiOutlineAdjustmentsHorizontal } from "react-icons/hi2"
 import FilterModal from "./filter-modal"
 
 interface FilterNavProps {}
@@ -22,7 +18,7 @@ const FilterNav: FC<FilterNavProps> = () => {
         <ActionIcon size='lg' color='primary' radius='xl' onClick={open}>
           <HiOutlineAdjustmentsHorizontal size='20' />
         </ActionIcon>
-        <Button
+        {/* <Button
           variant='filled'
           className='font-normal text-xs'
           size='sm'
@@ -35,7 +31,7 @@ const FilterNav: FC<FilterNavProps> = () => {
             {sortByOptions.find((option) => option.value === sortBy)?.label ??
               "Relevance"}
           </strong>
-        </Button>
+        </Button> */}
       </div>
 
       <FilterModal opened={opened} onClose={close} />

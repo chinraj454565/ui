@@ -23,6 +23,9 @@ const RewardPointForm = () => {
     control,
     formState: { errors },
   } = useForm<RewardPointFormData>({
+    defaultValues: {
+      rewardPoints: 0,
+    },
     resolver: zodResolver(rewardPointFormSchema),
   })
 
@@ -64,7 +67,11 @@ const RewardPointForm = () => {
       toast.error("Not enough reward points available")
       return
     }
-    await applyRewardPointsMutation.mutateAsync(data.rewardPoints)
+    await applyRewardPointsMutation.mutateAsync(data.rewardPoints, {
+      onSuccess: () => {
+        reset()
+      },
+    })
   }
 
   return (
