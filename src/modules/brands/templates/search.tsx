@@ -15,7 +15,9 @@ const BrandsSearchTemplate: FC<BrandsSearchProps> = ({ brands }) => {
   const [maxPrice] = useQueryState("maxPrice")
   const [page] = useQueryState("page")
   const [limit] = useQueryState("limit")
+  const [sortBy] = useQueryState("sortBy")
   const [minRating] = useQueryState("minRating")
+  const [q] = useQueryState("q")
   return (
     <>
       <SearchBoilerplate
@@ -26,6 +28,8 @@ const BrandsSearchTemplate: FC<BrandsSearchProps> = ({ brands }) => {
         maxPrice={maxPrice}
         page={page}
         currentPage='brands'
+        sortBy={sortBy}
+        q={q}
         limit={limit}
         minRating={minRating}
         brands={brands}
