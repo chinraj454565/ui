@@ -10,7 +10,7 @@ const VerificationHeader: FC<VerificationHeaderProps> = ({}) => {
     return (
       <div className='bg-red-200 text-red-500 text-center text-xs py-3'>
         Please verify your email address.{" "}
-        <Link href='/account/verify' className='underline'>
+        <Link href='/verify' className='underline'>
           Verify
         </Link>
         .

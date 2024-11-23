@@ -40,4 +40,12 @@ export class AuthClient extends BaseClient {
       type: "web",
     })
   }
+
+  async resendVerificationEmail(email: string) {
+    return await this.post("/resend-verification-email", { email })
+  }
+
+  async verifyEmail(email: string, token: string) {
+    return await this.post("/verify-email", { email, token })
+  }
 }
