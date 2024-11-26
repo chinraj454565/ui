@@ -21,8 +21,12 @@ const AboutBrand: FC<AboutBrandProps> = ({ handle }) => {
         >
           <p className='text-lg font-bold'>About the Brand</p>
         </Accordion.Control>
-        <Accordion.Panel>
-          <div className='grid grid-cols-2'>
+        <Accordion.Panel
+          classNames={{
+            content: "!p-0",
+          }}
+        >
+          <div className='grid lg:grid-cols-2'>
             <div className='flex flex-col gap-2'>
               <div className='max-w-[200px] max-h-[200px]'>
                 {brand?.data?.image && (

@@ -1,5 +1,5 @@
 import { useSession } from "@/modules/auth/queries/use-session"
-import { Anchor, Text } from "@mantine/core"
+import { Anchor, Box } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import type { FC } from "react"
 import EmailUpdateModal from "../modals/email-update-modal"
@@ -12,10 +12,10 @@ const EmailUpdate: FC<EmailUpdateProps> = ({}) => {
   return (
     <tr>
       <td className='text-sm font-medium'>Email</td>
-      <td className='text-sm max-w-[200px]'>
-        <Text component='span' truncate='end'>
-          {customer?.email}
-        </Text>
+      <td className='text-sm max-w-[100px] md:max-w-full w-full'>
+        <Box w={200}>
+          <span>{customer?.email}</span>
+        </Box>
       </td>
       <td>
         {customer?.provider === "local" && (

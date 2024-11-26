@@ -14,7 +14,7 @@ const FooterForm: FC<FooterFormProps> = () => {
           Something Beautiful
         </h3>
       </div>
-      <form action='' className='mt-auto'>
+      {/* <form action='' className='mt-auto'>
         <label className=' font-semibold text-sm mb-4'>
           Sign up for Beauty Barn text updates
         </label>
@@ -28,7 +28,7 @@ const FooterForm: FC<FooterFormProps> = () => {
             Sign Up
           </Button>
         </div>
-      </form>
+      </form> */}
       <form action='' className='mt-10'>
         <label className=' font-semibold text-sm mb-4'>
           Sign up for Beauty Barn Emails
@@ -37,7 +37,7 @@ const FooterForm: FC<FooterFormProps> = () => {
           <TextInput
             type='text'
             className='flex-1'
-            placeholder='Mobile Phone Number'
+            placeholder='Email Address'
           />
           <Button color='pink' radius='xl' variant='outline'>
             Sign Up

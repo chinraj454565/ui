@@ -1,4 +1,6 @@
+import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
+import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@mantine/core"
 import type { FC } from "react"
@@ -24,6 +26,9 @@ const EmailForm: FC<EmailFormProps> = ({ onSuccess }) => {
 
   const onSubmit = (data: EmailFormSchema) => {
     emailUpdateMutation.mutate(data, {
+      onError: (error) => {
+        populateError(form, error as IApiError)
+      },
       onSuccess: () => {
         form.reset()
         onSuccess?.()

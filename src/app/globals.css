@@ -72,3 +72,7 @@ select {
 .mantine-InputWrapper-error {
   @apply !px-3 !pb-2 !text-xs;
 }
+
+:root {
+  color-scheme: light !important;
+}

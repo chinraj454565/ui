@@ -1,21 +1,22 @@
-"use client";
+"use client"
 
-import { cn } from "@/libs/cn";
-import { useState, type FC } from "react";
-import { FiChevronDown } from "react-icons/fi";
+import { cn } from "@/libs/cn"
+import { useState, type FC } from "react"
+import { FiChevronDown } from "react-icons/fi"
 
 interface FooterAccordionProps {
-  title: string;
+  title: string
   links: {
-    title: string;
-    href: string;
-  }[];
+    title: string
+    href: string
+    target?: string
+  }[]
 }
 
 const FooterAccordion: FC<FooterAccordionProps> = ({ title, links }) => {
-  const [isOpen, setIsOpen] = useState(false);
+  const [isOpen, setIsOpen] = useState(false)
   return (
-    <div className="border-b border-gray-600">
+    <div className='border-b border-gray-600'>
       <div
         className={cn("flex  justify-between pt-7", {
           "pb-5": isOpen,
@@ -23,8 +24,8 @@ const FooterAccordion: FC<FooterAccordionProps> = ({ title, links }) => {
         })}
         onClick={() => setIsOpen(!isOpen)}
       >
-        <h3 className="text-sm text-primary font-semibold ">{title}</h3>
-        <button className="lg:hidden">
+        <h3 className='text-sm text-primary font-semibold '>{title}</h3>
+        <button className='lg:hidden'>
           <FiChevronDown />
         </button>
       </div>
@@ -37,8 +38,9 @@ const FooterAccordion: FC<FooterAccordionProps> = ({ title, links }) => {
         {links.map((link) => (
           <div key={link.title}>
             <a
-              className="hover:underline text-xs inline-block"
+              className='hover:underline text-xs inline-block'
               href={link.href}
+              target={link.target || "_self"}
             >
               {link.title}
             </a>
@@ -46,7 +48,7 @@ const FooterAccordion: FC<FooterAccordionProps> = ({ title, links }) => {
         ))}
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default FooterAccordion;
+export default FooterAccordion

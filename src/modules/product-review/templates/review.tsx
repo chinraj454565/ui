@@ -55,26 +55,6 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
     onSuccess: async (response) => {
       toast.success("Review submitted successfully.")
 
-      queryClient.setQueryData(
-        ["product-reviews", product?.id, requestParams()],
-        (oldData: any) => {
-          return {
-            ...oldData,
-            data: {
-              ...oldData?.data,
-              data: [response?.data?.data, ...(oldData?.data?.data || [])],
-            },
-          }
-        }
-      )
-
-      queryClient.setQueryData(["checkReview", product?.id], (oldData: any) => {
-        return {
-          ...oldData,
-          hasReviewed: true,
-        }
-      })
-
       queryClient.invalidateQueries({
         queryKey: ["averageRating", product?.id],
       })
@@ -83,6 +63,12 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
     },
     onError: (error: IApiError) => {
       populateError(form, error)
+      if (
+        !error?.response?.data?.errors.length &&
+        error?.response?.data?.message
+      ) {
+        toast.error(error?.response?.data?.message)
+      }
     },
   })
 
@@ -153,7 +139,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
           fullWidth
           color='primary'
           type='submit'
-          className='w-1/6'
+          className='md:w-1/6 w-full'
         >
           Save
         </Button>
