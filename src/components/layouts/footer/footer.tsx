@@ -1,4 +1,5 @@
 import { cn } from "@/libs/cn"
+import { whatsappUrl } from "@/libs/wa"
 import { Divider } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
@@ -24,18 +25,21 @@ const Footer: FC<FooterProps> = () => {
             />
             <div>
               <p className='font-medium text-xs group-hover:underline'>
-                Find a Store
+                Visit our Store
               </p>
-              <p className='text-xs'>Choose your store</p>
+              {/* <p className='text-xs'>Choose your store</p> */}
             </div>
           </Link>
-          <Link href='/' className='flex items-center group gap-2'>
+          <Link
+            href={whatsappUrl("I need customer service support")}
+            className='flex items-center group gap-2'
+          >
             <IconChat className='css-13o7eu2' />
             <div>
               <p className='font-medium text-xs group-hover:underline'>
                 Customer Service
               </p>
-              <p className='text-xs'>Chat is unavailable</p>
+              <p className='text-xs'>Whatsapp</p>
             </div>
           </Link>
           <Link href='/' className='hidden lg:flex items-center group gap-2'>
@@ -75,10 +79,10 @@ const Footer: FC<FooterProps> = () => {
             />
             <div>
               <p className='font-medium text-xs group-hover:underline'>
-                Beauty Barn Credit Card Program
+                BeautyBarn Rewards Program
               </p>
               <p className='text-xs'>
-                Want 25% off your Beauty Barn purchase?{" "}
+                Get rewards on every purchase?{" "}
                 <Link href='/' className='underline uppercase'>
                   Details
                 </Link>
@@ -92,12 +96,10 @@ const Footer: FC<FooterProps> = () => {
             title='About Beauty Barn'
             links={[
               { title: "About Beauty Barn", href: "/" },
-              { title: "Newsroom", href: "/" },
-              { title: "Careers", href: "/" },
-              { title: "Beauty Barn Values", href: "/" },
-
+              { title: "Blog", href: "blog.beautybarn.in", target: "_blank" },
+              { title: "BeautyBarn Values", href: "/" },
               { title: "Affiliates", href: "/" },
-              { title: "Beauty Barn Events", href: "/" },
+              { title: "BeautyBarn Consultation", href: "/" },
               { title: "Gift Cards", href: "/" },
               { title: "Report a Vulnerability", href: "/" },
             ]}
@@ -105,31 +107,21 @@ const Footer: FC<FooterProps> = () => {
           <FooterAccordion
             title='My Beauty Barn'
             links={[
-              { title: "Beauty Insider", href: "/" },
-              { title: "Community Profile", href: "/" },
-              { title: "Order Status", href: "/" },
-              { title: "Purchase History", href: "/" },
+              { title: "My BeautyBarn", href: "/" },
+              { title: "BeautyBarn Rewards", href: "/" },
               { title: "Account Settings", href: "/" },
-              { title: "Beauty Advisor Recommendations", href: "/" },
-
-              { title: "Beauty Offers", href: "/" },
-              { title: "Buying Guides", href: "/" },
+              { title: "Beauty Recommendations", href: "/" },
               { title: "Rewards Bazaar", href: "/" },
               { title: "Loves", href: "/" },
-              { title: "Book a Reservation", href: "/" },
             ]}
           />
           <FooterAccordion
             title='Help'
             links={[
-              { title: "Customer Service", href: "/" },
-              { title: "Returns & Exchanges", href: "/" },
-              { title: "Delivery and Pickup Options", href: "/" },
+              { title: "Customer Services", href: "/" },
+              { title: "Returns & Exchange", href: "/" },
               { title: "Shipping", href: "/" },
-              { title: "Billing", href: "/" },
-              { title: "Beauty Services FAQ", href: "/" },
-              { title: "Store Locations", href: "/" },
-              { title: "Online Ordering", href: "/" },
+              { title: "BeautyBarn FAQ", href: "/" },
               { title: "Accessibility", href: "/" },
             ]}
           />

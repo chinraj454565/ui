@@ -1,3 +1,4 @@
+"use client"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import Link from "next/link"

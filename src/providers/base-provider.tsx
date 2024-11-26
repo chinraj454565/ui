@@ -36,6 +36,7 @@ const queryClient = new QueryClient({
 const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
   return (
     <MantineProvider
+      forceColorScheme='light'
       theme={{
         colors: {
           primary: [

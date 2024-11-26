@@ -10,7 +10,7 @@ const PasswordUpdate: FC<PasswordUpdateProps> = ({}) => {
   return (
     <tr>
       <td className='text-sm font-medium'>Password</td>
-      <td className='text-sm'>********</td>
+      <td className='text-sm max-w-[100px] md:max-w-full w-full'>********</td>
       <td>
         <Anchor onClick={open} size='sm'>
           Edit

@@ -108,6 +108,7 @@ const AddressForm: FC<AddressFormProps> = ({
         name='phone'
         label='Phone Number'
         placeholder='Phone Number'
+        min={0}
       />
       <div className='grid grid-cols-2  col-span-2 gap-4'>
         <TextInput

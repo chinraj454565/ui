@@ -12,7 +12,7 @@ const NameUpdate: FC<NameUpdateProps> = ({}) => {
   return (
     <tr>
       <td className='text-sm font-medium'>Name</td>
-      <td className='text-sm'>
+      <td className='text-sm max-w-[100px] md:max-w-full w-full'>
         {customer?.firstName} {customer?.lastName}
       </td>
       <td>

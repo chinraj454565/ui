@@ -12,13 +12,14 @@ const PhoneUpdate: FC<PhoneUpdateProps> = ({}) => {
   return (
     <tr>
       <td className='text-sm font-medium'>Phone</td>
-      <td className='text-sm'>{customer?.phone || "N/A"}</td>
+      <td className='text-sm max-w-[100px] md:max-w-full w-full'>
+        {customer?.phone || "N/A"}
+      </td>
       <td>
-        
-          <Anchor onClick={open} size='sm'>
-            Edit
-          </Anchor>
-    
+        <Anchor onClick={open} size='sm'>
+          Edit
+        </Anchor>
+
         <PhoneUpdateModal open={editOpen} onClose={close} />
       </td>
     </tr>
