@@ -4,6 +4,7 @@ import { useActivityLog } from "@/modules/common/hooks/use-activity-log"
 import { CustomerActivityEnum } from "@/modules/types/activity-log"
 import { IAddress } from "@/modules/types/address"
 import { IProductVariant } from "@/modules/types/product"
+import { useLoaderStore } from "@/providers/loader-provider"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useCallback } from "react"
 import { toast } from "react-toastify"
@@ -35,6 +36,7 @@ export const useCartManager = () => {
     removeRewardPoints,
   } = useCart()
   const queryClient = useQueryClient()
+  const { setIsLoading } = useLoaderStore()
 
   const handleAddToCart = useCallback(
     async (
@@ -42,6 +44,7 @@ export const useCartManager = () => {
       productId: string,
       quantity: number
     ) => {
+      setIsLoading(true)
       const variantId =
         typeof variant === "string" ? variant : variant?.selectedVariant?.id
 
@@ -74,8 +77,9 @@ export const useCartManager = () => {
           },
         })
       }
+      setIsLoading(false)
     },
-    [addItemToCart, cart?.id, log]
+    [addItemToCart, cart?.id, log, setIsLoading]
   )
 
   const handleUpdateQuantity = useCallback(

@@ -97,6 +97,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     updateCartShippingAddress,
     setCurrentStep,
     setEditingAddress,
+    setShowAddressList,
   ])
 
   useEffect(() => {
@@ -125,6 +126,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
       setCurrentStep,
       setEditingAddress,
       handleAddressSelection,
+      setShowAddressList,
     ]
   )
 
@@ -141,7 +143,13 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         toast.error("Failed to remove address")
       }
     },
-    [removeAddress, storeSelectedAddress, setSelectedAddress, setAddressValid]
+    [
+      removeAddress,
+      storeSelectedAddress,
+      setSelectedAddress,
+      setAddressValid,
+      setShowAddressList,
+    ]
   )
 
   const renderShippingAddress = useMemo(
@@ -168,7 +176,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         </Anchor>
       </div>
     ),
-    [storeSelectedAddress]
+    [storeSelectedAddress, setShowAddressList, setEditingAddress]
   )
 
   if (isLoadingAddresses) {
