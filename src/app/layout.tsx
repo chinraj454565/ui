@@ -1,4 +1,5 @@
 import BaseProvider from "@/providers/base-provider"
+import { CSPostHogProvider } from "@/providers/posthog-provider"
 import "@mantine/core/styles.css"
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
@@ -26,13 +27,15 @@ export default function RootLayout({
   return (
     <html lang='en'>
       <body className={inter.className}>
-        <BaseProvider>{children}</BaseProvider>
+        <CSPostHogProvider>
+          <BaseProvider>{children}</BaseProvider>
 
-        <Script
-          id='analytics'
-          strategy='afterInteractive'
-          src='/analytics.js'
-        ></Script>
+          <Script
+            id='analytics'
+            strategy='afterInteractive'
+            src='/analytics.js'
+          ></Script>
+        </CSPostHogProvider>
       </body>
     </html>
   )

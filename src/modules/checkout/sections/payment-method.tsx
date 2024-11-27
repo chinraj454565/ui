@@ -36,10 +36,8 @@ const PaymentMethod: FC = () => {
   const handlePaymentMethodChange = useCallback(
     (value: string) => {
       setSelectedPaymentMethod(value as "cashOnDelivery" | "card" | null)
-      setPaymentMethodSelected(value as "cashOnDelivery" | "card")
-      setCurrentStep("review")
     },
-    [setPaymentMethodSelected, setSelectedPaymentMethod, setCurrentStep]
+    [setSelectedPaymentMethod]
   )
 
   const handleUsePaymentMethod = useCallback(() => {
@@ -47,6 +45,7 @@ const PaymentMethod: FC = () => {
       updatePaymentMethodMutation
         .mutateAsync(selectedPaymentMethod)
         .then(() => {
+          setPaymentMethodSelected(selectedPaymentMethod)
           setCurrentStep("review")
           setEditingPaymentMethod(false)
           toast.success("Payment method updated successfully")
@@ -61,6 +60,7 @@ const PaymentMethod: FC = () => {
     updatePaymentMethodMutation,
     setCurrentStep,
     setEditingPaymentMethod,
+    setPaymentMethodSelected,
   ])
 
   const renderCardOptions = useMemo(
@@ -188,19 +188,22 @@ const PaymentMethod: FC = () => {
                     </div>
                   </Radio.Group>
 
-                  <Card.Section className='pb-3 bg-secondary px-3'>
-                    <Button
-                      onClick={handleUsePaymentMethod}
-                      px='xl'
-                      mt='lg'
-                      radius='xl'
-                      color='primary'
-                      disabled={!selectedPaymentMethod}
-                      loading={updatePaymentMethodMutation.isPending}
-                    >
-                      Use this payment method
-                    </Button>
-                  </Card.Section>
+                  {selectedPaymentMethod && (
+                    <Card.Section className='pb-3 bg-secondary px-3'>
+                      <Button
+                        onClick={handleUsePaymentMethod}
+                        px='xl'
+                        mt='lg'
+                        radius='xl'
+                        color='primary'
+                        disabled={!selectedPaymentMethod}
+                        loading={updatePaymentMethodMutation.isPending}
+                        fullWidth
+                      >
+                        Use this payment method
+                      </Button>
+                    </Card.Section>
+                  )}
                 </div>
               </div>
             </div>
