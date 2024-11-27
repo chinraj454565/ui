@@ -37,8 +37,9 @@ const PaymentMethod: FC = () => {
     (value: string) => {
       setSelectedPaymentMethod(value as "cashOnDelivery" | "card" | null)
       setPaymentMethodSelected(value as "cashOnDelivery" | "card")
+      setCurrentStep("review")
     },
-    [setPaymentMethodSelected, setSelectedPaymentMethod]
+    [setPaymentMethodSelected, setSelectedPaymentMethod, setCurrentStep]
   )
 
   const handleUsePaymentMethod = useCallback(() => {

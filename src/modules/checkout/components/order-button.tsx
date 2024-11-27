@@ -25,8 +25,6 @@ const OrderButton: FC<OrderButtonProps> = ({
   const { setPaymentMethodSelected } = useCheckout()
   const {
     currentStep,
-    isAddressValid,
-    isPaymentValid,
     selectedAddress,
     selectedPaymentMethod,
     editingAddress,
@@ -36,120 +34,117 @@ const OrderButton: FC<OrderButtonProps> = ({
     setCurrentStep,
     setEditingAddress,
     setEditingPaymentMethod,
+    setShowAddressList,
   } = useCheckoutStore()
+
   const getButtonText = () => {
-    if (editingAddress) {
+    if (editingAddress && tempSelectedId) {
       return "Use this address"
     }
 
-    if (tempSelectedId) {
-      return "Use this address"
-    }
-
-    if (editingPaymentMethod) {
+    if (editingPaymentMethod && selectedPaymentMethod) {
       return "Use this payment method"
     }
 
-    switch (currentStep) {
-      case "shipping":
-        return selectedAddress ? "Add shipping address" : "Add shipping address"
-      case "payment":
-        return selectedPaymentMethod
-          ? "Select payment method"
-          : "Select payment method"
-      case "review":
-        return "Place your order"
-      default:
-        return "Proceed to checkout"
+    if (currentStep === "review" && isEligibleForCheckout) {
+      return "Place your order"
     }
+
+    if (currentStep === "shipping") {
+      return selectedAddress ? "Continue to payment" : "Select address"
+    }
+
+    if (currentStep === "payment") {
+      return "Select payment method"
+    }
+
+    return "Proceed to checkout"
   }
 
   const handleButtonClick = async () => {
-    // Handle shipping step
-    if (currentStep === "shipping" || editingAddress) {
-      if (tempSelectedId) {
-        try {
-          await handleAddressSelection({
-            id: tempSelectedId,
-          } as IAddress)
-          setEditingAddress(false)
-          setCurrentStep("payment")
-        } catch (error) {
-          toast.error("Failed to update shipping address")
-        }
+    if (editingAddress && tempSelectedId) {
+      try {
+        await handleAddressSelection({ id: tempSelectedId } as IAddress)
+        setEditingAddress(false)
+        setShowAddressList(false)
+        setCurrentStep(selectedPaymentMethod ? "review" : "payment")
+        return
+      } catch (error) {
+        toast.error("Failed to update shipping address")
         return
       }
     }
 
-    // Handle payment step
-    if (currentStep === "payment" || editingPaymentMethod) {
-      if (selectedPaymentMethod) {
-        try {
-          await updatePaymentMethodMutation.mutateAsync(selectedPaymentMethod)
-          setPaymentMethodSelected(selectedPaymentMethod)
-          setEditingPaymentMethod(false)
-          setCurrentStep("review")
-        } catch (error) {
-          toast.error("Failed to update payment method")
-        }
+    if (editingPaymentMethod && selectedPaymentMethod) {
+      try {
+        await updatePaymentMethodMutation.mutateAsync(selectedPaymentMethod)
+        setPaymentMethodSelected(selectedPaymentMethod)
+        setEditingPaymentMethod(false)
+        setCurrentStep("review")
+        return
+      } catch (error) {
+        toast.error("Failed to update payment method")
         return
       }
     }
 
-    // Handle review step
     if (currentStep === "review" && isEligibleForCheckout) {
       onPlaceOrder()
+      return
+    }
+
+    if (currentStep === "shipping" && selectedAddress) {
+      setCurrentStep("payment")
+      return
+    }
+
+    if (currentStep === "payment" && selectedPaymentMethod) {
+      setCurrentStep("review")
       return
     }
   }
 
   const isButtonDisabled = () => {
-    // For editing address state
     if (editingAddress) {
-      return !tempSelectedId // Button enabled only when a temp address is selected
+      return !tempSelectedId
     }
 
-    // For editing payment state
     if (editingPaymentMethod) {
-      return !selectedPaymentMethod // Button enabled only when a payment method is selected
+      return !selectedPaymentMethod
     }
 
-    // For normal flow states
-    switch (currentStep) {
-      case "shipping":
-        if (isCreatingAddress) {
-          return true // Always disabled when creating a new address
-        }
-        if (tempSelectedId) {
-          return false // Enabled when temp address is selected
-        }
-        return !selectedAddress // Disabled if no address is selected
-
-      case "payment":
-        return !selectedPaymentMethod // Disabled if no payment method is selected
-
-      case "review":
-        return (
-          !isEligibleForCheckout || !selectedAddress || !selectedPaymentMethod
-        )
-
-      default:
-        return false
+    if (currentStep === "shipping") {
+      return !selectedAddress && !tempSelectedId
     }
+
+    if (currentStep === "payment") {
+      return !selectedPaymentMethod && !cart.paymentMethod
+    }
+
+    if (currentStep === "review") {
+      return (
+        !isEligibleForCheckout ||
+        !selectedAddress ||
+        (!selectedPaymentMethod && !cart.paymentMethod)
+      )
+    }
+
+    return true
   }
+
+  if (isCreatingAddress) {
+    return null
+  }
+
   return (
-    <>
-      {!isCreatingAddress && (
-        <Button
-          fullWidth
-          disabled={isButtonDisabled()}
-          onClick={handleButtonClick}
-          {...props}
-        >
-          {getButtonText()}
-        </Button>
-      )}
-    </>
+    <Button
+      fullWidth
+      disabled={isButtonDisabled()}
+      onClick={handleButtonClick}
+      {...props}
+    >
+      {getButtonText()}
+    </Button>
   )
 }
 

@@ -12,7 +12,7 @@ interface FooterNavbarProps {}
 const FooterNavbar: FC<FooterNavbarProps> = () => {
   return (
     <div className='mt-16'>
-      <div className='grid px-2 border-t grid-cols-6 gap-3 md:hidden bg-white fixed h-16 w-full bottom-0 left-0 z-50'>
+      <div className='grid px-2 border-t grid-cols-5 gap-3 md:hidden bg-white fixed w-full bottom-0 left-0 z-50'>
         <Link
           href='/'
           className='active:bg-gray-100 flex items-center flex-col justify-center '
