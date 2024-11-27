@@ -13,6 +13,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar"
 import { Suspense, type FC, type ReactNode } from "react"
+import LoaderProvider from "./loader-provider"
 
 interface BaseProviderProps {
   children: ReactNode
@@ -62,28 +63,30 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
         primaryColor: "primary",
       }}
     >
-      <ModalsProvider>
-        <QueryClientProvider client={queryClient}>
-          <Toaster />
+      <div className='relative'>
+        <ModalsProvider>
+          <QueryClientProvider client={queryClient}>
+            <Toaster />
+            <LoaderProvider />
+            <Suspense>
+              <CartProvider>
+                <CheckoutProvider>
+                  <SignedIn loader={<></>}>
+                    <VerificationHeader />
+                  </SignedIn>
+                  {children}
+                  <AuthModal />
+                  <BackToTop />
+                  <ProgressBar color='#D9407D' />
 
-          <Suspense>
-            <CartProvider>
-              <CheckoutProvider>
-                <SignedIn loader={<></>}>
-                  <VerificationHeader />
-                </SignedIn>
-                {children}
-                <AuthModal />
-                <BackToTop />
-                <ProgressBar color='#D9407D' />
-
-                <GoogleTagManagerScript />
-              </CheckoutProvider>
-            </CartProvider>
-          </Suspense>
-          <ReactQueryDevtools />
-        </QueryClientProvider>
-      </ModalsProvider>
+                  <GoogleTagManagerScript />
+                </CheckoutProvider>
+              </CartProvider>
+            </Suspense>
+            <ReactQueryDevtools />
+          </QueryClientProvider>
+        </ModalsProvider>
+      </div>
     </MantineProvider>
   )
 }

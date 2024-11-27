@@ -38,11 +38,20 @@ const OrderButton: FC<OrderButtonProps> = ({
   } = useCheckoutStore()
 
   const getButtonText = () => {
-    if (editingAddress && tempSelectedId) {
-      return "Use this address"
+    if (editingAddress) {
+      return tempSelectedId ? "Use this address" : "Select an address"
     }
 
-    if (editingPaymentMethod && selectedPaymentMethod) {
+    if (editingPaymentMethod) {
+      return selectedPaymentMethod
+        ? "Use this payment method"
+        : "Select payment method"
+    }
+
+    if (
+      currentStep === "payment" &&
+      selectedPaymentMethod !== cart.paymentMethod
+    ) {
       return "Use this payment method"
     }
 
@@ -55,37 +64,45 @@ const OrderButton: FC<OrderButtonProps> = ({
     }
 
     if (currentStep === "payment") {
-      return "Select payment method"
+      return selectedPaymentMethod || cart.paymentMethod
+        ? "Select payment method"
+        : "Select payment method"
     }
 
     return "Proceed to checkout"
   }
 
   const handleButtonClick = async () => {
-    if (editingAddress && tempSelectedId) {
+    if (editingAddress) {
+      if (!tempSelectedId) return
+
       try {
         await handleAddressSelection({ id: tempSelectedId } as IAddress)
         setEditingAddress(false)
         setShowAddressList(false)
         setCurrentStep(cart?.paymentMethod ? "review" : "payment")
-        return
       } catch (error) {
         toast.error("Failed to update shipping address")
-        return
       }
+      return
     }
 
-    if (editingPaymentMethod && selectedPaymentMethod) {
+    if (
+      editingPaymentMethod ||
+      (currentStep === "payment" &&
+        selectedPaymentMethod !== cart.paymentMethod)
+    ) {
+      if (!selectedPaymentMethod) return
+
       try {
         await updatePaymentMethodMutation.mutateAsync(selectedPaymentMethod)
         setPaymentMethodSelected(selectedPaymentMethod)
         setEditingPaymentMethod(false)
         setCurrentStep("review")
-        return
       } catch (error) {
         toast.error("Failed to update payment method")
-        return
       }
+      return
     }
 
     if (currentStep === "review" && isEligibleForCheckout) {
@@ -97,11 +114,6 @@ const OrderButton: FC<OrderButtonProps> = ({
       setCurrentStep("payment")
       return
     }
-
-    if (currentStep === "payment" && selectedPaymentMethod) {
-      setCurrentStep("review")
-      return
-    }
   }
 
   const isButtonDisabled = () => {
@@ -110,6 +122,13 @@ const OrderButton: FC<OrderButtonProps> = ({
     }
 
     if (editingPaymentMethod) {
+      return !selectedPaymentMethod
+    }
+
+    if (
+      currentStep === "payment" &&
+      selectedPaymentMethod !== cart.paymentMethod
+    ) {
       return !selectedPaymentMethod
     }
 
