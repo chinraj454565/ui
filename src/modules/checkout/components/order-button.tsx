@@ -42,17 +42,14 @@ const OrderButton: FC<OrderButtonProps> = ({
       return tempSelectedId ? "Use this address" : "Select an address"
     }
 
+    if (currentStep === "payment" && selectedPaymentMethod) {
+      return "Use this payment method"
+    }
+
     if (editingPaymentMethod) {
       return selectedPaymentMethod
         ? "Use this payment method"
         : "Select payment method"
-    }
-
-    if (
-      currentStep === "payment" &&
-      selectedPaymentMethod !== cart.paymentMethod
-    ) {
-      return "Use this payment method"
     }
 
     if (currentStep === "review" && isEligibleForCheckout) {
@@ -64,8 +61,8 @@ const OrderButton: FC<OrderButtonProps> = ({
     }
 
     if (currentStep === "payment") {
-      return selectedPaymentMethod || cart.paymentMethod
-        ? "Select payment method"
+      return selectedPaymentMethod
+        ? "Continue to review"
         : "Select payment method"
     }
 
@@ -87,13 +84,7 @@ const OrderButton: FC<OrderButtonProps> = ({
       return
     }
 
-    if (
-      editingPaymentMethod ||
-      (currentStep === "payment" &&
-        selectedPaymentMethod !== cart.paymentMethod)
-    ) {
-      if (!selectedPaymentMethod) return
-
+    if (currentStep === "payment" && selectedPaymentMethod) {
       try {
         await updatePaymentMethodMutation.mutateAsync(selectedPaymentMethod)
         setPaymentMethodSelected(selectedPaymentMethod)
@@ -114,6 +105,11 @@ const OrderButton: FC<OrderButtonProps> = ({
       setCurrentStep("payment")
       return
     }
+
+    if (currentStep === "payment" && selectedPaymentMethod) {
+      setCurrentStep("review")
+      return
+    }
   }
 
   const isButtonDisabled = () => {
@@ -125,10 +121,7 @@ const OrderButton: FC<OrderButtonProps> = ({
       return !selectedPaymentMethod
     }
 
-    if (
-      currentStep === "payment" &&
-      selectedPaymentMethod !== cart.paymentMethod
-    ) {
+    if (currentStep === "payment") {
       return !selectedPaymentMethod
     }
 
@@ -136,15 +129,9 @@ const OrderButton: FC<OrderButtonProps> = ({
       return !selectedAddress && !tempSelectedId
     }
 
-    if (currentStep === "payment") {
-      return !selectedPaymentMethod && !cart.paymentMethod
-    }
-
     if (currentStep === "review") {
       return (
-        !isEligibleForCheckout ||
-        !selectedAddress ||
-        (!selectedPaymentMethod && !cart.paymentMethod)
+        !isEligibleForCheckout || !selectedAddress || !selectedPaymentMethod
       )
     }
 
