@@ -67,7 +67,7 @@ const OrderButton: FC<OrderButtonProps> = ({
         await handleAddressSelection({ id: tempSelectedId } as IAddress)
         setEditingAddress(false)
         setShowAddressList(false)
-        setCurrentStep(selectedPaymentMethod ? "review" : "payment")
+        setCurrentStep(cart?.paymentMethod ? "review" : "payment")
         return
       } catch (error) {
         toast.error("Failed to update shipping address")
