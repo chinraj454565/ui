@@ -30,7 +30,7 @@ const CheckoutTemplate: FC = () => {
     mutationFn: (cartId: string) => api.cart.completeCart(cartId),
     onSuccess: (response) => {
       toast.success("Order placed successfully")
-      reset() // Reset checkout state
+
       queryClient.invalidateQueries({
         queryKey: ["cart"],
         type: "all",

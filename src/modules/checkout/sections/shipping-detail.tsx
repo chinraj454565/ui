@@ -28,9 +28,10 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     setEditingAddress,
     isCreatingAddress,
     setIsCreatingAddress,
+    showAddressList,
+    setShowAddressList,
   } = useCheckoutStore()
 
-  const [showAddressList, setShowAddressList] = React.useState(false)
   const [isAddingOrEditing, setIsAddingOrEditing] = React.useState(false)
   const [editAddressSelected, setEditAddressSelected] =
     React.useState<IAddress | null>(null)
@@ -75,6 +76,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         .then(() => {
           setSelectedAddress(defaultAddress)
           setAddressValid(true)
+          setEditingAddress(false)
           setShowAddressList(false)
           setCurrentStep("payment")
         })
@@ -94,6 +96,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     setAddressValid,
     updateCartShippingAddress,
     setCurrentStep,
+    setEditingAddress,
   ])
 
   useEffect(() => {
@@ -154,7 +157,13 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
           } ${storeSelectedAddress?.zipCode}`}</Text>
           <Text>{storeSelectedAddress?.phone}</Text>
         </div>
-        <Anchor size='sm' onClick={() => setShowAddressList(true)}>
+        <Anchor
+          size='sm'
+          onClick={() => {
+            setShowAddressList(true)
+            setEditingAddress(true)
+          }}
+        >
           Change
         </Anchor>
       </div>
@@ -201,6 +210,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
           onRemove={handleAddressRemoval}
           setSelectedAddress={handleLocalAddressSelection}
           handleAddNewAddress={() => {
+            setEditingAddress(true)
             setIsAddingOrEditing(true)
             setIsCreatingAddress(true)
           }}
