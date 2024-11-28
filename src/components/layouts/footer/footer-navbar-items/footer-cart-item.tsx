@@ -2,7 +2,7 @@
 import IconBasket from "@/components/icons/icon-basket"
 import IconBasketFill from "@/components/icons/icon-basket-fill"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import { Indicator, UnstyledButton } from "@mantine/core"
+import { Indicator } from "@mantine/core"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { type FC } from "react"
@@ -13,7 +13,10 @@ const FooterCartItem: FC<FooterCartItemProps> = ({}) => {
   const { cart } = useCartManager()
   const pathname = usePathname()
   return (
-    <UnstyledButton component={Link} href='/cart' className='py-5 pb-5'>
+    <Link
+      href='/cart'
+      className=' flex items-center h-full w-full justify-center'
+    >
       <Indicator
         label={cart?.totalItems || 0}
         classNames={{
@@ -28,7 +31,7 @@ const FooterCartItem: FC<FooterCartItemProps> = ({}) => {
         )}
         <p className='text-xs mt-1 font-light'>Cart</p>
       </Indicator>
-    </UnstyledButton>
+    </Link>
   )
 }
 

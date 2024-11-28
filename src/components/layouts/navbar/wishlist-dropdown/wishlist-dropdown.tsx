@@ -19,7 +19,7 @@ const WishlistDropdown: FC<WishlistDropdownProps> = ({}) => {
   const isMobile = useMediaQuery("(max-width: 768px)")
   return (
     <Menu
-      trigger='hover'
+      trigger={!isMobile ? "hover" : "click"}
       disabled={pathname === "/wish-list"}
       transitionProps={{ transition: "fade-up", duration: 300 }}
     >

@@ -14,9 +14,11 @@ const CartDropdown: FC<CartDropdownProps> = ({}) => {
   const [hovered, setHovered] = useState(false)
   const pathname = usePathname()
 
+  const isMobile = useMediaQuery("(max-width: 768px)")
+
   return (
     <Menu
-      trigger='hover'
+      trigger={!isMobile ? "hover" : "click"}
       disabled={pathname === "/cart"}
       transitionProps={{ transition: "fade-up", duration: 300 }}
     >

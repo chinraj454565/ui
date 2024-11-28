@@ -1,5 +1,4 @@
 import WishlistTemplate from "@/modules/wish-list/templates"
-import Link from "next/link"
 import type { FC } from "react"
 
 interface WishListPageProps {}
@@ -10,12 +9,12 @@ const WishListPage: FC<WishListPageProps> = () => {
       <div className='pb-5'>
         <div className='container'>
           <h1 className='md:text-2xl text-lg font-bold'>Wishlist</h1>
-          <div className='bg-blue-100 border inline-block mt-1 px-5 rounded py-3 text-sm border-blue-500 text-black'>
+          {/* <div className='bg-blue-100 border inline-block mt-1 px-5 rounded py-3 text-sm border-blue-500 text-black'>
             Looking for your Favorite Brands?
             <Link href='/' className='ml-2 underline text-blue-500'>
               Go to Beauty Prefences
             </Link>
-          </div>
+          </div> */}
         </div>
       </div>
       <div className=' py-10'>
