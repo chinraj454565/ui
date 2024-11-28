@@ -30,7 +30,9 @@ export async function middleware(req: NextRequest) {
     }
   }
 
-  return NextResponse.next()
+  const newUrl = new URL(req.nextUrl.pathname, req.url)
+
+  return NextResponse.redirect(newUrl)
 }
 
 export const config = {
