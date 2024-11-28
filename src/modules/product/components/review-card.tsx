@@ -1,7 +1,7 @@
 import IconMe from "@/components/icons/icon-me"
 import { IProductReview } from "@/modules/types/product-review"
 import { Rating } from "@mantine/core"
-import type { FC } from "react"
+import { useEffect, type FC } from "react"
 import { IoCheckmark } from "react-icons/io5"
 
 interface ReviewCardProps {
@@ -9,8 +9,19 @@ interface ReviewCardProps {
 }
 
 const ReviewCard: FC<ReviewCardProps> = ({ review }) => {
+  useEffect(() => {
+    if (window.location.hash === `#review-${review.id}`) {
+      document
+        .getElementById(`review-${review.id}`)
+        ?.scrollIntoView({ behavior: "smooth" })
+    }
+  }, [review.id])
+
   return (
-    <div className='flex flex-col lg:flex-row gap-3 py-3  pb-8'>
+    <div
+      id={`review-${review.id}`}
+      className='flex flex-col lg:flex-row gap-3 py-3  pb-8'
+    >
       <div className='lg:w-[200px] flex justify-between lg:flex-col space-y-3'>
         <div className='space-y-3 flex flex-col'>
           <Rating value={review?.rating} color='primary' readOnly />

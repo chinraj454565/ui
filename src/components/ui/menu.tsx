@@ -12,7 +12,11 @@ interface MenuProps {
 const Menu: FC<MenuProps> = ({ render, children, href, containSubItem }) => {
   const [open, setOpen] = useState(false)
   return (
-    <div onMouseOver={() => setOpen(true)} onMouseLeave={() => setOpen(false)}>
+    <div
+      onMouseOver={() => setOpen(true)}
+      onClick={() => setOpen(false)}
+      onMouseLeave={() => setOpen(false)}
+    >
       <Link
         href={href || "/product-category/all"}
         className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'
@@ -40,12 +44,14 @@ const Menu: FC<MenuProps> = ({ render, children, href, containSubItem }) => {
         )}
       </Link>
       {open && containSubItem && (
-        <div
-          className='absolute
-          rounded bg-white z-10 px-4 py-8 top-full left-0 right-0 '
-        >
-          <div className='container'>{children}</div>
-        </div>
+        <>
+          <div
+            className='absolute
+          rounded bg-white  z-10 px-4 py-8 top-full  left-0 right-0 '
+          >
+            <div className='container'>{children}</div>
+          </div>
+        </>
       )}
     </div>
   )

@@ -29,10 +29,17 @@ export async function middleware(req: NextRequest) {
       }
     }
   }
-
+  if (
+    req.nextUrl.searchParams.has("view") &&
+    req.nextUrl.searchParams.get("view") === "sign-in-email"
+  ) {
+    const url = new URL(req.url)
+    url.searchParams.delete("view")
+    return NextResponse.redirect(url)
+  }
   return NextResponse.next()
 }
 
 export const config = {
-  matcher: ["/account/:path*"],
+  matcher: ["/account/:path*", "/"],
 }

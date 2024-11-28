@@ -1,14 +1,12 @@
 import { api } from "@/api"
-import { IApiResponse } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import ProductImage from "@/modules/product/components/product-image"
-import { ICart, ILineItem } from "@/modules/types/cart"
+import { ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
 import { ActionIcon, Badge, Button, Indicator } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { AxiosResponse } from "axios"
 import Link from "next/link"
 import type { FC } from "react"
 import { IoTrashOutline } from "react-icons/io5"
@@ -58,18 +56,11 @@ const CartProduct: FC<CartProductProps> = (props) => {
         queryKey: ["wish-lists"],
         refetchType: "all",
       })
-      queryClient.setQueryData(
-        ["cart", customer?.id],
-        (oldData: AxiosResponse<IApiResponse<ICart>> | undefined) => {
-          return {
-            ...oldData,
-            data: {
-              ...oldData?.data,
-              data: response?.data?.data,
-            },
-          } as AxiosResponse<IApiResponse<ICart>>
-        }
-      )
+      queryClient.invalidateQueries({
+        queryKey: ["cart"],
+        type: "all",
+        refetchType: "all",
+      })
     },
   })
 
@@ -195,25 +186,27 @@ const CartProduct: FC<CartProductProps> = (props) => {
                 <IoTrashOutline className=' w-4 h-4' />
               </ActionIcon>
             </div>
-            <div className='gap-3 flex'>
-              <Button
-                className=''
-                variant='outline'
-                color='gray'
-                size='compact-xs'
-                radius='xl'
-                onClick={(e) =>
-                  customer?.id
-                    ? addCartItemToWishlistMutation.mutate({
-                        lineItemId: lineItem?.id,
-                        variantId: lineItem?.productVariant?.id,
-                      })
-                    : setCurrentView("sign-in-email")
-                }
-              >
-                Move to loves
-              </Button>
-            </div>
+            {!isProductInWishList && (
+              <div className='gap-3 flex'>
+                <Button
+                  className=''
+                  variant='outline'
+                  color='gray'
+                  size='compact-xs'
+                  radius='xl'
+                  onClick={(e) =>
+                    customer?.id
+                      ? addCartItemToWishlistMutation.mutate({
+                          lineItemId: lineItem?.id,
+                          variantId: lineItem?.productVariant?.id,
+                        })
+                      : setCurrentView("sign-in-email")
+                  }
+                >
+                  Move to loves
+                </Button>
+              </div>
+            )}
           </div>
         )}
       </div>

@@ -103,7 +103,7 @@ const AddressForm: FC<AddressFormProps> = ({
           { label: "India", value: "IN" },
         ]}
       />
-      <NumberInput
+      <TextInput
         control={form.control}
         name='phone'
         label='Phone Number'

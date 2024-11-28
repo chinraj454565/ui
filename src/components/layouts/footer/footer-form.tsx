@@ -1,5 +1,7 @@
+"use client"
 import { cn } from "@/libs/cn"
-import { Button, TextInput } from "@mantine/core"
+import SignedIn from "@/modules/auth/components/signed-in"
+import SignedOut from "@/modules/auth/components/signed-out"
 import type { FC } from "react"
 import SocialLinks from "./social-links"
 
@@ -10,8 +12,18 @@ const FooterForm: FC<FooterFormProps> = () => {
     <div className='border-b border-gray-600'>
       <div className={cn("flex  justify-between py-7", {})}>
         <h3 className='text-2xl font-serif text-primary  '>
-          We Belong to <br />
-          Something Beautiful
+          <SignedOut>
+            We belong to <br />
+            something beautiful
+          </SignedOut>
+          <SignedIn>
+            {({ customer }) => (
+              <>
+                {customer?.firstName}, You belong to <br />
+                something beautiful
+              </>
+            )}
+          </SignedIn>
         </h3>
       </div>
       {/* <form action='' className='mt-auto'>
@@ -29,7 +41,7 @@ const FooterForm: FC<FooterFormProps> = () => {
           </Button>
         </div>
       </form> */}
-      <form action='' className='mt-10'>
+      {/* <form action='' className='mt-10'>
         <label className=' font-semibold text-sm mb-4'>
           Sign up for Beauty Barn Emails
         </label>
@@ -43,7 +55,7 @@ const FooterForm: FC<FooterFormProps> = () => {
             Sign Up
           </Button>
         </div>
-      </form>
+      </form> */}
       <div className='flex lg:hidden'>
         <SocialLinks />
       </div>
