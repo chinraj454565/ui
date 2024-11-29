@@ -1,13 +1,14 @@
 import { LandingSliderClient } from "@/api/clients/LnadingSliderKyClient"
-import Categories from "@/modules/landing/sections/categories"
 import ChooseProduct from "@/modules/landing/sections/choose-product"
-import Guidence from "@/modules/landing/sections/guidence"
-import MarketingOne from "@/modules/landing/sections/marketing-one"
 import NewArrivals from "@/modules/landing/sections/new-arrivals"
-import Offers from "@/modules/landing/sections/offers"
 import ProductsCarousel from "@/modules/landing/sections/products-carousel"
-import TrendingPicks from "@/modules/landing/sections/trending-picks"
 import { Divider } from "@mantine/core"
+import BestSellers from "../sections/best-sellers"
+import Blogs from "../sections/blogs"
+import Brands from "../sections/brands"
+import Guidance from "../sections/guidance"
+import HotDeals from "../sections/hot-deals"
+import OffersCarousel from "../sections/offers-carousel"
 
 export default async function LandingTemplate() {
   const landingSliderClient = new LandingSliderClient()
@@ -20,19 +21,34 @@ export default async function LandingTemplate() {
       <ProductsCarousel sliders={sliders || []} />
       <ChooseProduct />
       <NewArrivals />
+
       <div className='container hidden lg:block my-8'>
         <Divider />
       </div>
-      <MarketingOne />
+      <OffersCarousel />
+      <div className='container hidden lg:block my-8'>
+        <Divider />
+      </div>
+      <BestSellers />
+      <div className='container hidden lg:block my-8'>
+        <Divider />
+      </div>
+      <Brands />
+      <div className='container hidden lg:block my-8'>
+        <Divider />
+      </div>
+      <HotDeals />
 
       <div className='container my-8'>
         <Divider />
       </div>
-      <TrendingPicks />
+      <Guidance />
       <div className='container my-8'>
         <Divider />
       </div>
-      <Offers />
+      <Blogs />
+      {/* <TrendingPicks />
+
       <div className='container my-8'>
         <Divider />
       </div>
@@ -47,7 +63,7 @@ export default async function LandingTemplate() {
       <MarketingOne />
       <div className='container my-8'>
         <Divider />
-      </div>
+      </div> */}
     </div>
   )
 }

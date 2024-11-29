@@ -1,0 +1,83 @@
+"use client"
+import { Anchor } from "@mantine/core"
+import type { FC } from "react"
+import { Navigation } from "swiper/modules"
+import { Swiper, SwiperSlide } from "swiper/react"
+import BlogCard from "../components/blog-card"
+
+interface BlogsProps {}
+
+const blogs = [
+  {
+    title: "Top 5 Must-have Korean Skincare Products Available In India",
+    image: "/blogs/one.jpeg",
+    link: "https://blog.beautybarn.in/top-3-must-have-korean-skincare-products-available-in-india",
+  },
+  {
+    title: "10 Best Korean Skincare Beginners Products That You Must Try",
+    image: "/blogs/two.jpeg",
+    link: "https://blog.beautybarn.in/10-best-korean-skincare-brightening-products-that-truly-deliver",
+  },
+  {
+    title: "Axis-Y Cool-Nice Shot Lime Quiz Set Review",
+    image: "/blogs/three.jpeg",
+    link: "https://blog.beautybarn.in/axis-y-mask-now-glow-later-duo-set-review",
+  },
+  {
+    title: "Does the Muggle Pop-Up Fix Foam Base Line Really Work?",
+    image: "/blogs/four.jpeg",
+    link: "https://blog.beautybarn.in/does-the-hugely-popular-im-from-rice-line-really-work",
+  },
+  {
+    title: "2024 K-Beauty Bestsellers",
+    image: "/blogs/five.png",
+    link: "https://blog.beautybarn.in/2024-k-beauty-bestsellers",
+  },
+  {
+    title: "6 Best Tried & Tested K-Beauty Brightening Serums",
+    image: "/blogs/six.jpg",
+    link: "https://blog.beautybarn.in/6-best-tried-tested-k-beauty-brightening-serums",
+  },
+]
+
+const Blogs: FC<BlogsProps> = () => {
+  return (
+    <div className='container'>
+      <div className='justify-between flex items-center'>
+        <h2 className='ml-2 text-xl font-bold mt-5'>From our Blog</h2>
+        <Anchor
+          target='_blank'
+          href='https://blog.beautybarn.in'
+          className='text-blue-500'
+          size='xs'
+        >
+          Show more
+        </Anchor>
+      </div>
+      <Swiper
+        breakpoints={{
+          480: {
+            slidesPerView: 2,
+          },
+          680: {
+            slidesPerView: 3.5,
+          },
+          1024: {
+            slidesPerView: 5,
+          },
+        }}
+        slidesPerView={2}
+        modules={[Navigation]}
+        navigation
+      >
+        {blogs.map((blog) => (
+          <SwiperSlide className='h-full'>
+            <BlogCard image={blog.image} title={blog.title} link={blog.link} />
+          </SwiperSlide>
+        ))}
+      </Swiper>
+    </div>
+  )
+}
+
+export default Blogs
