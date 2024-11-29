@@ -21,6 +21,10 @@ export async function middleware(req: NextRequest) {
     if (!user.data?.customer) {
       return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
     }
+
+    if (!user?.data?.customer && req.nextUrl.pathname === "/") {
+      return NextResponse.next()
+    }
   } catch (error) {
     if (error instanceof HTTPError) {
       const response = error.response
@@ -29,6 +33,7 @@ export async function middleware(req: NextRequest) {
       }
     }
   }
+
   if (
     req.nextUrl.searchParams.has("view") &&
     req.nextUrl.searchParams.get("view") === "sign-in-email"
