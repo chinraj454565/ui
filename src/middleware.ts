@@ -6,6 +6,15 @@ import { ISession } from "./modules/types/auth"
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname
+  const isAuthView = req.nextUrl.searchParams.get("view") === "sign-in-email"
+  const isHomePage = pathname === "/"
+  const isAccountPage = pathname.startsWith("/account")
+
+  // If we're on home page with sign-in view, check auth to maybe remove the parameter
+  // Otherwise if we're on home page without auth view, do nothing
+  if (isHomePage && !isAuthView) {
+    return NextResponse.next()
+  }
 
   try {
     const user = await ky<IApiResponse<ISession>>(
@@ -18,34 +27,39 @@ export async function middleware(req: NextRequest) {
       }
     ).json()
 
-    if (!user.data?.customer) {
-      return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
+    // User is logged in
+    if (user.data?.customer) {
+      // Always remove sign-in-email view parameter if user is logged in
+      if (isAuthView) {
+        const url = new URL(req.url)
+        url.searchParams.delete("view")
+        return NextResponse.redirect(url)
+      }
+      return NextResponse.next()
     }
 
-    // if (!user?.data?.customer && req.nextUrl.pathname === "/") {
-    //   return NextResponse.next()
-    // }
+    // User is not logged in
+    if (isHomePage && isAuthView) {
+      // Allow access to sign-in page
+      return NextResponse.next()
+    }
+
+    // Only redirect to sign-in if trying to access account pages
+    if (isAccountPage) {
+      return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
+    }
+    return NextResponse.next()
   } catch (error) {
     if (error instanceof HTTPError) {
       const response = error.response
-      if (response.status === 401) {
+      if (response.status === 401 && isAccountPage) {
         return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
       }
     }
+    return NextResponse.next()
   }
-
-  // if (
-  //   req.nextUrl.searchParams.has("view") &&
-  //   req.nextUrl.searchParams.get("view") === "sign-in-email"
-  // ) {
-  //   const url = new URL(req.url)
-  //   url.searchParams.delete("view")
-  //   return NextResponse.redirect(url)
-  // }
-  // return NextResponse.next()
-  return NextResponse.next()
 }
 
 export const config = {
-  matcher: ["/account/:path*"],
+  matcher: ["/account/:path*", "/"],
 }
