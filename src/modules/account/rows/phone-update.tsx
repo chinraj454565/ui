@@ -12,7 +12,7 @@ const PhoneUpdate: FC<PhoneUpdateProps> = ({}) => {
   return (
     <tr>
       <td className='text-sm font-medium'>Phone</td>
-      <td className='text-sm max-w-[100px] md:max-w-full w-full'>
+      <td className='text-sm max-w-[100px] whitespace-break-spaces text-wrap md:max-w-full w-full'>
         {customer?.phone || "N/A"}
       </td>
       <td>

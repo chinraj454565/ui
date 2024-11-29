@@ -79,7 +79,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         <Divider className='my-4 mb-8' />
         {/* <Reallife /> */}
         {/* <Divider className='mt-10' /> */}
-        <AboutBrand handle={handler} />
+        {product?.brand && <AboutBrand handle={handler} />}
         <RelatedContent />
       </div>
     </ProductProvider>

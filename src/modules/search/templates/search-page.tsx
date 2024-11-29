@@ -42,6 +42,7 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
   return (
     <div className='container mb-10'>
       <div></div>
+
       <FilterNav />
       <div className='md:grid relative lg:grid-cols-[208px_1fr]  gap-[40px] mt-4'>
         <div className='hidden lg:block  overflow-auto'>
@@ -70,7 +71,6 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
             </p>
             <Sorter />
           </div>
-
           {headerContent}
           <ResponseRender
             data={products}

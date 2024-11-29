@@ -6,24 +6,23 @@ import { useProduct } from "../provider/product-provider"
 interface RelatedContentProps {}
 
 const RelatedContent: FC<RelatedContentProps> = () => {
-  const product = useProduct()
+  const { product, currentVariant } = useProduct()
 
   return (
     <div className='py-8 border-b'>
       <div className='flex flex-wrap gap-1'>
-        {product?.product?.productCategory &&
-          product?.product?.productCategory?.name && (
-            <>
-              <p className='text-sm font-semibold'>Category: </p>
-              <Anchor
-                component={Link}
-                className='text-sm'
-                href={`/product-category/${product?.product?.productCategory?.handle}`}
-              >
-                {product?.product?.productCategory?.name}
-              </Anchor>
-            </>
-          )}
+        {product?.productCategory && product?.productCategory?.name && (
+          <>
+            <p className='text-sm font-semibold'>Category: </p>
+            <Anchor
+              component={Link}
+              className='text-sm'
+              href={`/product-category/${product?.productCategory?.handle}`}
+            >
+              {product?.productCategory?.name}
+            </Anchor>
+          </>
+        )}
         {/* {product?.product.} */}
         {/* {relatedItems.map((item, index) => (
           <Link
@@ -37,11 +36,11 @@ const RelatedContent: FC<RelatedContentProps> = () => {
         ))} */}
       </div>
       <div className='flex flex-wrap gap-1'>
-        {product?.product?.tags && product?.product?.tags?.length > 0 && (
+        {product?.tags && product?.tags?.length > 0 && (
           <>
             <p className='text-sm font-semibold'>Tags: </p>
 
-            {product?.product?.tags?.map((tag, index) => (
+            {product?.tags?.map((tag, index) => (
               <Anchor
                 key={`tags--${index}`}
                 component={Link}
@@ -49,9 +48,17 @@ const RelatedContent: FC<RelatedContentProps> = () => {
                 href={`/search?q=${encodeURIComponent(tag)}`}
               >
                 {tag}
-                {index < (product?.product?.tags?.length ?? 0) - 1 && ","}
+                {index < (product?.tags?.length ?? 0) - 1 && ","}
               </Anchor>
             ))}
+          </>
+        )}
+
+        {currentVariant?.sku && (
+          <>
+            <p className='text-sm font-semibold'>
+              SKU: <strong>{currentVariant?.sku}</strong>{" "}
+            </p>
           </>
         )}
         {/* {product?.product.} */}

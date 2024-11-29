@@ -12,7 +12,7 @@ const EmailUpdate: FC<EmailUpdateProps> = ({}) => {
   return (
     <tr>
       <td className='text-sm font-medium'>Email</td>
-      <td className='text-sm max-w-[100px] md:max-w-full w-full'>
+      <td className='text-sm  max-w-[100px] md:[overflow-wrap:normal] [overflow-wrap:anywhere] whitespace-break-spaces text-wrap md:max-w-full w-full'>
         <Box w={200}>
           <span>{customer?.email}</span>
         </Box>

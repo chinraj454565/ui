@@ -17,7 +17,7 @@ const SimilarProducts: FC<SimilarProductsProps> = () => {
 
   return (
     <div className='container'>
-      <h2 className='ml-2 text-xl font-bold mt-5'>Similar Products</h2>
+      <h2 className=' text-xl font-bold mt-5'>Similar Products</h2>
       <Swiper
         id='trending-picks'
         className='trending-picks'

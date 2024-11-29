@@ -25,7 +25,7 @@ const WishlistDropdown: FC<WishlistDropdownProps> = ({}) => {
     >
       <Menu.Target>
         <UnstyledButton
-          className=' py-5'
+          className=' py-2 hidden md:flex'
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
         >

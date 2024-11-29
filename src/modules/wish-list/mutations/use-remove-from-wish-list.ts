@@ -16,6 +16,11 @@ export const useRemoveFromWishList = () => {
           queryKey: ["product-in-wishlist", productId],
         })
         queryClient.invalidateQueries({
+          queryKey: ["wish-lists", "count"],
+          type: "all",
+          refetchType: "all",
+        })
+        queryClient.invalidateQueries({
           queryKey: ["wish-lists"],
           type: "all",
         })

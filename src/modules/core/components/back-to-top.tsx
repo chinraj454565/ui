@@ -5,7 +5,7 @@ interface BackToTopProps {
   threshold?: number
 }
 
-const BackToTop: FC<BackToTopProps> = ({ threshold = 300 }) => {
+const BackToTop: FC<BackToTopProps> = ({ threshold = 800 }) => {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {
@@ -34,10 +34,10 @@ const BackToTop: FC<BackToTopProps> = ({ threshold = 300 }) => {
       {isVisible && (
         <Button
           onClick={scrollToTop}
-          color='primary'
+          variant='light'
           size='xs'
           radius='xl'
-          className='fixed z-[10] top-10 left-0 right-0 mx-auto w-fit'
+          className='fixed bg-primary/50  z-[10] top-10 left-0 right-0 mx-auto w-fit'
           aria-label='Back to top'
         >
           Back To Top

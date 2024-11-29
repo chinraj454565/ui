@@ -32,7 +32,7 @@ const Navbar: FC<NavbarProps> = () => {
   return (
     <>
       <header className=' bg-white shadow-card z-10'>
-        <div className='container  flex items-center gap-2 sm:gap-5'>
+        <div className='container  flex items-center gap-2 py-2 sm:gap-5'>
           <Link
             href='/'
             className='text-base sm:text-lg  md:text-2xl tracking-[5px] font-medium'
@@ -96,7 +96,7 @@ const Navbar: FC<NavbarProps> = () => {
 
             <SignedIn
               loader={
-                <div className='flex items-center justify-center gap-2'>
+                <div className='hidden md:flex items-center justify-center gap-2'>
                   <Skeleton height={32} radius='xl' width={32} />
                   <div className='flex flex-col gap-1'>
                     <Skeleton height={16} width={60} />
@@ -117,7 +117,7 @@ const Navbar: FC<NavbarProps> = () => {
       <SignedOut>
         {pathname === "/" && (
           <div className='border-y md:hidden'>
-            <div className='container py-3 flex justify-between'>
+            <div className='container py-2 flex items-center justify-between'>
               <div>
                 <p className='text-sm font-bold'>
                   Sign in for FREE Shipping 🚚

@@ -55,27 +55,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
         className='products-carousel'
         navigation={true}
         slidesPerView={"auto"}
-        spaceBetween={10}
-        // breakpoints={{
-        //   640: {
-        //     slidesPerView: 1.5,
-        //   },
-        //   768: {
-        //     slidesPerView: 2.2,
-        //   },
-        //   1024: {
-        //     slidesPerView: 2.5,
-        //   },
-        //   1280: {
-        //     slidesPerView: 3.5,
-        //   },
-        //   1920: {
-        //     slidesPerView: 3.5,
-        //   },
-        //   2560: {
-        //     slidesPerView: 6,
-        //   },
-        // }}
+        spaceBetween={5}
       >
         {sliders.map((slider, index) => (
           <SwiperSlide className='h-auto w-[315px] md:w-[545px]' key={index}>

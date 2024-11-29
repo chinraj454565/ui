@@ -18,7 +18,7 @@ const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
   const removeMutation = useRemoveFromWishList()
   const { addItemToCart } = useCartManager()
   return (
-    <div className='grid border-b pb-14 lg:grid-cols-[1fr_13%_25%] sm:grid-cols-[1fr_13%] grid-cols-[1fr] justify-between pt-5'>
+    <div className='grid border-b pb-3 lg:grid-cols-[1fr_13%_25%] sm:grid-cols-[1fr_13%] grid-cols-[1fr] justify-between '>
       <div className='flex-1'>
         <Link
           href={`/product/${product?.product?.handle}?variant=${product?.variant?.id}`}
@@ -26,6 +26,7 @@ const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
         >
           <div className='w-[97px] relative h-[97px]'>
             <ProductImage
+              currentVariant={product?.variant}
               product={product?.product}
               alt={product?.product?.title as string}
               width={97}

@@ -146,7 +146,7 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
       </div>
       <div className='w-full'>
         <Button
-          // loading={mutation.isPending}
+          loading={mutation.isPending}
           type='submit'
           radius='xl'
           color='primary'
