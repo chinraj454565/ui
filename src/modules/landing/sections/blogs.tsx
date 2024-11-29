@@ -44,14 +44,19 @@ const Blogs: FC<BlogsProps> = () => {
   return (
     <div className='container'>
       <div className='justify-between flex items-center'>
-        <h2 className='ml-2 text-xl font-bold mt-5'>From our Blog</h2>
+        <div>
+          <h2 className=' text-xl font-bold mt-5'>From our Blog</h2>
+          <p className='text-sm text-gray-500'>
+            All things Skincare – Everything you need to know about K-Beauty!
+          </p>
+        </div>
         <Anchor
           target='_blank'
           href='https://blog.beautybarn.in'
           className='text-blue-500'
           size='xs'
         >
-          Show more
+          Visit our blog
         </Anchor>
       </div>
       <Swiper
@@ -71,7 +76,7 @@ const Blogs: FC<BlogsProps> = () => {
         navigation
       >
         {blogs.map((blog) => (
-          <SwiperSlide className='h-full'>
+          <SwiperSlide className='h-full' key={blog.title}>
             <BlogCard image={blog.image} title={blog.title} link={blog.link} />
           </SwiperSlide>
         ))}
