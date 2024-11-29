@@ -1,6 +1,7 @@
 "use client"
 import { useProducts } from "@/modules/product/queries/use-products"
 import { Anchor } from "@mantine/core"
+import Link from "next/link"
 import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
@@ -20,7 +21,12 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
     <div className='container'>
       <div className='justify-between flex items-center'>
         <h2 className='ml-2 text-xl font-bold mt-5'>New Arrivals</h2>
-        <Anchor href='/products' className='text-blue-500' size='xs'>
+        <Anchor
+          component={Link}
+          href='/search?sortBy=new'
+          className='text-blue-500'
+          size='xs'
+        >
           Show more
         </Anchor>
       </div>
