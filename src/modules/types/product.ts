@@ -150,7 +150,7 @@ export interface IProductVariant {
   updatedAt?: string
   thumbnail?: string | null
 
-  images?: string[]
+  images?: IProductImages[]
   createdById?: string | null
   optionValues?: IProductOptionValue[]
 }

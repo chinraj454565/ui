@@ -18,6 +18,13 @@ const ProductImage: FC<ProductImageProps> = ({
   alt,
   ...props
 }) => {
+  console.log("ProductImage", {
+    thumbnail,
+    currentVariant,
+    currentVariantImages: currentVariant?.images,
+    product,
+    productImages: product?.images,
+  })
   return (
     <OImage
       {...props}
@@ -25,17 +32,23 @@ const ProductImage: FC<ProductImageProps> = ({
         !(
           thumbnail ||
           currentVariant?.thumbnail ||
+          currentVariant?.images?.[0]?.image ||
           images?.[0] ||
           product?.thumbnail ||
-          product?.images?.[0]
+          product?.images?.[0] ||
+          product?.variants?.[0]?.thumbnail ||
+          product?.variants?.[0]?.images?.[0]?.image
         )
       }
       src={
         thumbnail ||
         currentVariant?.thumbnail ||
+        currentVariant?.images?.[0]?.image ||
         images?.[0] ||
         product?.thumbnail ||
         product?.images?.[0] ||
+        product?.variants?.[0]?.thumbnail ||
+        product?.variants?.[0]?.images?.[0]?.image ||
         "/no-image.jpg"
       }
       alt={alt || product?.title || ""}

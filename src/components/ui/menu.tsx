@@ -47,9 +47,11 @@ const Menu: FC<MenuProps> = ({ render, children, href, containSubItem }) => {
         <>
           <div
             className='absolute
-          rounded bg-white  z-10 px-4 py-8 top-full  left-0 right-0 '
+           bg-black/50  z-[1000] h-[100vh] top-full  left-0 right-0 '
           >
-            <div className='container'>{children}</div>
+            <div className='container bg-white rounded-b px-4 py-8'>
+              {children}
+            </div>
           </div>
         </>
       )}

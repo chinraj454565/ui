@@ -1,6 +1,6 @@
 "use client"
 
-import { Anchor, Button, Grid, ScrollArea } from "@mantine/core"
+import { Anchor, Button, ScrollArea } from "@mantine/core"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { FC, useMemo } from "react"
@@ -209,9 +209,12 @@ const LowerNavbar: FC = () => {
 
   const renderSubItems = (subItems: MenuItem[]) => {
     return (
-      <Grid gutter='md'>
+      <div
+        className='grid gap-4'
+        style={{ gridTemplateColumns: `repeat(${subItems.length}, 1fr)` }}
+      >
         {subItems.map((subItem) => (
-          <Grid.Col key={subItem.href} span={12 / subItems.length}>
+          <div key={subItem.href}>
             <Anchor
               underline='hover'
               className='text-sm text-black font-semibold'
@@ -236,29 +239,31 @@ const LowerNavbar: FC = () => {
                 ))}
               </ul>
             )}
-          </Grid.Col>
+          </div>
         ))}
-      </Grid>
+      </div>
     )
   }
 
   return (
     <>
-      <div className='bg-primary hidden mb-4 md:flex items-center'>
+      <div className='bg-primary hidden mb-2 md:flex items-center'>
         <div className='relative w-full'>
           <div className='container flex'>{renderTopLevelCategories()}</div>
         </div>
       </div>
       {pathname === "/" && (
-        <ScrollArea h={60} className='w-full md:hidden mt-3'>
+        <ScrollArea h={40} className='w-full md:hidden mt-3'>
           <div className='flex container gap-2'>
             {menuItems.map((item) => (
               <Button
                 component={Link}
+                radius='sm'
+                size='compact-sm'
                 variant='default'
                 key={item.href}
                 href={item.href}
-                className='w-full overflow-visible'
+                className='w-full overflow-visible shadow-md'
               >
                 {item.label}
               </Button>

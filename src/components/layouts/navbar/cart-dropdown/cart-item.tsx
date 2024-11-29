@@ -1,17 +1,15 @@
 import { api } from "@/api"
-import { IApiResponse } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import Rupee from "@/modules/common/components/rupee"
 import ProductImage from "@/modules/product/components/product-image"
-import { ICart, ILineItem } from "@/modules/types/cart"
+import { ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
 import { Anchor, Menu } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { AxiosResponse } from "axios"
 import Link from "next/link"
 import type { FC } from "react"
 import { toast } from "react-toastify"
@@ -60,18 +58,10 @@ const CartItem: FC<CartItemProps> = ({ lineItem }) => {
         queryKey: ["wish-lists"],
         refetchType: "all",
       })
-      queryClient.setQueryData(
-        ["cart", customer?.id],
-        (oldData: AxiosResponse<IApiResponse<ICart>> | undefined) => {
-          return {
-            ...oldData,
-            data: {
-              ...oldData?.data,
-              data: response?.data?.data,
-            },
-          } as AxiosResponse<IApiResponse<ICart>>
-        }
-      )
+      queryClient.invalidateQueries({
+        queryKey: ["cart"],
+        refetchType: "all",
+      })
     },
   })
   return (

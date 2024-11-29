@@ -9,7 +9,7 @@ const TopHeader: FC<TopHeaderProps> = () => {
   const [show, setShow] = useState(true)
   if (!show) return null
   return (
-    <div className='bg-yellow-100 relative py-3 text-sm'>
+    <div className='bg-yellow-100 relative py-1 md:py-2  text-sm'>
       <div className='max-w-5xl px-4 mx-auto text-center text-black'>
         <Link href='/'>
           <strong>

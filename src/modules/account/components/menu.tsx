@@ -1,5 +1,6 @@
 "use client"
 import { cn } from "@/libs/cn"
+import { useSignOut } from "@/modules/auth/mutations/use-sign-out"
 import { Box } from "@mantine/core"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -19,6 +20,7 @@ const menuItems = [
 
 const AccountMenu: FC<AccountMenuProps> = () => {
   const pathname = usePathname()
+  const signOutMutation = useSignOut()
   return (
     <aside className='flex mt-6 md:mt-0 flex-col '>
       {menuItems.map((item) => (
@@ -38,6 +40,16 @@ const AccountMenu: FC<AccountMenuProps> = () => {
           {item.label}
         </Box>
       ))}
+
+      <Box
+        key='logout'
+        color='primary'
+        className='text-red-500 flex md:hidden text-sm py-2.5  border-b md:border-b-0  border-gray-200 hover:underline'
+        variant='text'
+        onClick={() => signOutMutation.mutate()}
+      >
+        Sign Out
+      </Box>
     </aside>
   )
 }

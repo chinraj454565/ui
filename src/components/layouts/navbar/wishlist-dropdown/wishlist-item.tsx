@@ -25,6 +25,7 @@ const WishlistItem: FC<WishlistItemProps> = ({ product }) => {
             <div className='w-[97px] relative h-[97px]'>
               <ProductImage
                 product={product?.product}
+                currentVariant={product?.variant}
                 alt={product?.product?.title as string}
                 width={50}
                 className='object-cover'
