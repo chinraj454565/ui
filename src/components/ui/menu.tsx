@@ -18,15 +18,14 @@ const Menu: FC<MenuProps> = ({
   target,
 }) => {
   const [open, setOpen] = useState(false)
+
   return (
-    <div
-      onMouseOver={() => setOpen(true)}
-      onClick={() => setOpen(false)}
-      onMouseLeave={() => setOpen(false)}
-    >
+    <div>
       <Link
         href={href || "/product-category/all"}
         target={target}
+        onMouseOver={() => setOpen(true)}
+        onMouseLeave={() => setOpen(false)}
         className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'
       >
         {render}
@@ -54,11 +53,17 @@ const Menu: FC<MenuProps> = ({
       {open && containSubItem && (
         <>
           <div
-            className='absolute
-           bg-black/50  z-[1000] h-[100vh] top-full  left-0 right-0 '
-          >
-            <div className='container bg-white rounded-b px-4 py-8'>
-              {children}
+            className='absolute top-full left-0 right-0 h-[100vh] bg-black/50 z-[999]'
+            onMouseEnter={() => setOpen(false)}
+            onClick={() => setOpen(false)}
+          />
+          <div className='absolute z-[1000] w-full top-full left-0 right-0'>
+            <div
+              onMouseOver={() => setOpen(true)}
+              onMouseLeave={() => setOpen(false)}
+              className='  bg-white rounded-b px-4 py-8'
+            >
+              <div className='container'>{children}</div>
             </div>
           </div>
         </>
