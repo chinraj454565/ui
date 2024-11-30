@@ -18,8 +18,8 @@ const HotDeals: FC<HotDealsProps> = () => {
 
   return (
     <div className='container'>
-      <div className='justify-between flex items-center'>
-        <h2 className='ml-2 text-xl font-bold mt-5'>Hot Deals</h2>
+      <div className='justify-between flex items-center mt-5'>
+        <h2 className='ml-2 text-xl font-bold '>Hot Deals</h2>
         <Anchor
           component={Link}
           href='/search?sortBy=top-rated'

@@ -6,6 +6,7 @@ import { Divider } from "@mantine/core"
 import BestSellers from "../sections/best-sellers"
 import Blogs from "../sections/blogs"
 import Brands from "../sections/brands"
+import EssentialsCarousel from "../sections/essentials-carousel"
 import Guidance from "../sections/guidance"
 import HotDeals from "../sections/hot-deals"
 import OffersCarousel from "../sections/offers-carousel"
@@ -26,6 +27,10 @@ export default async function LandingTemplate() {
         <Divider />
       </div>
       <OffersCarousel />
+      <div className='container my-8'>
+        <Divider />
+      </div>
+      <EssentialsCarousel />
       <div className='container hidden lg:block my-8'>
         <Divider />
       </div>

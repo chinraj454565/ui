@@ -38,13 +38,10 @@ const nextConfig = {
 				destination: "https://us.i.posthog.com/decide",
 			  },
 			{
-				source: "/product-tag/best-sellers",
-				destination: `${process.env.NEXT_PUBLIC_BASE_URL}/search?q=Best+Seller`,
+				source: "/product-tag/:handle",
+				destination: `${process.env.NEXT_PUBLIC_BASE_URL}/search?q=${encodeURIComponent(":handle").split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")}`,
 			},
-			{
-				source: "/product-tag/hot-deals",
-				destination: `${process.env.NEXT_PUBLIC_BASE_URL}/search?q=Hot+Deals`,
-			},
+
 		];
 	},
 	experimental: {
