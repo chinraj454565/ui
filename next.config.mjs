@@ -41,6 +41,10 @@ const nextConfig = {
 				source: "/product-tag/best-sellers",
 				destination: `${process.env.NEXT_PUBLIC_BASE_URL}/search?q=Best+Seller`,
 			},
+			{
+				source: "/product-tag/hot-deals",
+				destination: `${process.env.NEXT_PUBLIC_BASE_URL}/search?q=Hot+Deals`,
+			},
 		];
 	},
 	experimental: {
