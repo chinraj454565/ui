@@ -35,6 +35,7 @@ const OrderButton: FC<OrderButtonProps> = ({
     setEditingAddress,
     setEditingPaymentMethod,
     setShowAddressList,
+    internallyEditingAddress,
   } = useCheckoutStore()
 
   const getButtonText = () => {
@@ -138,7 +139,7 @@ const OrderButton: FC<OrderButtonProps> = ({
     return true
   }
 
-  if (isCreatingAddress) {
+  if (isCreatingAddress || internallyEditingAddress) {
     return null
   }
 

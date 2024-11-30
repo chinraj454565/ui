@@ -24,7 +24,8 @@ export const AddressList: React.FC<AddressListProps> = ({
   selectedAddress,
   isLoading,
 }) => {
-  const { setTempSelectedId, tempSelectedId } = useCheckoutStore()
+  const { setTempSelectedId, tempSelectedId, setShowAddressList } =
+    useCheckoutStore()
 
   useEffect(() => {
     setTempSelectedId(selectedAddress?.id ?? null)

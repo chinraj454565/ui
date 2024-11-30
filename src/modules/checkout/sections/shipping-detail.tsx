@@ -30,6 +30,8 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     setIsCreatingAddress,
     showAddressList,
     setShowAddressList,
+    internallyEditingAddress,
+    setInternallyEditingAddress,
   } = useCheckoutStore()
 
   const [isAddingOrEditing, setIsAddingOrEditing] = React.useState(false)
@@ -115,6 +117,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         setEditingAddress(false)
         setAddressValid(true)
         setShowAddressList(false)
+        setInternallyEditingAddress(false)
         setCurrentStep("payment")
       } catch (error) {
         toast.error("Failed to update shipping address")
@@ -127,6 +130,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
       setEditingAddress,
       handleAddressSelection,
       setShowAddressList,
+      setInternallyEditingAddress,
     ]
   )
 
@@ -176,7 +180,12 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         </Anchor>
       </div>
     ),
-    [storeSelectedAddress, setShowAddressList, setEditingAddress]
+    [
+      storeSelectedAddress,
+      setShowAddressList,
+      setEditingAddress,
+      setInternallyEditingAddress,
+    ]
   )
 
   if (isLoadingAddresses) {
@@ -214,6 +223,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
             setEditAddressSelected(address)
             setIsAddingOrEditing(true)
             setIsCreatingAddress(false)
+            setInternallyEditingAddress(true)
           }}
           onRemove={handleAddressRemoval}
           setSelectedAddress={handleLocalAddressSelection}
