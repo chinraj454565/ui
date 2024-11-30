@@ -7,9 +7,16 @@ interface MenuProps {
   children: ReactNode
   href?: string
   containSubItem?: boolean
+  target?: string
 }
 
-const Menu: FC<MenuProps> = ({ render, children, href, containSubItem }) => {
+const Menu: FC<MenuProps> = ({
+  render,
+  children,
+  href,
+  containSubItem,
+  target,
+}) => {
   const [open, setOpen] = useState(false)
   return (
     <div
@@ -19,6 +26,7 @@ const Menu: FC<MenuProps> = ({ render, children, href, containSubItem }) => {
     >
       <Link
         href={href || "/product-category/all"}
+        target={target}
         className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'
       >
         {render}

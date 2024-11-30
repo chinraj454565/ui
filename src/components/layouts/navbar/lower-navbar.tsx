@@ -221,9 +221,9 @@ const LowerNavbar: FC = () => {
           },
         ],
       },
-      { label: "Blog", href: "/blog" },
+      { label: "Blog", href: "https://blog.beautybarn.in" },
       { label: "Rewards", href: "/rewards" },
-      { label: "Ask Us", href: "/ask-us" },
+      { label: "Ask Us", href: "/consult-with-our-beauty-experts" },
     ],
     []
   )
@@ -235,6 +235,7 @@ const LowerNavbar: FC = () => {
         key={item.href}
         href={item.href}
         render={item.label}
+        target={item.href.startsWith("https") ? "_blank" : undefined}
       >
         {item.subItems && (
           <div className='flex'>{renderSubItems(item.subItems)}</div>
@@ -256,6 +257,7 @@ const LowerNavbar: FC = () => {
               className='text-sm text-black font-semibold'
               component={Link}
               href={subItem.href}
+              target={subItem.href.startsWith("https") ? "_blank" : undefined}
             >
               {subItem.label}
             </Anchor>
@@ -268,6 +270,9 @@ const LowerNavbar: FC = () => {
                       className='text-sm text-black'
                       component={Link}
                       href={item.href}
+                      target={
+                        item.href.startsWith("https") ? "_blank" : undefined
+                      }
                     >
                       {item.label}
                     </Anchor>
@@ -299,6 +304,7 @@ const LowerNavbar: FC = () => {
                 variant='default'
                 key={item.href}
                 href={item.href}
+                target={item.href.startsWith("https") ? "_blank" : undefined}
                 className='w-full overflow-visible shadow-md'
               >
                 {item.label}
