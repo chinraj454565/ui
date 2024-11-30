@@ -1,4 +1,5 @@
 import { PageClient } from "@/api/clients/PageKyClient"
+import ShadowDOMComponent from "@/modules/common/components/shadow-component"
 import { wsrvLoader } from "@/modules/core/lib/image-loader"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
@@ -61,13 +62,14 @@ export default async function Page({ params }: { params: { handle: string } }) {
   }
   const pageData = page?.data
   console.log(pageData)
+
   return (
     <article className='max-w-7xl mx-auto py-10 px-4'>
       <h1 className='text-3xl  font-bold text-center border-b-4 border-primary pb-2 inline-block'>
         {pageData?.title}
       </h1>
       <div className='prose max-w-none'>
-        <div dangerouslySetInnerHTML={{ __html: pageData?.content ?? "" }} />
+        <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
       </div>
 
       {pageData?.schema && pageData?.schema !== "{}" && (
