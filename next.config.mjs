@@ -37,6 +37,10 @@ const nextConfig = {
 				source: "/ingest/decide",
 				destination: "https://us.i.posthog.com/decide",
 			  },
+			{
+				source: "/product-tag/best-sellers",
+				destination: `${process.env.NEXT_PUBLIC_BASE_URL}/search?q=Best+Seller`,
+			},
 		];
 	},
 	experimental: {
