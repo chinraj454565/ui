@@ -137,7 +137,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Best Sellers",
-        href: "/product-tag/best-sellers",
+        href: "/product-tag/best-sellers?q=Best+Seller",
       },
       {
         label: "Routines",
@@ -185,7 +185,7 @@ const LowerNavbar: FC = () => {
           },
         ],
       },
-      { label: "Hot Deals", href: "/hot-deals" },
+      { label: "Hot Deals", href: "/product-tag/hot-deals?q=Hot+Deals" },
       {
         label: "Brands",
         href: "/brands",
