@@ -137,16 +137,52 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Best Sellers",
-        href: "/best-sellers",
+        href: "/product-tag/best-sellers",
       },
       {
         label: "Routines",
         href: "/routines",
         subItems: [
-          { label: "Power Duos", href: "/makeup/power-duos" },
-          { label: "Value Sets", href: "/makeup/value-sets" },
-          { label: "Minis & Samples", href: "/makeup/minis-samples" },
-          { label: "Makeup for Teens", href: "/makeup/teens" },
+          {
+            label: "Pigmentation/Melasma/Dark Spots",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Pigmentation/Melasma/Dark Spots%22]}",
+          },
+          {
+            label: "Anti-Aging/Fine Lines/Sun Spots",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Anti-Aging/Fine Lines/Sun Spots%22]}",
+          },
+          {
+            label: "Acne-Prone Skin / Severe Breakouts / Scars",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Acne-Prone Skin / Severe Breakouts / Scars%22]}",
+          },
+          {
+            label: "Dry/Dull/Tired/Dehydrated Skin",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Dry/Dull/Tired/Dehydrated Skin%22]}",
+          },
+          {
+            label: "Oily Skin/Blackheads/Clogged, Enlarged Pores",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Oily Skin/Blackheads/Clogged, Enlarged Pores%22]}",
+          },
+          {
+            label: "Combination Skin",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Combination Skin%22]}",
+          },
+          {
+            label: "Sensitive/Redness-Prone/Rosacea Skin",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Sensitive/Redness-Prone/Rosacea Skin%22]}",
+          },
+          {
+            label: "Beginner's Skincare",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Beginner's Skincare%22]}",
+          },
+          {
+            label: "Teen Skincare",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Teen Skincare%22]}",
+          },
+          {
+            label: "Men's Skincare",
+            href: "/search?q=&attributes={%22ROUTINE%22:[%22Men's Skincare%22]}",
+          },
         ],
       },
       { label: "Hot Deals", href: "/hot-deals" },
