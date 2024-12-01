@@ -20,7 +20,7 @@ const FooterCartItem: FC<FooterCartItemProps> = ({}) => {
       <Indicator
         label={cart?.totalItems || 0}
         classNames={{
-          indicator: "w-3 h-3 md:w-5 md:h-5 text-[11px] md:text-xs",
+          indicator: "w-5 h-5 text-xs",
         }}
         className='flex flex-col items-center justify-center'
       >

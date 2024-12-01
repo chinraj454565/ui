@@ -10,6 +10,16 @@
   }
 }
 
+.products-carousel:hover .swiper-button-next,
+.products-carousel:hover .swiper-button-prev {
+  @apply !opacity-100;
+}
+
+.products-carousel .swiper-button-next,
+.products-carousel .swiper-button-prev {
+  @apply !opacity-0 transition-opacity duration-200;
+}
+
 .swiper-button-next,
 .swiper-button-prev {
   @apply !text-white bg-black/35 !w-10 !h-10 flex items-center rounded-full text-sm;

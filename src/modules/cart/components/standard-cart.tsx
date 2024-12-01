@@ -31,7 +31,7 @@ const StandardCart: FC<StandardCartProps> = (props) => {
             </p>
           </Card.Section>
           <Card.Section className='p-4'>
-            <div className='divide-y space-y-2'>
+            <div className='divide-y'>
               {cart?.lineItems?.map((e) => {
                 return <CartProduct lineItem={e} key={e.id} />
               })}
