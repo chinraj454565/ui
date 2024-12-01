@@ -172,7 +172,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
         </p>
       </div>
 
-      <div className='fixed bottom-16 left-0 shadow-card z-[2000] px-5 py-2 bg-white w-full md:hidden'>
+      <div className='fixed bottom-16 left-0 shadow-card z-[200] px-5 py-2 bg-white w-full md:hidden'>
         <table className='w-full'>
           <tr>
             <td className='text-left font-bold'>Estimated Total</td>
