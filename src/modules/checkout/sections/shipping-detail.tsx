@@ -30,7 +30,6 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     setIsCreatingAddress,
     showAddressList,
     setShowAddressList,
-    internallyEditingAddress,
     setInternallyEditingAddress,
   } = useCheckoutStore()
 
@@ -113,7 +112,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     async (address: IAddress) => {
       try {
         setSelectedAddress(address)
-        handleAddressSelection(address)
+        await handleAddressSelection(address)
         setEditingAddress(false)
         setAddressValid(true)
         setShowAddressList(false)
@@ -126,11 +125,11 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     [
       setSelectedAddress,
       setAddressValid,
-      setCurrentStep,
       setEditingAddress,
       handleAddressSelection,
       setShowAddressList,
       setInternallyEditingAddress,
+      setCurrentStep,
     ]
   )
 
@@ -180,12 +179,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         </Anchor>
       </div>
     ),
-    [
-      storeSelectedAddress,
-      setShowAddressList,
-      setEditingAddress,
-      setInternallyEditingAddress,
-    ]
+    [storeSelectedAddress, setShowAddressList, setEditingAddress]
   )
 
   if (isLoadingAddresses) {
@@ -201,7 +195,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
           setEditingAddress(false)
           setIsCreatingAddress(false)
           setIsAddingOrEditing(false)
-          if (addressList.length > 0) setShowAddressList(true)
+          setShowAddressList(addressList.length > 0)
         }}
         onSuccess={(address) => {
           setIsCreatingAddress(false)

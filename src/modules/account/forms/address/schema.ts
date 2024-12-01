@@ -8,7 +8,12 @@ export const addressFormSchema = z.object({
   street: z.string().min(1),
   city: z.string().min(1),
   state: z.string().min(1),
-  zipCode: z.coerce.string().min(1),
+  zipCode: z
+    .string()
+    .min(6, {
+      message: "Zip code must be at least 6 digits long",
+    })
+    .regex(/^[1-9][0-9]{5}$/, "Invalid zip code"),
   isDefault: z.boolean().optional(),
 })
 

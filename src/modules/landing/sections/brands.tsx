@@ -1,7 +1,11 @@
+"use client"
 import { Anchor } from "@mantine/core"
 import Link from "next/link"
 import type { FC } from "react"
+import { Swiper, SwiperSlide } from "swiper/react"
 import BrandCard from "../components/brand-card"
+
+import { Navigation } from "swiper/modules"
 
 interface BrandsProps {}
 
@@ -49,11 +53,26 @@ const Brands: FC<BrandsProps> = () => {
           Show all
         </Anchor>
       </div>
-      <div className='grid  md:grid-cols-3 gap-5'>
-        {brands.map((brand) => (
-          <BrandCard key={brand.title} {...brand} />
+      <Swiper
+        modules={[Navigation]}
+        className='products-carousel'
+        navigation={true}
+        slidesPerView={"auto"}
+        spaceBetween={5}
+      >
+        {brands.map((brand, index) => (
+          <SwiperSlide className='h-auto w-[300px] lg:w-[402.66px]' key={index}>
+            <BrandCard
+              image={brand.image || ""}
+              title={brand.title || ""}
+              description={brand.description || ""}
+              link={brand.link || ""}
+              cta={brand.cta || ""}
+              className={brand.className || ""}
+            />
+          </SwiperSlide>
         ))}
-      </div>
+      </Swiper>
     </div>
   )
 }

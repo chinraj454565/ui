@@ -92,9 +92,9 @@ interface OffersCarouselProps {}
 const OffersCarousel: FC<OffersCarouselProps> = () => {
   return (
     <div className='container '>
-      <h2 className='text-center text-2xl font-bold mb-4'>
+      {/* <h2 className='text-center text-2xl font-bold mb-4'>
         IN FOCUS: SKINCARE ESSENTIALS
-      </h2>
+      </h2> */}
       <Swiper
         modules={[Navigation]}
         className='products-carousel'

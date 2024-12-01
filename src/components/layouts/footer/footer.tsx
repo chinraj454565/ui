@@ -13,7 +13,7 @@ interface FooterProps {}
 
 const Footer: FC<FooterProps> = () => {
   return (
-    <div className='bg-white p-4 text-black'>
+    <div className='bg-white p-4 pb-14 md:pb-4 text-black'>
       <div className='container'>
         <div className='flex flex-col lg:flex-row mb-6 gap-6 lg:justify-between'>
           <Link href='/' className='flex items-center group gap-2'>
@@ -159,22 +159,34 @@ const Footer: FC<FooterProps> = () => {
             <p className='text-xs text-primary'>
               &copy; 2024 Beauty Barn India Inc. All rights reserved.
             </p>
-            <div className='flex gap-3'>
-              <Link href='/' className='hover:underline text-xs'>
+            <div className='flex flex-wrap gap-3'>
+              <Link
+                href='/'
+                className='hover:underline text-xs whitespace-nowrap'
+              >
                 Privacy Policy
               </Link>
-              <Link href='/' className='hover:underline text-xs '>
+              <Link
+                href='/'
+                className='hover:underline text-xs whitespace-nowrap'
+              >
                 Terms of Use
               </Link>
-              <Link href='/' className='hover:underline text-xs '>
+              <Link
+                href='/'
+                className='hover:underline text-xs whitespace-nowrap'
+              >
                 Accessibility
               </Link>
-              <Link href='/' className='hover:underline text-xs '>
+              <Link
+                href='/'
+                className='hover:underline text-xs whitespace-nowrap'
+              >
                 Sitemap
               </Link>
               <Link
                 href='/'
-                className='hover:underline flex-col md:flex-row flex-wrap inline-flex items-center text-xs '
+                className='hover:underline flex-row  inline-flex items-center text-xs whitespace-nowrap'
               >
                 Your Privacy Choices
                 <Image

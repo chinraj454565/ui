@@ -43,22 +43,24 @@ const blogs = [
 const Blogs: FC<BlogsProps> = () => {
   return (
     <div className='container'>
-      <div className='justify-between flex items-center'>
-        <div>
-          <h2 className=' text-xl font-bold mt-5'>From our Blog</h2>
-          <p className='text-sm text-gray-500'>
-            All things Skincare – Everything you need to know about K-Beauty!
-          </p>
+      <div>
+        <div className='flex justify-between items-center'>
+          <h2 className=' text-xl font-bold'>From our Blog</h2>
+          <Anchor
+            target='_blank'
+            href='https://blog.beautybarn.in'
+            className='text-blue-500'
+            size='xs'
+          >
+            Visit our blog
+          </Anchor>
         </div>
-        <Anchor
-          target='_blank'
-          href='https://blog.beautybarn.in'
-          className='text-blue-500'
-          size='xs'
-        >
-          Visit our blog
-        </Anchor>
+
+        <p className='text-sm text-gray-500'>
+          All things Skincare – Everything you need to know about K-Beauty!
+        </p>
       </div>
+
       <Swiper
         breakpoints={{
           480: {

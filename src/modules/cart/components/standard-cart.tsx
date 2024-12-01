@@ -31,7 +31,7 @@ const StandardCart: FC<StandardCartProps> = (props) => {
             </p>
           </Card.Section>
           <Card.Section className='p-4'>
-            <div className='divide-y'>
+            <div className='divide-y space-y-2'>
               {cart?.lineItems?.map((e) => {
                 return <CartProduct lineItem={e} key={e.id} />
               })}
@@ -39,8 +39,8 @@ const StandardCart: FC<StandardCartProps> = (props) => {
           </Card.Section>
         </>
       )}
-      <Card.Section className='p-10'>
-        {cart?.lineItems.length == 0 && (
+      {cart?.lineItems.length == 0 && (
+        <Card.Section className='p-10'>
           <div className='flex flex-col items-center justify-center gap-2'>
             <p className='text-xl max-w-md text-center font-semibold'>
               Your basket is currently empty.
@@ -50,8 +50,8 @@ const StandardCart: FC<StandardCartProps> = (props) => {
               Shop Now
             </Button>
           </div>
-        )}
-      </Card.Section>
+        </Card.Section>
+      )}
     </Card>
   )
 }

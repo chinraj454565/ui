@@ -1,5 +1,6 @@
 "use client"
 import { api } from "@/api"
+import { IApiError } from "@/api/types"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -53,7 +54,9 @@ const CheckoutTemplate: FC = () => {
     },
     onError: (error) => {
       console.error("Error completing cart:", error)
-      toast.error("Failed to place order. Please try again.")
+      const e = error as IApiError
+      const errorMessage = e?.response?.data?.message
+      toast.error(errorMessage || "Failed to place order. Please try again.")
     },
   })
 
