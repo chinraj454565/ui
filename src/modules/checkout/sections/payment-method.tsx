@@ -5,7 +5,7 @@ import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
 import { Anchor, Button, Card, Divider, Radio } from "@mantine/core"
 import Image from "next/image"
-import { FC, useCallback, useMemo } from "react"
+import { FC, useCallback, useEffect, useMemo } from "react"
 import { CiLock } from "react-icons/ci"
 import { FaChevronRight } from "react-icons/fa"
 import { IoAdd } from "react-icons/io5"
@@ -80,6 +80,12 @@ const PaymentMethod: FC = () => {
     ),
     []
   )
+
+  useEffect(() => {
+    if (cart?.paymentMethod) {
+      setCurrentStep("review")
+    }
+  }, [cart?.paymentMethod, setCurrentStep])
 
   const rewardPoints = useCustomerRewardPoints()
 

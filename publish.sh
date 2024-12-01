@@ -1,6 +1,5 @@
 #!/bin/bash
 
-cd /var/www/ui
 
 git add .
 git commit -m "update"
