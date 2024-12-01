@@ -65,7 +65,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
   })
 
   return (
-    <div className='grid md:grid-cols-[1fr_300px] w-full grid-cols-1 p-3'>
+    <div className='grid md:grid-cols-[1fr_300px] pt-5 w-full grid-cols-1 p-3'>
       <div className='pr-4 space-y-3'>
         <div className='flex gap-2'>
           <Indicator label={lineItem?.quantity} size={20}>
