@@ -1,6 +1,8 @@
 import { IBrand } from "@/modules/types/brand"
 import { IProduct } from "@/modules/types/product"
 import { ISearchProductsParams } from "@/modules/types/search"
+import { af } from "../fetcher"
+import { IApiResponse } from "../types"
 import { CrudClient } from "./templates/CrudClient"
 
 export interface ISearchProductsResponse {
@@ -33,7 +35,11 @@ export class ProductClient extends CrudClient<IProduct> {
     return this.get<IBrand>(`/${handle}/brand`)
   }
 
-  search(params: ISearchProductsParams) {
-    return this.get<ISearchProductsResponse>("/search", { params })
+  async search(params: ISearchProductsParams) {
+    const response = await af.get<IApiResponse<ISearchProductsResponse>>(
+      "/store/product-search",
+      { params }
+    )
+    return response
   }
 }
