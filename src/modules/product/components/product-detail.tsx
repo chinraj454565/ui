@@ -4,7 +4,6 @@ import { useAverageRating } from "@/modules/product-review/queries/use-average-r
 import { IProduct, IProductVariant } from "@/modules/types/product"
 import { Button, Divider, NativeSelect, Rating } from "@mantine/core"
 
-import { useSocket } from "@/modules/common/hooks/use-socket"
 import { useEffect, useState, type FC } from "react"
 import { FaCheck } from "react-icons/fa6"
 import { IoChevronDown, IoHeart } from "react-icons/io5"
@@ -37,39 +36,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     currentVariant?.inventoryQuantity ?? null
   )
 
-  const { emit, on, off, isConnected } = useSocket(
-    `${process.env.NEXT_PUBLIC_API_URL}/product-inventory`
-  )
-
   useEffect(() => {
     if (currentVariant) {
       setInventoryQuantity(currentVariant.inventoryQuantity)
     }
   }, [currentVariant])
-
-  useEffect(() => {
-    if (!currentVariant || !isConnected) return
-
-    // Subscribe to inventory updates
-    emit("subscribe_to_inventory", currentVariant.id)
-
-    // Listen for inventory updates
-    const handleInventoryUpdate = (data: {
-      variantId: string
-      quantity: number
-    }) => {
-      if (data.variantId === currentVariant.id) {
-        setInventoryQuantity(data.quantity)
-      }
-    }
-
-    on("inventory_update", handleInventoryUpdate)
-
-    return () => {
-      emit("unsubscribe_from_inventory", currentVariant.id)
-      off("inventory_update", handleInventoryUpdate)
-    }
-  }, [currentVariant?.id, isConnected, emit, on, off, currentVariant])
 
   // Check if current variant is in cart
   const currentVariantInCart = cart?.lineItems?.find(
