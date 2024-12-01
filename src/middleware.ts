@@ -9,6 +9,7 @@ export async function middleware(req: NextRequest) {
   const isAuthView = req.nextUrl.searchParams.get("view") === "sign-in-email"
   const isHomePage = pathname === "/"
   const isAccountPage = pathname.startsWith("/account")
+  const isCheckoutPage = pathname.startsWith("/checkout")
 
   // If we're on home page with sign-in view, check auth to maybe remove the parameter
   // Otherwise if we're on home page without auth view, do nothing
@@ -44,6 +45,11 @@ export async function middleware(req: NextRequest) {
       return NextResponse.next()
     }
 
+    // Redirect to home if trying to access checkout while logged out
+    if (isCheckoutPage) {
+      return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
+    }
+
     // Only redirect to sign-in if trying to access account pages
     if (isAccountPage) {
       return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
@@ -52,7 +58,7 @@ export async function middleware(req: NextRequest) {
   } catch (error) {
     if (error instanceof HTTPError) {
       const response = error.response
-      if (response.status === 401 && isAccountPage) {
+      if (response.status === 401 && (isAccountPage || isCheckoutPage)) {
         return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
       }
     }
@@ -61,5 +67,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*", "/"],
+  matcher: ["/account/:path*", "/", "/checkout"],
 }

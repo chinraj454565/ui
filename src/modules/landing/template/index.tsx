@@ -23,7 +23,7 @@ export default async function LandingTemplate() {
       <ChooseProduct />
       <NewArrivals />
 
-      <div className='container hidden lg:block my-8'>
+      <div className='container my-8'>
         <Divider />
       </div>
       <OffersCarousel />
@@ -31,7 +31,7 @@ export default async function LandingTemplate() {
         <Divider />
       </div>
       <EssentialsCarousel />
-      <div className='container hidden lg:block my-8'>
+      <div className='container my-8'>
         <Divider />
       </div>
       <BestSellers />

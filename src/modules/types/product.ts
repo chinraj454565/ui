@@ -127,7 +127,7 @@ export interface IProductVariant {
   barcode?: string | null
   ean?: string | null
   upc?: string | null
-  inventoryQuantity?: number
+  inventoryQuantity: number
   allowBackOrder?: boolean
   manageInventory?: boolean
   hsCode?: string | null
