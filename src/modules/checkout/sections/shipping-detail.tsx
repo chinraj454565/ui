@@ -117,7 +117,11 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         setAddressValid(true)
         setShowAddressList(false)
         setInternallyEditingAddress(false)
-        setCurrentStep("payment")
+        if (cart?.paymentMethod) {
+          setCurrentStep("review")
+        } else {
+          setCurrentStep("payment")
+        }
       } catch (error) {
         toast.error("Failed to update shipping address")
       }
