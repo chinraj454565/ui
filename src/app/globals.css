@@ -10,6 +10,12 @@
   }
 }
 
+@media (max-width: 768px) {
+  .Toastify__toast-container--bottom-right {
+    @apply !bottom-[150px];
+  }
+}
+
 @media (min-width: 768px) {
   .products-carousel:hover .swiper-button-next,
   .products-carousel:hover .swiper-button-prev {

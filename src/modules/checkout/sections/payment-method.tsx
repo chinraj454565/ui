@@ -83,9 +83,10 @@ const PaymentMethod: FC = () => {
 
   useEffect(() => {
     if (cart?.paymentMethod) {
+      setSelectedPaymentMethod(cart.paymentMethod)
       setCurrentStep("review")
     }
-  }, [cart?.paymentMethod, setCurrentStep])
+  }, [cart?.paymentMethod, setCurrentStep, setSelectedPaymentMethod])
 
   const rewardPoints = useCustomerRewardPoints()
 

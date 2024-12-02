@@ -4,11 +4,16 @@ import { NextRequest, NextResponse } from "next/server"
 import { IApiResponse } from "./api/types"
 import { ISession } from "./modules/types/auth"
 
+const authProtectedRoutes = ["/checkout", "/wish-list"]
+
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname
   const isAuthView = req.nextUrl.searchParams.get("view") === "sign-in-email"
   const isHomePage = pathname === "/"
   const isAccountPage = pathname.startsWith("/account")
+  const isProtectedRoute = authProtectedRoutes.some((route) =>
+    pathname.startsWith(route)
+  )
 
   // If we're on home page with sign-in view, check auth to maybe remove the parameter
   // Otherwise if we're on home page without auth view, do nothing
@@ -44,15 +49,15 @@ export async function middleware(req: NextRequest) {
       return NextResponse.next()
     }
 
-    // Only redirect to sign-in if trying to access account pages
-    if (isAccountPage) {
+    // Redirect to sign-in if trying to access account pages or protected routes
+    if (isAccountPage || isProtectedRoute) {
       return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
     }
     return NextResponse.next()
   } catch (error) {
     if (error instanceof HTTPError) {
       const response = error.response
-      if (response.status === 401 && isAccountPage) {
+      if (response.status === 401 && (isAccountPage || isProtectedRoute)) {
         return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
       }
     }
@@ -61,5 +66,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*", "/"],
+  matcher: ["/account/:path*", "/", "/checkout/:path*", "/wish-list/:path*"],
 }
