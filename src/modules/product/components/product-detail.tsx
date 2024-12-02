@@ -37,7 +37,9 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     currentVariant?.inventoryQuantity ?? null
   )
 
-  const { emit, on, off, isConnected } = useSocket("store/me/product-inventory")
+  const { emit, on, off, isConnected } = useSocket(
+    `${process.env.NEXT_PUBLIC_API_URL}/store/me/product-inventory`
+  )
 
   useEffect(() => {
     if (currentVariant) {
@@ -67,7 +69,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       emit("unsubscribe_from_inventory", currentVariant.id)
       off("inventory_update", handleInventoryUpdate)
     }
-  }, [currentVariant?.id, isConnected, emit, on, off])
+  }, [currentVariant?.id, isConnected, emit, on, off, currentVariant])
 
   // Check if current variant is in cart
   const currentVariantInCart = cart?.lineItems?.find(
