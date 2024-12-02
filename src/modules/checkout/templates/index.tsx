@@ -51,6 +51,7 @@ const CheckoutTemplate: FC = () => {
 
       const orderId = response?.data?.data?.id
       router.push(`/order/success/${orderId}`)
+      // window.location.reload()
     },
     onError: (error) => {
       console.error("Error completing cart:", error)
