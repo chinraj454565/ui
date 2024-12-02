@@ -83,7 +83,7 @@ const Footer: FC<FooterProps> = () => {
               </p>
               <p className='text-xs'>
                 Get rewards on every purchase?{" "}
-                <Link href='/' className='underline uppercase'>
+                <Link href='/reward-points' className='underline uppercase'>
                   Details
                 </Link>
               </p>
@@ -95,34 +95,47 @@ const Footer: FC<FooterProps> = () => {
           <FooterAccordion
             title='About Beauty Barn'
             links={[
-              { title: "About Beauty Barn", href: "/" },
-              { title: "Blog", href: "blog.beautybarn.in", target: "_blank" },
-              { title: "BeautyBarn Values", href: "/" },
-              { title: "Affiliates", href: "/" },
-              { title: "BeautyBarn Consultation", href: "/" },
-              { title: "Gift Cards", href: "/" },
-              { title: "Report a Vulnerability", href: "/" },
+              { title: "About Beauty Barn", href: "/about" },
+              {
+                title: "Blog",
+                href: "https://blog.beautybarn.in",
+                target: "_blank",
+              },
+              { title: "BeautyBarn Values", href: "/beautybarn-values" },
+              { title: "Affiliates", href: "/affiliate" },
+              {
+                title: "BeautyBarn Consultation",
+                href: "/beautybarn-consultation",
+              },
+              { title: "Gift Cards", href: "/gift-cards" },
+              {
+                title: "Report a Vulnerability",
+                href: "/report-a-vulnerability",
+              },
             ]}
           />
           <FooterAccordion
             title='My Beauty Barn'
             links={[
-              { title: "My BeautyBarn", href: "/" },
-              { title: "BeautyBarn Rewards", href: "/" },
-              { title: "Account Settings", href: "/" },
-              { title: "Beauty Recommendations", href: "/" },
-              { title: "Rewards Bazaar", href: "/" },
-              { title: "Loves", href: "/" },
+              { title: "My BeautyBarn", href: "/account/info" },
+              { title: "BeautyBarn Rewards", href: "/reward-points" },
+              { title: "Account Settings", href: "/account/info" },
+              {
+                title: "Beauty Recommendations",
+                href: "/beauty-recommendation",
+              },
+              { title: "Rewards Bazaar", href: "/rewards" },
+              { title: "Loves", href: "/loves" },
             ]}
           />
           <FooterAccordion
             title='Help'
             links={[
-              { title: "Customer Services", href: "/" },
-              { title: "Returns & Exchange", href: "/" },
-              { title: "Shipping", href: "/" },
-              { title: "BeautyBarn FAQ", href: "/" },
-              { title: "Accessibility", href: "/" },
+              { title: "Customer Services", href: "/customer-service" },
+              { title: "Returns & Exchange", href: "/return-and-exchange" },
+              { title: "Shipping", href: "/shipping" },
+              { title: "BeautyBarn FAQ", href: "/faq" },
+              { title: "Accessibility", href: "/accessibility" },
             ]}
           />
           <FooterForm />
@@ -135,7 +148,10 @@ const Footer: FC<FooterProps> = () => {
             </h3>
           </div>
           <div className='flex gap-4'>
-            <Link href='/'>
+            <Link
+              href='https://play.google.com/store/apps/details?id=com.beautybarn.mobile&hl=en'
+              target='_blank'
+            >
               <Image
                 src='https://www.sephora.com/img/ufe/badge-app-store.svg'
                 alt='app-store'
@@ -143,7 +159,10 @@ const Footer: FC<FooterProps> = () => {
                 height={100}
               />
             </Link>
-            <Link href='/'>
+            <Link
+              href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
+              target='_blank'
+            >
               <Image
                 src='https://www.sephora.com/img/ufe/badge-google-play.svg'
                 alt='app-store'
@@ -161,19 +180,19 @@ const Footer: FC<FooterProps> = () => {
             </p>
             <div className='flex flex-wrap gap-3'>
               <Link
-                href='/'
+                href='/privacy-policy'
                 className='hover:underline text-xs whitespace-nowrap'
               >
                 Privacy Policy
               </Link>
               <Link
-                href='/'
+                href='/terms-and-conditions'
                 className='hover:underline text-xs whitespace-nowrap'
               >
                 Terms of Use
               </Link>
               <Link
-                href='/'
+                href='/accessibility'
                 className='hover:underline text-xs whitespace-nowrap'
               >
                 Accessibility
@@ -185,7 +204,7 @@ const Footer: FC<FooterProps> = () => {
                 Sitemap
               </Link>
               <Link
-                href='/'
+                href='/privacy-choices'
                 className='hover:underline flex-row  inline-flex items-center text-xs whitespace-nowrap'
               >
                 Your Privacy Choices

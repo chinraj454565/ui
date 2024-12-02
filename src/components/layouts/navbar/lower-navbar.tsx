@@ -33,7 +33,7 @@ const LowerNavbar: FC = () => {
           },
           {
             label: "Skin Care",
-            href: "/shop/skin-care",
+            href: "#",
             subItems: [
               {
                 label: "Double Cleansing Products",
@@ -75,7 +75,7 @@ const LowerNavbar: FC = () => {
           },
           {
             label: "Skin Concern",
-            href: "/shop/skin-concern",
+            href: "#",
             subItems: [
               {
                 label: "Effective Skin Care Products",
@@ -113,7 +113,7 @@ const LowerNavbar: FC = () => {
           },
           {
             label: "Skin Type",
-            href: "/shop/skin-type",
+            href: "#",
             subItems: [
               {
                 label: "Oily",
@@ -141,7 +141,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Routines",
-        href: "/routines",
+        href: "#",
         subItems: [
           {
             label: "",
@@ -200,29 +200,48 @@ const LowerNavbar: FC = () => {
             label: "Featured Brands",
             href: "/brands",
             subItems: [
-              { label: "By Wishtrend", href: "/brands/by-wishtrend" },
+              { label: "By Wishtrend", href: "/brands/bywishtrend" },
               { label: "COSRX", href: "/brands/cosrx" },
               { label: "Klairs", href: "/brands/klairs" },
               { label: "I'm From", href: "/brands/im-from" },
               { label: "Isntree", href: "/brands/isntree" },
-              { label: "Pyunkang Yul", href: "/brands/pyunkang-yul" },
+              {
+                label: "I'm sorry for my skin",
+                href: "/brands/im-sorry-for-my-skin",
+              },
             ],
           },
           {
             label: "More Brands",
             href: "/brands",
             subItems: [
-              { label: "Rovectin", href: "/brands/rovectin" },
-              { label: "Skin&Lab", href: "/brands/skin-and-lab" },
-              { label: "Troiareuke", href: "/brands/troiareuke" },
               {
-                label: "Moistfull Collagen",
-                href: "/brands/moistfull-collagen",
+                label: "Beauty of Joseon",
+                href: "/brands/beauty-of-joseon",
               },
-              { label: "Beauty of Joseon", href: "/brands/beauty-of-joseon" },
-              { label: "Etude House", href: "/brands/etude-house" },
+              { label: "Benton", href: "/brands/benton" },
+              { label: "Etude House", href: "/brands/etudehouse" },
+              { label: "Haruharu", href: "/brands/haruharu" },
+            ],
+          },
+          {
+            label: "\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B",
+            href: "#",
+            subItems: [
               { label: "Heimish", href: "/brands/heimish" },
               { label: "Holika Holika", href: "/brands/holika-holika" },
+              { label: "JMsolution", href: "/brands/jmsolution" },
+              { label: "Jumiso", href: "/brands/jumiso" },
+            ],
+          },
+          {
+            label: "\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B",
+            href: "#",
+            subItems: [
+              { label: "Laneige", href: "/brands/laneige" },
+              { label: "Lilybyred", href: "/brands/lilybyred" },
+              { label: "Medi-Peel", href: "/brands/medi-peel" },
+              { label: "SOME BY MI", href: "/brands/somebymi" },
             ],
           },
         ],
@@ -282,6 +301,27 @@ const LowerNavbar: FC = () => {
                     >
                       {item.label}
                     </Anchor>
+                    {item.subItems && (
+                      <ul className='mt-1 ml-2'>
+                        {item.subItems.map((subItem) => (
+                          <li key={subItem.href}>
+                            <Anchor
+                              underline='hover'
+                              className='text-sm text-gray-600'
+                              component={Link}
+                              href={subItem.href}
+                              target={
+                                subItem.href.startsWith("https")
+                                  ? "_blank"
+                                  : undefined
+                              }
+                            >
+                              {subItem.label}
+                            </Anchor>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
                   </li>
                 ))}
               </ul>

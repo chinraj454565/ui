@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/libs/cn"
+import Link from "next/link"
 import { useState, type FC } from "react"
 import { FiChevronDown } from "react-icons/fi"
 
@@ -37,13 +38,13 @@ const FooterAccordion: FC<FooterAccordionProps> = ({ title, links }) => {
       >
         {links.map((link) => (
           <div key={link.title}>
-            <a
+            <Link
               className='hover:underline text-xs inline-block'
               href={link.href}
               target={link.target || "_self"}
             >
               {link.title}
-            </a>
+            </Link>
           </div>
         ))}
       </div>
