@@ -98,7 +98,10 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
         <div className=' items-center p-5 text-xs mt-10 md:mt-0'>
           Product reviews are managed by a third party to verify authenticity
           and compliance with our{" "}
-          <Anchor className='text-blue-500 text-xs' href='/'>
+          <Anchor
+            className='text-blue-500 text-xs'
+            href='/ratings-and-review-guidelines'
+          >
             Ratings & Reviews Guidelines
           </Anchor>
         </div>
