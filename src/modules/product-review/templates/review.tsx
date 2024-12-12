@@ -13,7 +13,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import React from "react"
 import { useForm } from "react-hook-form"
-import { Rating, Textarea } from "react-hook-form-mantine"
+import { Rating, Textarea, TextInput } from "react-hook-form-mantine"
 import { toast } from "react-toastify"
 import { useProduct } from "../../product/queries/use-product"
 import { ReviewFormValues, reviewSchema } from "../schema"
@@ -37,6 +37,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
     defaultValues: {
       rating: 0,
       review: "",
+      title: "",
     },
     resolver: zodResolver(reviewSchema),
   })
@@ -50,6 +51,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         productId: product?.id,
         customerId: customer?.id,
         rating: data.rating,
+        title: data.title,
         comment: data.review,
       }),
     onSuccess: async (response) => {
@@ -72,8 +74,6 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
     },
   })
 
-  const reviewLength = form.watch("review")?.length || 0
-
   const onSubmit = (data: ReviewFormValues) => {
     mutation.mutate(data)
   }
@@ -88,6 +88,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
             <ProductImage
               product={product as IProduct}
               alt={product?.title}
+              className='rounded-md max-w-[150px] max-h-[150px]'
               width={150}
               height={150}
             />
@@ -122,9 +123,20 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         </div>
 
         <div className='mb-4 max-w-md'>
+          <InputLabel>Heading</InputLabel>
+          <TextInput
+            name='title'
+            placeholder='Write a heading for your review'
+            control={form.control}
+          />
+        </div>
+
+        <div className='mb-4 max-w-md'>
           <div className='flex w-full justify-between'>
             <InputLabel>Review</InputLabel>
-            <p className='text-sm text-gray-500'>{reviewLength} characters</p>
+            <p className='text-sm text-gray-500'>
+              {form.getValues("review").length} characters
+            </p>
           </div>
           <Textarea
             name='review'

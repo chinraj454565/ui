@@ -1,6 +1,7 @@
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import ProductImage from "@/modules/product/components/product-image"
 import { renderOptionValues } from "@/modules/product/lib/render-option-value"
+import { useOutOfStock } from "@/modules/product/lib/stock"
 import { IUserListProduct } from "@/modules/types/user-list"
 import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { Button, Menu } from "@mantine/core"
@@ -14,6 +15,7 @@ interface WishlistItemProps {
 const WishlistItem: FC<WishlistItemProps> = ({ product }) => {
   const removeMutation = useRemoveFromWishList()
   const { addItemToCart } = useCartManager()
+  const isOutOfStock = useOutOfStock(product?.variant)
   return (
     <Menu.Item>
       <div className='grid lg:grid-cols-[1fr_13%_25%] sm:grid-cols-[1fr_13%] grid-cols-[1fr] justify-between'>
@@ -51,11 +53,12 @@ const WishlistItem: FC<WishlistItemProps> = ({ product }) => {
             onClick={() => {
               addItemToCart(product?.variantId, product?.productId, 1)
             }}
+            disabled={isOutOfStock}
             variant='outline'
             className=' items-center flex justify-center'
             size='xs'
           >
-            Add to Basket
+            {isOutOfStock ? "Out of Stock" : "Add to Basket"}
           </Button>
         </div>
       </div>

@@ -1,13 +1,17 @@
 import { z } from "zod"
 
 export const addressFormSchema = z.object({
-  firstName: z.string().min(1),
-  lastName: z.string().min(1),
+  firstName: z.string().min(1).max(50),
+  lastName: z.string().min(1).max(50),
   countryCode: z.string().min(1),
-  phone: z.coerce.string().min(1).regex(/^\d+$/, "Invalid phone number"),
-  street: z.string().min(1),
-  city: z.string().min(1),
-  state: z.string().min(1),
+  phone: z.coerce
+    .string()
+    .min(10)
+    .max(12)
+    .regex(/^\d+$/, "Invalid phone number"),
+  street: z.string().min(1).max(100),
+  city: z.string().min(1).max(50),
+  state: z.string().min(1).max(50),
   zipCode: z
     .string()
     .min(6, {
