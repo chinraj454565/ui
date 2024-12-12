@@ -116,11 +116,14 @@ const CartProduct: FC<CartProductProps> = (props) => {
                     }}
                     className='text-xs border w-[40px] py-1 px-2 rounded-full'
                   >
-                    {Array.from({ length: 10 }, (_, i) => (
-                      <option key={i} value={i + 1}>
-                        {i + 1}
-                      </option>
-                    ))}
+                    {Array.from(
+                      { length: Math.max(10, lineItem?.quantity || 0) },
+                      (_, i) => (
+                        <option key={i} value={i + 1}>
+                          {i + 1}
+                        </option>
+                      )
+                    )}
                   </select>
                   <ActionIcon
                     variant='outline'
@@ -168,11 +171,14 @@ const CartProduct: FC<CartProductProps> = (props) => {
                 }}
                 className='text-xs border w-[40px] py-1 px-2 rounded-full'
               >
-                {Array.from({ length: 10 }, (_, i) => (
-                  <option key={i} value={i + 1}>
-                    {i + 1}
-                  </option>
-                ))}
+                {Array.from(
+                  { length: Math.max(10, lineItem?.quantity || 0) },
+                  (_, i) => (
+                    <option key={i} value={i + 1}>
+                      {i + 1}
+                    </option>
+                  )
+                )}
               </select>
               <ActionIcon
                 onClick={(e) => {

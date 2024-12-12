@@ -48,7 +48,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         component={Link}
         key={item.label}
         href={item.disabled ? "#" : item.href}
-        className={cn("text-xs", {
+        className={cn("text-xs truncate", {
           "text-gray-500 hover:no-underline": item.disabled,
         })}
       >
@@ -60,7 +60,13 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
   return (
     <ProductProvider product={product} variant={product?.variants[0]}>
       <div className='container mb-2'>
-        <Breadcrumbs separator={<LuChevronRight size={16} />}>
+        <Breadcrumbs
+          separator={<LuChevronRight size={16} />}
+          classNames={{
+            root: "overflow-hidden",
+            separator: "flex-shrink-0",
+          }}
+        >
           {breadCrumbsItems}
         </Breadcrumbs>
       </div>
