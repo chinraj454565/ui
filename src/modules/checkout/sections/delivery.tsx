@@ -4,6 +4,7 @@ import ProductImage from "@/modules/product/components/product-image"
 import { ICart } from "@/modules/types/cart"
 import { IProduct, IProductVariant } from "@/modules/types/product"
 import { Anchor, Card, Indicator } from "@mantine/core"
+import Link from "next/link"
 import type { FC } from "react"
 import OrderButton from "../components/order-button"
 
@@ -127,8 +128,23 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
             </p>
             <p className='text-xs'>
               By placing your order, you agree to BeautyBarn{" "}
-              <Anchor className='text-xs'>privacy notice</Anchor> and{" "}
-              <Anchor className='text-xs'>conditions of use.</Anchor>
+              <Anchor
+                component={Link}
+                href='/privacy-policy'
+                target='_blank'
+                className='text-xs'
+              >
+                privacy notice
+              </Anchor>{" "}
+              and{" "}
+              <Anchor
+                component={Link}
+                href='/terms-and-conditions'
+                target='_blank'
+                className='text-xs'
+              >
+                conditions of use.
+              </Anchor>
             </p>
           </div>
         </div>

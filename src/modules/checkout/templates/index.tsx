@@ -32,6 +32,9 @@ const CheckoutTemplate: FC = () => {
     onSuccess: (response) => {
       toast.success("Order placed successfully")
 
+      const orderId = response?.data?.data?.id
+      localStorage.setItem("completingOrder", "true")
+
       queryClient.invalidateQueries({
         queryKey: ["cart"],
         type: "all",
@@ -49,9 +52,7 @@ const CheckoutTemplate: FC = () => {
         refetchType: "all",
       })
 
-      const orderId = response?.data?.data?.id
       router.push(`/order/success/${orderId}`)
-      // window.location.reload()
     },
     onError: (error) => {
       console.error("Error completing cart:", error)
@@ -82,8 +83,20 @@ const CheckoutTemplate: FC = () => {
   }
 
   useEffect(() => {
+    const isCompletingOrder = localStorage.getItem("completingOrder")
+
+    if (isCompletingOrder) {
+      localStorage.removeItem("completingOrder")
+      return
+    }
+
     if (!cart) {
       router.push("/cart")
+    }
+
+    if (cart?.totalItems === 0) {
+      router.push("/cart")
+      return
     }
   }, [cart, router])
 

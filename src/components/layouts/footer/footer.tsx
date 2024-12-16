@@ -197,12 +197,12 @@ const Footer: FC<FooterProps> = () => {
               >
                 Accessibility
               </Link>
-              <Link
+              {/* <Link
                 href='/'
                 className='hover:underline text-xs whitespace-nowrap'
               >
                 Sitemap
-              </Link>
+              </Link> */}
               <Link
                 href='/privacy-choices'
                 className='hover:underline flex-row  inline-flex items-center text-xs whitespace-nowrap'

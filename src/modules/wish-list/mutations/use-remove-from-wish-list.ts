@@ -2,7 +2,11 @@ import { api } from "@/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "react-toastify"
 
-export const useRemoveFromWishList = () => {
+export const useRemoveFromWishList = ({
+  onSuccess,
+}: {
+  onSuccess?: () => void
+} = {}) => {
   const queryClient = useQueryClient()
   return useMutation({
     mutationFn: (productId: string) => {
@@ -25,6 +29,7 @@ export const useRemoveFromWishList = () => {
           type: "all",
         })
         toast.success("Product removed from wish list")
+        onSuccess?.()
       }
     },
   })
