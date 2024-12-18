@@ -1,4 +1,5 @@
 import { ForgotPasswordEmailFormSchema } from "@/modules/auth/forgot-password/form/schema"
+import { ResetPasswordSchema } from "@/modules/auth/reset-password/form/schema"
 import { SigninEmailFormSchema } from "@/modules/auth/sign-in/form/schema/sign-in-email"
 import { SignUpEmailFormSchema } from "@/modules/auth/sign-up/form/email/schema"
 import { ISession } from "@/modules/types/auth"
@@ -37,7 +38,7 @@ export class AuthClient extends BaseClient {
   async forgotPasswordEmail(data: ForgotPasswordEmailFormSchema) {
     return await this.post("/forgot-password/email", {
       email: data.email,
-      type: "web",
+      type: "link",
     })
   }
 
@@ -47,5 +48,9 @@ export class AuthClient extends BaseClient {
 
   async verifyEmail(email: string, token: string) {
     return await this.post("/verify-email", { email, token })
+  }
+
+  async resetPassword(data: ResetPasswordSchema) {
+    return await this.post("/reset-password/email", data)
   }
 }

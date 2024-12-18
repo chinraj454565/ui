@@ -128,6 +128,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     },
     [
       setSelectedAddress,
+      cart?.paymentMethod,
       setAddressValid,
       setEditingAddress,
       handleAddressSelection,

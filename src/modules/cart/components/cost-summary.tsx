@@ -9,6 +9,7 @@ import type { FC } from "react"
 import { PiInfoLight } from "react-icons/pi"
 import { toast } from "react-toastify"
 import ShippingHandling from "../models/shipping-handling"
+import { useCartStockStatus } from "../queries/use-cart-stock-status"
 import { calculateFinalPrice } from "../utils"
 
 interface CostSummaryProps {
@@ -55,6 +56,9 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
     shippingDetailsOpen,
     { toggle: toggleShippingDetails, close: closeShippingDetails },
   ] = useDisclosure()
+
+  const { data: stockStatus, isLoading: stockStatusLoading } =
+    useCartStockStatus({ cartId: cart.id })
 
   const { customer } = useSession()
   const { setCurrentView } = useAuthModalStore()
@@ -142,12 +146,16 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
         Shipping and taxes calculated during checkout.
       </p>
       <Button
-        disabled={cart?.lineItems.length <= 0}
+        disabled={cart?.lineItems.length <= 0 || !stockStatus?.status}
         onClick={handleCheckout}
         className='mt-4 hidden md:block w-full'
         radius='xl'
       >
-        Checkout
+        {stockStatusLoading
+          ? "Checking stock..."
+          : !stockStatus?.status
+          ? "Some items are out of stock"
+          : "Checkout"}
       </Button>
 
       <Divider className='mt-6 mb-3' />

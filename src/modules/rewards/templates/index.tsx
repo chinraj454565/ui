@@ -1,3 +1,5 @@
+"use client"
+import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
 import TrendingPicks from "@/modules/landing/sections/trending-picks"
 import { ActionIcon, Card, Divider } from "@mantine/core"
 import type { FC } from "react"
@@ -6,6 +8,7 @@ import { CiBarcode } from "react-icons/ci"
 interface RewardTemplateProps {}
 
 const RewardTemplate: FC<RewardTemplateProps> = () => {
+  const rewardPoints = useCustomerRewardPoints()
   return (
     <>
       <div className='space-y-10 container '>
@@ -40,12 +43,14 @@ const RewardTemplate: FC<RewardTemplateProps> = () => {
                   </div>
                   <div>
                     <p className='text-xs md:text-sm'>Your Points</p>
-                    <p className='lg:text-4xl text-3xl  font-semibold'>0</p>
+                    <p className='lg:text-4xl text-3xl  font-semibold'>
+                      {rewardPoints}
+                    </p>
                   </div>
                 </div>
 
                 <div>
-                  <p className='text-xs'>Spend $350 to reach VIB status.</p>
+                  <p className='text-xs'>Get rewards on every purchases.</p>
                 </div>
               </div>
             </div>
