@@ -2,6 +2,8 @@
 import { cn } from "@/libs/cn"
 import SignedIn from "@/modules/auth/components/signed-in"
 import SignedOut from "@/modules/auth/components/signed-out"
+import Image from "next/image"
+import Link from "next/link"
 import type { FC } from "react"
 import SocialLinks from "./social-links"
 
@@ -25,6 +27,37 @@ const FooterForm: FC<FooterFormProps> = () => {
             )}
           </SignedIn>
         </h3>
+      </div>
+      <div className=' hidden lg:block border-gray-600 pb-6'>
+        <div className={cn("flex  justify-between pt-7 pb-3", {})}>
+          <h3 className='text-sm text-primary font-semibold  '>
+            Download the Beauty Barn App
+          </h3>
+        </div>
+        <div className='flex gap-4'>
+          <Link
+            target='_blank'
+            href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
+          >
+            <Image
+              src='https://www.sephora.com/img/ufe/badge-app-store.svg'
+              alt='app-store'
+              width={120}
+              height={100}
+            />
+          </Link>
+          <Link
+            href='https://play.google.com/store/apps/details?id=com.beautybarn.mobile&hl=en'
+            target='_blank'
+          >
+            <Image
+              src='https://www.sephora.com/img/ufe/badge-google-play.svg'
+              alt='app-store'
+              width={135}
+              height={100}
+            />
+          </Link>
+        </div>
       </div>
       {/* <form action='' className='mt-auto'>
         <label className=' font-semibold text-sm mb-4'>

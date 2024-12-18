@@ -187,7 +187,7 @@ const PaymentMethod: FC = () => {
                             <p className='font-bold'>Cash on Delivery</p>
                             <p className='text-xs'>
                               Cash, UPI and Cards accepted.{" "}
-                              <Anchor className='text-xs'>Know More</Anchor>
+                              {/* <Anchor className='text-xs'>Know More</Anchor> */}
                             </p>
                           </div>
                         }

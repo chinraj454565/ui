@@ -1,6 +1,7 @@
 import { useCartEligibility } from "@/modules/cart/hooks/use-cart-eligibility"
 import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import { useCartStockStatus } from "@/modules/cart/queries/use-cart-stock-status"
 import { IAddress } from "@/modules/types/address"
 import { ICart } from "@/modules/types/cart"
 import { Button, ButtonProps } from "@mantine/core"
@@ -22,6 +23,8 @@ const OrderButton: FC<OrderButtonProps> = ({
   console.log("[OrderButton] Rendering with cart:", cart)
 
   const { isEligibleForCheckout } = useCartEligibility()
+  const { data: stockStatus, isLoading: stockStatusLoading } =
+    useCartStockStatus({ cartId: cart.id })
   const { handleAddressSelection } = useCartManager()
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id)
   const { setPaymentMethodSelected } = useCheckout()
@@ -217,11 +220,13 @@ const OrderButton: FC<OrderButtonProps> = ({
   return (
     <Button
       fullWidth
-      disabled={buttonDisabled}
+      disabled={buttonDisabled || !stockStatus?.status}
       onClick={handleButtonClick}
       {...props}
     >
-      {buttonText}
+      {!stockStatusLoading && !stockStatus?.status
+        ? "Some items are out of stock"
+        : buttonText}
     </Button>
   )
 }

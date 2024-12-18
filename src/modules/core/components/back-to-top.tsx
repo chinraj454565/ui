@@ -5,7 +5,7 @@ interface BackToTopProps {
   threshold?: number
 }
 
-const BackToTop: FC<BackToTopProps> = ({ threshold = 800 }) => {
+const BackToTop: FC<BackToTopProps> = ({ threshold = 400 }) => {
   const [isVisible, setIsVisible] = useState(false)
 
   useEffect(() => {

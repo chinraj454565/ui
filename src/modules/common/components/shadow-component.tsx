@@ -5,20 +5,19 @@ const ShadowDOMComponent = ({ htmlContent }: { htmlContent: string }) => {
   const hostRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
-    if (hostRef.current) {
-      if (!hostRef.current.shadowRoot) {
-        const shadow = hostRef.current.attachShadow({ mode: "open" })
-
+    const host = hostRef.current
+    if (host) {
+      if (!host.shadowRoot) {
+        const shadow = host.attachShadow({ mode: "open" })
         const contentContainer = document.createElement("div")
         contentContainer.innerHTML = htmlContent
-
         shadow.appendChild(contentContainer)
       }
     }
 
     return () => {
-      if (hostRef.current?.shadowRoot) {
-        hostRef.current.shadowRoot.innerHTML = ""
+      if (host?.shadowRoot) {
+        host.shadowRoot.innerHTML = ""
       }
     }
   }, [htmlContent])

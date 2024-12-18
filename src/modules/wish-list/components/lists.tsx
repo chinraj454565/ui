@@ -2,8 +2,9 @@
 
 import { usePagination } from "@/modules/common/hooks/usePagination"
 import { Pagination } from "@mantine/core"
+import { useRouter } from "next/navigation"
 import { useQueryState } from "nuqs"
-import type { FC } from "react"
+import { FC, useEffect } from "react"
 import { useWishLists } from "../queries/use-wish-lists"
 import WishlistProduct from "./wishlist-product"
 import WishlistProductSkeleton from "./wishlist-product-skeleton"
@@ -12,9 +13,21 @@ interface WishListListsProps {}
 
 const WishListLists: FC<WishListListsProps> = ({}) => {
   const [page, setPage] = useQueryState("page")
+  const router = useRouter()
+  const currentPage = Number(page) || 1
 
   const { requestParams } = usePagination()
   const { data, isLoading } = useWishLists(requestParams())
+
+  useEffect(() => {
+    // If we're not on page 1 and there are no items, redirect to page 1
+    if (currentPage > 1 && data?.data?.data?.length === 0) {
+      // Remove page parameter entirely to go to page 1
+      const url = new URL(window.location.href)
+      url.searchParams.delete("page")
+      router.push(url.pathname + url.search)
+    }
+  }, [data?.data?.data?.length, currentPage, router])
 
   if (isLoading) {
     return (

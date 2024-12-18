@@ -132,14 +132,14 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
         our{" "}
         <Link
           className='text-primary uppercase font-semibold underline'
-          href='#'
+          href='/terms-and-conditions'
         >
           TERMS OF USE
         </Link>
-        , and (2) have read Beauty Bran{" "}
+        , and (2) have read Beauty Barn{" "}
         <Link
           className='text-primary uppercase font-semibold underline'
-          href='#'
+          href='/privacy-policy'
         >
           Privacy Policy
         </Link>

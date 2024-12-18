@@ -4,6 +4,7 @@ import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Divider } from "@mantine/core"
+import Link from "next/link"
 import { FC } from "react"
 import { useCheckout } from "../providers/checkout-provider"
 import { useCheckoutStore } from "../store/use-checkout-store"
@@ -50,8 +51,23 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
           <OrderButton cart={cart} onPlaceOrder={onPlaceOrder} />
           <p className='text-xs'>
             By placing your order, you agree to BeautyBarn{" "}
-            <Anchor className='text-xs'>privacy notice</Anchor> and{" "}
-            <Anchor className='text-xs'>conditions of use.</Anchor>
+            <Anchor
+              component={Link}
+              href='/privacy-policy'
+              target='_blank'
+              className='text-xs'
+            >
+              privacy notice
+            </Anchor>{" "}
+            and{" "}
+            <Anchor
+              component={Link}
+              href='/terms-and-conditions'
+              target='_blank'
+              className='text-xs'
+            >
+              conditions of use.
+            </Anchor>
           </p>
         </div>
         <Divider />

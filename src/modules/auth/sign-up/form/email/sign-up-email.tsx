@@ -106,18 +106,18 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
       </div>
 
       <div className='text-xs text-gray-500 max-w-[80%]'>
-        By clicking &quot;Sign In&quot;, you (1) agree to the current version of
+        By clicking &quot;Sign Up&quot;, you (1) agree to the current version of
         our{" "}
         <Link
           className='text-primary uppercase font-semibold underline'
-          href='#'
+          href='/terms-and-conditions'
         >
           TERMS OF USE
         </Link>
-        , and (2) have read Beauty Bran{" "}
+        , and (2) have read Beauty Barn{" "}
         <Link
           className='text-primary uppercase font-semibold underline'
-          href='#'
+          href='/privacy-policy'
         >
           Privacy Policy
         </Link>

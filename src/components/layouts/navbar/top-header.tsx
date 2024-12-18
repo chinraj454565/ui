@@ -11,7 +11,7 @@ const TopHeader: FC<TopHeaderProps> = () => {
   return (
     <div className='bg-yellow-100 relative py-1 md:py-2  text-sm'>
       <div className='max-w-5xl px-4 mx-auto text-center text-black'>
-        <Link href='/'>
+        <Link href='/search?q=lipstick'>
           <strong>
             Today only: <span className='text-red-500'>50% off</span> select lip
             picks.{" "}

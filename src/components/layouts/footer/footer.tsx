@@ -4,6 +4,7 @@ import { Divider } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import type { FC } from "react"
+import { LiaRupeeSignSolid } from "react-icons/lia"
 import FooterAccordion from "../../common/footer-accordion"
 import IconChat from "../../icons/icon-chat"
 import FooterForm from "./footer-form"
@@ -16,7 +17,11 @@ const Footer: FC<FooterProps> = () => {
     <div className='bg-white p-4 pb-14 md:pb-4 text-black'>
       <div className='container'>
         <div className='flex flex-col lg:flex-row mb-6 gap-6 lg:justify-between'>
-          <Link href='/' className='flex items-center group gap-2'>
+          <Link
+            href='https://maps.app.goo.gl/z5TWsY3EN1ELGPg5A'
+            target='_blank'
+            className='flex items-center group gap-2'
+          >
             <Image
               src='https://www.sephora.com/img/ufe/icons/find-store.svg'
               alt='find-store'
@@ -42,7 +47,7 @@ const Footer: FC<FooterProps> = () => {
               <p className='text-xs'>Whatsapp</p>
             </div>
           </Link>
-          <Link href='/' className='hidden lg:flex items-center group gap-2'>
+          {/* <Link href='/' className='hidden lg:flex items-center group gap-2'>
             <Image
               src='https://www.sephora.com/img/ufe/icons/app.svg'
               alt='find-store'
@@ -55,7 +60,7 @@ const Footer: FC<FooterProps> = () => {
               </p>
               <p className='text-xs'>Download Now</p>
             </div>
-          </Link>
+          </Link> */}
           <Link href='/' className='flex items-center group gap-2'>
             <Image
               src='/icons/sms-ko.svg'
@@ -70,13 +75,14 @@ const Footer: FC<FooterProps> = () => {
               <p className='text-xs'>Sign Up Now</p>
             </div>
           </Link>
-          <Link href='/' className='flex items-center group gap-2'>
-            <Image
+          <Link href='/reward-points' className='flex items-center group gap-2'>
+            {/* <Image
               src='/icons/cc-outline-ko.svg'
               alt='find-store'
               width={25}
               height={25}
-            />
+            /> */}
+            <LiaRupeeSignSolid className='text-lg' />
             <div>
               <p className='font-medium text-xs group-hover:underline'>
                 BeautyBarn Rewards Program
@@ -149,8 +155,8 @@ const Footer: FC<FooterProps> = () => {
           </div>
           <div className='flex gap-4'>
             <Link
-              href='https://play.google.com/store/apps/details?id=com.beautybarn.mobile&hl=en'
               target='_blank'
+              href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
             >
               <Image
                 src='https://www.sephora.com/img/ufe/badge-app-store.svg'
@@ -160,7 +166,7 @@ const Footer: FC<FooterProps> = () => {
               />
             </Link>
             <Link
-              href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
+              href='https://play.google.com/store/apps/details?id=com.beautybarn.mobile&hl=en'
               target='_blank'
             >
               <Image
@@ -197,12 +203,12 @@ const Footer: FC<FooterProps> = () => {
               >
                 Accessibility
               </Link>
-              <Link
+              {/* <Link
                 href='/'
                 className='hover:underline text-xs whitespace-nowrap'
               >
                 Sitemap
-              </Link>
+              </Link> */}
               <Link
                 href='/privacy-choices'
                 className='hover:underline flex-row  inline-flex items-center text-xs whitespace-nowrap'

@@ -2,6 +2,7 @@ import { api } from "@/api"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import ProductImage from "@/modules/product/components/product-image"
+import { useOutOfStock } from "@/modules/product/lib/stock"
 import { ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
@@ -24,6 +25,8 @@ const CartProduct: FC<CartProductProps> = (props) => {
   const queryClient = useQueryClient()
   const { customer } = useSession()
   const { setCurrentView } = useAuthModalStore()
+
+  const isOutOfStock = useOutOfStock(variant)
 
   const { data: isProductInWishList } = useIsProductInWishList(
     lineItem?.variantId
@@ -102,6 +105,11 @@ const CartProduct: FC<CartProductProps> = (props) => {
               {lineItem.freeGiftId && (
                 <Badge className='mt-3' color='green'>
                   Free Gift
+                </Badge>
+              )}
+              {isOutOfStock && (
+                <Badge className='mt-3' color='red'>
+                  Out of Stock
                 </Badge>
               )}
             </div>
