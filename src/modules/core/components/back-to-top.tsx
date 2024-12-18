@@ -37,7 +37,7 @@ const BackToTop: FC<BackToTopProps> = ({ threshold = 400 }) => {
           variant='light'
           size='xs'
           radius='xl'
-          className='fixed hover:bg-primary/50  z-[10] top- left-0 right-0 mx-auto w-fit'
+          className='fixed hover:bg-primary/50  z-[10] top-10 left-0 right-0 mx-auto w-fit'
           aria-label='Back to top'
         >
           Back To Top
