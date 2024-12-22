@@ -1,6 +1,7 @@
 "use client"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
+import Banner from "../components/banner"
 import SearchBoilerplate from "./search"
 
 interface SearchTemplateProps {}
@@ -17,9 +18,11 @@ const SearchTemplate: FC<SearchTemplateProps> = ({}) => {
   const [limit] = useQueryState("limit")
   const [minRating] = useQueryState("minRating")
   const [sortBy] = useQueryState("sortBy")
+
   return (
     <SearchBoilerplate
       q={q}
+      headerContent={<Banner attributes={attributes} />}
       brands={brands}
       categories={categories}
       collections={collections}

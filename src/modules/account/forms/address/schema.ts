@@ -10,8 +10,16 @@ export const addressFormSchema = z.object({
     .max(12)
     .regex(/^\d+$/, "Invalid phone number"),
   street: z.string().min(1).max(100),
-  city: z.string().min(1).max(50),
-  state: z.string().min(1).max(50),
+  city: z
+    .string()
+    .min(1)
+    .max(50)
+    .regex(/^[^0-9]*$/, "City name cannot contain numbers"),
+  state: z
+    .string()
+    .min(1)
+    .max(50)
+    .regex(/^[^0-9]*$/, "State name cannot contain numbers"),
   zipCode: z
     .string()
     .min(6, {

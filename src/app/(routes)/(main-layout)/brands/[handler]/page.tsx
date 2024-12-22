@@ -1,4 +1,7 @@
+import { getBanner } from "@/modules/banners/queries/get-banner"
+import { getBrand } from "@/modules/brands/queries/get-brand"
 import BrandsSearchTemplate from "@/modules/brands/templates/search"
+import { BannerEntity } from "@/modules/types/banner"
 import type { FC } from "react"
 
 interface BrandsPageProps {
@@ -7,11 +10,18 @@ interface BrandsPageProps {
   }
 }
 
-const BrandsPage: FC<BrandsPageProps> = ({ params }) => {
+const BrandsPage: FC<BrandsPageProps> = async ({ params }) => {
   const { handler } = params
+  const banner = await getBanner(BannerEntity.BRAND, handler)
+  const brand = await getBrand(handler)
+
   return (
     <>
-      <BrandsSearchTemplate brands={handler} />
+      <BrandsSearchTemplate
+        banner={banner?.data}
+        brands={handler}
+        brand={brand?.data}
+      />
     </>
   )
 }

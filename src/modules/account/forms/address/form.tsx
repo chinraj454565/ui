@@ -6,12 +6,8 @@ import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@mantine/core"
 import type { FC } from "react"
 import { useForm } from "react-hook-form"
-import {
-  Checkbox,
-  NumberInput,
-  Select,
-  TextInput,
-} from "react-hook-form-mantine"
+import { Checkbox, Select, TextInput } from "react-hook-form-mantine"
+import states from "../../data/states.json"
 import { useAddAddressMutation } from "../../mutations/use-add-address"
 import { useUpdateAddressMutation } from "../../mutations/use-update-address"
 import { addressFormSchema, AddressFormSchema } from "./schema"
@@ -118,12 +114,17 @@ const AddressForm: FC<AddressFormProps> = ({
           withAsterisk
           placeholder='Street Address'
         />
-        <TextInput
+        <Select
           control={form.control}
           name='state'
           label='State'
           withAsterisk
+          searchable
           placeholder='State'
+          data={states.map((state) => ({
+            label: state,
+            value: state,
+          }))}
         />
       </div>
       <div className='col-span-2 grid grid-cols-2 md:grid-cols-3 gap-5'>
