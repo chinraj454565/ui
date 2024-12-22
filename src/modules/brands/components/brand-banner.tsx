@@ -10,7 +10,7 @@ interface BrandBannerProps {
 
 const BrandBanner: FC<BrandBannerProps> = ({ brand, banner }) => {
   return (
-    <div className='container'>
+    <div className='container mb-4'>
       <div className='bg-[#EFEEE3] rounded-lg p-4 items-center grid md:grid-cols-2 gap-4'>
         <p>{brand.description}</p>
         <OImage src={banner.image} alt={brand.title} width={500} height={500} />
