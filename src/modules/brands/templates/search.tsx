@@ -1,13 +1,22 @@
 "use client"
 import SearchBoilerplate from "@/modules/search/templates/search"
+import { IBanner } from "@/modules/types/banner"
+import { IBrand } from "@/modules/types/brand"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
+import BrandBanner from "../components/brand-banner"
 
 interface BrandsSearchProps {
   brands: string
+  banner?: IBanner | null
+  brand?: IBrand | null
 }
 
-const BrandsSearchTemplate: FC<BrandsSearchProps> = ({ brands }) => {
+const BrandsSearchTemplate: FC<BrandsSearchProps> = ({
+  brands,
+  banner,
+  brand,
+}) => {
   const [categories] = useQueryState("categories")
   const [collections] = useQueryState("collections")
   const [attributes] = useQueryState("attributes")
@@ -21,6 +30,9 @@ const BrandsSearchTemplate: FC<BrandsSearchProps> = ({ brands }) => {
   return (
     <>
       <SearchBoilerplate
+        headerContent={
+          banner && brand && <BrandBanner brand={brand} banner={banner} />
+        }
         categories={categories}
         collections={collections}
         attributes={attributes}

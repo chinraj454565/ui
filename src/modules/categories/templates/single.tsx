@@ -1,17 +1,20 @@
 "use client"
 import { cn } from "@/libs/cn"
 import SearchBoilerplate from "@/modules/search/templates/search"
+import { IBanner } from "@/modules/types/banner"
 import { Anchor, Box, Breadcrumbs, Divider, Spoiler } from "@mantine/core"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useQueryState } from "nuqs"
 import { useMemo, type FC } from "react"
 import { LuChevronRight } from "react-icons/lu"
+import CategoryBanner from "../components/banner"
 import { useCategory } from "../queries/use-category"
 
 interface CategoryTemplateProps {
   handler: string
   type: "brands" | "products"
+  banner?: IBanner
 }
 
 const filterOptionsForCategory = [
@@ -67,7 +70,11 @@ export const browseProductsInfo = [
   "Self Tanners (52)",
 ]
 
-const CategoryTemplate: FC<CategoryTemplateProps> = ({ handler, type }) => {
+const CategoryTemplate: FC<CategoryTemplateProps> = ({
+  handler,
+  type,
+  banner,
+}) => {
   const [collections] = useQueryState("collections")
   const [attributes] = useQueryState("attributes")
   const [minPrice] = useQueryState("minPrice")
@@ -138,6 +145,7 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({ handler, type }) => {
               ))}
             </div> */}
         <SearchBoilerplate
+          headerContent={banner && <CategoryBanner banner={banner} />}
           sidebarContent={
             <div className=' ml-4'>
               <p className='text-lg font-bold mb-3'>{category?.name}</p>
