@@ -7,6 +7,14 @@ export class BannerClient extends KyCrudClient<IBanner> {
   }
 
   async findByEntity(entity: BannerEntity, value: string) {
-    return this.get<IBanner>(`/by-entity/${entity}/${value}`)
+    return this.get<IBanner>(`/by-entity/${entity}/${value}`, {
+      headers: {
+        "Cache-Control": "no-cache",
+      },
+      cache: "no-store",
+      next: {
+        revalidate: 10,
+      },
+    })
   }
 }
