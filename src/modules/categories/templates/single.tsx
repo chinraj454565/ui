@@ -8,7 +8,6 @@ import { usePathname } from "next/navigation"
 import { useQueryState } from "nuqs"
 import { useMemo, type FC } from "react"
 import { LuChevronRight } from "react-icons/lu"
-import CategoryBanner from "../components/banner"
 import { useCategory } from "../queries/use-category"
 
 interface CategoryTemplateProps {
@@ -145,7 +144,6 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({
               ))}
             </div> */}
         <SearchBoilerplate
-          headerContent={banner && <CategoryBanner banner={banner} />}
           sidebarContent={
             <div className=' ml-4'>
               <p className='text-lg font-bold mb-3'>{category?.name}</p>

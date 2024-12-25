@@ -37,7 +37,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Double Cleansing Products",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Double%20Cleansing%20Products%22]}",
+                href: "/product-category/double-cleansing-products",
               },
               {
                 label: "Exfoliators",
@@ -53,7 +53,7 @@ const LowerNavbar: FC = () => {
               },
               {
                 label: "Serums & Ampoules",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Serums%20%26%20Ampoules%22]}",
+                href: "/product-category/face-serum-ampoule",
               },
               {
                 label: "Masks",
@@ -61,15 +61,15 @@ const LowerNavbar: FC = () => {
               },
               {
                 label: "Eye Creams & Serums",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Eye%20Creams%20%26%20Serums%22]}",
+                href: "/product-category/eye-cream-serums",
               },
               {
                 label: "Moisturizers",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Moisturizers%22]}",
+                href: "/product-category/moisturiser",
               },
               {
                 label: "Sunscreen",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Sunscreen%22]}",
+                href: "/product-category/sunscreen",
               },
             ],
           },
