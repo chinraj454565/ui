@@ -135,7 +135,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
           <div className='flex w-full justify-between'>
             <InputLabel>Review</InputLabel>
             <p className='text-sm text-gray-500'>
-              {form.getValues("review").length} characters
+              {form.watch("review").length} characters
             </p>
           </div>
           <Textarea
