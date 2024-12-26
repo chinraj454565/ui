@@ -1,4 +1,5 @@
 import { getBanner } from "@/modules/banners/queries/get-banner"
+import CategoryBanner from "@/modules/categories/components/banner"
 import CategoryTemplate from "@/modules/categories/templates/single"
 import { BannerEntity } from "@/modules/types/banner"
 import type { FC } from "react"
@@ -16,6 +17,7 @@ const Page: FC<PageProps> = async ({ params }) => {
   console.log("Category page, banner", bannerResponse)
   return (
     <>
+      {banner && <CategoryBanner banner={banner} />}
       <CategoryTemplate
         type='products'
         handler={handler}
