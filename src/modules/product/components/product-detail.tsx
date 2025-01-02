@@ -224,7 +224,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   : "border-gray-200"
               }`}
             >
-              {currentVariant?.optionValues?.map((optionValue) => (
+              {variant?.optionValues?.map((optionValue) => (
                 <div key={optionValue.id} className='py-1 px-1'>
                   <p className='text-sm text-gray-500  capitalize'>
                     {optionValue.productOption.title}
