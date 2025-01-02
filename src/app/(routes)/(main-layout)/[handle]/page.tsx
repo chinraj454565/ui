@@ -4,11 +4,11 @@ import { wsrvLoader } from "@/modules/core/lib/image-loader"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 
-// export const generateStaticParams = async () => {
-//   const client = new PageClient()
-//   const pages = await client.all()
-//   return pages.data?.map((page) => ({ handle: page.handle })) ?? []
-// }
+export const generateStaticParams = async () => {
+  const client = new PageClient()
+  const pages = await client.all()
+  return pages.data?.map((page) => ({ handle: page.handle })) ?? []
+}
 
 export const generateMetadata = async ({
   params,
