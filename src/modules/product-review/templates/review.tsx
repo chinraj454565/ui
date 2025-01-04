@@ -3,6 +3,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
+import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
 import { usePagination } from "@/modules/common/hooks/usePagination"
 import { populateError } from "@/modules/core/lib/error"
 import ProductImage from "@/modules/product/components/product-image"
@@ -78,6 +79,8 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
     mutation.mutate(data)
   }
 
+  const { TurnstileComponent, isVerified } = useTurnstile()
+
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
       <div className='max-w-6xl mx-auto w-full p-4'>
@@ -146,7 +149,10 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
           <p className='text-sm text-gray-500 text-end'>Min. 50 Characters</p>
         </div>
 
+        {TurnstileComponent}
+
         <Button
+          disabled={!isVerified}
           loading={mutation.isPending}
           fullWidth
           color='primary'

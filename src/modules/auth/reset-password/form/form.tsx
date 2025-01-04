@@ -1,4 +1,5 @@
 import { IApiError } from "@/api/types"
+import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
 import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@mantine/core"
@@ -41,6 +42,8 @@ const ResetPasswordForm: FC<ResetPasswordFormProps> = ({ email, token }) => {
     })
   }
 
+  const { TurnstileComponent, isVerified } = useTurnstile()
+
   return (
     <form
       className='space-y-2'
@@ -66,7 +69,13 @@ const ResetPasswordForm: FC<ResetPasswordFormProps> = ({ email, token }) => {
         name='confirmPassword'
         placeholder='Confirm New Password'
       />
-      <Button type='submit' loading={isPending} fullWidth>
+      {TurnstileComponent}
+      <Button
+        type='submit'
+        loading={isPending}
+        fullWidth
+        disabled={!isVerified}
+      >
         Reset Password
       </Button>
     </form>
