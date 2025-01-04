@@ -3,6 +3,7 @@ import { IApiError } from "@/api/types"
 import FloatingInput from "@/components/common/floating-input"
 
 import { useAuthModalStore } from "@/modules/auth/store"
+import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
 import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button, Divider } from "@mantine/core"
@@ -50,6 +51,8 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
   const onSubmit = (data: SignUpEmailFormSchema) => {
     mutation.mutate(data)
   }
+
+  const { TurnstileComponent, isVerified } = useTurnstile()
 
   return (
     <form
@@ -122,6 +125,7 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
           Privacy Policy
         </Link>
       </div>
+      {TurnstileComponent}
       <div className='w-full'>
         <Button
           // loading={mutation.isPending}
@@ -129,6 +133,7 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
           radius='xl'
           color='primary'
           className=' w-1/2'
+          disabled={!isVerified}
         >
           Sign Up
         </Button>

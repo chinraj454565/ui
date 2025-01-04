@@ -87,6 +87,11 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
           </QueryClientProvider>
         </ModalsProvider>
       </div>
+
+      {/* <Script
+        src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstileCallback'
+        strategy='afterInteractive'
+      /> */}
     </MantineProvider>
   )
 }

@@ -1,6 +1,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import FloatingInput from "@/components/common/floating-input"
+import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
 import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@mantine/core"
@@ -43,6 +44,8 @@ const ForgotPasswordEmailForm: FC<ForgotPasswordEmailFormProps> = () => {
     mutation.mutate(data)
   }
 
+  const { TurnstileComponent, isVerified } = useTurnstile()
+
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
@@ -57,6 +60,7 @@ const ForgotPasswordEmailForm: FC<ForgotPasswordEmailFormProps> = () => {
           )}
         />
       </div>
+      {TurnstileComponent}
       <div className='w-full'>
         <Button
           loading={mutation.isPending}
@@ -64,6 +68,7 @@ const ForgotPasswordEmailForm: FC<ForgotPasswordEmailFormProps> = () => {
           radius='xl'
           color='primary'
           fullWidth
+          disabled={!isVerified}
         >
           Reset Password
         </Button>

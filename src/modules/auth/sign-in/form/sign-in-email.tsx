@@ -1,6 +1,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import FloatingInput from "@/components/common/floating-input"
+import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
 import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
@@ -31,6 +32,7 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { setCurrentView } = useAuthModalStore()
+  const { TurnstileComponent, isVerified: isTurnstileVerified } = useTurnstile()
 
   const form = useForm<SigninEmailFormSchema>({
     defaultValues: {
@@ -53,6 +55,10 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
   })
 
   const onSubmit = (data: SigninEmailFormSchema) => {
+    if (!isTurnstileVerified) {
+      toast.error("Please complete the verification")
+      return
+    }
     mutation.mutate(data)
   }
 
@@ -144,6 +150,8 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
           Privacy Policy
         </Link>
       </div>
+      {TurnstileComponent}
+
       <div className='w-full'>
         <Button
           loading={mutation.isPending}
@@ -151,6 +159,7 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
           radius='xl'
           color='primary'
           className=' w-1/2'
+          disabled={!isTurnstileVerified}
         >
           Sign In
         </Button>
