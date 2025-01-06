@@ -1,6 +1,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
+import { PaymentMethod } from "@/modules/checkout/store/use-checkout-store"
 import { useLocalStorage } from "@mantine/hooks"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "react-toastify"
@@ -34,6 +35,7 @@ export const useCartMutations = (cartId?: string) => {
       }
 
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Item added to cart successfully")
     },
     onError: (error: IApiError) => {
@@ -48,6 +50,7 @@ export const useCartMutations = (cartId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Item removed successfully")
     },
     onError: (error: IApiError) => {
@@ -66,6 +69,7 @@ export const useCartMutations = (cartId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Quantity updated successfully")
     },
     onError: (error: IApiError) => {
@@ -80,6 +84,7 @@ export const useCartMutations = (cartId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Cart cleared successfully")
     },
     onError: (error: IApiError) => {
@@ -94,6 +99,7 @@ export const useCartMutations = (cartId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Coupon removed successfully")
     },
     onError: (error: IApiError) => {
@@ -108,6 +114,7 @@ export const useCartMutations = (cartId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Reward points applied successfully")
     },
     onError: (error: IApiError) => {
@@ -124,6 +131,7 @@ export const useCartMutations = (cartId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Reward points updated successfully")
     },
     onError: (error: IApiError) => {
@@ -140,6 +148,7 @@ export const useCartMutations = (cartId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Reward points removed successfully")
     },
     onError: (error: IApiError) => {
@@ -159,6 +168,7 @@ export const useCartMutations = (cartId?: string) => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Coupon applied successfully")
     },
     onError: (error: IApiError) => {
@@ -167,10 +177,11 @@ export const useCartMutations = (cartId?: string) => {
   })
 
   const updatePaymentMethodMutation = useMutation({
-    mutationFn: (paymentMethod: "cashOnDelivery" | "card") =>
+    mutationFn: (paymentMethod: PaymentMethod) =>
       api.cart.updateCartById(cartId!, { paymentMethod }),
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
     },
     onError: (error) => {
       toast.error("Failed to update payment method")

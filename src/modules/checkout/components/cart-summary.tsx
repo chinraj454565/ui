@@ -141,6 +141,8 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
               <p className='text-sm capitalize'>
                 {selectedPaymentMethod === "cashOnDelivery"
                   ? "Cash on Delivery"
+                  : selectedPaymentMethod === "phonepe"
+                  ? "Phonepe"
                   : "Credit/Debit Card"}
               </p>
             </div>

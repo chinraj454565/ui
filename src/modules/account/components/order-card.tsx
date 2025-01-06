@@ -1,5 +1,5 @@
-import { IOrder } from "@/modules/types/order"
-import { Anchor, Button, Card, Popover } from "@mantine/core"
+import { IOrder, PaymentStatus } from "@/modules/types/order"
+import { Anchor, Badge, Button, Card, Popover } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import dayjs from "dayjs"
 import Link from "next/link"
@@ -95,12 +95,36 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                 ? `Delivered on ${dayjs(order.deliveredAt).format(
                     "DD-MMM-YYYY"
                   )}`
-                : "Not Delivered"}
+                : order.status.replace("_", " ")}
             </p>
             <p className='text-sm'>
               Package {order.deliveredAt ? "was" : "will be"} handed to resident
             </p>
           </div>
+          <Badge
+            variant='light'
+            color={
+              order.payments?.status === PaymentStatus.PAID
+                ? "green"
+                : order.payments?.status === PaymentStatus.PENDING
+                ? "yellow"
+                : order.payments?.status === PaymentStatus.FAILED
+                ? "red"
+                : order.payments?.status === PaymentStatus.REFUNDED
+                ? "blue"
+                : "gray"
+            }
+          >
+            {order.payments?.status === PaymentStatus.PAID
+              ? "Paid"
+              : order.payments?.status === PaymentStatus.PENDING
+              ? "Payment Pending"
+              : order.payments?.status === PaymentStatus.FAILED
+              ? "Payment Failed"
+              : order.payments?.status === PaymentStatus.REFUNDED
+              ? "Refunded"
+              : "Unknown Status"}
+          </Badge>
           <div className='w-[230px]'>
             <Button
               component={Link}

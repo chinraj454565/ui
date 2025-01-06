@@ -2,8 +2,10 @@
 import { cn } from "@/libs/cn"
 import { formatPrice } from "@/libs/util"
 import useOrder from "@/modules/order-success/queries/use-order"
+import { PaymentStatus } from "@/modules/types/order"
 import {
   Anchor,
+  Badge,
   Breadcrumbs,
   Card,
   Divider,
@@ -94,8 +96,39 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                 <p>
                   {data?.data?.data?.payments?.method === "card"
                     ? "Card"
+                    : data?.data?.data?.payments?.method === "phonepe"
+                    ? "PhonePe"
                     : "Cash on Delivery"}
                 </p>
+                <Badge
+                  color={
+                    data?.data?.data?.payments?.status === PaymentStatus.PAID
+                      ? "green"
+                      : data?.data?.data?.payments?.status ===
+                        PaymentStatus.PENDING
+                      ? "yellow"
+                      : data?.data?.data?.payments?.status ===
+                        PaymentStatus.CANCELLED
+                      ? "gray"
+                      : data?.data?.data?.payments?.status ===
+                        PaymentStatus.REFUNDED
+                      ? "blue"
+                      : "red"
+                  }
+                >
+                  {data?.data?.data?.payments?.status === PaymentStatus.PAID
+                    ? "Paid"
+                    : data?.data?.data?.payments?.status ===
+                      PaymentStatus.PENDING
+                    ? "Pending"
+                    : data?.data?.data?.payments?.status ===
+                      PaymentStatus.CANCELLED
+                    ? "Cancelled"
+                    : data?.data?.data?.payments?.status ===
+                      PaymentStatus.REFUNDED
+                    ? "Refunded"
+                    : "Failed"}
+                </Badge>
               </div>
             </div>
             <Card

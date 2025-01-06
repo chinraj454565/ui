@@ -1,3 +1,5 @@
+import { PaymentMethod } from "@/modules/checkout/store/use-checkout-store"
+
 interface IDiscount {
   code: string
 }
@@ -6,5 +8,5 @@ export interface IUpdateCart {
   billingAddressId?: string
   shippingAddressId?: string
   discounts?: IDiscount[]
-  paymentMethod?: "cashOnDelivery" | "card" | null
+  paymentMethod?: PaymentMethod | null
 }

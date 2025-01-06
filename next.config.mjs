@@ -46,7 +46,13 @@ const nextConfig = {
 	},
 	experimental: {
 		instrumentationHook: true,
-	}
+		serverActions: {
+			allowedOrigins: [
+				process.env.NEXT_PUBLIC_BASE_URL || '',
+				'mercury-uat.phonepe.com'
+			],
+		},
+	},
 };
 
 export default nextConfig;

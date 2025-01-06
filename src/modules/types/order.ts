@@ -1,3 +1,4 @@
+import { PaymentMethod } from "../checkout/store/use-checkout-store"
 import { ICustomer } from "./customer"
 import { IProduct, IProductVariant } from "./product"
 
@@ -27,12 +28,20 @@ export enum OrderPaymentStatus {
   FAILED = "FAILED",
 }
 
+export enum PaymentStatus {
+  PENDING = "PENDING",
+  PAID = "PAID",
+  CANCELLED = "CANCELLED",
+  FAILED = "FAILED",
+  REFUNDED = "REFUNDED",
+}
+
 export interface IOrderPayment {
   id: string
   orderId: string
   amount: number
-  method: "cashOnDelivery" | "card"
-  status: "pending" | "completed" | "failed"
+  method: PaymentMethod
+  status: PaymentStatus
   providerId?: string
   data?: Record<string, any>
   createdAt: Date

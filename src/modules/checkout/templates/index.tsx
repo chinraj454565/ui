@@ -5,7 +5,7 @@ import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
-import { FC, useEffect } from "react"
+import { FC, useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import CartSummary from "../components/cart-summary"
 import Delivery from "../sections/delivery"
@@ -17,6 +17,7 @@ const CheckoutTemplate: FC = () => {
   const { cart } = useCartManager()
   const router = useRouter()
   const queryClient = useQueryClient()
+  const [redirecting, setRedirecting] = useState(false)
   const {
     currentStep,
     setCurrentStep,
@@ -33,6 +34,17 @@ const CheckoutTemplate: FC = () => {
       toast.success("Order placed successfully")
 
       const orderId = response?.data?.data?.id
+
+      if (response?.data?.data?.paymentUrl) {
+        setRedirecting(true)
+        router.push(response?.data?.data?.paymentUrl)
+        setTimeout(() => {
+          setRedirecting(false)
+        }, 5000)
+
+        return
+      }
+
       localStorage.setItem("completingOrder", "true")
 
       queryClient.invalidateQueries({
@@ -102,6 +114,22 @@ const CheckoutTemplate: FC = () => {
 
   if (!cart) {
     return <div>Loading...</div>
+  }
+
+  if (redirecting) {
+    return (
+      <div className='h-screen flex items-center justify-center bg-gradient-to-r from-blue-50 to-indigo-50'>
+        <div className='text-center'>
+          <div className='animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4'></div>
+          <h2 className='text-xl font-medium text-gray-700'>
+            Redirecting to payment page
+          </h2>
+          <p className='text-gray-500 mt-2'>
+            Please wait while we process your request...
+          </p>
+        </div>
+      </div>
+    )
   }
 
   return (

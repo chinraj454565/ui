@@ -8,6 +8,11 @@ const authProtectedRoutes = ["/checkout", "/wish-list"]
 
 export async function middleware(req: NextRequest) {
   const pathname = req.nextUrl.pathname
+
+  if (pathname.startsWith("/checkout/payment/response")) {
+    return NextResponse.next()
+  }
+
   const isAuthView = req.nextUrl.searchParams.get("view") === "sign-in-email"
   const isHomePage = pathname === "/"
   const isAccountPage = pathname.startsWith("/account")
