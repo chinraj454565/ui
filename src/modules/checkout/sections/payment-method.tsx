@@ -99,6 +99,8 @@ const PaymentMethod: FC = () => {
             <p>
               {cart?.paymentMethod === "cashOnDelivery"
                 ? "Cash on Delivery"
+                : cart?.paymentMethod === "phonepe"
+                ? "Phonepe"
                 : "Credit/Debit Card"}
             </p>
           )}
@@ -128,6 +130,8 @@ const PaymentMethod: FC = () => {
         <p className='mt-2'>
           {cart?.paymentMethod === "cashOnDelivery"
             ? "Cash on Delivery"
+            : cart?.paymentMethod === "phonepe"
+            ? "Phonepe"
             : "Credit/Debit Card"}
         </p>
       ) : (
@@ -187,6 +191,19 @@ const PaymentMethod: FC = () => {
                             <p className='font-bold'>Cash on Delivery</p>
                             <p className='text-xs'>
                               Cash, UPI and Cards accepted.{" "}
+                              {/* <Anchor className='text-xs'>Know More</Anchor> */}
+                            </p>
+                          </div>
+                        }
+                      />
+
+                      <Radio
+                        value='phonepe'
+                        label={
+                          <div className='flex flex-col gap-2'>
+                            <p className='font-bold'>Phonepe</p>
+                            <p className='text-xs'>
+                              Pay using Phonepe.{" "}
                               {/* <Anchor className='text-xs'>Know More</Anchor> */}
                             </p>
                           </div>

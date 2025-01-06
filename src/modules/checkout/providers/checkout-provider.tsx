@@ -7,6 +7,7 @@ import {
   useMemo,
   useState,
 } from "react"
+import { PaymentMethod } from "../store/use-checkout-store"
 
 export interface CheckoutContextProps {
   isAddressValid: boolean
@@ -14,10 +15,8 @@ export interface CheckoutContextProps {
 
   setAddressSelected: (addressId: string) => void
   isPaymentMethodValid: boolean
-  paymentMethodSelected: "cashOnDelivery" | "card" | null
-  setPaymentMethodSelected: (
-    paymentMethod: "cashOnDelivery" | "card" | null
-  ) => void
+  paymentMethodSelected: PaymentMethod | null
+  setPaymentMethodSelected: (paymentMethod: PaymentMethod | null) => void
 }
 
 export const CheckoutContext = createContext<CheckoutContextProps>({
@@ -42,9 +41,8 @@ export const CheckoutProvider: FC<CheckoutProviderProps> = ({ children }) => {
     cart?.shippingAddressId || null
   )
 
-  const [paymentMethodSelected, setPaymentMethodSelected] = useState<
-    "cashOnDelivery" | "card" | null
-  >(cart?.paymentMethod || null)
+  const [paymentMethodSelected, setPaymentMethodSelected] =
+    useState<PaymentMethod | null>(cart?.paymentMethod || null)
 
   const isAddressValid = useMemo(() => {
     if (cart?.shippingAddress !== null) {

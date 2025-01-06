@@ -71,7 +71,7 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
                     currentVariant={item?.productVariant as IProductVariant}
                     alt={item.title || ""}
                     width={150}
-                    className='w-full h-full object-cover'
+                    className='w-full aspect-square h-full object-cover'
                     height={150}
                   />
                 </Indicator>

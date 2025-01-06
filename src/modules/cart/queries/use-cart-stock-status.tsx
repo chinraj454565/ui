@@ -6,5 +6,6 @@ export const useCartStockStatus = ({ cartId }: { cartId: string }) => {
     queryKey: ["cart-stock-status"],
     queryFn: () => api.cart.getCartStockStatus(cartId),
     refetchOnMount: true,
+    refetchOnWindowFocus: true,
   })
 }
