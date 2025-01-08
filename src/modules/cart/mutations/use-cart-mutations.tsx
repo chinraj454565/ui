@@ -34,7 +34,7 @@ export const useCartMutations = (cartId?: string) => {
         setCartId(response.data.id)
       }
 
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Item added to cart successfully")
     },
@@ -49,7 +49,7 @@ export const useCartMutations = (cartId?: string) => {
       return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Item removed successfully")
     },
@@ -68,7 +68,7 @@ export const useCartMutations = (cartId?: string) => {
       return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Quantity updated successfully")
     },
@@ -83,7 +83,7 @@ export const useCartMutations = (cartId?: string) => {
       return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Cart cleared successfully")
     },
@@ -98,7 +98,7 @@ export const useCartMutations = (cartId?: string) => {
       return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Coupon removed successfully")
     },
@@ -113,7 +113,7 @@ export const useCartMutations = (cartId?: string) => {
       return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Reward points applied successfully")
     },
@@ -130,7 +130,7 @@ export const useCartMutations = (cartId?: string) => {
       return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Reward points updated successfully")
     },
@@ -147,7 +147,7 @@ export const useCartMutations = (cartId?: string) => {
       return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Reward points removed successfully")
     },
@@ -167,7 +167,7 @@ export const useCartMutations = (cartId?: string) => {
       return response.data
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Coupon applied successfully")
     },
@@ -180,7 +180,7 @@ export const useCartMutations = (cartId?: string) => {
     mutationFn: (paymentMethod: PaymentMethod) =>
       api.cart.updateCartById(cartId!, { paymentMethod }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["cart"] })
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
     },
     onError: (error) => {

@@ -1,10 +1,15 @@
-import { IOrder, PaymentStatus } from "@/modules/types/order"
+import { IOrder, OrderStatus, PaymentStatus } from "@/modules/types/order"
 import { Anchor, Badge, Button, Card, Popover } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
+import { modals } from "@mantine/modals"
 import dayjs from "dayjs"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import type { FC } from "react"
 import { IoChevronDown } from "react-icons/io5"
+import { toast } from "react-toastify"
+import { useCancelOrderMutation } from "../mutations/use-cancel-order"
+import { useMakePaymentOrderMutation } from "../mutations/use-make-payment-order"
 import OrderProductCard from "./order-history-product-card"
 
 interface OrderCardProps {
@@ -14,6 +19,9 @@ interface OrderCardProps {
 
 const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
   const [opened, { open, close }] = useDisclosure(false)
+  const cancelOrderMutation = useCancelOrderMutation()
+  const makePaymentOrderMutation = useMakePaymentOrderMutation()
+  const router = useRouter()
   return (
     <Card withBorder radius='md'>
       <Card.Section className='bg-secondary px-2 py-3 flex flex-col md:flex-row justify-between'>
@@ -101,41 +109,106 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
               Package {order.deliveredAt ? "was" : "will be"} handed to resident
             </p>
           </div>
-          <Badge
-            variant='light'
-            color={
-              order.payments?.status === PaymentStatus.PAID
-                ? "green"
-                : order.payments?.status === PaymentStatus.PENDING
-                ? "yellow"
-                : order.payments?.status === PaymentStatus.FAILED
-                ? "red"
-                : order.payments?.status === PaymentStatus.REFUNDED
-                ? "blue"
-                : "gray"
-            }
-          >
-            {order.payments?.status === PaymentStatus.PAID
-              ? "Paid"
-              : order.payments?.status === PaymentStatus.PENDING
-              ? "Payment Pending"
-              : order.payments?.status === PaymentStatus.FAILED
-              ? "Payment Failed"
-              : order.payments?.status === PaymentStatus.REFUNDED
-              ? "Refunded"
-              : "Unknown Status"}
-          </Badge>
-          <div className='w-[230px]'>
-            <Button
-              component={Link}
-              href='https://track.beautybarn.in/'
-              target='_blank'
-              variant='default'
-              fullWidth
-              size='xs'
+          <div className='flex flex-col justify-center gap-2 items-center'>
+            <Badge
+              variant='light'
+              color={
+                order.status === OrderStatus.CANCELLED
+                  ? "red"
+                  : order.payments?.method === "cashOnDelivery"
+                  ? "yellow"
+                  : order.payments?.status === PaymentStatus.PAID
+                  ? "green"
+                  : order.payments?.status === PaymentStatus.PENDING
+                  ? "yellow"
+                  : order.payments?.status === PaymentStatus.FAILED
+                  ? "red"
+                  : order.payments?.status === PaymentStatus.REFUNDED
+                  ? "blue"
+                  : "gray"
+              }
             >
-              Track Order
-            </Button>
+              {order.status === OrderStatus.CANCELLED
+                ? "Cancelled"
+                : order.payments?.method === "cashOnDelivery"
+                ? "COD"
+                : order.payments?.status === PaymentStatus.PAID
+                ? "Paid"
+                : order.payments?.status === PaymentStatus.PENDING
+                ? "Payment Pending"
+                : order.payments?.status === PaymentStatus.FAILED
+                ? "Payment Failed"
+                : order.payments?.status === PaymentStatus.REFUNDED
+                ? "Refunded"
+                : "Unknown Status"}
+            </Badge>
+
+            {order?.payments?.status !== PaymentStatus.PAID &&
+              order?.status !== OrderStatus.CANCELLED &&
+              order?.payments?.method === "phonepe" && (
+                <Button
+                  variant='outline'
+                  size='xs'
+                  loading={makePaymentOrderMutation.isPending}
+                  onClick={() =>
+                    makePaymentOrderMutation.mutate(order.id, {
+                      onSuccess: (res) => {
+                        toast.success("Payment initiated successfully")
+                        router.push(res.data.data?.paymentUrl ?? "")
+                      },
+                    })
+                  }
+                >
+                  Make Payment
+                </Button>
+              )}
+          </div>
+          <div className='flex gap-2 w-[230px]'>
+            {order.status !== OrderStatus.CANCELLED && (
+              <Button
+                component={Link}
+                href='https://track.beautybarn.in/'
+                target='_blank'
+                variant='default'
+                fullWidth
+                size='xs'
+              >
+                Track Order
+              </Button>
+            )}
+            {order.status !== OrderStatus.CANCELLED &&
+              order.payments?.status !== PaymentStatus.PAID && (
+                <Button
+                  onClick={() =>
+                    modals.openConfirmModal({
+                      title: "Cancel Order",
+                      children: (
+                        <p>Are you sure you want to cancel this order?</p>
+                      ),
+                      labels: { confirm: "Cancel", cancel: "Cancel" },
+                      onConfirm: () => cancelOrderMutation.mutate(order.id),
+                    })
+                  }
+                  loading={cancelOrderMutation.isPending}
+                  variant='outline'
+                  color='red'
+                  fullWidth
+                  size='xs'
+                >
+                  Cancel Order
+                </Button>
+              )}
+            {order.status === OrderStatus.CANCELLED && (
+              <Button
+                variant='outline'
+                color='red'
+                fullWidth
+                size='xs'
+                disabled
+              >
+                Cancelled
+              </Button>
+            )}
           </div>
         </div>
         <div className='flex flex-col lg:flex-row gap-3  mt-3'>

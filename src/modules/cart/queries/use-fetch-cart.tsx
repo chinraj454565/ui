@@ -11,6 +11,11 @@ export const useFetchCart = () => {
 
   const query = useQuery({
     queryKey: ["cart", isAuthenticated, localStorageCartId],
+    refetchOnMount: true,
+    refetchOnWindowFocus: true,
+    refetchOnReconnect: true,
+    refetchInterval: 1000 * 60 * 5,
+    refetchIntervalInBackground: true,
     queryFn: async () => {
       try {
         if (!isAuthenticated) {

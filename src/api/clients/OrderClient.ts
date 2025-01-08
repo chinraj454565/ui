@@ -10,4 +10,12 @@ export class OrderClient extends CrudClient<IOrder> {
   getAll(params: FindAllOrderParams) {
     return this.get<IOrder[]>("/", { params })
   }
+
+  cancelOrder(orderId: string) {
+    return this.post(`/${orderId}/cancel`)
+  }
+
+  makePayment(orderId: string) {
+    return this.post<{ paymentUrl: string }>(`/${orderId}/make-payment`)
+  }
 }

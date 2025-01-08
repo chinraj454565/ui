@@ -69,6 +69,11 @@ const CheckoutTemplate: FC = () => {
     onError: (error) => {
       console.error("Error completing cart:", error)
       const e = error as IApiError
+      queryClient.invalidateQueries({
+        queryKey: ["cart"],
+        type: "all",
+        refetchType: "all",
+      })
       const errorMessage = e?.response?.data?.message
       toast.error(errorMessage || "Failed to place order. Please try again.")
     },
