@@ -7,8 +7,6 @@ import { Anchor, Button, Card, Divider, Radio } from "@mantine/core"
 import Image from "next/image"
 import { FC, useCallback, useEffect, useMemo } from "react"
 import { CiLock } from "react-icons/ci"
-import { FaChevronRight } from "react-icons/fa"
-import { IoAdd } from "react-icons/io5"
 import { toast } from "react-toastify"
 import RewardPointForm from "../forms/reward-points/form"
 import { useCheckout } from "../providers/checkout-provider"
@@ -160,7 +158,7 @@ const PaymentMethod: FC = () => {
                     className='mt-6'
                   >
                     <div className='space-y-5 border-b pb-5'>
-                      <Radio
+                      {/* <Radio
                         value='card'
                         label={
                           <div className='flex flex-col gap-2'>
@@ -182,7 +180,7 @@ const PaymentMethod: FC = () => {
                             </div>
                           </div>
                         }
-                      />
+                      /> */}
 
                       <Radio
                         value='cashOnDelivery'
