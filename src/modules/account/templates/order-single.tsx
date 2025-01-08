@@ -2,7 +2,7 @@
 import { cn } from "@/libs/cn"
 import { formatPrice } from "@/libs/util"
 import useOrder from "@/modules/order-success/queries/use-order"
-import { PaymentStatus } from "@/modules/types/order"
+import { OrderStatus, PaymentStatus } from "@/modules/types/order"
 import {
   Anchor,
   Badge,
@@ -101,33 +101,36 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                     : "Cash on Delivery"}
                 </p>
                 <Badge
+                  variant='light'
                   color={
-                    data?.data?.data?.payments?.status === PaymentStatus.PAID
-                      ? "green"
-                      : data?.data?.data?.payments?.status ===
-                        PaymentStatus.PENDING
+                    order.status === OrderStatus.CANCELLED
+                      ? "red"
+                      : order.payments?.method === "cashOnDelivery"
                       ? "yellow"
-                      : data?.data?.data?.payments?.status ===
-                        PaymentStatus.CANCELLED
-                      ? "gray"
-                      : data?.data?.data?.payments?.status ===
-                        PaymentStatus.REFUNDED
+                      : order.payments?.status === PaymentStatus.PAID
+                      ? "green"
+                      : order.payments?.status === PaymentStatus.PENDING
+                      ? "yellow"
+                      : order.payments?.status === PaymentStatus.FAILED
+                      ? "red"
+                      : order.payments?.status === PaymentStatus.REFUNDED
                       ? "blue"
-                      : "red"
+                      : "gray"
                   }
                 >
-                  {data?.data?.data?.payments?.status === PaymentStatus.PAID
-                    ? "Paid"
-                    : data?.data?.data?.payments?.status ===
-                      PaymentStatus.PENDING
-                    ? "Pending"
-                    : data?.data?.data?.payments?.status ===
-                      PaymentStatus.CANCELLED
+                  {order.status === OrderStatus.CANCELLED
                     ? "Cancelled"
-                    : data?.data?.data?.payments?.status ===
-                      PaymentStatus.REFUNDED
+                    : order.payments?.method === "cashOnDelivery"
+                    ? "COD"
+                    : order.payments?.status === PaymentStatus.PAID
+                    ? "Paid"
+                    : order.payments?.status === PaymentStatus.PENDING
+                    ? "Payment Pending"
+                    : order.payments?.status === PaymentStatus.FAILED
+                    ? "Payment Failed"
+                    : order.payments?.status === PaymentStatus.REFUNDED
                     ? "Refunded"
-                    : "Failed"}
+                    : "Unknown Status"}
                 </Badge>
               </div>
             </div>

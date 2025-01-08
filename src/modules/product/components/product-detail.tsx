@@ -145,13 +145,19 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       <div className='flex flex-col gap-2'>
         <h1 className='text-2xl font-bold'>{product?.title}</h1>
         <div className='flex items-center gap-2'>
-          <Rating value={averageRatingData?.averageRating || 0} readOnly />
-          <p className='text-sm text-gray-500'>
-            {averageRatingData?.averageRating?.toFixed(1) || 0}/5.0
-          </p>
-          <p className='text-sm text-gray-500'>
-            ({averageRatingData?.totalReviews || 0} ratings)
-          </p>
+          <a href='#ratings'>
+            <Rating value={averageRatingData?.averageRating || 0} readOnly />
+          </a>
+          <a href='#ratings'>
+            <p className='text-sm text-gray-500'>
+              {averageRatingData?.averageRating?.toFixed(1) || 0}/5.0
+            </p>
+          </a>
+          <a href='#reviews'>
+            <p className='text-sm text-gray-500'>
+              ({averageRatingData?.totalReviews || 0} ratings)
+            </p>
+          </a>
           <Divider orientation='vertical' />
           <div className='flex items-center'>
             <IoHeart className='w-4 h-4 text-gray-600' />
