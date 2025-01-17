@@ -166,7 +166,7 @@ const FilterModal: FC<FilterModalProps> = ({
           </Accordion.Panel>
         </Accordion.Item>
 
-        <Accordion.Item value='stock'>
+        {/* <Accordion.Item value='stock'>
           <Accordion.Control>Stock</Accordion.Control>
           <Accordion.Panel>
             <Radio.Group
@@ -179,7 +179,7 @@ const FilterModal: FC<FilterModalProps> = ({
               </div>
             </Radio.Group>
           </Accordion.Panel>
-        </Accordion.Item>
+        </Accordion.Item> */}
 
         <Accordion.Item value='rating'>
           <Accordion.Control>Rating</Accordion.Control>

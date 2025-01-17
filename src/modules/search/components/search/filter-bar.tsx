@@ -112,7 +112,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 
     return (
       <Accordion multiple defaultValue={["rating", "brand"]}>
-        <Accordion.Item value='stock'>
+        {/* <Accordion.Item value='stock'>
           <Accordion.Control
             classNames={{
               label: "text-sm !font-bold hover:underline",
@@ -146,7 +146,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
               </div>
             </Radio.Group>
           </Accordion.Panel>
-        </Accordion.Item>
+        </Accordion.Item> */}
         <Accordion.Item value='rating'>
           <Accordion.Control
             classNames={{
