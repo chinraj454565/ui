@@ -36,6 +36,9 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
     const [maxPriceQuery, setMaxPriceQuery] = useQueryState("maxPrice", {
       clearOnDefault: true,
     })
+    const [inStockQuery, setInStockQuery] = useQueryState("inStock", {
+      clearOnDefault: true,
+    })
 
     const pathname = usePathname()
 
@@ -109,6 +112,41 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 
     return (
       <Accordion multiple defaultValue={["rating", "brand"]}>
+        <Accordion.Item value='stock'>
+          <Accordion.Control
+            classNames={{
+              label: "text-sm !font-bold hover:underline",
+            }}
+          >
+            Stock
+          </Accordion.Control>
+          <Accordion.Panel>
+            <Radio.Group
+              value={inStockQuery}
+              onChange={(value) => setInStockQuery(value)}
+              className='grid gap-3'
+            >
+              <div className='grid gap-3'>
+                <Radio
+                  value='true'
+                  label={
+                    <div className='flex items-center gap-1'>
+                      <p className='text-sm whitespace-nowrap'>In Stock</p>
+                    </div>
+                  }
+                />
+                <Radio
+                  value='false'
+                  label={
+                    <div className='flex items-center gap-1'>
+                      <p className='text-sm whitespace-nowrap'>Out of Stock</p>
+                    </div>
+                  }
+                />
+              </div>
+            </Radio.Group>
+          </Accordion.Panel>
+        </Accordion.Item>
         <Accordion.Item value='rating'>
           <Accordion.Control
             classNames={{

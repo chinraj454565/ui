@@ -19,4 +19,5 @@ export interface ISearchProductsParams {
     | "price-desc"
     | string
     | null
+  inStock?: string | null
 }

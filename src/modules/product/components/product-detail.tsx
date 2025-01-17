@@ -4,6 +4,7 @@ import { useAverageRating } from "@/modules/product-review/queries/use-average-r
 import { IProduct, IProductVariant } from "@/modules/types/product"
 import { Button, Divider, NativeSelect, Rating } from "@mantine/core"
 
+import { cn } from "@/libs/cn"
 import { useSocket } from "@/modules/common/hooks/use-socket"
 import { useEffect, useState, type FC } from "react"
 import { FaCheck } from "react-icons/fa6"
@@ -290,9 +291,15 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             classNames={{
               wrapper: "h-full",
               input:
-                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[68px] pl-[15px] text-white disabled:opacity-50 disabled:cursor-not-allowed",
+                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[68px] pl-[15px] text-white  disabled:cursor-not-allowed",
             }}
-            rightSection={<IoChevronDown className='w-5 text-white h-5' />}
+            rightSection={
+              <IoChevronDown
+                className={cn("w-5 text-white  h-5", {
+                  "text-gray-500": isOutOfStock,
+                })}
+              />
+            }
             variant='unstyled'
             value={quantity}
             onChange={(event) => setQuantity(event.currentTarget.value)}
@@ -309,7 +316,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             }}
             disabled={isOutOfStock}
             onClick={handleAddToBasket}
-            className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm disabled:opacity-50 disabled:cursor-not-allowed'
+            className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm !disabled:opacity-50 disabled:cursor-not-allowed'
             color='primary'
           >
             {isOutOfStock ? "Out of Stock" : "Add to Basket"}
