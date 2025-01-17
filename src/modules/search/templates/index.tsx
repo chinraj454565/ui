@@ -17,6 +17,7 @@ const SearchTemplate: FC<SearchTemplateProps> = ({}) => {
   const [page] = useQueryState("page")
   const [limit] = useQueryState("limit")
   const [minRating] = useQueryState("minRating")
+  const [inStock] = useQueryState("inStock")
   const [sortBy] = useQueryState("sortBy")
 
   return (
@@ -33,6 +34,7 @@ const SearchTemplate: FC<SearchTemplateProps> = ({}) => {
       limit={limit}
       minRating={minRating}
       sortBy={sortBy}
+      inStock={inStock}
     />
   )
 }

@@ -35,6 +35,12 @@ export default function RootLayout({
             strategy='afterInteractive'
             src='/analytics.js'
           ></Script>
+
+          <Script
+            type='text/javascript'
+            async
+            src={`https://static.klaviyo.com/onsite/js/${process.env.NEXT_PUBLIC_KLAVIYO_API_KEY}/klaviyo.js`}
+          ></Script>
         </CSPostHogProvider>
       </body>
     </html>

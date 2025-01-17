@@ -46,6 +46,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   minRating,
   sortBy,
   currentPage,
+  inStock,
 }) => {
   const {
     data: searchResponse,
@@ -66,6 +67,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     minRating: minRating ? String(minRating) : undefined,
     sortBy: sortBy || undefined,
     currentPage,
+    inStock: inStock ? String(inStock) : undefined,
   })
 
   const [brandsState, setBrandsState] = useState<

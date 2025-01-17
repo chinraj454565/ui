@@ -40,13 +40,14 @@ const FilterModal: FC<FilterModalProps> = ({
   const [minPriceQuery, setMinPriceQuery] = useQueryState("minPrice")
   const [maxPriceQuery, setMaxPriceQuery] = useQueryState("maxPrice")
   const [sortBy, setSortBy] = useQueryState("sortBy")
-
+  const [inStockQuery, setInStockQuery] = useQueryState("inStock")
   const [tempBrandsQuery, setTempBrandsQuery] = useState(brandsQuery)
   const [tempMinRatingQuery, setTempMinRatingQuery] = useState(minRatingQuery)
   const [tempAttributesQuery, setTempAttributesQuery] =
     useState(attributesQuery)
   const [tempMinPriceQuery, setTempMinPriceQuery] = useState(minPriceQuery)
   const [tempMaxPriceQuery, setTempMaxPriceQuery] = useState(maxPriceQuery)
+  const [tempInStockQuery, setTempInStockQuery] = useState(inStockQuery)
   const [tempSortBy, setTempSortBy] = useState(sortBy)
 
   const { brands, attributes, ratingsCounts } = useSearch()
@@ -138,6 +139,7 @@ const FilterModal: FC<FilterModalProps> = ({
     setMinPriceQuery(tempMinPriceQuery)
     setMaxPriceQuery(tempMaxPriceQuery)
     setSortBy(tempSortBy)
+    setInStockQuery(tempInStockQuery)
     onClose()
   }
 
@@ -159,6 +161,21 @@ const FilterModal: FC<FilterModalProps> = ({
                     label={option.label}
                   />
                 ))}
+              </div>
+            </Radio.Group>
+          </Accordion.Panel>
+        </Accordion.Item>
+
+        <Accordion.Item value='stock'>
+          <Accordion.Control>Stock</Accordion.Control>
+          <Accordion.Panel>
+            <Radio.Group
+              value={tempInStockQuery}
+              onChange={(value) => setTempInStockQuery(value)}
+            >
+              <div className='space-y-2'>
+                <Radio value='true' label='In Stock' />
+                <Radio value='false' label='Out of Stock' />
               </div>
             </Radio.Group>
           </Accordion.Panel>

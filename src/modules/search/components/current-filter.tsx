@@ -51,7 +51,7 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
   const [, setAttributesQuery] = useQueryState("attributes")
   const [, setMinPriceQuery] = useQueryState("minPrice")
   const [, setMaxPriceQuery] = useQueryState("maxPrice")
-
+  const [, setInStockQuery] = useQueryState("inStock")
   const { brands } = useSearch() // Get brands from the search context
 
   const removeFilter = (key: string, value: string) => {
@@ -91,6 +91,9 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
         case "maxPrice":
           setMaxPriceQuery(null)
           break
+        case "inStock":
+          setInStockQuery(null)
+          break
       }
     }
     onRemove?.(key, value)
@@ -123,6 +126,10 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
   const getBrandName = (handle: string) => {
     const brand = brands.find((b) => b.handle === handle)
     return brand ? brand.name : handle
+  }
+
+  const getStockStatus = (stock: boolean) => {
+    return stock ? "In Stock" : "Out of Stock"
   }
 
   const removeAllFilters = () => {
@@ -196,6 +203,14 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
                     onRemove={() => removeFilter(key, brandHandle)}
                   />
                 ))
+            } else if (key === "inStock") {
+              return (
+                <FilterTag
+                  key={key}
+                  label={getStockStatus(value === "true")}
+                  onRemove={() => removeFilter(key, value)}
+                />
+              )
             } else {
               return (
                 <FilterTag
