@@ -7,5 +7,8 @@ export const useCartStockStatus = ({ cartId }: { cartId: string }) => {
     queryFn: () => api.cart.getCartStockStatus(cartId),
     refetchOnMount: true,
     refetchOnWindowFocus: true,
+    refetchInterval: 1000,
+    refetchOnReconnect: true,
+    refetchIntervalInBackground: true,
   })
 }

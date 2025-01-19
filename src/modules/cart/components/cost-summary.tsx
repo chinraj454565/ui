@@ -153,8 +153,8 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
       >
         {stockStatusLoading
           ? "Checking stock..."
-          : !stockStatus?.status
-          ? "Some items are out of stock"
+          : stockStatus?.status === 0
+          ? "Out of Stock"
           : "Checkout"}
       </Button>
 
