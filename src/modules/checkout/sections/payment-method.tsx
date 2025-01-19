@@ -182,18 +182,17 @@ const PaymentMethod: FC = () => {
                         }
                       /> */}
 
-                      <Radio
+                      {/* <Radio
                         value='cashOnDelivery'
                         label={
                           <div className='flex flex-col gap-2'>
                             <p className='font-bold'>Cash on Delivery</p>
                             <p className='text-xs'>
                               Cash, UPI and Cards accepted.{" "}
-                              {/* <Anchor className='text-xs'>Know More</Anchor> */}
                             </p>
                           </div>
                         }
-                      />
+                      /> */}
 
                       <Radio
                         value='phonepe'

@@ -26,12 +26,12 @@ const StandardCart: FC<StandardCartProps> = (props) => {
               Get It Shipped ({cart?.lineItems?.length})
             </p>
           </Card.Section>
-          <Card.Section className='border-b py-3 flex items-center px-4 gap-4'>
+          {/* <Card.Section className='border-b py-3 flex items-center px-4 gap-4'>
             <p className='text-sm'>
               You now qualify for
               <strong className='text-primary'>FREE Standard Shipping.</strong>
             </p>
-          </Card.Section>
+          </Card.Section> */}
           <Card.Section className='p-4'>
             <div className='divide-y'>
               {cart?.lineItems?.map((e) => {

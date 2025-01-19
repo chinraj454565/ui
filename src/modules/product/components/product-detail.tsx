@@ -2,7 +2,7 @@
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
 import { IProduct, IProductVariant } from "@/modules/types/product"
-import { Button, Divider, NativeSelect, Rating } from "@mantine/core"
+import { Badge, Button, Divider, NativeSelect, Rating } from "@mantine/core"
 
 import { cn } from "@/libs/cn"
 import { useSocket } from "@/modules/common/hooks/use-socket"
@@ -144,7 +144,17 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
-        <h1 className='text-2xl font-bold'>{product?.title}</h1>
+        <div className='flex items-center gap-2'>
+          <h1 className='text-2xl font-bold'>{product?.title}</h1>
+          {currentVariant &&
+            currentVariant.originalPrice &&
+            currentVariant.currentPrice &&
+            currentVariant.originalPrice > currentVariant.currentPrice && (
+              <Badge color='red' variant='filled' className='uppercase'>
+                Sale
+              </Badge>
+            )}
+        </div>
         <div className='flex items-center gap-2'>
           <a href='#ratings'>
             <Rating value={averageRatingData?.averageRating || 0} readOnly />
