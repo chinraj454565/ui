@@ -185,7 +185,7 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                       children: (
                         <p>Are you sure you want to cancel this order?</p>
                       ),
-                      labels: { confirm: "Cancel", cancel: "Cancel" },
+                      labels: { confirm: "Confirm", cancel: "Cancel" },
                       onConfirm: () => cancelOrderMutation.mutate(order.id),
                     })
                   }

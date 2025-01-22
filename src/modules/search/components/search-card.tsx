@@ -24,6 +24,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   const { addItemToCart, cart } = useCartManager()
   const [showVariants, setShowVariants] = useState(false)
   const [isAdded, setIsAdded] = useState(false)
+  const [selectedVariantId, setSelectedVariantId] = useState<string | null>(
+    null
+  )
 
   const { data: isProductInWishList } = useIsProductInWishList(
     product?.variants[0]?.id
@@ -43,6 +46,15 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       return () => clearTimeout(timer)
     }
   }, [isAdded])
+
+  useEffect(() => {
+    if (showVariants) {
+      const firstAvailableVariant = product.variants.find(
+        (v) => !isVariantOutOfStock(v)
+      )
+      setSelectedVariantId(firstAvailableVariant?.id || null)
+    }
+  }, [showVariants])
 
   const handleHeartClick = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -89,6 +101,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     )
     setShowVariants(false)
     setIsAdded(true)
+    setSelectedVariantId(null)
   }
 
   const isSingleVariantOutOfStock =
@@ -97,6 +110,129 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 
   return (
     <div className='group relative'>
+      {/* Variants overlay */}
+      {showVariants && (
+        <div className='absolute inset-0 bg-white z-20 rounded-lg shadow-sm border'>
+          <div className='h-full flex flex-col'>
+            <div className='p-4 flex-1'>
+              <div className='flex justify-between items-center mb-4'>
+                <h3 className='font-medium text-sm'>{product.title}</h3>
+                <Button
+                  variant='subtle'
+                  color='gray'
+                  size='xs'
+                  onClick={() => {
+                    setShowVariants(false)
+                    setSelectedVariantId(null)
+                  }}
+                >
+                  ✕
+                </Button>
+              </div>
+              <div className='h-[calc(100%-80px)] overflow-y-auto'>
+                <div className='grid grid-cols-3 gap-2'>
+                  {product.variants.map((variant) => {
+                    const isOutOfStock = isVariantOutOfStock(variant)
+                    const isSelected = selectedVariantId === variant.id
+                    return (
+                      <div key={variant.id} className='relative'>
+                        <button
+                          onClick={() => {
+                            if (!isOutOfStock && !isAdded) {
+                              setSelectedVariantId(
+                                isSelected ? null : variant.id
+                              )
+                            }
+                          }}
+                          disabled={isOutOfStock || isAdded}
+                          className={`w-full aspect-square relative rounded-md overflow-hidden border transition-all ${
+                            isOutOfStock
+                              ? "opacity-50 cursor-not-allowed border-gray-200"
+                              : isAdded
+                              ? "border-gray-400"
+                              : isSelected
+                              ? "border-2 border-pink-500"
+                              : "border-gray-200 hover:border-gray-300"
+                          }`}
+                        >
+                          <ProductImage
+                            product={{
+                              ...product,
+                              images: [
+                                variant.thumbnail ||
+                                  variant.images?.[0]?.image ||
+                                  product.thumbnail ||
+                                  product.images[0],
+                              ],
+                            }}
+                            alt={variant.title}
+                            width={100}
+                            height={100}
+                            className='w-full h-full object-cover'
+                          />
+                          {(isOutOfStock || isAdded) && (
+                            <div className='absolute inset-0 flex items-center justify-center bg-white/80'>
+                              <p className='text-xs font-medium text-gray-600'>
+                                {isAdded ? "Added" : "Out of Stock"}
+                              </p>
+                            </div>
+                          )}
+                        </button>
+                        <p className='text-xs mt-1 font-medium text-center truncate'>
+                          {variant.title}
+                        </p>
+                        <p className='text-xs text-center text-gray-600'>
+                          Rs. {Math.floor(variant.currentPrice || 0)}
+                        </p>
+                      </div>
+                    )
+                  })}
+                </div>
+              </div>
+            </div>
+            <div className='border-t flex overflow-hidden'>
+              <Button
+                variant='light'
+                color='gray'
+                fullWidth
+                size='xs'
+                className='rounded-none text-xs font-medium'
+                onClick={() => {
+                  setShowVariants(false)
+                  setSelectedVariantId(null)
+                }}
+              >
+                Cancel
+              </Button>
+              <Button
+                color='pink'
+                fullWidth
+                size='xs'
+                className='rounded-none text-xs font-medium'
+                onClick={() =>
+                  selectedVariantId &&
+                  handleAddToCart(
+                    product.variants.find((v) => v.id === selectedVariantId)!
+                  )
+                }
+                disabled={Boolean(
+                  !selectedVariantId ||
+                    isAdded ||
+                    (selectedVariantId &&
+                      isVariantOutOfStock(
+                        product.variants.find(
+                          (v) => v.id === selectedVariantId
+                        )!
+                      ))
+                )}
+              >
+                {isAdded ? "Added" : "Add to Cart"}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
       <div className='relative h-[316.66px]'>
         <Link href={`/product/${product?.handle}`}>
           <ProductImage
@@ -151,48 +287,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             </Button>
           )}
         </div>
-
-        {/* Variants overlay */}
-        {showVariants && (
-          <div className='absolute inset-0 bg-white p-4 z-20'>
-            <div className='flex justify-end'>
-              <Button
-                variant='subtle'
-                color='gray'
-                size='xs'
-                onClick={() => setShowVariants(false)}
-              >
-                ✕
-              </Button>
-            </div>
-            <div className='space-y-2 mt-2 max-h-[250px] overflow-y-auto'>
-              {product.variants.map((variant) => {
-                const isOutOfStock = isVariantOutOfStock(variant)
-                return (
-                  <Button
-                    key={variant.id}
-                    variant={isAdded ? "subtle" : "light"}
-                    color={isAdded ? "gray" : isOutOfStock ? "gray" : "pink"}
-                    fullWidth
-                    onClick={() =>
-                      !isAdded && !isOutOfStock && handleAddToCart(variant)
-                    }
-                    disabled={isOutOfStock}
-                  >
-                    {isAdded
-                      ? "Added"
-                      : isOutOfStock
-                      ? "Out of Stock"
-                      : `${variant.title} - Rs. ${Math.floor(
-                          variant.currentPrice || 0
-                        )}`}
-                  </Button>
-                )
-              })}
-            </div>
-          </div>
-        )}
       </div>
+
       <Link href={`/product/${product?.handle}`}>
         <p className='text-sm group-hover:underline font-semibold'>
           {product?.title}
