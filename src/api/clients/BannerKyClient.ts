@@ -14,6 +14,7 @@ export class BannerClient extends KyCrudClient<IBanner> {
       cache: "no-store",
       next: {
         revalidate: 10,
+        tags: ["banner"],
       },
     })
   }

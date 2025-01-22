@@ -150,7 +150,14 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             currentVariant.originalPrice &&
             currentVariant.currentPrice &&
             currentVariant.originalPrice > currentVariant.currentPrice && (
-              <Badge color='red' variant='filled' className='uppercase'>
+              <Badge
+                color='red'
+                variant='filled'
+                classNames={{
+                  label: "overflow-visible text",
+                }}
+                className='uppercase'
+              >
                 Sale
               </Badge>
             )}
