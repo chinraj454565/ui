@@ -196,6 +196,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                           <ProductImage
                             className='object-cover w-14 h-14'
                             product={item.product}
+                            currentVariant={item.productVariant}
                             width={50}
                             height={50}
                           />
