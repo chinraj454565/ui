@@ -14,6 +14,7 @@ interface CheckoutState {
   isAddressValid: boolean
   isPaymentValid: boolean
   tempSelectedId: string | null
+  orderNote: string
   showAddressList: boolean
   internallyEditingAddress: boolean
   setCurrentStep: (step: CheckoutStep) => void
@@ -25,6 +26,7 @@ interface CheckoutState {
   setEditingAddress: (editing: boolean) => void
   setEditingPaymentMethod: (editing: boolean) => void
   setIsCreatingAddress: (creating: boolean) => void
+  setOrderNote: (note: string) => void
   reset: () => void
   setShowAddressList: (show: boolean) => void
   setInternallyEditingAddress: (editing: boolean) => void
@@ -42,10 +44,12 @@ const initialState = {
   isCreatingAddress: false,
   showAddressList: false,
   internallyEditingAddress: false,
+  orderNote: "",
 }
 
 export const useCheckoutStore = create<CheckoutState>((set) => ({
   ...initialState,
+  setOrderNote: (note) => set({ orderNote: note }),
   setCurrentStep: (step) => set({ currentStep: step }),
   setSelectedAddress: (address) => set({ selectedAddress: address }),
   setSelectedPaymentMethod: (method) => set({ selectedPaymentMethod: method }),

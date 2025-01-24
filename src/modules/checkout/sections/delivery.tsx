@@ -7,6 +7,7 @@ import { Anchor, Card, Indicator } from "@mantine/core"
 import Link from "next/link"
 import type { FC } from "react"
 import OrderButton from "../components/order-button"
+import { OrderNote } from "./order-note"
 
 interface DeliveryProps {
   cart: ICart
@@ -109,6 +110,8 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
           </div>
         </Card>
       ))}
+
+      <OrderNote />
 
       <Card
         withBorder
