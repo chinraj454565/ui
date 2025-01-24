@@ -95,8 +95,10 @@ export class CartClient extends CrudClient<ICart> {
     return this.post<ICart>(`/${cartId}/line-items`, data)
   }
 
-  async completeCart(cartId: string) {
-    return this.post<ICart & { paymentUrl: string }>(`/${cartId}/complete`)
+  async completeCart(cartId: string, data: { orderNote: string }) {
+    return this.post<ICart & { paymentUrl: string }>(`/${cartId}/complete`, {
+      ...data,
+    })
   }
 
   async syncCartWithLocalStorage(localStorageCartId: string) {

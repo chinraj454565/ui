@@ -7,7 +7,6 @@ const useSetting = ({ key }: UseSettingProps) => {
   return useQuery({
     queryKey: ["setting", key],
     queryFn: async () => {
-      // Fetch data here
       return await api.storeSetting.one(key)
     },
   })

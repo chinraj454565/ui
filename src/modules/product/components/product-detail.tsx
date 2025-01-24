@@ -6,9 +6,11 @@ import { Badge, Button, Divider, NativeSelect, Rating } from "@mantine/core"
 
 import { cn } from "@/libs/cn"
 import { useSocket } from "@/modules/common/hooks/use-socket"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 import { useEffect, useState, type FC } from "react"
 import { FaCheck } from "react-icons/fa6"
 import { IoChevronDown, IoHeart } from "react-icons/io5"
+import { LuCheck, LuX } from "react-icons/lu"
 import { useCartManager } from "../../cart/queries/use-cart-manager"
 import { renderOptionValues } from "../lib/render-option-value"
 import { useProduct } from "../provider/product-provider"
@@ -25,6 +27,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const [selectedOptions, setSelectedOptions] = useState<
     Record<string, string>
   >({})
+
+  const { data: showStockQuantityData, isLoading: isShowStockQuantityLoading } =
+    useSetting({
+      key: "show_stock_quantity",
+    })
 
   console.log(product)
 
@@ -267,7 +274,18 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           </div>
         ))}
       </div>
-
+      {showStockQuantityData?.data?.data?.value === "true" &&
+      (currentVariant?.inventoryQuantity || 0) > 0 ? (
+        <div className='flex items-center text-green-600 text-sm gap-2'>
+          <LuCheck />
+          {currentVariant?.inventoryQuantity} in stock
+        </div>
+      ) : (
+        <div className='flex items-center gap-2 text-red-500 text-sm'>
+          <LuX />
+          Out of stock
+        </div>
+      )}
       <div className='md:flex items-center justify-between hidden'>
         <div className='flex flex-1 max-w-md'>
           <NativeSelect

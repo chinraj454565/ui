@@ -6,12 +6,21 @@ import { IProduct, IProductVariant } from "@/modules/types/product"
 import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
 import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Button, Rating } from "@mantine/core"
+import { ActionIcon, Badge, Button, Rating } from "@mantine/core"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import type { FC } from "react"
-import { useEffect, useState } from "react"
+import { useCallback, useEffect, useMemo, useState } from "react"
 import { HiHeart, HiOutlineHeart } from "react-icons/hi2"
+
+const calculateDiscount = (
+  currentPrice?: number,
+  originalPrice?: number
+): number | null => {
+  if (!currentPrice || !originalPrice || currentPrice >= originalPrice)
+    return null
+  return Math.round(((originalPrice - currentPrice) / originalPrice) * 100)
+}
 
 interface SearchCardProps {
   product: IProduct
@@ -38,6 +47,25 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   const { mutate: removeFromWishList, isPending: isRemovingFromWishList } =
     useRemoveFromWishList()
 
+  const firstVariant = useMemo(() => product.variants[0], [product.variants])
+  const discountPercentage = useMemo(
+    () =>
+      calculateDiscount(
+        firstVariant?.currentPrice,
+        firstVariant?.originalPrice
+      ),
+    [firstVariant?.currentPrice, firstVariant?.originalPrice]
+  )
+
+  const priceRange = useMemo(() => {
+    if (product.variants.length === 1) return null
+    const prices = product.variants.map((v) => v.currentPrice || 0)
+    return {
+      min: Math.floor(Math.min(...prices)),
+      max: Math.floor(Math.max(...prices)),
+    }
+  }, [product.variants])
+
   useEffect(() => {
     if (isAdded) {
       const timer = setTimeout(() => {
@@ -47,6 +75,19 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     }
   }, [isAdded])
 
+  const isVariantOutOfStock = useCallback(
+    (variant: IProductVariant) => {
+      const variantInCart = cart?.lineItems?.find(
+        (item) => item.variantId === variant.id
+      )
+      return (
+        variant.inventoryQuantity <= 0 ||
+        (variantInCart && variantInCart.quantity >= variant.inventoryQuantity)
+      )
+    },
+    [cart]
+  )
+
   useEffect(() => {
     if (showVariants) {
       const firstAvailableVariant = product.variants.find(
@@ -54,7 +95,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       )
       setSelectedVariantId(firstAvailableVariant?.id || null)
     }
-  }, [showVariants])
+  }, [showVariants, product.variants, isVariantOutOfStock])
 
   const handleHeartClick = (e: React.MouseEvent) => {
     e.preventDefault()
@@ -68,16 +109,6 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     } else {
       addToWishList(product?.variants[0]?.id)
     }
-  }
-
-  const isVariantOutOfStock = (variant: IProductVariant) => {
-    const variantInCart = cart?.lineItems?.find(
-      (item) => item.variantId === variant.id
-    )
-    return (
-      variant.inventoryQuantity <= 0 ||
-      (variantInCart && variantInCart.quantity >= variant.inventoryQuantity)
-    )
   }
 
   const handleAddToCart = (variant: IProductVariant) => {
@@ -110,6 +141,16 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 
   return (
     <div className='group relative'>
+      {discountPercentage && (
+        <Badge
+          className='absolute top-2 left-2 z-10'
+          color='pink'
+          variant='filled'
+        >
+          {discountPercentage}% OFF
+        </Badge>
+      )}
+
       {/* Variants overlay */}
       {showVariants && (
         <div className='absolute inset-0 bg-white z-20 rounded-lg shadow-sm border'>
@@ -307,29 +348,20 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           </p>
         </div>
         <div className='flex items-center gap-2'>
-          {product?.variants.length === 1 ? (
+          {!priceRange ? (
             <>
               <p className='font-bold'>
-                Rs. {Math.floor(product?.variants[0]?.currentPrice || 0)}
+                Rs. {Math.floor(firstVariant?.currentPrice || 0)}
               </p>
-              {product?.variants[0]?.currentPrice !==
-                product?.variants[0]?.originalPrice &&
-                product?.variants[0]?.originalPrice && (
-                  <p className='text-gray-500 line-through'>
-                    Rs. {Math.floor(product?.variants[0]?.originalPrice)}
-                  </p>
-                )}
+              {discountPercentage && firstVariant?.originalPrice && (
+                <p className='text-gray-500 line-through'>
+                  Rs. {Math.floor(firstVariant.originalPrice)}
+                </p>
+              )}
             </>
           ) : (
             <p className='font-bold'>
-              Rs.{" "}
-              {Math.floor(
-                Math.min(...product?.variants?.map((v) => v?.currentPrice || 0))
-              )}{" "}
-              - Rs.{" "}
-              {Math.floor(
-                Math.max(...product?.variants?.map((v) => v?.currentPrice || 0))
-              )}
+              Rs. {priceRange.min} - Rs. {priceRange.max}
             </p>
           )}
         </div>

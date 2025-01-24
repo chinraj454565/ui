@@ -25,11 +25,15 @@ const CheckoutTemplate: FC = () => {
     isPaymentValid,
     selectedAddress,
     selectedPaymentMethod,
+    orderNote,
     reset,
   } = useCheckoutStore()
 
   const completeCartMutation = useMutation({
-    mutationFn: (cartId: string) => api.cart.completeCart(cartId),
+    mutationFn: (cartId: string) =>
+      api.cart.completeCart(cartId, {
+        orderNote,
+      }),
     onSuccess: (response) => {
       toast.success("Order placed successfully")
 
