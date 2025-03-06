@@ -10,7 +10,7 @@ interface TurnstileProps {
 const Turnstile: FC<TurnstileProps> = ({ onSuccess, onError, onExpire }) => {
   return (
     <TurnstileComponent
-      siteKey='0x4AAAAAAA4jhbOthXPSgW8Z'
+      siteKey={process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY as string}
       onSuccess={onSuccess}
       onError={onError}
       onExpire={onExpire}
