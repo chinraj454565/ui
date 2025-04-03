@@ -12,7 +12,9 @@ const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
     <div>
       <Card withBorder shadow='sm' my='sm'>
         <Text fw={500}>Your Reward Balance</Text>
-        <Text className='text-2xl font-medium'>{rewardPoints || 0} Points</Text>
+        <Text className='text-2xl font-medium'>
+          {parseInt(rewardPoints.toString()) || 0} Points
+        </Text>
       </Card>
       <CustomerRewardTransactionsTable />
     </div>

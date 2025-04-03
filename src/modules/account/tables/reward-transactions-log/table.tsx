@@ -41,7 +41,7 @@ const CustomerRewardTransactionsTable: FC<
           <Table.Tbody>
             {data?.data?.data?.map((transaction) => (
               <Table.Tr key={transaction.id}>
-                <Table.Td>{transaction.points}</Table.Td>
+                <Table.Td>{parseInt(transaction.points.toString())}</Table.Td>
                 <Table.Td>{transaction.type}</Table.Td>
                 <Table.Td>
                   {transaction.expiresAt

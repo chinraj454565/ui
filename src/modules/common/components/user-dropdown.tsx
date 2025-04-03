@@ -34,7 +34,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                 href='/account/rewards'
                 className='text-xs group-hover:border-black border-b-2 border-transparent'
               >
-                Points {rewardPoints}
+                Points {parseInt(rewardPoints.toString())}
               </Link>
             </div>
           </button>
