@@ -1,6 +1,7 @@
 "use client"
 
 import { Anchor, Button, ScrollArea } from "@mantine/core"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { FC, useMemo } from "react"
@@ -10,6 +11,11 @@ interface MenuItem {
   label: string
   href: string
   subItems?: MenuItem[]
+  images?: Array<{
+    src: string
+    title: string
+    url: string
+  }>
 }
 
 const LowerNavbar: FC = () => {
@@ -20,117 +26,214 @@ const LowerNavbar: FC = () => {
       {
         label: "Shop All",
         href: "/search",
-
+        images: [
+          {
+            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
+            title: "Conscious Beauty",
+            url: "https://beautybarn.in/conscious-beauty/",
+          },
+        ],
         subItems: [
           {
-            label: "Shop",
-            href: "/search",
+            label: "START HERE",
+            href: "#",
             subItems: [
-              { label: "All Products", href: "/search" },
-              { label: "New Arrivals", href: "/search?sortBy=new" },
+              { label: "Shop All", href: "/search" },
+              { label: "Newly Curated", href: "/search?sortBy=new" },
               { label: "Best Sellers", href: "/search?sortBy=top-rated" },
+              {
+                label: "Sets & Routines",
+                href: "/product-category/sets-routines",
+              },
+              { label: "Soko Steals", href: "/product-tag/soko-steals" },
+              { label: "Soko Rewards", href: "/rewards" },
+              { label: "Soko Merch", href: "/product-category/merch" },
+              { label: "Gift Cards", href: "/gift-cards" },
             ],
           },
           {
-            label: "Skin Care",
+            label: "FEATURED COLLECTIONS",
             href: "#",
             subItems: [
               {
-                label: "Double Cleansing Products",
-                href: "/product-category/double-cleansing-products",
+                label: "Best of K-Beauty®",
+                href: "/collections/best-of-k-beauty",
+              },
+              { label: "Exclusives", href: "/collections/exclusives" },
+              { label: "The MINI Edit", href: "/collections/mini-edit" },
+              { label: "Vitamin C", href: "/collections/vitamin-c" },
+              { label: "Retinol", href: "/collections/retinol" },
+              {
+                label: "Clean Skin Care",
+                href: "/collections/clean-skin-care",
+              },
+              { label: "Vegan Skin Care", href: "/collections/vegan" },
+            ],
+          },
+          {
+            label: "PRODUCT TYPE",
+            href: "#",
+            subItems: [
+              {
+                label: "Double Cleanse",
+                href: "/product-category/double-cleanse",
+                subItems: [
+                  {
+                    label: "Cleansing Balms",
+                    href: "/product-category/cleansing-balms",
+                  },
+                  {
+                    label: "Oil Cleansers",
+                    href: "/product-category/oil-cleansers",
+                  },
+                  {
+                    label: "Water Cleansers",
+                    href: "/product-category/water-cleansers",
+                  },
+                ],
               },
               {
                 label: "Exfoliators",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Exfoliators%22]}",
+                href: "/product-category/exfoliators",
+                subItems: [
+                  {
+                    label: "Physical Exfoliators",
+                    href: "/product-category/physical-exfoliators",
+                  },
+                  {
+                    label: "Chemical Exfoliators",
+                    href: "/product-category/chemical-exfoliators",
+                  },
+                ],
               },
               {
                 label: "Toners",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Toners%22]}",
+                href: "/product-category/toners",
+                subItems: [
+                  {
+                    label: "Acid Toners",
+                    href: "/product-category/acid-toners",
+                  },
+                  {
+                    label: "Cleansing Toners",
+                    href: "/product-category/cleansing-toners",
+                  },
+                  { label: "Toner Pads", href: "/product-category/toner-pads" },
+                  {
+                    label: "Hydrating Toners",
+                    href: "/product-category/hydrating-toners",
+                  },
+                ],
               },
               {
-                label: "Essences",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Essences%22]}",
-              },
-              {
-                label: "Serums & Ampoules",
-                href: "/product-category/face-serum-ampoule",
+                label: "Treatments",
+                href: "/product-category/treatments",
+                subItems: [
+                  { label: "Essences", href: "/product-category/essences" },
+                  {
+                    label: "Serums & Ampoules",
+                    href: "/product-category/serums-ampoules",
+                  },
+                  {
+                    label: "Spot Treatment",
+                    href: "/product-category/spot-treatment",
+                  },
+                ],
               },
               {
                 label: "Masks",
-                href: "/search?q=&attributes={%22SK_CON%22:[%22Masks%22]}",
+                href: "/product-category/masks",
+                subItems: [
+                  {
+                    label: "Sheet Masks",
+                    href: "/product-category/sheet-masks",
+                  },
+                  {
+                    label: "Wash-off Masks",
+                    href: "/product-category/wash-off-masks",
+                  },
+                  {
+                    label: "Sleeping Masks",
+                    href: "/product-category/sleeping-masks",
+                  },
+                ],
               },
               {
-                label: "Eye Creams & Serums",
-                href: "/product-category/eye-cream-serums",
+                label: "Eye Care",
+                href: "/product-category/eye-care",
+                subItems: [
+                  { label: "Eye Cream", href: "/product-category/eye-cream" },
+                  { label: "Eye Masks", href: "/product-category/eye-masks" },
+                ],
               },
               {
                 label: "Moisturizers",
-                href: "/product-category/moisturiser",
+                href: "/product-category/moisturizers",
+                subItems: [
+                  {
+                    label: "Facial Moisturizer",
+                    href: "/product-category/facial-moisturizer",
+                  },
+                  {
+                    label: "Facial Mist",
+                    href: "/product-category/facial-mist",
+                  },
+                  { label: "Facial Oil", href: "/product-category/facial-oil" },
+                ],
               },
               {
-                label: "Sunscreen",
-                href: "/product-category/sunscreen",
+                label: "Sun Protection",
+                href: "/product-category/sun-protection",
+                subItems: [
+                  { label: "Sunscreen", href: "/product-category/sunscreen" },
+                  {
+                    label: "Makeup & SPF",
+                    href: "/product-category/makeup-spf",
+                  },
+                ],
+              },
+              {
+                label: "Hair & Body",
+                href: "/product-category/hair-body",
+                subItems: [
+                  {
+                    label: "Makeup & Tools",
+                    href: "/product-category/makeup-tools",
+                  },
+                ],
               },
             ],
           },
           {
-            label: "Skin Concern",
+            label: "SKIN TYPE",
             href: "#",
             subItems: [
-              {
-                label: "Effective Skin Care Products",
-                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Effective%20Skin%20Care%20Products%22]}",
-              },
-              {
-                label: "Best Anti-Aging Products Online",
-                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Best%20Anti-Aging%20Products%20Online%22]}",
-              },
-              {
-                label: "Hydrating Dry Skin Care Products",
-                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Hydrating%20Dry%20Skin%20Care%20Products%22]}",
-              },
-              {
-                label: "Oily Skin Care Products",
-                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Oily%20Skin%20Care%20Products%22]}",
-              },
-              {
-                label: "Acne Control Skin Care Products",
-                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Acne%20Control%20Skin%20Care%20Products%22]}",
-              },
-              {
-                label: "Pigmentation Skin Care Products",
-                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Pigmentation%20Skin%20Care%20Products%22]}",
-              },
-              {
-                label: "Facial Redness Reducing Products",
-                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Facial%20Redness%20Reducing%20Products%22]}",
-              },
-              {
-                label: "Sensitive Skin Products",
-                href: "/search?q=&attributes={%22SKIN_CON%22:[%22Sensitive%20Skin%20Products%22]}",
-              },
+              { label: "Oily", href: "/skin-type/oily" },
+              { label: "Dry", href: "/skin-type/dry" },
+              { label: "Combination", href: "/skin-type/combination" },
+              { label: "Normal", href: "/skin-type/normal" },
             ],
           },
           {
-            label: "Skin Type",
+            label: "SKIN CONCERN",
             href: "#",
             subItems: [
+              { label: "Acne", href: "/skin-concern/acne" },
               {
-                label: "Oily",
-                href: "/search?q=&attributes={%22SKIN_TY%22:[%22Oily%22]}",
+                label: "Anti-Aging / Wrinkles",
+                href: "/skin-concern/anti-aging-wrinkles",
               },
               {
-                label: "Dry",
-                href: "/search?q=&attributes={%22SKIN_TY%22:[%22Dry%22]}",
+                label: "Dryness / Hydration",
+                href: "/skin-concern/dryness-hydration",
               },
               {
-                label: "Combination",
-                href: "/search?q=&attributes={%22SKIN_TY%22:[%22Combination%22]}",
+                label: "Oil Control / Pores",
+                href: "/skin-concern/oil-control-pores",
               },
-              {
-                label: "Normal",
-                href: "/search?q=&attributes={%22SKIN_TY%22:[%22Normal%22]}",
-              },
+              { label: "Pigmentation", href: "/skin-concern/pigmentation" },
+              { label: "Redness", href: "/skin-concern/redness" },
+              { label: "Sensitive", href: "/skin-concern/sensitive" },
             ],
           },
         ],
@@ -138,6 +241,11 @@ const LowerNavbar: FC = () => {
       {
         label: "Best Sellers",
         href: "/product-tag/best-sellers?q=Best+Seller",
+        image: {
+          src: "/images/featured/hanyul.jpg",
+          title: "HANYUL",
+          url: "/brands/hanyul",
+        },
       },
       {
         label: "Routines",
@@ -253,6 +361,103 @@ const LowerNavbar: FC = () => {
     []
   )
 
+  const renderSubItems = (
+    subItems: MenuItem[],
+    images?: Array<{ src: string; title: string; url: string }>
+  ) => {
+    return (
+      <div className='container mx-auto py-6 flex gap-8'>
+        <div className='flex-1 grid grid-cols-5 gap-8'>
+          {subItems.map((subItem) => (
+            <div key={subItem.href} className='space-y-4'>
+              <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
+                {subItem.label}
+              </h3>
+              {subItem.subItems && (
+                <ul className='space-y-2.5'>
+                  {subItem.subItems.map((item) => (
+                    <li key={item.href}>
+                      {item.subItems ? (
+                        <div className='mb-2'>
+                          <Anchor
+                            underline='hover'
+                            className='text-sm font-medium text-gray-900'
+                            component={Link}
+                            href={item.href}
+                            target={
+                              item.href.startsWith("https")
+                                ? "_blank"
+                                : undefined
+                            }
+                          >
+                            {item.label}
+                          </Anchor>
+                          <ul className='mt-1 ml-2 space-y-1'>
+                            {item.subItems.map((subItem) => (
+                              <li key={subItem.href}>
+                                <Anchor
+                                  underline='hover'
+                                  className='text-sm text-gray-600 hover:text-gray-900'
+                                  component={Link}
+                                  href={subItem.href}
+                                  target={
+                                    subItem.href.startsWith("https")
+                                      ? "_blank"
+                                      : undefined
+                                  }
+                                >
+                                  {subItem.label}
+                                </Anchor>
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ) : (
+                        <Anchor
+                          underline='hover'
+                          className='text-sm text-gray-600 hover:text-gray-900'
+                          component={Link}
+                          href={item.href}
+                          target={
+                            item.href.startsWith("https") ? "_blank" : undefined
+                          }
+                        >
+                          {item.label}
+                        </Anchor>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+        {images && images.length > 0 && (
+          <div className='w-72 space-y-4'>
+            {images.map((image, index) => (
+              <Link
+                key={index}
+                href={image.url}
+                className='block aspect-[4/3] relative group overflow-hidden rounded-lg'
+              >
+                <Image
+                  width={288}
+                  height={192}
+                  src={image.src}
+                  alt={image.title}
+                  className='w-full h-full object-contain transition-transform duration-300 group-hover:scale-105'
+                />
+                <div className='absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4'>
+                  <span className='text-white font-medium'>{image.title}</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        )}
+      </div>
+    )
+  }
+
   const renderTopLevelCategories = () => {
     return menuItems.map((item) => (
       <Menu
@@ -263,80 +468,21 @@ const LowerNavbar: FC = () => {
         target={item.href.startsWith("https") ? "_blank" : undefined}
       >
         {item.subItems && (
-          <div className='flex'>{renderSubItems(item.subItems)}</div>
+          <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
+            {renderSubItems(item.subItems, item.images)}
+          </div>
         )}
       </Menu>
     ))
   }
 
-  const renderSubItems = (subItems: MenuItem[]) => {
-    return (
-      <div
-        className='grid gap-4'
-        style={{ gridTemplateColumns: `repeat(${subItems.length}, 1fr)` }}
-      >
-        {subItems.map((subItem) => (
-          <div key={subItem.href}>
-            <Anchor
-              underline='hover'
-              className='text-sm text-black font-semibold'
-              component={Link}
-              href={subItem.href}
-              target={subItem.href.startsWith("https") ? "_blank" : undefined}
-            >
-              {subItem.label}
-            </Anchor>
-            {subItem.subItems && (
-              <ul className='mt-2'>
-                {subItem.subItems.map((item) => (
-                  <li key={item.href}>
-                    <Anchor
-                      underline='hover'
-                      className='text-sm text-black'
-                      component={Link}
-                      href={item.href}
-                      target={
-                        item.href.startsWith("https") ? "_blank" : undefined
-                      }
-                    >
-                      {item.label}
-                    </Anchor>
-                    {item.subItems && (
-                      <ul className='mt-1 ml-2'>
-                        {item.subItems.map((subItem) => (
-                          <li key={subItem.href}>
-                            <Anchor
-                              underline='hover'
-                              className='text-sm text-gray-600'
-                              component={Link}
-                              href={subItem.href}
-                              target={
-                                subItem.href.startsWith("https")
-                                  ? "_blank"
-                                  : undefined
-                              }
-                            >
-                              {subItem.label}
-                            </Anchor>
-                          </li>
-                        ))}
-                      </ul>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </div>
-        ))}
-      </div>
-    )
-  }
-
   return (
     <>
-      <div className='bg-primary hidden mb-2 md:flex items-center'>
-        <div className='relative w-full'>
-          <div className='container flex'>{renderTopLevelCategories()}</div>
+      <div className='bg-primary hidden mb-2 md:block'>
+        <div className='relative'>
+          <div className='container mx-auto flex items-center justify-start gap-8 text-sm'>
+            {renderTopLevelCategories()}
+          </div>
         </div>
       </div>
       {pathname === "/" && (

@@ -5,7 +5,6 @@ import { CartProvider } from "@/modules/cart/providers/CartProvider"
 import { CheckoutProvider } from "@/modules/checkout/providers/checkout-provider"
 import GoogleTagManagerScript from "@/modules/common/components/google-tag-manager-script"
 import VerificationHeader from "@/modules/common/components/verification-header"
-import BackToTop from "@/modules/core/components/back-to-top"
 import Toaster from "@/modules/core/components/toaster"
 import { MantineProvider } from "@mantine/core"
 import { ModalsProvider } from "@mantine/modals"
@@ -76,7 +75,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
                   </SignedIn>
                   {children}
                   <AuthModal />
-                  <BackToTop />
+
                   <ProgressBar color='#D9407D' />
 
                   <GoogleTagManagerScript />
