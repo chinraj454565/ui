@@ -15,25 +15,25 @@ const SocialLinks: FC<SocialLinksProps> = () => {
   return (
     <div className='mb-6 flex gap-4 my-7'>
       <Link href='/'>
-        <FaInstagram className='text-black hover:text-primary w-7 h-7' />
+        <FaInstagram className='text-white hover:text-primary w-7 h-7' />
       </Link>
       <Link href='/'>
-        <FaFacebookSquare className='text-black hover:text-primary w-7 h-7' />
+        <FaFacebookSquare className='text-white hover:text-primary w-7 h-7' />
       </Link>
       <Link href='/'>
-        <RiTwitterXLine className='text-black hover:text-primary w-7 h-7' />
+        <RiTwitterXLine className='text-white hover:text-primary w-7 h-7' />
       </Link>
       <Link href='/'>
-        <FaYoutube className='text-black hover:text-primary w-7 h-7' />
+        <FaYoutube className='text-white hover:text-primary w-7 h-7' />
       </Link>
       <Link href='/'>
-        <FaPinterestP className='text-black hover:text-primary w-7 h-7' />
+        <FaPinterestP className='text-white hover:text-primary w-7 h-7' />
       </Link>
       <Link href='/'>
-        <PiSnapchatLogo className='text-black hover:text-primary w-7 h-7' />
+        <PiSnapchatLogo className='text-white hover:text-primary w-7 h-7' />
       </Link>
       <Link href='/'>
-        <PiTiktokLogoFill className='text-black hover:text-primary w-7 h-7' />
+        <PiTiktokLogoFill className='text-white hover:text-primary w-7 h-7' />
       </Link>
     </div>
   )

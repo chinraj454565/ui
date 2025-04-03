@@ -2,6 +2,7 @@ import { LandingSliderClient } from "@/api/clients/LnadingSliderKyClient"
 import ChooseProduct from "@/modules/landing/sections/choose-product"
 import NewArrivals from "@/modules/landing/sections/new-arrivals"
 import ProductsCarousel from "@/modules/landing/sections/products-carousel"
+import { WordpressPost } from "@/modules/types/posts"
 import { Divider } from "@mantine/core"
 import BestSellers from "../sections/best-sellers"
 import Blogs from "../sections/blogs"
@@ -11,7 +12,12 @@ import Guidance from "../sections/guidance"
 import HotDeals from "../sections/hot-deals"
 import OffersCarousel from "../sections/offers-carousel"
 
-export default async function LandingTemplate() {
+export default async function LandingTemplate({
+  posts,
+}: {
+  posts: WordpressPost[]
+}) {
+  console.log("POSTS", posts)
   const landingSliderClient = new LandingSliderClient()
   const { data: sliders } = await landingSliderClient.all()
 
@@ -20,8 +26,13 @@ export default async function LandingTemplate() {
   return (
     <div>
       <ProductsCarousel sliders={sliders || []} />
-      <ChooseProduct />
-      <NewArrivals />
+      <div className='bg-[#FBF3EA] pb-10'>
+        <ChooseProduct />
+        <div className='container my-8'>
+          <Divider />
+        </div>
+        <NewArrivals />
+      </div>
 
       <div className='container my-8'>
         <Divider />
@@ -31,27 +42,22 @@ export default async function LandingTemplate() {
         <Divider />
       </div>
       <EssentialsCarousel />
-      <div className='container my-8'>
-        <Divider />
-      </div>
-      <BestSellers />
-      <div className='container hidden lg:block my-8'>
-        <Divider />
+
+      <div className='bg-[#FBF3EA] py-8 my-5'>
+        <BestSellers />
       </div>
       <Brands />
-      <div className='container hidden lg:block my-8'>
-        <Divider />
-      </div>
-      <HotDeals />
 
-      <div className='container my-8'>
-        <Divider />
+      <div className='bg-[#FBF3EA] py-8 my-5'>
+        <HotDeals />
       </div>
+
       <Guidance />
       <div className='container my-8'>
         <Divider />
       </div>
-      <Blogs />
+      <Blogs posts={posts} />
+
       {/* <TrendingPicks />
 
       <div className='container my-8'>

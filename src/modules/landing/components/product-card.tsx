@@ -22,7 +22,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
   }
 
   return (
-    <div className='p-2 h-full flex group flex-col overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl rounded-md'>
+    <div className=' bg-[#FBF6F1] h-full flex group flex-col overflow-hidden relative shadow-lg transition-transform hover:-translate-y-1 hover:shadow-xl rounded-sm'>
       <Link
         prefetch
         href={`/product/${product.handle}/`}
@@ -32,7 +32,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
           product={product}
           alt={product?.title as string}
           quality={100}
-          className='w-full object-cover h-full'
+          className='w-full rounded-sm object-cover h-full'
           width={150}
           height={300}
         />
@@ -69,7 +69,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
       )}
       <Link
         href={`/product/${product.handle}/`}
-        className='flex flex-col gap-1'
+        className='flex flex-col p-3 gap-1'
       >
         <Text lineClamp={3} className='text-sm font-bold'>
           {product?.title}

@@ -1,32 +1,43 @@
+"use client"
+import { WordpressPost } from "@/modules/types/posts"
 import { Box, Button } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import type { FC } from "react"
 import { HiArrowRight } from "react-icons/hi2"
-
 interface BlogCardProps {
-  image: string
-  title: string
-  link: string
+  post: WordpressPost
 }
 
-const BlogCard: FC<BlogCardProps> = ({ image, title, link }) => {
+const BlogCard: FC<BlogCardProps> = ({ post }) => {
+  console.log(post)
   return (
     <Box
       component={Link}
-      href={link}
+      href={post.link}
       target='_blank'
-      className='flex flex-col h-72  overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl my-5 mx-2 rounded-md'
+      className='flex flex-col h-[500px]  overflow-hidden relative shadow-lg border transition-transform hover:-translate-y-1 hover:shadow-xl my-5 mx-2 rounded-md'
     >
       <Image
-        src={image}
-        alt={title}
-        className='w-full h-40 object-full'
+        unoptimized
+        src={
+          post._embedded?.["wp:featuredmedia"]?.[0].media_details.sizes.medium
+            .source_url || ""
+        }
+        alt={post.title.rendered}
+        className='w-full h-48 object-cover object-center'
         width={150}
-        height={150}
+        height={200}
+        style={{ objectFit: "fill" }}
       />
       <div className='p-3'>
-        <h3 className='text-sm font-bold'>{title}</h3>
+        <h3 className='text-sm font-bold'>{post.title.rendered}</h3>
+      </div>
+
+      <div className='p-3'>
+        <p className='text-xs text-gray-500 line-clamp-[10]'>
+          {post.content.rendered.replace(/<[^>]+>/g, "")}
+        </p>
       </div>
 
       <div className='justify-self-end items-center flex justify-between p-3 pt-0 mt-auto'>

@@ -14,7 +14,7 @@ interface FooterProps {}
 
 const Footer: FC<FooterProps> = () => {
   return (
-    <div className='bg-white p-4 pb-14 md:pb-4 text-black'>
+    <div className='bg-gray-900 p-4 pb-14 md:pb-4 text-white'>
       <div className='container'>
         <div className='flex flex-col lg:flex-row mb-6 gap-6 lg:justify-between'>
           <Link
@@ -96,7 +96,7 @@ const Footer: FC<FooterProps> = () => {
             </div>
           </Link>
         </div>
-        <Divider className='border-gray-600' />
+        <Divider className='border-gray-400' />
         <div className='grid lg:grid-cols-4'>
           <FooterAccordion
             title='About Beauty Barn'
@@ -147,9 +147,9 @@ const Footer: FC<FooterProps> = () => {
           <FooterForm />
         </div>
 
-        <div className='border-b lg:hidden border-gray-600 pb-6'>
-          <div className={cn("flex  justify-between pt-7 pb-3", {})}>
-            <h3 className='text-sm text-primary font-semibold  '>
+        <div className='border-b lg:hidden border-gray-400 pb-6'>
+          <div className={cn("flex justify-between pt-7 pb-3", {})}>
+            <h3 className='text-sm text-primary font-semibold'>
               Download the Beauty Barn App
             </h3>
           </div>
@@ -180,26 +180,26 @@ const Footer: FC<FooterProps> = () => {
         </div>
 
         <div className='flex items-center justify-between'>
-          <div className=' flex flex-col gap-2 py-7 pb-10'>
-            <p className='text-xs text-primary'>
+          <div className='flex flex-col gap-2 py-7 pb-10'>
+            <p className='text-xs text-gray-300'>
               &copy; 2024 Beauty Barn India Inc. All rights reserved.
             </p>
             <div className='flex flex-wrap gap-3'>
               <Link
                 href='/privacy-policy'
-                className='hover:underline text-xs whitespace-nowrap'
+                className='hover:underline text-xs whitespace-nowrap text-gray-300'
               >
                 Privacy Policy
               </Link>
               <Link
                 href='/terms-and-conditions'
-                className='hover:underline text-xs whitespace-nowrap'
+                className='hover:underline text-xs whitespace-nowrap text-gray-300'
               >
                 Terms of Use
               </Link>
               <Link
                 href='/accessibility'
-                className='hover:underline text-xs whitespace-nowrap'
+                className='hover:underline text-xs whitespace-nowrap text-gray-300'
               >
                 Accessibility
               </Link>
@@ -211,7 +211,7 @@ const Footer: FC<FooterProps> = () => {
               </Link> */}
               <Link
                 href='/privacy-choices'
-                className='hover:underline flex-row  inline-flex items-center text-xs whitespace-nowrap'
+                className='hover:underline flex-row inline-flex items-center text-xs whitespace-nowrap text-gray-300'
               >
                 Your Privacy Choices
                 <Image
@@ -222,7 +222,7 @@ const Footer: FC<FooterProps> = () => {
                 />
               </Link>
             </div>
-            <div className='gap-3 flex text-xs'>
+            <div className='gap-3 flex text-xs text-gray-300'>
               <p>+91 6009437477</p>
               <p>+91 6909812516</p>
             </div>

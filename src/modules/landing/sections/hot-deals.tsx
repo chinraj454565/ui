@@ -1,8 +1,7 @@
 "use client"
 import { useProducts } from "@/modules/product/queries/use-products"
-import { Anchor } from "@mantine/core"
-import Link from "next/link"
 import { useState, type FC } from "react"
+import { HiOutlineLightBulb } from "react-icons/hi"
 import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
@@ -18,16 +17,9 @@ const HotDeals: FC<HotDealsProps> = () => {
 
   return (
     <div className='container'>
-      <div className='justify-between flex items-center mt-5'>
-        <h2 className='ml-2 text-xl font-bold '>Hot Deals</h2>
-        <Anchor
-          component={Link}
-          href='/search?sortBy=top-rated'
-          className='text-blue-500'
-          size='xs'
-        >
-          Show more
-        </Anchor>
+      <div className='justify-between flex flex-col items-center mt-5'>
+        <HiOutlineLightBulb size={30} />
+        <h2 className='ml-2 text-2xl font-bold text-center'>Hot Deals</h2>
       </div>
       <Swiper
         slidesPerView='auto'

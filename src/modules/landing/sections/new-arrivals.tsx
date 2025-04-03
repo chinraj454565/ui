@@ -20,7 +20,7 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
   return (
     <div className='container'>
       <div className='justify-between flex items-center'>
-        <h2 className='ml-2 text-xl font-bold mt-5'>New Arrivals</h2>
+        <h2 className='ml-2 text-2xl font-bold text-center'>New Arrivals</h2>
         <Anchor
           component={Link}
           href='/search?sortBy=new'
