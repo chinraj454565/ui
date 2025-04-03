@@ -1,17 +1,18 @@
 "use client"
+import SearchCard from "@/modules/search/components/search-card"
+import { useSearchProducts } from "@/modules/search/queries/use-search"
 import { Skeleton } from "@mantine/core"
 import type { FC } from "react"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import { useProducts } from "../../product/queries/use-products"
-import ProductCard from "../components/product-card"
 
 interface ChooseProductProps {}
 
 const ChooseProduct: FC<ChooseProductProps> = () => {
-  const { products, isLoading } = useProducts({
-    limit: 10,
-    page: 1,
+  const { data: products, isLoading } = useSearchProducts({
+    limit: "10",
+    page: "1",
+    sortBy: "best-selling",
   })
 
   return (
@@ -40,13 +41,13 @@ const ChooseProduct: FC<ChooseProductProps> = () => {
           )}
           {products && (
             <>
-              {products.map((product) => {
+              {products?.pages[0].data?.data?.products.map((product) => {
                 return (
                   <SwiperSlide
-                    className='h-auto py-3 max-h-[365px] w-[180px] md:w-[199px]'
+                    className='h-auto py-3 max-h-[450px] w-[180px] md:w-[199px]'
                     key={product.id}
                   >
-                    <ProductCard product={product} />
+                    <SearchCard product={product} />
                   </SwiperSlide>
                 )
               })}
