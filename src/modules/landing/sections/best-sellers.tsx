@@ -1,25 +1,27 @@
 "use client"
-import { useProducts } from "@/modules/product/queries/use-products"
-import { Anchor } from "@mantine/core"
+import SearchCard from "@/modules/search/components/search-card"
+import { useSearchProducts } from "@/modules/search/queries/use-search"
+import { Anchor, Skeleton } from "@mantine/core"
 import Link from "next/link"
 import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import ProductCard from "../components/product-card"
 
 interface BestSellersProps {}
 
 const BestSellers: FC<BestSellersProps> = () => {
-  const { products, isLoading } = useProducts({
-    limit: 10,
+  const { data: products, isLoading } = useSearchProducts({
+    limit: "10",
+    page: "1",
+    sortBy: "best-selling",
   })
   const [bestSellersSwiper, setBestSellersSwiper] = useState<DSwiper | null>(
     null
   )
   return (
     <div className='container'>
-      <div className='justify-between flex items-center  mt-5'>
+      <div className='justify-between flex items-center mt-5'>
         <h2 className='ml-2 text-xl font-bold'>Best Sellers</h2>
         <Anchor
           component={Link}
@@ -38,15 +40,28 @@ const BestSellers: FC<BestSellersProps> = () => {
         onSwiper={(swiper) => setBestSellersSwiper(swiper)}
         controller={{ control: bestSellersSwiper }}
       >
+        {isLoading && (
+          <>
+            {Array.from(Array(10).keys()).map((_, i) => {
+              return (
+                <SwiperSlide key={i} className='w-[180px] md:w-[199px]'>
+                  <div>
+                    <Skeleton height={200} />
+                  </div>
+                </SwiperSlide>
+              )
+            })}
+          </>
+        )}
         {products && (
           <>
-            {products.map((product) => {
+            {products?.pages[0].data?.data?.products.map((product) => {
               return (
                 <SwiperSlide
-                  className='h-auto py-3 w-[180px] md:w-[199px] max-h-[365px]'
+                  className='h-auto py-3 max-h-[450px] w-[180px] md:w-[199px]'
                   key={product.id}
                 >
-                  <ProductCard product={product} />
+                  <SearchCard product={product} />
                 </SwiperSlide>
               )
             })}
