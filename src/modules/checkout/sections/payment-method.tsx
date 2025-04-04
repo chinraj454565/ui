@@ -142,7 +142,10 @@ const PaymentMethod: FC = () => {
                 </h2>
                 <p className='text-sm'>
                   {parseInt(rewardPoints.toString())} (₹
-                  {parseInt(rewardPoints.toString()) / 10})
+                  {parseInt(
+                    (parseInt(rewardPoints.toString()) / 10).toString()
+                  ).toString()}
+                  )
                 </p>
               </div>
               <Divider className='my-3' />
