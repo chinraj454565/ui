@@ -1,0 +1,3 @@
+[phases.setup]
+nixPkgs = ['nodejs_22', 'yarn_1_x', 'python311', 'curl', 'wget']
+aptPkgs = ['build-essential']
