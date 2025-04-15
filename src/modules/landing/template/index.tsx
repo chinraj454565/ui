@@ -17,7 +17,6 @@ export default async function LandingTemplate({
 }: {
   posts: WordpressPost[]
 }) {
-  console.log("POSTS", posts)
   const landingSliderClient = new LandingSliderClient()
   const { data: sliders } = await landingSliderClient.all()
 
