@@ -1,0 +1,18 @@
+services:
+  admin:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "3001:3001"
+    volumes:
+      - ./public:/usr/src/app/public
+      - ./.env.local:/usr/src/app/.env.local
+    env_file:
+      - ./.env.local
+    networks:
+      - app-network
+networks:
+  app-network:
+    name: app_network
+    external: true
