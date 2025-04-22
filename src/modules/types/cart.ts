@@ -51,7 +51,7 @@ export interface ICart {
   subtotal: number
   totalItems: number
   refundableAmount: number
-  paymentMethod: "cashOnDelivery" | "card" | "phonepe" | null
+  paymentMethod: "cashOnDelivery" | "card" | "phonepe" | "ccavenue" | null
   rewardPointsApplied: number
   rewardPointValue: number
 }
