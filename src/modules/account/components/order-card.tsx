@@ -22,6 +22,21 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
   const cancelOrderMutation = useCancelOrderMutation()
   const makePaymentOrderMutation = useMakePaymentOrderMutation()
   const router = useRouter()
+
+  const handleRetryPayment = () => {
+    makePaymentOrderMutation.mutate(order.id, {
+      onSuccess: (res) => {
+        toast.success("Payment initiated successfully")
+        if (res.data.data?.paymentUrl) {
+          router.push(res.data.data.paymentUrl)
+        }
+      },
+      onError: (error) => {
+        toast.error("Failed to initiate payment. Please try again.")
+      },
+    })
+  }
+
   return (
     <Card withBorder radius='md'>
       <Card.Section className='bg-secondary px-2 py-3 flex flex-col md:flex-row justify-between'>
@@ -145,21 +160,15 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
 
             {order?.payments?.status !== PaymentStatus.PAID &&
               order?.status !== OrderStatus.CANCELLED &&
-              order?.payments?.method === "phonepe" && (
+              (order?.payments?.method === "phonepe" ||
+                order?.payments?.method === "ccavenue") && (
                 <Button
                   variant='outline'
                   size='xs'
                   loading={makePaymentOrderMutation.isPending}
-                  onClick={() =>
-                    makePaymentOrderMutation.mutate(order.id, {
-                      onSuccess: (res) => {
-                        toast.success("Payment initiated successfully")
-                        router.push(res.data.data?.paymentUrl ?? "")
-                      },
-                    })
-                  }
+                  onClick={handleRetryPayment}
                 >
-                  Make Payment
+                  Retry Payment
                 </Button>
               )}
           </div>
