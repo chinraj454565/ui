@@ -1,212 +1,210 @@
-"use client";
-import { useSession } from "@/modules/auth/queries/use-session";
-import { useAverageRating } from "@/modules/product-review/queries/use-average-rating";
-import { IProduct, IProductVariant } from "@/modules/types/product";
-import { Badge, Button, Divider, NativeSelect, Rating } from "@mantine/core";
+"use client"
+import { useSession } from "@/modules/auth/queries/use-session"
+import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
+import { IProduct, IProductVariant } from "@/modules/types/product"
+import { Badge, Button, Divider, NativeSelect, Rating } from "@mantine/core"
 
-import { cn } from "@/libs/cn";
-import { useSocket } from "@/modules/common/hooks/use-socket";
-import useSetting from "@/modules/store-settings/queries/use-settings";
-import { useEffect, useState, type FC } from "react";
-import { FaCheck } from "react-icons/fa6";
-import { IoChevronDown, IoHeart } from "react-icons/io5";
-import { LuCheck, LuX } from "react-icons/lu";
-import { useCartManager } from "../../cart/queries/use-cart-manager";
-import { renderOptionValues } from "../lib/render-option-value";
-import { useProduct } from "../provider/product-provider";
-import Amount from "./amount";
-import ProductDetailWishlist from "./product-detail-wishlist";
+import { cn } from "@/libs/cn"
+import { useSocket } from "@/modules/common/hooks/use-socket"
+import useSetting from "@/modules/store-settings/queries/use-settings"
+import { useEffect, useState, type FC } from "react"
+import { FaCheck } from "react-icons/fa6"
+import { IoChevronDown, IoHeart } from "react-icons/io5"
+import { LuCheck, LuX } from "react-icons/lu"
+import { useCartManager } from "../../cart/queries/use-cart-manager"
+import { renderOptionValues } from "../lib/render-option-value"
+import { useProduct } from "../provider/product-provider"
+import Amount from "./amount"
+import ProductDetailWishlist from "./product-detail-wishlist"
 
 interface ProductDetailProps {}
 
 const ProductDetail: FC<ProductDetailProps> = () => {
-  const { product } = useProduct();
-  const { customer } = useSession();
-  const [quantity, setQuantity] = useState("1");
-  const { addItemToCart, cart } = useCartManager();
+  const { product } = useProduct()
+  const { customer } = useSession()
+  const [quantity, setQuantity] = useState("1")
+  const { addItemToCart, cart } = useCartManager()
   const [selectedOptions, setSelectedOptions] = useState<
     Record<string, string>
-  >({});
+  >({})
 
   const { data: showStockQuantityData, isLoading: isShowStockQuantityLoading } =
     useSetting({
       key: "show_stock_quantity",
-    });
+    })
 
-  console.log(product);
+  console.log(product)
 
   const { averageRating: averageRatingData, isLoading } = useAverageRating(
     product?.id as string
-  );
+  )
 
-  const { currentVariant, setCurrentVariant } = useProduct();
-  const [hoverVariant, setHoverVariant] = useState<IProductVariant | null>(
-    null
-  );
+  const { currentVariant, setCurrentVariant } = useProduct()
+  const [hoverVariant, setHoverVariant] = useState<IProductVariant | null>(null)
   const [inventoryQuantity, setInventoryQuantity] = useState<number | null>(
     currentVariant?.inventoryQuantity ?? null
-  );
+  )
 
   const { emit, on, off, isConnected } = useSocket(
     `${process.env.NEXT_PUBLIC_API_URL}/store/me/product-inventory`
-  );
+  )
 
   useEffect(() => {
     if (currentVariant) {
-      setInventoryQuantity(currentVariant.inventoryQuantity);
+      setInventoryQuantity(currentVariant.inventoryQuantity)
     }
-  }, [currentVariant]);
+  }, [currentVariant])
 
   useEffect(() => {
-    if (!currentVariant || !isConnected) return;
+    if (!currentVariant || !isConnected) return
 
     // Subscribe to inventory updates
-    emit("subscribe_to_inventory", currentVariant.id);
+    emit("subscribe_to_inventory", currentVariant.id)
 
     // Listen for inventory updates
     const handleInventoryUpdate = (data: {
-      variantId: string;
-      quantity: number;
+      variantId: string
+      quantity: number
     }) => {
       if (data.variantId === currentVariant.id) {
-        setInventoryQuantity(data.quantity);
+        setInventoryQuantity(data.quantity)
       }
-    };
+    }
 
-    on("inventory_update", handleInventoryUpdate);
+    on("inventory_update", handleInventoryUpdate)
 
     return () => {
-      emit("unsubscribe_from_inventory", currentVariant.id);
-      off("inventory_update", handleInventoryUpdate);
-    };
-  }, [currentVariant?.id, isConnected, emit, on, off, currentVariant]);
+      emit("unsubscribe_from_inventory", currentVariant.id)
+      off("inventory_update", handleInventoryUpdate)
+    }
+  }, [currentVariant?.id, isConnected, emit, on, off, currentVariant])
 
   // Check if current variant is in cart
   const currentVariantInCart = cart?.lineItems?.find(
     (item) => item.variantId === currentVariant?.id
-  );
+  )
 
   // Check if current variant is out of stock or if cart quantity equals/exceeds inventory
   const isOutOfStock =
     inventoryQuantity !== null &&
     (inventoryQuantity <= 0 ||
       (currentVariantInCart &&
-        currentVariantInCart.quantity >= inventoryQuantity));
+        currentVariantInCart.quantity >= inventoryQuantity))
 
   // Calculate max quantity that can be added
   const maxQuantity =
     inventoryQuantity !== null
       ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
-      : 10;
+      : 10
 
   // Generate quantity options based on available inventory
   const quantityOptions = Array.from(
     { length: Math.min(10, Math.max(0, maxQuantity)) },
     (_, i) => (i + 1).toString()
-  );
+  )
 
   useEffect(() => {
     if (currentVariant) {
-      const newSelectedOptions: Record<string, string> = {};
+      const newSelectedOptions: Record<string, string> = {}
       product?.options.forEach((option) => {
         const value = option.values.find(
           (v) => v.variantId === currentVariant.id
-        );
+        )
         if (value) {
-          newSelectedOptions[option.title] = value.value;
+          newSelectedOptions[option.title] = value.value
         }
-      });
-      setSelectedOptions(newSelectedOptions);
+      })
+      setSelectedOptions(newSelectedOptions)
     }
-  }, [currentVariant, product?.options]);
+  }, [currentVariant, product?.options])
 
   useEffect(() => {
     if (!currentVariant && product?.variants?.length) {
-      setCurrentVariant(product?.variants[0] as unknown as IProductVariant);
+      setCurrentVariant(product?.variants[0] as unknown as IProductVariant)
     }
-  }, [currentVariant, product, setCurrentVariant]);
+  }, [currentVariant, product, setCurrentVariant])
 
   useEffect(() => {
     // Reset quantity if it's more than available
     if (maxQuantity < parseInt(quantity)) {
-      setQuantity("1");
+      setQuantity("1")
     }
-  }, [maxQuantity, quantity]);
+  }, [maxQuantity, quantity])
 
   const handleAddToBasket = () => {
-    if (isOutOfStock) return;
+    if (isOutOfStock) return
 
     addItemToCart(
       customer?.id
         ? (currentVariant?.id as unknown as string)
         : {
             selectedVariant: currentVariant as unknown as IProductVariant & {
-              price: number;
+              price: number
             },
             product: product as IProduct,
           },
       product?.id ?? "",
       parseInt(quantity)
-    );
-  };
+    )
+  }
 
   return (
-    <div className="flex gap-2 px-3 flex-col h-full justify-between">
-      <div className="flex flex-col gap-2">
-        <div className="flex items-center gap-2">
-          <h1 className="text-2xl font-bold">{product?.title}</h1>
+    <div className='flex gap-2 px-3 flex-col h-full justify-between'>
+      <div className='flex flex-col gap-2'>
+        <div className='flex items-center gap-2'>
+          <h1 className='text-2xl font-bold'>{product?.title}</h1>
           {currentVariant &&
             currentVariant.originalPrice &&
             currentVariant.currentPrice &&
             currentVariant.originalPrice > currentVariant.currentPrice && (
               <Badge
-                color="red"
-                variant="filled"
+                color='red'
+                variant='filled'
                 classNames={{
                   label: "overflow-visible text",
                 }}
-                className="uppercase"
+                className='uppercase'
               >
                 Sale
               </Badge>
             )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className='flex items-center gap-2'>
           <button
             onClick={() => {
-              const el = document.getElementById("ratings");
-              el?.scrollIntoView({ behavior: "smooth" });
+              const el = document.getElementById("ratings")
+              el?.scrollIntoView({ behavior: "smooth" })
             }}
-            className="flex items-center gap-1"
+            className='flex items-center gap-1'
           >
             <Rating value={averageRatingData?.averageRating || 0} readOnly />
           </button>
 
           <button
             onClick={() => {
-              const el = document.getElementById("ratings");
-              el?.scrollIntoView({ behavior: "smooth" });
+              const el = document.getElementById("ratings")
+              el?.scrollIntoView({ behavior: "smooth" })
             }}
           >
-            <p className="text-sm text-gray-500">
+            <p className='text-sm text-gray-500'>
               {averageRatingData?.averageRating?.toFixed(1) || 0}/5.0
             </p>
           </button>
 
           <button
             onClick={() => {
-              const el = document.getElementById("reviews");
-              el?.scrollIntoView({ behavior: "smooth" });
+              const el = document.getElementById("reviews")
+              el?.scrollIntoView({ behavior: "smooth" })
             }}
           >
-            <p className="text-sm text-gray-500">
+            <p className='text-sm text-gray-500'>
               ({averageRatingData?.totalReviews || 0} ratings)
             </p>
           </button>
-          <Divider orientation="vertical" />
-          <div className="flex items-center">
-            <IoHeart className="w-4 h-4 text-gray-600" />
-            <span className="ml-1 text-sm whitespace-nowrap text-gray-600">
+          <Divider orientation='vertical' />
+          <div className='flex items-center'>
+            <IoHeart className='w-4 h-4 text-gray-600' />
+            <span className='ml-1 text-sm whitespace-nowrap text-gray-600'>
               {Intl.NumberFormat("en-US", {
                 notation: "compact",
               }).format(product?._count.lists || 0)}{" "}
@@ -230,12 +228,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           </div>
         </div> */}
       </div>
-      <div className="flex max-w-md flex-col gap-2">
+      <div className='flex max-w-md flex-col gap-2'>
         <Amount variant={currentVariant} />
       </div>
 
-      <div className="mt-4">
-        <div className="flex gap-2">
+      <div className='mt-4'>
+        <div className='flex gap-2'>
           {renderOptionValues(hoverVariant || currentVariant)}
         </div>
 
@@ -259,11 +257,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 				</div> */}
       </div>
 
-      <div className="mt-4 flex gap-2">
+      <div className='mt-4 flex gap-2'>
         {product?.variants?.map((variant) => (
           <div
             key={variant?.id}
-            className="relative cursor-pointer"
+            className='relative cursor-pointer'
             onMouseEnter={() => setHoverVariant(variant)}
             onMouseLeave={() => setHoverVariant(null)}
             onClick={() => setCurrentVariant(variant)}
@@ -276,18 +274,18 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               }`}
             >
               {variant?.optionValues?.map((optionValue) => (
-                <div key={optionValue.id} className="py-1 px-1">
-                  <p className="text-sm text-gray-500  capitalize">
+                <div key={optionValue.id} className='py-1 px-1'>
+                  <p className='text-sm text-gray-500  capitalize'>
                     {optionValue.productOption.title}
                   </p>
-                  <p className="text-sm text-gray-500 capitalize">
+                  <p className='text-sm text-gray-500 capitalize'>
                     {optionValue.value}
                   </p>
                 </div>
               ))}
             </div>
             {currentVariant?.id === variant?.id && (
-              <div className="absolute top-0 right-0 bg-primary text-white rounded-full p-1">
+              <div className='absolute top-0 right-0 bg-primary text-white rounded-full p-1'>
                 <FaCheck size={8} />
               </div>
             )}
@@ -296,43 +294,43 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       </div>
       {showStockQuantityData?.data?.data?.value === "true" &&
       (currentVariant?.inventoryQuantity || 0) > 0 ? (
-        <div className="flex items-center text-green-600 text-sm gap-2">
+        <div className='flex items-center text-green-600 text-sm gap-2'>
           <LuCheck />
           {currentVariant?.inventoryQuantity} in stock
         </div>
       ) : (
-        <div className="flex items-center gap-2 text-red-500 text-sm">
+        <div className='flex items-center gap-2 text-red-500 text-sm'>
           <LuX />
           Out of stock
         </div>
       )}
-      <div className="md:flex items-center justify-between hidden">
-        <div className="flex flex-1 max-w-md">
+      <div className='md:flex items-center justify-between hidden'>
+        <div className='flex flex-1 max-w-md'>
           <NativeSelect
             classNames={{
               wrapper: "h-full",
               input:
                 "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:opacity-50 disabled:cursor-not-allowed",
             }}
-            rightSection={<IoChevronDown className="w-5 text-white h-5" />}
-            variant="unstyled"
+            rightSection={<IoChevronDown className='w-5 text-white h-5' />}
+            variant='unstyled'
             value={quantity}
             onChange={(event) => setQuantity(event.currentTarget.value)}
             data={quantityOptions}
             disabled={isOutOfStock}
           />
-          <Divider orientation="vertical" />
+          <Divider orientation='vertical' />
           <Button
-            variant="filled"
+            variant='filled'
             radius={0}
-            size="lg"
+            size='lg'
             classNames={{
               inner: "justify-start",
             }}
             disabled={isOutOfStock}
             onClick={handleAddToBasket}
-            className="w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm disabled:opacity-50 disabled:cursor-not-allowed"
-            color="primary"
+            className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm disabled:opacity-50 disabled:cursor-not-allowed'
+            color='primary'
           >
             {isOutOfStock ? "Out of Stock" : "Add to Basket"}
           </Button>
@@ -340,8 +338,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         <ProductDetailWishlist variantId={currentVariant?.id as string} />
       </div>
 
-      <div className="bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10">
-        <div className="flex flex-1">
+      <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
+        <div className='flex flex-1'>
           <NativeSelect
             classNames={{
               wrapper: "h-full",
@@ -355,24 +353,24 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                 })}
               />
             }
-            variant="unstyled"
+            variant='unstyled'
             value={quantity}
             onChange={(event) => setQuantity(event.currentTarget.value)}
             data={quantityOptions}
             disabled={isOutOfStock}
           />
-          <Divider orientation="vertical" />
+          <Divider orientation='vertical' />
           <Button
-            variant="filled"
+            variant='filled'
             radius={0}
-            size="md"
+            size='md'
             classNames={{
               inner: "justify-start",
             }}
             disabled={isOutOfStock}
             onClick={handleAddToBasket}
-            className="w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm !disabled:opacity-50 disabled:cursor-not-allowed"
-            color="primary"
+            className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm !disabled:opacity-50 disabled:cursor-not-allowed'
+            color='primary'
           >
             {isOutOfStock ? "Out of Stock" : "Add to Basket"}
           </Button>
@@ -380,7 +378,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         <ProductDetailWishlist variantId={currentVariant?.id as string} />
       </div>
     </div>
-  );
-};
+  )
+}
 
-export default ProductDetail;
+export default ProductDetail

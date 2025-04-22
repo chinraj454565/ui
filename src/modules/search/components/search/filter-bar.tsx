@@ -1,5 +1,5 @@
-"use client";
-import { useProductAttributes } from "@/modules/product/queries/use-product-attributes";
+"use client"
+import { useProductAttributes } from "@/modules/product/queries/use-product-attributes"
 import {
   Accordion,
   Checkbox,
@@ -7,46 +7,46 @@ import {
   Radio,
   Rating,
   TextInput,
-} from "@mantine/core";
-import { usePathname } from "next/navigation";
-import { useQueryState } from "nuqs";
-import { forwardRef, useEffect, useState } from "react";
-import { LuSearch } from "react-icons/lu";
-import { useSearch } from "../../providers/search-provider";
-import FilterModal from "./filter-modal";
+} from "@mantine/core"
+import { usePathname } from "next/navigation"
+import { useQueryState } from "nuqs"
+import { forwardRef, useEffect, useState } from "react"
+import { LuSearch } from "react-icons/lu"
+import { useSearch } from "../../providers/search-provider"
+import FilterModal from "./filter-modal"
 
 interface FilterBarProps {
-  onShowAllBrands?: () => void;
+  onShowAllBrands?: () => void
 }
 
 const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
   ({ onShowAllBrands }, ref) => {
     const [brandsQuery, setBrandsQuery] = useQueryState("brands", {
       clearOnDefault: true,
-    });
+    })
     const [minRatingQuery, setMinRatingQuery] = useQueryState("minRating", {
       clearOnDefault: true,
-    });
+    })
     const [attributesQuery, setAttributesQuery] = useQueryState("attributes", {
       clearOnDefault: true,
-    });
+    })
     const [minPriceQuery, setMinPriceQuery] = useQueryState("minPrice", {
       clearOnDefault: true,
-    });
+    })
     const [maxPriceQuery, setMaxPriceQuery] = useQueryState("maxPrice", {
       clearOnDefault: true,
-    });
+    })
     const [inStockQuery, setInStockQuery] = useQueryState("inStock", {
       clearOnDefault: true,
-    });
+    })
 
-    const pathname = usePathname();
+    const pathname = usePathname()
 
-    const { brands, attributes, ratingsCounts } = useSearch();
+    const { brands, attributes, ratingsCounts } = useSearch()
 
-    const [brandSearch, setBrandSearch] = useState("");
-    const [filteredBrands, setFilteredBrands] = useState(brands);
-    const [showAllBrandsModal, setShowAllBrandsModal] = useState(false);
+    const [brandSearch, setBrandSearch] = useState("")
+    const [filteredBrands, setFilteredBrands] = useState(brands)
+    const [showAllBrandsModal, setShowAllBrandsModal] = useState(false)
 
     // useEffect(() => {
     //   if (brands.length > 0) {
@@ -61,54 +61,54 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
     const { data: productAttributes, isLoading: isProductAttributesLoading } =
       useProductAttributes({
         limit: 1000,
-      });
+      })
 
     const handleAttributeChange = (
       attributeCode: string,
       value: string | string[]
     ) => {
       setAttributesQuery((prev) => {
-        const currentAttributes = prev ? JSON.parse(prev) : {};
+        const currentAttributes = prev ? JSON.parse(prev) : {}
         if (Array.isArray(value)) {
           if (value.length === 0) {
-            delete currentAttributes[attributeCode];
+            delete currentAttributes[attributeCode]
           } else {
-            currentAttributes[attributeCode] = value;
+            currentAttributes[attributeCode] = value
           }
         } else {
           if (value === "") {
-            delete currentAttributes[attributeCode];
+            delete currentAttributes[attributeCode]
           } else {
             if (currentAttributes[attributeCode]) {
               if (currentAttributes[attributeCode].includes(value)) {
                 currentAttributes[attributeCode] = currentAttributes[
                   attributeCode
-                ].filter((v: string) => v !== value);
+                ].filter((v: string) => v !== value)
                 if (currentAttributes[attributeCode].length === 0) {
-                  delete currentAttributes[attributeCode];
+                  delete currentAttributes[attributeCode]
                 }
               } else {
                 currentAttributes[attributeCode] = [
                   ...currentAttributes[attributeCode],
                   value,
-                ];
+                ]
               }
             } else {
-              currentAttributes[attributeCode] = [value];
+              currentAttributes[attributeCode] = [value]
             }
           }
         }
         return Object.keys(currentAttributes).length > 0
           ? JSON.stringify(currentAttributes)
-          : null;
-      });
-    };
+          : null
+      })
+    }
 
     useEffect(() => {
       if (!brandsQuery) {
-        setBrandSearch("");
+        setBrandSearch("")
       }
-    }, [brandsQuery]);
+    }, [brandsQuery])
 
     return (
       <Accordion multiple defaultValue={["rating", "brand"]}>
@@ -147,7 +147,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
             </Radio.Group>
           </Accordion.Panel>
         </Accordion.Item> */}
-        <Accordion.Item value="rating">
+        <Accordion.Item value='rating'>
           <Accordion.Control
             classNames={{
               label: "text-sm !font-bold hover:underline",
@@ -159,48 +159,48 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
             <Radio.Group
               value={minRatingQuery}
               onChange={(value) => setMinRatingQuery(value)}
-              className="grid gap-3"
+              className='grid gap-3'
             >
-              <div className="grid gap-3">
+              <div className='grid gap-3'>
                 <Radio
-                  value="4"
+                  value='4'
                   label={
-                    <div className="flex items-center gap-1">
-                      <Rating readOnly value={4} size="xs" color="primary" />
-                      <p className="text-sm whitespace-nowrap">
+                    <div className='flex items-center gap-1'>
+                      <Rating readOnly value={4} size='xs' color='primary' />
+                      <p className='text-sm whitespace-nowrap'>
                         4 & up ({ratingsCounts?.[4]})
                       </p>
                     </div>
                   }
                 />
                 <Radio
-                  value="3"
+                  value='3'
                   label={
-                    <div className="flex items-center gap-1">
-                      <Rating readOnly value={3} size="xs" color="primary" />
-                      <p className="text-sm whitespace-nowrap">
+                    <div className='flex items-center gap-1'>
+                      <Rating readOnly value={3} size='xs' color='primary' />
+                      <p className='text-sm whitespace-nowrap'>
                         3 & up ({ratingsCounts?.[3]})
                       </p>
                     </div>
                   }
                 />
                 <Radio
-                  value="2"
+                  value='2'
                   label={
-                    <div className="flex items-center gap-1">
-                      <Rating readOnly value={2} size="xs" color="primary" />
-                      <p className="text-sm whitespace-nowrap">
+                    <div className='flex items-center gap-1'>
+                      <Rating readOnly value={2} size='xs' color='primary' />
+                      <p className='text-sm whitespace-nowrap'>
                         2 & up ({ratingsCounts?.[2]})
                       </p>
                     </div>
                   }
                 />
                 <Radio
-                  value="1"
+                  value='1'
                   label={
-                    <div className="flex items-center gap-1">
-                      <Rating readOnly value={1} size="xs" color="primary" />
-                      <p className="text-sm whitespace-nowrap">
+                    <div className='flex items-center gap-1'>
+                      <Rating readOnly value={1} size='xs' color='primary' />
+                      <p className='text-sm whitespace-nowrap'>
                         1 & up ({ratingsCounts?.[1]})
                       </p>
                     </div>
@@ -217,7 +217,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
               brand.name.toLowerCase().includes(brandSearch.toLowerCase())
             )
             .slice(0, 10).length > 0 && (
-            <Accordion.Item value="brand" ref={ref}>
+            <Accordion.Item value='brand' ref={ref}>
               <Accordion.Control
                 classNames={{
                   label: "text-sm !font-bold hover:underline",
@@ -227,14 +227,14 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
               </Accordion.Control>
               <Accordion.Panel>
                 <TextInput
-                  color="primary"
-                  radius="xl"
+                  color='primary'
+                  radius='xl'
                   leftSection={<LuSearch />}
-                  placeholder="Search brand"
+                  placeholder='Search brand'
                   value={brandSearch}
                   onChange={(e) => setBrandSearch(e.target.value)}
                 />
-                <div className="flex flex-col gap-2 mt-4">
+                <div className='flex flex-col gap-2 mt-4'>
                   {brands
                     .filter((brand) =>
                       brand.name
@@ -246,15 +246,15 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                       <Checkbox
                         key={brand.id}
                         label={`${brand?.name} (${brand.productCount})`}
-                        color="primary"
+                        color='primary'
                         onChange={(event) => {
                           if (event.target.checked) {
                             setBrandsQuery((prev) => {
                               if (prev) {
-                                return [prev, brand.handle].join(",");
+                                return [prev, brand.handle].join(",")
                               }
-                              return brand.handle;
-                            });
+                              return brand.handle
+                            })
                           } else {
                             setBrandsQuery((prev) => {
                               if (prev) {
@@ -263,10 +263,10 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                                     .split(",")
                                     .filter((b) => b !== brand.handle)
                                     .join(",") || null
-                                );
+                                )
                               }
-                              return null;
-                            });
+                              return null
+                            })
                           }
                         }}
                         checked={
@@ -278,10 +278,10 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                 </div>
                 {brands.length > 10 && (
                   <button
-                    className="text-sm text-blue-600 mt-2"
+                    className='text-sm text-blue-600 mt-2'
                     onClick={() => {
-                      setShowAllBrandsModal(true);
-                      onShowAllBrands?.();
+                      setShowAllBrandsModal(true)
+                      onShowAllBrands?.()
                     }}
                   >
                     Show all
@@ -301,7 +301,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
               {attribute.title}
             </Accordion.Control>
             <Accordion.Panel>
-              <div className="flex flex-col gap-2">
+              <div className='flex flex-col gap-2'>
                 {/* {(attribute.type === ProductAttributeType.SELECT ||
                 attribute.type === ProductAttributeType.MULTI_SELECT) && ( */}
                 <Checkbox.Group
@@ -314,13 +314,13 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                     handleAttributeChange(attribute.code, value)
                   }
                 >
-                  <div className="space-y-2">
+                  <div className='space-y-2'>
                     {attribute.values.map((value) => (
                       <Checkbox
                         key={value.value}
                         label={`${value.value} (${value.productCount})`}
                         value={value.value}
-                        color="primary"
+                        color='primary'
                       />
                     ))}
                   </div>
@@ -342,7 +342,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
           </Accordion.Item>
         ))}
 
-        <Accordion.Item value="price-range">
+        <Accordion.Item value='price-range'>
           <Accordion.Control
             classNames={{
               label: "text-sm !font-bold hover:underline",
@@ -356,42 +356,42 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                 maxPriceQuery ? "-" + maxPriceQuery : ""
               }`}
               onChange={(value) => {
-                if (value === "custom") return;
-                const [min, max] = value.split("-");
-                setMinPriceQuery(min);
-                setMaxPriceQuery(max === "plus" ? "" : max);
+                if (value === "custom") return
+                const [min, max] = value.split("-")
+                setMinPriceQuery(min)
+                setMaxPriceQuery(max === "plus" ? "" : max)
               }}
             >
-              <div className="flex flex-col gap-2">
+              <div className='flex flex-col gap-2'>
                 <Radio
-                  label="Under ₹250"
-                  value="0-250"
+                  label='Under ₹250'
+                  value='0-250'
                   checked={minPriceQuery === "0" && maxPriceQuery === "250"}
                 />
                 <Radio
-                  label="₹250 to ₹500"
-                  value="250-500"
+                  label='₹250 to ₹500'
+                  value='250-500'
                   checked={minPriceQuery === "250" && maxPriceQuery === "500"}
                 />
                 <Radio
-                  label="₹500 to ₹1000"
-                  value="500-1000"
+                  label='₹500 to ₹1000'
+                  value='500-1000'
                   checked={minPriceQuery === "500" && maxPriceQuery === "1000"}
                 />
                 <Radio
-                  label="₹1000 and above"
-                  value="1000"
+                  label='₹1000 and above'
+                  value='1000'
                   checked={
                     minPriceQuery === "1000" &&
                     (maxPriceQuery === "plus" || maxPriceQuery === "")
                   }
                 />
 
-                <div className="flex flex-col gap-2">
-                  <div className="flex items-center gap-2">
+                <div className='flex flex-col gap-2'>
+                  <div className='flex items-center gap-2'>
                     <NumberInput
-                      placeholder="₹ Min"
-                      leftSection="₹"
+                      placeholder='₹ Min'
+                      leftSection='₹'
                       hideControls
                       min={0}
                       value={
@@ -400,8 +400,8 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                       onChange={(value) => setMinPriceQuery(value.toString())}
                     />
                     <NumberInput
-                      placeholder="₹ Max"
-                      leftSection="₹"
+                      placeholder='₹ Max'
+                      leftSection='₹'
                       hideControls
                       min={0}
                       value={maxPriceQuery ? parseInt(maxPriceQuery) : ""}
@@ -418,14 +418,14 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
           <FilterModal
             opened={showAllBrandsModal}
             onClose={() => setShowAllBrandsModal(false)}
-            scrollTo="brand"
+            scrollTo='brand'
           />
         )}
       </Accordion>
-    );
+    )
   }
-);
+)
 
-FilterBar.displayName = "FilterBar";
+FilterBar.displayName = "FilterBar"
 
-export default FilterBar;
+export default FilterBar
