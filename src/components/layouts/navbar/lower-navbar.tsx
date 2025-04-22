@@ -1,25 +1,25 @@
-"use client"
+"use client";
 
-import { Anchor, Button, ScrollArea } from "@mantine/core"
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { FC, useMemo } from "react"
-import Menu from "../../ui/menu"
+import { Anchor, Button, ScrollArea } from "@mantine/core";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FC, useMemo } from "react";
+import Menu from "../../ui/menu";
 
 interface MenuItem {
-  label: string
-  href: string
-  subItems?: MenuItem[]
+  label: string;
+  href: string;
+  subItems?: MenuItem[];
   images?: Array<{
-    src: string
-    title: string
-    url: string
-  }>
+    src: string;
+    title: string;
+    url: string;
+  }>;
 }
 
 const LowerNavbar: FC = () => {
-  const pathname = usePathname()
+  const pathname = usePathname();
 
   const menuItems = useMemo<MenuItem[]>(
     () => [
@@ -359,29 +359,29 @@ const LowerNavbar: FC = () => {
       { label: "Ask Us", href: "/consult-with-our-beauty-experts" },
     ],
     []
-  )
+  );
 
   const renderSubItems = (
     subItems: MenuItem[],
     images?: Array<{ src: string; title: string; url: string }>
   ) => {
     return (
-      <div className='container mx-auto py-6 flex gap-8'>
-        <div className='flex-1 grid grid-cols-5 gap-8'>
+      <div className="container mx-auto py-6 flex gap-8">
+        <div className="flex-1 grid grid-cols-5 gap-8">
           {subItems.map((subItem) => (
-            <div key={subItem.href} className='space-y-4'>
-              <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
+            <div key={subItem.href} className="space-y-4">
+              <h3 className="text-xs font-bold tracking-wider text-gray-500 uppercase mb-3">
                 {subItem.label}
               </h3>
               {subItem.subItems && (
-                <ul className='space-y-2.5'>
+                <ul className="space-y-2.5">
                   {subItem.subItems.map((item) => (
                     <li key={item.href}>
                       {item.subItems ? (
-                        <div className='mb-2'>
+                        <div className="mb-2">
                           <Anchor
-                            underline='hover'
-                            className='text-sm font-medium text-gray-900'
+                            underline="hover"
+                            className="text-sm font-medium text-gray-900"
                             component={Link}
                             href={item.href}
                             target={
@@ -392,12 +392,12 @@ const LowerNavbar: FC = () => {
                           >
                             {item.label}
                           </Anchor>
-                          <ul className='mt-1 ml-2 space-y-1'>
+                          <ul className="mt-1 ml-2 space-y-1">
                             {item.subItems.map((subItem) => (
                               <li key={subItem.href}>
                                 <Anchor
-                                  underline='hover'
-                                  className='text-sm text-gray-600 hover:text-gray-900'
+                                  underline="hover"
+                                  className="text-sm text-gray-600 hover:text-gray-900"
                                   component={Link}
                                   href={subItem.href}
                                   target={
@@ -414,8 +414,8 @@ const LowerNavbar: FC = () => {
                         </div>
                       ) : (
                         <Anchor
-                          underline='hover'
-                          className='text-sm text-gray-600 hover:text-gray-900'
+                          underline="hover"
+                          className="text-sm text-gray-600 hover:text-gray-900"
                           component={Link}
                           href={item.href}
                           target={
@@ -433,30 +433,30 @@ const LowerNavbar: FC = () => {
           ))}
         </div>
         {images && images.length > 0 && (
-          <div className='w-72 space-y-4'>
+          <div className="w-72 space-y-4">
             {images.map((image, index) => (
               <Link
                 key={index}
                 href={image.url}
-                className='block aspect-[4/3] relative group overflow-hidden rounded-lg'
+                className="block aspect-[4/3] relative group overflow-hidden rounded-lg"
               >
                 <Image
                   width={288}
                   height={192}
                   src={image.src}
                   alt={image.title}
-                  className='w-full h-full object-contain transition-transform duration-300 group-hover:scale-105'
+                  className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-105"
                 />
-                <div className='absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4'>
-                  <span className='text-white font-medium'>{image.title}</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4">
+                  <span className="text-white font-medium">{image.title}</span>
                 </div>
               </Link>
             ))}
           </div>
         )}
       </div>
-    )
-  }
+    );
+  };
 
   const renderTopLevelCategories = () => {
     return menuItems.map((item) => (
@@ -468,36 +468,37 @@ const LowerNavbar: FC = () => {
         target={item.href.startsWith("https") ? "_blank" : undefined}
       >
         {item.subItems && (
-          <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
+          <div className="absolute left-0 right-0 bg-white shadow-lg border-t">
             {renderSubItems(item.subItems, item.images)}
           </div>
         )}
       </Menu>
-    ))
-  }
+    ));
+  };
 
   return (
     <>
-      <div className='bg-primary hidden mb-2 md:block'>
-        <div className='relative'>
-          <div className='container mx-auto flex items-center justify-start gap-8 text-sm'>
+      <div className="bg-primary hidden md:block sticky top-[64px] z-20">
+        <div className="relative">
+          <div className="container mx-auto flex items-center justify-start gap-8 text-sm">
             {renderTopLevelCategories()}
           </div>
         </div>
       </div>
+
       {pathname === "/" && (
-        <ScrollArea h={40} className='w-full md:hidden mt-3'>
-          <div className='flex container gap-2'>
+        <ScrollArea h={40} className="w-full md:hidden mt-3">
+          <div className="flex container gap-2">
             {menuItems.map((item) => (
               <Button
                 component={Link}
-                radius='sm'
-                size='compact-sm'
-                variant='default'
+                radius="sm"
+                size="compact-sm"
+                variant="default"
                 key={item.href}
                 href={item.href}
                 target={item.href.startsWith("https") ? "_blank" : undefined}
-                className='w-full overflow-visible shadow-md'
+                className="w-full overflow-visible shadow-md"
               >
                 {item.label}
               </Button>
@@ -506,7 +507,7 @@ const LowerNavbar: FC = () => {
         </ScrollArea>
       )}
     </>
-  )
-}
+  );
+};
 
-export default LowerNavbar
+export default LowerNavbar;
