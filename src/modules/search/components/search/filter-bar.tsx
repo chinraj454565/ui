@@ -359,7 +359,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                 if (value === "custom") return
                 const [min, max] = value.split("-")
                 setMinPriceQuery(min)
-                setMaxPriceQuery(max === "plus" ? null : max)
+                setMaxPriceQuery(max === "plus" ? "" : max)
               }}
             >
               <div className='flex flex-col gap-2'>
@@ -381,7 +381,10 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                 <Radio
                   label='₹1000 and above'
                   value='1000'
-                  checked={minPriceQuery === "1000" && maxPriceQuery === "plus"}
+                  checked={
+                    minPriceQuery === "1000" &&
+                    (maxPriceQuery === "plus" || maxPriceQuery === "")
+                  }
                 />
 
                 <div className='flex flex-col gap-2'>
@@ -401,9 +404,7 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                       leftSection='₹'
                       hideControls
                       min={0}
-                      value={
-                        maxPriceQuery ? parseInt(maxPriceQuery) : undefined
-                      }
+                      value={maxPriceQuery ? parseInt(maxPriceQuery) : ""}
                       onChange={(value) => setMaxPriceQuery(value.toString())}
                     />
                   </div>

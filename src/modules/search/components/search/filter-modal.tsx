@@ -351,9 +351,7 @@ const FilterModal: FC<FilterModalProps> = ({
                       hideControls
                       min={0}
                       value={
-                        tempMaxPriceQuery
-                          ? parseInt(tempMaxPriceQuery)
-                          : undefined
+                        tempMaxPriceQuery ? parseInt(tempMaxPriceQuery) : ""
                       }
                       onChange={(value) =>
                         setTempMaxPriceQuery(value.toString())
