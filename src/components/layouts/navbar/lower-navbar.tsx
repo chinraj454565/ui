@@ -478,7 +478,7 @@ const LowerNavbar: FC = () => {
 
   return (
     <>
-      <div className='bg-primary hidden md:block sticky top-[64px] z-20'>
+      <div className='bg-primary hidden md:block sticky top-0 z-30'>
         <div className='relative'>
           <div className='container mx-auto flex items-center justify-start gap-8 text-sm'>
             {renderTopLevelCategories()}
@@ -487,24 +487,26 @@ const LowerNavbar: FC = () => {
       </div>
 
       {pathname === "/" && (
-        <ScrollArea h={40} className='w-full md:hidden mt-3'>
-          <div className='flex container gap-2'>
-            {menuItems.map((item) => (
-              <Button
-                component={Link}
-                radius='sm'
-                size='compact-sm'
-                variant='default'
-                key={item.href}
-                href={item.href}
-                target={item.href.startsWith("https") ? "_blank" : undefined}
-                className='w-full overflow-visible shadow-md'
-              >
-                {item.label}
-              </Button>
-            ))}
-          </div>
-        </ScrollArea>
+        <div className='sticky top-0 z-30 md:hidden bg-primary'>
+          <ScrollArea h={40} className='w-full'>
+            <div className='flex container gap-2 py-2'>
+              {menuItems.map((item) => (
+                <Button
+                  component={Link}
+                  radius='sm'
+                  size='compact-sm'
+                  variant='default'
+                  key={item.href}
+                  href={item.href}
+                  target={item.href.startsWith("https") ? "_blank" : undefined}
+                  className='w-full overflow-visible shadow-md whitespace-nowrap'
+                >
+                  {item.label}
+                </Button>
+              ))}
+            </div>
+          </ScrollArea>
+        </div>
       )}
     </>
   )
