@@ -274,11 +274,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           </div>
         ))}
       </div>
-      {showStockQuantityData?.data?.data?.value === "true" &&
-      (currentVariant?.inventoryQuantity || 0) > 0 ? (
+      {(currentVariant?.inventoryQuantity || 0) > 0 ? (
         <div className='flex items-center text-green-600 text-sm gap-2'>
           <LuCheck />
-          {currentVariant?.inventoryQuantity} in stock
+          {showStockQuantityData?.data?.data?.value === "true"
+            ? `${currentVariant?.inventoryQuantity} in stock`
+            : "In stock"}
         </div>
       ) : (
         <div className='flex items-center gap-2 text-red-500 text-sm'>
