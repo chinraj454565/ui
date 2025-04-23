@@ -478,13 +478,14 @@ const LowerNavbar: FC = () => {
 
   return (
     <>
-      <div className='bg-primary hidden mb-2 md:block'>
+      <div className='bg-primary hidden md:block sticky top-[64px] z-20'>
         <div className='relative'>
           <div className='container mx-auto flex items-center justify-start gap-8 text-sm'>
             {renderTopLevelCategories()}
           </div>
         </div>
       </div>
+
       {pathname === "/" && (
         <ScrollArea h={40} className='w-full md:hidden mt-3'>
           <div className='flex container gap-2'>

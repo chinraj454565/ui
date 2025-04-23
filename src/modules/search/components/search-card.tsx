@@ -296,38 +296,56 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         </ActionIcon>
 
         {/* Hover overlay */}
-        <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4'>
-          {product.variants.length === 1 ? (
-            <Button
-              color={
-                isAdded ? "gray" : isSingleVariantOutOfStock ? "gray" : "pink"
-              }
-              variant={isAdded ? "subtle" : "filled"}
-              className='w-[90%] mx-auto'
-              onClick={() =>
-                !isAdded &&
-                !isSingleVariantOutOfStock &&
-                handleAddToCart(product.variants[0])
-              }
-              disabled={isSingleVariantOutOfStock}
-            >
-              {isAdded
-                ? "Added"
-                : isSingleVariantOutOfStock
-                ? "Out of Stock"
-                : "Add to Cart"}
-            </Button>
+        {product.variants.length === 1 ? (
+          isSingleVariantOutOfStock ? (
+            // Directly show Out of Stock if no stock
+            <div className='absolute inset-0 flex items-end justify-center pb-4'>
+              <Button
+                color='gray'
+                variant='light'
+                className='w-[90%] mx-auto'
+                disabled
+              >
+                Out of Stock
+              </Button>
+            </div>
           ) : (
+            // Show Add to Cart only on hover
+            <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4'>
+              <Button
+                color={isAdded ? "gray" : "pink"}
+                variant={isAdded ? "subtle" : "filled"}
+                className='w-[90%] mx-auto'
+                onClick={() => !isAdded && handleAddToCart(product.variants[0])}
+              >
+                {isAdded ? "Added" : "Add to Cart"}
+              </Button>
+            </div>
+          )
+        ) : areAllVariantsOutOfStock ? (
+          // Directly show Out of Stock if all variants are out
+          <div className='absolute inset-0 flex items-end justify-center pb-4'>
+            <Button
+              color='gray'
+              variant='light'
+              className='w-[90%] mx-auto'
+              disabled
+            >
+              Out of Stock
+            </Button>
+          </div>
+        ) : (
+          // Show Preview Variants only on hover
+          <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4'>
             <Button
               color='pink'
               className='w-[90%] mx-auto'
               onClick={() => setShowVariants(true)}
-              disabled={areAllVariantsOutOfStock}
             >
-              {areAllVariantsOutOfStock ? "Out of Stock" : "Preview Variants"}
+              Preview Variants
             </Button>
-          )}
-        </div>
+          </div>
+        )}
       </div>
 
       <Link href={`/product/${product?.handle}`}>
