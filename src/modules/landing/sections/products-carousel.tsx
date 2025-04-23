@@ -58,7 +58,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
         spaceBetween={5}
       >
         {sliders.map((slider, index) => (
-          <SwiperSlide className='h-auto w-[315px] md:w-[545px]' key={index}>
+          <SwiperSlide className='w-[415px] md:w-[645px] shrink-0' key={index}>
             <SwiperProductCard
               bgColor={slider.bgColor}
               textColor={slider.textColor}
