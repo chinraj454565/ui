@@ -419,19 +419,7 @@ const FilterModal: FC<FilterModalProps> = ({
             <>
               <div className='flex gap-2 justify-between items-center'>
                 {filtered.length > 0 && (
-                  <Anchor
-                    className='text-xs pl-2'
-                    onClick={() => {
-                      // removeAllFilters()
-                      console.log("removeAllFilters")
-                      setTempBrandsQuery(null)
-                      setTempMinRatingQuery(null)
-                      setTempAttributesQuery(null)
-                      setTempMinPriceQuery(null)
-                      setTempMaxPriceQuery(null)
-                      setTempSortBy(null)
-                    }}
-                  >
+                  <Anchor className='text-xs pl-2' onClick={removeAllFilters}>
                     Clear All
                   </Anchor>
                 )}

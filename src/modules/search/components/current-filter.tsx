@@ -133,8 +133,16 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
   }
 
   const removeAllFilters = () => {
-    filtered.forEach(([key]) => {
-      removeFilter(key, "")
+    filtered.forEach(([key, value]) => {
+      if (key === "attributes") {
+        // Clear the entire attributes object
+        setAttributesQuery(null)
+        onRemove?.(key, value)
+      } else {
+        value.split(",").forEach((v) => {
+          removeFilter(key, v)
+        })
+      }
     })
   }
 
@@ -225,13 +233,7 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
       {children &&
         children({
           removeFilter,
-          removeAllFilters: () => {
-            filtered.forEach(([key, value]) => {
-              value.split(",").forEach((v) => {
-                removeFilter(key, v)
-              })
-            })
-          },
+          removeAllFilters,
           filtered,
         })}
     </>
