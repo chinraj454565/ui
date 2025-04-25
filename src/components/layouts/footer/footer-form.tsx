@@ -6,13 +6,15 @@ import Image from "next/image"
 import Link from "next/link"
 import type { FC } from "react"
 import SocialLinks from "./social-links"
+import { FaCalendarAlt } from "react-icons/fa"
+import { FaClock } from "react-icons/fa6"
 
 interface FooterFormProps {}
 
 const FooterForm: FC<FooterFormProps> = () => {
   return (
     <div className='border-b border-gray-600'>
-      <div className={cn("flex  justify-between py-7", {})}>
+      {/* <div className={cn("flex  justify-between py-7", {})}>
         <h3 className='text-2xl font-serif text-primary  '>
           <SignedOut>
             We belong to <br />
@@ -27,9 +29,27 @@ const FooterForm: FC<FooterFormProps> = () => {
             )}
           </SignedIn>
         </h3>
+      </div> */}
+      <div className='text-sm text-gray-800 space-y-2 pt-7 pb-7 '>
+        <div className='flex items-start gap-2  '>
+          <FaClock className='text-primary mt-1' />
+          <span className='text-white'>
+            <strong>Business Hours:</strong> 09.30 AM - 5:30 PM
+          </span>
+        </div>
+        <div className='flex items-start gap-2 mt-4 '>
+          <FaCalendarAlt className='text-primary mt-1' />
+          <span className='text-white'>
+            <strong>Days Open:</strong> Monday to Saturday
+          </span>
+        </div>
+        <p className='italic text-gray-500 text-xm max-w-md pt-4'>
+          Please note, there may be delays in responses outside of normal
+          business hours, weekends and public holidays
+        </p>
       </div>
       <div className=' hidden lg:block border-gray-600 pb-6'>
-        <div className={cn("flex  justify-between pt-7 pb-3", {})}>
+        <div className={cn("flex  justify-between pt-5 pb-3", {})}>
           <h3 className='text-sm text-primary font-semibold  '>
             Download the Beauty Barn App
           </h3>
