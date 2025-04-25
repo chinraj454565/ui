@@ -250,6 +250,18 @@ const LowerNavbar: FC = () => {
       {
         label: "Routines",
         href: "#",
+        images: [
+          {
+            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
+            title: "Conscious Beauty",
+            url: "https://beautybarn.in/conscious-beauty/",
+          },
+          {
+            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
+            title: "Conscious Beauty",
+            url: "https://beautybarn.in/conscious-beauty/",
+          },
+        ],
         subItems: [
           {
             label: "",
@@ -366,8 +378,9 @@ const LowerNavbar: FC = () => {
     images?: Array<{ src: string; title: string; url: string }>
   ) => {
     return (
-      <div className='container mx-auto py-6 flex gap-8'>
-        <div className='flex-1 grid grid-cols-5 gap-8'>
+      <div className='container mx-auto py-6 flex gap-8 items-start'>
+        {/* Left Section (Text Items) */}
+        <div className='w-3/4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8'>
           {subItems.map((subItem) => (
             <div key={subItem.href} className='space-y-4'>
               <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
@@ -432,8 +445,10 @@ const LowerNavbar: FC = () => {
             </div>
           ))}
         </div>
+
+        {/* Right Section (Images) */}
         {images && images.length > 0 && (
-          <div className='w-72 space-y-4'>
+          <div className='w-1/4 space-y-4'>
             {images.map((image, index) => (
               <Link
                 key={index}
