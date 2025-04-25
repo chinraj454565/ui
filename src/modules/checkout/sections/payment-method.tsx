@@ -3,6 +3,7 @@
 import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
+import { ICart } from "@/modules/types/cart"
 import { Anchor, Button, Card, Divider, Radio } from "@mantine/core"
 import Image from "next/image"
 import { FC, useCallback, useEffect, useMemo } from "react"
@@ -11,6 +12,8 @@ import { toast } from "react-toastify"
 import RewardPointForm from "../forms/reward-points/form"
 import { useCheckout } from "../providers/checkout-provider"
 import { useCheckoutStore } from "../store/use-checkout-store"
+
+type PaymentMethodType = ICart["paymentMethod"]
 
 const cards = [
   { name: "Visa", icon: "/payments/visa.svg" },
@@ -33,7 +36,7 @@ const PaymentMethod: FC = () => {
 
   const handlePaymentMethodChange = useCallback(
     (value: string) => {
-      setSelectedPaymentMethod(value as "cashOnDelivery" | "card" | null)
+      setSelectedPaymentMethod(value as PaymentMethodType)
     },
     [setSelectedPaymentMethod]
   )
@@ -88,19 +91,28 @@ const PaymentMethod: FC = () => {
 
   const rewardPoints = useCustomerRewardPoints()
 
+  const renderPaymentMethodText = (method: PaymentMethodType) => {
+    switch (method) {
+      case "cashOnDelivery":
+        return "Cash on Delivery"
+      case "phonepe":
+        return "Phonepe"
+      case "ccavenue":
+        return "Credit/Debit Card (CCAvenue)"
+      case "card":
+        return "Credit/Debit Card"
+      default:
+        return ""
+    }
+  }
+
   return (
     <div className='py-4'>
       <div className='flex justify-between items-center'>
         <h2 className='text-lg md:text-xl font-bold'>Payment Method</h2>
         <div className='flex items-center gap-2'>
           {cart?.paymentMethod && !editingPaymentMethod && (
-            <p>
-              {cart?.paymentMethod === "cashOnDelivery"
-                ? "Cash on Delivery"
-                : cart?.paymentMethod === "phonepe"
-                ? "Phonepe"
-                : "Credit/Debit Card"}
-            </p>
+            <p>{renderPaymentMethodText(cart.paymentMethod)}</p>
           )}
           {cart?.paymentMethod && (
             <Anchor
@@ -125,13 +137,7 @@ const PaymentMethod: FC = () => {
       </div>
 
       {!editingPaymentMethod && cart?.paymentMethod ? (
-        <p className='mt-2'>
-          {cart?.paymentMethod === "cashOnDelivery"
-            ? "Cash on Delivery"
-            : cart?.paymentMethod === "phonepe"
-            ? "Phonepe"
-            : "Credit/Debit Card"}
-        </p>
+        <p className='mt-2'>{renderPaymentMethodText(cart.paymentMethod)}</p>
       ) : (
         <>
           <Card className='shadow-card my-3'>
@@ -162,51 +168,28 @@ const PaymentMethod: FC = () => {
                     className='mt-6'
                   >
                     <div className='space-y-5 border-b pb-5'>
-                      {/* <Radio
-                        value='card'
+                      <Radio
+                        value='ccavenue'
                         label={
                           <div className='flex flex-col gap-2'>
-                            <p className='font-bold'>Credit or Debit Card</p>
+                            <p className='font-bold'>
+                              Credit/Debit Card (CCAvenue)
+                            </p>
                             {renderCardOptions}
-                            <div className='flex md:items-center flex-col md:flex-row gap-2'>
-                              <Button
-                                variant='subtle'
-                                size='compact-xs'
-                                px='0'
-                                leftSection={<IoAdd size={20} />}
-                                rightSection={<FaChevronRight size={10} />}
-                              >
-                                Enter Card Details
-                              </Button>
-                              <p className='text-xs'>
-                                Beautybarn Accepts all debit and credit cards
-                              </p>
-                            </div>
-                          </div>
-                        }
-                      /> */}
-
-                      {/* <Radio
-                        value='cashOnDelivery'
-                        label={
-                          <div className='flex flex-col gap-2'>
-                            <p className='font-bold'>Cash on Delivery</p>
                             <p className='text-xs'>
-                              Cash, UPI and Cards accepted.{" "}
+                              Secure payments via CCAvenue. All major cards
+                              accepted.
                             </p>
                           </div>
                         }
-                      /> */}
+                      />
 
                       <Radio
                         value='phonepe'
                         label={
                           <div className='flex flex-col gap-2'>
                             <p className='font-bold'>Phonepe</p>
-                            <p className='text-xs'>
-                              Pay using Phonepe.{" "}
-                              {/* <Anchor className='text-xs'>Know More</Anchor> */}
-                            </p>
+                            <p className='text-xs'>Pay using Phonepe.</p>
                           </div>
                         }
                       />

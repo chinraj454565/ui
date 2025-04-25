@@ -170,19 +170,37 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             )}
         </div>
         <div className='flex items-center gap-2'>
-          <a href='#ratings'>
+          <button
+            onClick={() => {
+              const el = document.getElementById("ratings")
+              el?.scrollIntoView({ behavior: "smooth" })
+            }}
+            className='flex items-center gap-1'
+          >
             <Rating value={averageRatingData?.averageRating || 0} readOnly />
-          </a>
-          <a href='#ratings'>
+          </button>
+
+          <button
+            onClick={() => {
+              const el = document.getElementById("ratings")
+              el?.scrollIntoView({ behavior: "smooth" })
+            }}
+          >
             <p className='text-sm text-gray-500'>
               {averageRatingData?.averageRating?.toFixed(1) || 0}/5.0
             </p>
-          </a>
-          <a href='#reviews'>
+          </button>
+
+          <button
+            onClick={() => {
+              const el = document.getElementById("reviews")
+              el?.scrollIntoView({ behavior: "smooth" })
+            }}
+          >
             <p className='text-sm text-gray-500'>
               ({averageRatingData?.totalReviews || 0} ratings)
             </p>
-          </a>
+          </button>
           <Divider orientation='vertical' />
           <div className='flex items-center'>
             <IoHeart className='w-4 h-4 text-gray-600' />
@@ -274,11 +292,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           </div>
         ))}
       </div>
-      {showStockQuantityData?.data?.data?.value === "true" &&
-      (currentVariant?.inventoryQuantity || 0) > 0 ? (
+      {(inventoryQuantity || 0) > 0 ? (
         <div className='flex items-center text-green-600 text-sm gap-2'>
           <LuCheck />
-          {currentVariant?.inventoryQuantity} in stock
+          {showStockQuantityData?.data?.data?.value === "true"
+            ? `${currentVariant?.inventoryQuantity} in stock`
+            : "In stock"}
         </div>
       ) : (
         <div className='flex items-center gap-2 text-red-500 text-sm'>
