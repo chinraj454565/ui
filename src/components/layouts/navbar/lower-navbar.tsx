@@ -448,7 +448,7 @@ const LowerNavbar: FC = () => {
 
         {/* Right Section (Images) */}
         {images && images.length > 0 && (
-          <div className='w-1/4 space-y-4'>
+          <div className='w-[60%] flex gap-10 justify-end'>
             {images.map((image, index) => (
               <Link
                 key={index}
@@ -456,12 +456,13 @@ const LowerNavbar: FC = () => {
                 className='block aspect-[4/3] relative group overflow-hidden rounded-lg'
               >
                 <Image
-                  width={288}
-                  height={192}
+                  width={360}
+                  height={240}
                   src={image.src}
                   alt={image.title}
-                  className='w-full h-full object-contain transition-transform duration-300 group-hover:scale-105'
+                  className='w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 rounded-lg'
                 />
+
                 <div className='absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4'>
                   <span className='text-white font-medium'>{image.title}</span>
                 </div>
