@@ -18,7 +18,9 @@ const ChooseProduct: FC<ChooseProductProps> = () => {
   return (
     <div className='bg-[#FBF3EA] py-10'>
       <div className='container'>
-        <h2 className='ml-2 text-2xl font-bold text-center'>Chosen For You</h2>
+        <h2 className='ml-2 text-2xl font-bold text-center mb-10 mt-4'>
+          Chosen For You
+        </h2>
         <Swiper
           key='kaaksdjf'
           slidesPerView='auto'
