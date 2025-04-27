@@ -1,3 +1,4 @@
+import { useState } from "react"
 import { useSignOut } from "@/modules/auth/mutations/use-sign-out"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { ICustomerWithReward } from "@/modules/types/customer"
@@ -14,147 +15,200 @@ interface UserDropdownProps {
 }
 
 const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
+  const [isTransitioning, setIsTransitioning] = useState(false)
+  const [showOverlay, setShowOverlay] = useState(false)
+
   const signOutMutation = useSignOut()
-  const { setCurrentView } = useAuthModalStore()
+  const { setIsModalOpened, setCurrentView } = useAuthModalStore()
   const rewardPoints = useCustomerRewardPoints()
+
+  const handleOpenAuthModal = (view: Parameters<typeof setCurrentView>[0]) => {
+    setShowOverlay(true)
+    setTimeout(() => {
+      setIsTransitioning(true)
+    }, 10)
+
+    setTimeout(() => {
+      setCurrentView(view) // ONLY set the modal page
+      setIsModalOpened(true) // open modal AFTER fade
+      setShowOverlay(false)
+      setIsTransitioning(false)
+    }, 900) // 900ms delay
+  }
+
+  const handleSignOut = () => {
+    setShowOverlay(true)
+    setTimeout(() => {
+      setIsTransitioning(true)
+    }, 10)
+
+    setTimeout(() => {
+      signOutMutation.mutate()
+      setShowOverlay(false)
+      setIsTransitioning(false)
+    }, 900)
+  }
+
   return (
-    <Menu
-      trigger='hover'
-      transitionProps={{ transition: "fade-up", duration: 300 }}
-    >
-      <Menu.Target>
-        {customer ? (
-          <button className='md:flex hidden group px-2 py-2 items-center md:gap-2'>
-            <Image src='/me-active.svg' alt='user' width={32} height={32} />
-            <div className='flex flex-col'>
-              <span className='text-xs font-bold text-left'>
-                Hi, {customer.firstName}
-              </span>
-              <Link
-                href='/account/rewards'
-                className='text-xs group-hover:border-black border-b-2 border-transparent'
-              >
-                Points {parseInt(rewardPoints.toString())}
-              </Link>
-            </div>
-          </button>
-        ) : (
-          <button
-            onClick={() => setCurrentView("sign-in-email")}
-            className='md:flex hidden group px-2 py-2 items-center md:gap-2'
-          >
-            <Image
-              src='https://www.sephora.com/img/ufe/icons/me32.svg'
-              alt='user'
-              width={32}
-              height={32}
-            />
-            <div className='flex flex-col'>
-              <span className='text-xs font-bold text-left'>Sign In</span>
-              <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                for FREE Shipping🚌
-              </span>
-            </div>
-          </button>
-        )}
-      </Menu.Target>
-      <Menu.Dropdown w={350}>
-        {customer ? (
-          <div className='flex p-2 gap-2 items-center'>
-            {customer?.avatarUrl ? (
-              <OImage
-                className='rounded-full w-12 h-12'
-                notCld={customer?.avatarUrl?.includes("https")}
-                src={customer.avatarUrl}
-                alt='user'
-                width={50}
-                height={50}
-              />
-            ) : (
-              <div className='w-8 h-8 bg-gray-300 rounded-full'></div>
-            )}
-            <div className='flex flex-col gap-0.5'>
-              <p className='text-sm font-bold leading-tight '>
-                Happy{" "}
-                {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
-                {customer.firstName}
-              </p>
-              <p className='text-sm'>{customer.email}</p>
-            </div>
-          </div>
-        ) : (
-          <div>
-            <div className='flex p-2 gap-2 items-center'>
-              <div className='w-14 h-14 '>
-                <Image src='/me-active.svg' alt='user' width={80} height={80} />
-              </div>
-              <div className='flex flex-col gap-0.5'>
-                <p className='text-sm font-bold leading-tight '>
-                  Happy{" "}
-                  {new Date().toLocaleDateString("en-US", { weekday: "long" })},
-                  Beautiful
-                </p>
-                <p className='text-xs'>
-                  Sign in for FREE standard shipping on all orders.
-                </p>
-              </div>
-            </div>
-            <div className='flex items-center mx-3 gap-4'>
-              <Button
-                fullWidth
-                size='xs'
-                onClick={() => setCurrentView("sign-in-email")}
-              >
-                Sign In
-              </Button>
-              <Button
-                variant='outline'
-                fullWidth
-                size='xs'
-                onClick={() => setCurrentView("sign-up-email")}
-              >
-                Sign Up
-              </Button>
-            </div>
-          </div>
-        )}
-        <Menu.Divider />
+    <>
+      {/* Full-screen white overlay */}
+      {showOverlay && (
+        <div
+          className={`fixed inset-0 bg-white z-50 flex items-center justify-center transition-all duration-700 ${
+            isTransitioning ? "opacity-100" : "opacity-0"
+          }`}
+        >
+          {/* Optional Spinner */}
+          <div className='animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-gray-900' />
+        </div>
+      )}
 
-        <UserDropdownItem
-          icon='track'
-          title='Orders'
-          description='View and track your orders'
-          href='/account/orders'
-        />
-        <UserDropdownItem
-          icon='heart'
-          title='Loves'
-          description='View saved products'
-          href='/wish-list'
-        />
-        <Menu.Divider />
-        <UserDropdownItem
-          icon='account'
-          href='/account/info'
-          title='Account Settings'
-          description='Manage your account settings'
-        />
-
-        {customer && (
-          <>
-            <Menu.Divider />
-            <Menu.Item
-              color='red'
-              onClick={() => signOutMutation.mutate()}
-              disabled={signOutMutation.isPending}
+      <Menu
+        trigger='hover'
+        transitionProps={{ transition: "fade-up", duration: 300 }}
+      >
+        <Menu.Target>
+          {customer ? (
+            <button className='md:flex hidden group px-2 py-2 items-center md:gap-2'>
+              <Image src='/me-active.svg' alt='user' width={32} height={32} />
+              <div className='flex flex-col'>
+                <span className='text-xs font-bold text-left'>
+                  Hi, {customer.firstName}
+                </span>
+                <Link
+                  href='/account/rewards'
+                  className='text-xs group-hover:border-black border-b-2 border-transparent'
+                >
+                  Points {parseInt(rewardPoints.toString())}
+                </Link>
+              </div>
+            </button>
+          ) : (
+            <button
+              onClick={() => handleOpenAuthModal("sign-in-email")}
+              className='md:flex hidden group px-2 py-2 items-center md:gap-2'
             >
-              Sign Out
-            </Menu.Item>
-          </>
-        )}
-        <Menu.Divider />
-      </Menu.Dropdown>
-    </Menu>
+              <Image
+                src='https://www.sephora.com/img/ufe/icons/me32.svg'
+                alt='user'
+                width={32}
+                height={32}
+              />
+              <div className='flex flex-col'>
+                <span className='text-xs font-bold text-left'>Sign In</span>
+                <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
+                  for FREE Shipping🚌
+                </span>
+              </div>
+            </button>
+          )}
+        </Menu.Target>
+
+        <Menu.Dropdown w={350}>
+          {customer ? (
+            <div className='flex p-2 gap-2 items-center'>
+              {customer?.avatarUrl ? (
+                <OImage
+                  className='rounded-full w-12 h-12'
+                  notCld={customer?.avatarUrl?.includes("https")}
+                  src={customer.avatarUrl}
+                  alt='user'
+                  width={50}
+                  height={50}
+                />
+              ) : (
+                <div className='w-8 h-8 bg-gray-300 rounded-full'></div>
+              )}
+              <div className='flex flex-col gap-0.5'>
+                <p className='text-sm font-bold leading-tight'>
+                  Happy{" "}
+                  {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
+                  {customer.firstName}
+                </p>
+                <p className='text-sm'>{customer.email}</p>
+              </div>
+            </div>
+          ) : (
+            <div>
+              <div className='flex p-2 gap-2 items-center'>
+                <div className='w-14 h-14'>
+                  <Image
+                    src='/me-active.svg'
+                    alt='user'
+                    width={80}
+                    height={80}
+                  />
+                </div>
+                <div className='flex flex-col gap-0.5'>
+                  <p className='text-sm font-bold leading-tight'>
+                    Happy{" "}
+                    {new Date().toLocaleDateString("en-US", {
+                      weekday: "long",
+                    })}
+                    , Beautiful
+                  </p>
+                  <p className='text-xs'>
+                    Sign in for FREE standard shipping on all orders.
+                  </p>
+                </div>
+              </div>
+              <div className='flex items-center mx-3 gap-4'>
+                <Button
+                  fullWidth
+                  size='xs'
+                  onClick={() => handleOpenAuthModal("sign-in-email")}
+                >
+                  Sign In
+                </Button>
+                <Button
+                  variant='outline'
+                  fullWidth
+                  size='xs'
+                  onClick={() => handleOpenAuthModal("sign-up-email")}
+                >
+                  Sign Up
+                </Button>
+              </div>
+            </div>
+          )}
+          <Menu.Divider />
+
+          <UserDropdownItem
+            icon='track'
+            title='Orders'
+            description='View and track your orders'
+            href='/account/orders'
+          />
+          <UserDropdownItem
+            icon='heart'
+            title='Loves'
+            description='View saved products'
+            href='/wish-list'
+          />
+          <Menu.Divider />
+          <UserDropdownItem
+            icon='account'
+            href='/account/info'
+            title='Account Settings'
+            description='Manage your account settings'
+          />
+
+          {customer && (
+            <>
+              <Menu.Divider />
+              <Menu.Item
+                color='red'
+                onClick={handleSignOut}
+                disabled={signOutMutation.isPending}
+              >
+                Sign Out
+              </Menu.Item>
+            </>
+          )}
+          <Menu.Divider />
+        </Menu.Dropdown>
+      </Menu>
+    </>
   )
 }
 

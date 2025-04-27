@@ -33,8 +33,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       key: "show_stock_quantity",
     })
 
-  console.log("showStockQuantityData", showStockQuantityData)
-
   const { averageRating: averageRatingData, isLoading } = useAverageRating(
     product?.id as string
   )
@@ -259,11 +257,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 				</div> */}
       </div>
 
-      <div className='mt-4 flex gap-2'>
+      <div className='mt-4 gap-2'>
         {product?.variants?.map((variant) => (
           <div
             key={variant?.id}
-            className='relative cursor-pointer'
+            className='relative cursor-pointer w-fit'
             onMouseEnter={() => setHoverVariant(variant)}
             onMouseLeave={() => setHoverVariant(null)}
             onClick={() => setCurrentVariant(variant)}
