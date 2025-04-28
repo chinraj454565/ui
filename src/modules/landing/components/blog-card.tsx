@@ -10,7 +10,11 @@ interface BlogCardProps {
 }
 
 const BlogCard: FC<BlogCardProps> = ({ post }) => {
-  console.log(post)
+  const publishedDate = new Date(post.date).toLocaleDateString("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  })
   return (
     <Box
       component={Link}
@@ -32,6 +36,7 @@ const BlogCard: FC<BlogCardProps> = ({ post }) => {
       />
       <div className='p-3'>
         <h3 className='text-sm font-bold'>{post.title.rendered}</h3>
+        <p className='text-[11px] text-gray-400 mt-2'>{publishedDate}</p>
       </div>
 
       <div className='p-3'>

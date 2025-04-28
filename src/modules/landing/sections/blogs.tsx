@@ -73,7 +73,7 @@ const Blogs: FC<BlogsProps> = ({ posts }) => {
             slidesPerView: 3.5,
           },
           1024: {
-            slidesPerView: 5,
+            slidesPerView: 4,
           },
         }}
         slidesPerView={2}

@@ -83,7 +83,7 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
               </div>
             }
             render={(data) => (
-              <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
+              <div className='grid grid-cols-2 md:grid-cols-3 gap-4'>
                 {data?.map((product, index) => (
                   <SearchCard product={product} key={index} />
                 ))}

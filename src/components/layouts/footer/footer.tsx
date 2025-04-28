@@ -182,8 +182,10 @@ const Footer: FC<FooterProps> = () => {
         <div className='flex items-center justify-between'>
           <div className='flex flex-col gap-2 py-7 pb-10'>
             <p className='text-xs text-gray-300'>
-              &copy; 2024 Beauty Barn India Inc. All rights reserved.
+              &copy; {new Date().getFullYear()} Beauty Barn India Inc. All
+              rights reserved.
             </p>
+
             <div className='flex flex-wrap gap-3'>
               <Link
                 href='/privacy-policy'

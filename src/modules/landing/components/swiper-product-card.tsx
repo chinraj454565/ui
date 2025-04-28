@@ -43,7 +43,7 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
       <Card.Section className='w-full m-0 p-0'>
         <OImage
           src={image}
-          className='w-full h-full aspect-[3/2] object-cover'
+          className='w-full aspect-[23/9] object-cover rounded-none'
           alt={title}
           width={600}
           height={400}
