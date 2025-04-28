@@ -52,16 +52,13 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
   return (
     <>
       {/* Full-screen white overlay */}
-      {showOverlay && (
+      {/* {showOverlay && (
         <div
-          className={`fixed inset-0 bg-white z-50 flex items-center justify-center transition-all duration-700 ${
+          className={`fixed inset-0 bg-white z-50 flex items-center justify-center transition-all duration-500 ${
             isTransitioning ? "opacity-100" : "opacity-0"
           }`}
-        >
-          {/* Optional Spinner */}
-          <div className='animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-gray-900' />
-        </div>
-      )}
+        ></div>
+      )} */}
 
       <Menu
         trigger='hover'
