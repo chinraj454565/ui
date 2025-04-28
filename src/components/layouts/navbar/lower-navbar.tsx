@@ -261,6 +261,11 @@ const LowerNavbar: FC = () => {
             title: "Conscious Beauty",
             url: "https://beautybarn.in/conscious-beauty/",
           },
+          {
+            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
+            title: "Conscious Beauty",
+            url: "https://beautybarn.in/conscious-beauty/",
+          },
         ],
         subItems: [
           {
@@ -378,9 +383,9 @@ const LowerNavbar: FC = () => {
     images?: Array<{ src: string; title: string; url: string }>
   ) => {
     return (
-      <div className='container mx-auto py-6 flex gap-8 items-start'>
+      <div className='container mx-auto py-6 flex flex-col md:flex-row gap-8'>
         {/* Left Section (Text Items) */}
-        <div className='w-3/4 grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-8'>
+        <div className='flex-1 grid grid-cols-2 md:grid-cols-3 gap-6'>
           {subItems.map((subItem) => (
             <div key={subItem.href} className='space-y-4'>
               <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
@@ -390,54 +395,17 @@ const LowerNavbar: FC = () => {
                 <ul className='space-y-2.5'>
                   {subItem.subItems.map((item) => (
                     <li key={item.href}>
-                      {item.subItems ? (
-                        <div className='mb-2'>
-                          <Anchor
-                            underline='hover'
-                            className='text-sm font-medium text-gray-900'
-                            component={Link}
-                            href={item.href}
-                            target={
-                              item.href.startsWith("https")
-                                ? "_blank"
-                                : undefined
-                            }
-                          >
-                            {item.label}
-                          </Anchor>
-                          <ul className='mt-1 ml-2 space-y-1'>
-                            {item.subItems.map((subItem) => (
-                              <li key={subItem.href}>
-                                <Anchor
-                                  underline='hover'
-                                  className='text-sm text-gray-600 hover:text-gray-900'
-                                  component={Link}
-                                  href={subItem.href}
-                                  target={
-                                    subItem.href.startsWith("https")
-                                      ? "_blank"
-                                      : undefined
-                                  }
-                                >
-                                  {subItem.label}
-                                </Anchor>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ) : (
-                        <Anchor
-                          underline='hover'
-                          className='text-sm text-gray-600 hover:text-gray-900'
-                          component={Link}
-                          href={item.href}
-                          target={
-                            item.href.startsWith("https") ? "_blank" : undefined
-                          }
-                        >
-                          {item.label}
-                        </Anchor>
-                      )}
+                      <Anchor
+                        underline='hover'
+                        className='text-sm text-gray-600 hover:text-gray-900'
+                        component={Link}
+                        href={item.href}
+                        target={
+                          item.href.startsWith("https") ? "_blank" : undefined
+                        }
+                      >
+                        {item.label}
+                      </Anchor>
                     </li>
                   ))}
                 </ul>
@@ -448,23 +416,24 @@ const LowerNavbar: FC = () => {
 
         {/* Right Section (Images) */}
         {images && images.length > 0 && (
-          <div className='w-[60%] flex gap-10 justify-end'>
+          <div className='col-span-12 md:col-span-5 grid auto-cols-max grid-flow-col gap-4 overflow-x-auto'>
             {images.map((image, index) => (
               <Link
                 key={index}
                 href={image.url}
-                className='block aspect-[4/3] relative group overflow-hidden rounded-lg'
+                className='w-[220px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
               >
                 <Image
-                  width={360}
-                  height={240}
                   src={image.src}
                   alt={image.title}
+                  width={400}
+                  height={300}
                   className='w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 rounded-lg'
                 />
-
-                <div className='absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-4'>
-                  <span className='text-white font-medium'>{image.title}</span>
+                <div className='absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-2'>
+                  <span className='text-white text-sm font-medium'>
+                    {image.title}
+                  </span>
                 </div>
               </Link>
             ))}
