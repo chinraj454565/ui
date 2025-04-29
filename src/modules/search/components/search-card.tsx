@@ -298,7 +298,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         {/* Hover overlay */}
         {product.variants.length === 1 ? (
           isSingleVariantOutOfStock ? (
-            <div className='absolute inset-0 flex items-end justify-center pb-4'>
+            <Link
+              className='absolute inset-0 flex items-end justify-center pb-4'
+              target='_blank'
+              href={`/product/${product?.handle}`}
+            >
               <Button
                 color='gray'
                 variant='light'
@@ -307,7 +311,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
               >
                 Out of Stock
               </Button>
-            </div>
+            </Link>
           ) : (
             <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4'>
               <Button
@@ -325,7 +329,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             </div>
           )
         ) : areAllVariantsOutOfStock ? (
-          <div className='absolute inset-0 flex items-end justify-center pb-4'>
+          <Link
+            className='absolute inset-0 flex items-end justify-center pb-4'
+            target='_blank'
+            href={`/product/${product?.handle}`}
+          >
             <Button
               color='gray'
               variant='light'
@@ -334,12 +342,12 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             >
               Out of Stock
             </Button>
-          </div>
+          </Link>
         ) : (
-          <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4'>
+          <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 pointer-events-none'>
             <Button
               color='pink'
-              className='w-[90%] mx-auto'
+              className='w-[90%] mx-auto pointer-events-auto'
               onClick={(e) => {
                 e.preventDefault()
                 e.stopPropagation()

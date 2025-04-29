@@ -289,18 +289,13 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           </div>
         ))}
       </div>
-      {showStockQuantityData?.data?.data?.value === "true" &&
-      (currentVariant?.inventoryQuantity || 0) > 0 ? (
-        <div className='flex items-center text-green-600 text-sm gap-2'>
-          <LuCheck />
-          {currentVariant?.inventoryQuantity} in stock
-        </div>
-      ) : (
-        <div className='flex items-center gap-2 text-red-500 text-sm'>
+      {isOutOfStock && (
+        <div className='flex items-center gap-2 text-red-700 text-sm bg-red-100 px-3 py-2 rounded-md'>
           <LuX />
           Out of stock
         </div>
       )}
+
       {(currentVariant?.inventoryQuantity || 0) > 0 && (
         <div className='md:flex items-center justify-between hidden'>
           <div className='flex flex-1 max-w-md'>
