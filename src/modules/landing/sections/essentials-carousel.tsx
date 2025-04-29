@@ -81,7 +81,7 @@ interface EssentialsCarouselProps {}
 const EssentialsCarousel: FC<EssentialsCarouselProps> = () => {
   return (
     <div className='container '>
-      <h2 className='text-center text-2xl font-bold mb-4'>
+      <h2 className='text-center text-2xl font-bold my-16 '>
         IN FOCUS: SKINCARE ESSENTIALS
       </h2>
       <Swiper

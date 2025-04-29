@@ -28,4 +28,3 @@ export type AuthModalView =
   | "sign-in-email"
   | "sign-up-email"
   | "forgot-password-email"
-// ... other existing views ...
