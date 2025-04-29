@@ -82,12 +82,9 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     (item) => item.variantId === currentVariant?.id
   )
 
-  // Check if current variant is out of stock or if cart quantity equals/exceeds inventory
   const isOutOfStock =
-    inventoryQuantity !== null &&
-    (inventoryQuantity <= 0 ||
-      (currentVariantInCart &&
-        currentVariantInCart.quantity >= inventoryQuantity))
+    !inventoryQuantity ||
+    (currentVariantInCart && currentVariantInCart.quantity >= inventoryQuantity)
 
   // Calculate max quantity that can be added
   const maxQuantity =

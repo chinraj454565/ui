@@ -453,7 +453,7 @@ const LowerNavbar: FC = () => {
         target={item.href.startsWith("https") ? "_blank" : undefined}
       >
         {item.subItems && (
-          <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
+          <div className='absolute left-0 right-0 bg-white shadow-lg'>
             {renderSubItems(item.subItems, item.images)}
           </div>
         )}

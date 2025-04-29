@@ -140,11 +140,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   const areAllVariantsOutOfStock = product.variants.every(isVariantOutOfStock)
 
   return (
-    <Link
-      target='_blank'
-      className='group relative'
-      href={`/product/${product?.handle}`}
-    >
+    <div className='group relative'>
       {discountPercentage && (
         <Badge
           className='absolute top-2 left-2 z-10'
@@ -302,49 +298,53 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         {/* Hover overlay */}
         {product.variants.length === 1 ? (
           isSingleVariantOutOfStock ? (
-            // Directly show Out of Stock if no stock
             <div className='absolute inset-0 flex items-end justify-center pb-4'>
               <Button
                 color='gray'
                 variant='light'
-                className='w-[90%] mx-auto text-gray-900 !text-gray-900 opacity-100'
+                className='w-[90%] mx-auto'
                 disabled
               >
                 Out of Stock
               </Button>
             </div>
           ) : (
-            // Show Add to Cart only on hover
             <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4'>
               <Button
                 color={isAdded ? "gray" : "pink"}
                 variant={isAdded ? "subtle" : "filled"}
                 className='w-[90%] mx-auto'
-                onClick={() => !isAdded && handleAddToCart(product.variants[0])}
+                onClick={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  if (!isAdded) handleAddToCart(product.variants[0])
+                }}
               >
                 {isAdded ? "Added" : "Add to Cart"}
               </Button>
             </div>
           )
         ) : areAllVariantsOutOfStock ? (
-          // Directly show Out of Stock if all variants are out
           <div className='absolute inset-0 flex items-end justify-center pb-4'>
             <Button
               color='gray'
               variant='light'
-              className='w-[90%] mx-auto text-gray-900 !text-gray-900 opacity-100'
+              className='w-[90%] mx-auto'
               disabled
             >
               Out of Stock
             </Button>
           </div>
         ) : (
-          // Show Preview Variants only on hover
           <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4'>
             <Button
               color='pink'
               className='w-[90%] mx-auto'
-              onClick={() => setShowVariants(true)}
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                setShowVariants(true)
+              }}
             >
               Preview Variants
             </Button>
@@ -352,7 +352,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         )}
       </div>
 
-      <Link href={`/product/${product?.handle}`}>
+      <Link target='_blank' href={`/product/${product?.handle}`}>
         <p className='text-sm group-hover:underline font-semibold'>
           {product?.title}
         </p>
@@ -388,7 +388,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           )}
         </div>
       </Link>
-    </Link>
+    </div>
   )
 }
 
