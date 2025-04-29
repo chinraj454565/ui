@@ -140,7 +140,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   const areAllVariantsOutOfStock = product.variants.every(isVariantOutOfStock)
 
   return (
-    <div className='group relative'>
+    <Link
+      target='_blank'
+      className='group relative'
+      href={`/product/${product?.handle}`}
+    >
       {discountPercentage && (
         <Badge
           className='absolute top-2 left-2 z-10'
@@ -303,7 +307,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
               <Button
                 color='gray'
                 variant='light'
-                className='w-[90%] mx-auto'
+                className='w-[90%] mx-auto text-gray-900 !text-gray-900 opacity-100'
                 disabled
               >
                 Out of Stock
@@ -328,7 +332,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             <Button
               color='gray'
               variant='light'
-              className='w-[90%] mx-auto'
+              className='w-[90%] mx-auto text-gray-900 !text-gray-900 opacity-100'
               disabled
             >
               Out of Stock
@@ -384,7 +388,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           )}
         </div>
       </Link>
-    </div>
+    </Link>
   )
 }
 

@@ -16,7 +16,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children }) => {
   return (
     <>
       <TopHeader />
-      <HeaderSocialBar />
+      {/* <HeaderSocialBar /> */}
       <Navbar />
       <LowerNavbar />
       <div className='mt-4 md:mt-0'>{children}</div>

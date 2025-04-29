@@ -202,9 +202,9 @@ const PaymentMethod: FC = () => {
                         value='phonepe'
                         label={
                           <div className='flex flex-col gap-2'>
-                            <p className='font-bold'>Phonepe</p>
+                            <p className='font-bold'>UPI</p>
                             <p className='text-xs'>
-                              Pay using Phonepe.{" "}
+                              Pay using UPI.{" "}
                               {/* <Anchor className='text-xs'>Know More</Anchor> */}
                             </p>
                           </div>
