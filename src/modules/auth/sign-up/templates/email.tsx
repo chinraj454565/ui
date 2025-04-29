@@ -1,13 +1,27 @@
 import { Divider } from "@mantine/core"
-import type { FC } from "react"
+import { useEffect, useState, type FC } from "react"
 import SocialLogin from "../../components/social-login"
 import SignUpEmailForm from "../form/email/sign-up-email"
 
 interface EmailSignUpTemplateProps {}
 
 const EmailSignUpTemplate: FC<EmailSignUpTemplateProps> = () => {
+  const [showContent, setShowContent] = useState(false)
+
+  useEffect(() => {
+    const timeout = setTimeout(() => {
+      setShowContent(true)
+    }, 500)
+
+    return () => clearTimeout(timeout)
+  }, [])
+
   return (
-    <>
+    <div
+      className={`transition-opacity duration-700 ${
+        showContent ? "opacity-100" : "opacity-0"
+      }`}
+    >
       <div className='space-y-2 mb-2'>
         <p className='font-semibold text-sm'>Sign Up</p>
         <p className='text-sm font-medium max-w-[80%]'>
@@ -15,11 +29,13 @@ const EmailSignUpTemplate: FC<EmailSignUpTemplateProps> = () => {
           orders
         </p>
       </div>
+
       <SocialLogin />
       <Divider my='md' label='Or Continue With' labelPosition='center' />
 
       <SignUpEmailForm />
-    </>
+    </div>
   )
 }
+
 export default EmailSignUpTemplate

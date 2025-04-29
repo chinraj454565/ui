@@ -33,8 +33,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       key: "show_stock_quantity",
     })
 
-  console.log(product)
-
   const { averageRating: averageRatingData, isLoading } = useAverageRating(
     product?.id as string
   )
@@ -148,6 +146,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     )
   }
 
+  console.log("isOutOfStock", isOutOfStock)
+
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
@@ -257,11 +257,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 				</div> */}
       </div>
 
-      <div className='mt-4 flex gap-2'>
+      <div className='mt-4 gap-2'>
         {product?.variants?.map((variant) => (
           <div
             key={variant?.id}
-            className='relative cursor-pointer'
+            className='relative cursor-pointer w-fit'
             onMouseEnter={() => setHoverVariant(variant)}
             onMouseLeave={() => setHoverVariant(null)}
             onClick={() => setCurrentVariant(variant)}
@@ -305,39 +305,41 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           Out of stock
         </div>
       )}
-      <div className='md:flex items-center justify-between hidden'>
-        <div className='flex flex-1 max-w-md'>
-          <NativeSelect
-            classNames={{
-              wrapper: "h-full",
-              input:
-                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:opacity-50 disabled:cursor-not-allowed",
-            }}
-            rightSection={<IoChevronDown className='w-5 text-white h-5' />}
-            variant='unstyled'
-            value={quantity}
-            onChange={(event) => setQuantity(event.currentTarget.value)}
-            data={quantityOptions}
-            disabled={isOutOfStock}
-          />
-          <Divider orientation='vertical' />
-          <Button
-            variant='filled'
-            radius={0}
-            size='lg'
-            classNames={{
-              inner: "justify-start",
-            }}
-            disabled={isOutOfStock}
-            onClick={handleAddToBasket}
-            className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm disabled:opacity-50 disabled:cursor-not-allowed'
-            color='primary'
-          >
-            {isOutOfStock ? "Out of Stock" : "Add to Basket"}
-          </Button>
+      {(currentVariant?.inventoryQuantity || 0) > 0 && (
+        <div className='md:flex items-center justify-between hidden'>
+          <div className='flex flex-1 max-w-md'>
+            <NativeSelect
+              classNames={{
+                wrapper: "h-full",
+                input:
+                  "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:opacity-50 disabled:cursor-not-allowed",
+              }}
+              rightSection={<IoChevronDown className='w-5 text-white h-5' />}
+              variant='unstyled'
+              value={quantity}
+              onChange={(event) => setQuantity(event.currentTarget.value)}
+              data={quantityOptions}
+              disabled={isOutOfStock}
+            />
+            <Divider orientation='vertical' />
+            <Button
+              variant='filled'
+              radius={0}
+              size='lg'
+              classNames={{
+                inner: "justify-start",
+              }}
+              disabled={isOutOfStock}
+              onClick={handleAddToBasket}
+              className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm disabled:opacity-50 disabled:cursor-not-allowed'
+              color='primary'
+            >
+              {isOutOfStock ? "Out of Stock" : "Add to Basket"}
+            </Button>
+          </div>
+          <ProductDetailWishlist variantId={currentVariant?.id as string} />
         </div>
-        <ProductDetailWishlist variantId={currentVariant?.id as string} />
-      </div>
+      )}
 
       <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
         <div className='flex flex-1'>

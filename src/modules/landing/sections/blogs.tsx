@@ -48,7 +48,7 @@ const Blogs: FC<BlogsProps> = ({ posts }) => {
     <div className='container'>
       <div>
         <div className='flex justify-between items-center'>
-          <h2 className=' text-xl font-bold'>From our Blog</h2>
+          <h2 className=' text-xl font-bold my-3'>From our Blog</h2>
           <Anchor
             target='_blank'
             href='https://blog.beautybarn.in'

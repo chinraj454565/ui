@@ -49,16 +49,22 @@ interface ProductsCarouselProps {
 
 const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
   return (
-    <div className='container !max-w-[2100px]'>
+    <div className='relative w-full max-w-[1800px] mx-auto px-2 md:px-6 mt-2'>
       <Swiper
         modules={[Navigation]}
+        navigation
+        slidesPerView='auto'
+        centeredSlides
+        spaceBetween={10}
+        loop
+        speed={1000}
         className='products-carousel'
-        navigation={true}
-        slidesPerView={"auto"}
-        spaceBetween={5}
       >
         {sliders.map((slider, index) => (
-          <SwiperSlide className='w-[415px] md:w-[645px] shrink-0' key={index}>
+          <SwiperSlide
+            key={index}
+            className='!w-[70%] md:!w-[60%] xl:!w-[50%] flex justify-center items-center transition-all duration-300'
+          >
             <SwiperProductCard
               bgColor={slider.bgColor}
               textColor={slider.textColor}
