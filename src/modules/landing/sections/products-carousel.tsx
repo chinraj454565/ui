@@ -1,10 +1,11 @@
 "use client"
-import { type FC } from "react"
+import { useState, type FC } from "react"
 
 import { ILandingSlider } from "@/modules/types/landing-slider"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import SwiperProductCard from "../components/swiper-product-card"
+import { cn } from "@/libs/cn"
 
 const banners = [
   {
@@ -48,22 +49,34 @@ interface ProductsCarouselProps {
 }
 
 const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
+  const [activeIndex, setActiveIndex] = useState(0)
   return (
-    <div className='relative w-full max-w-[1800px] mx-auto px-2 md:px-6 mt-2'>
+    <div className='relative w-full  mt-2'>
       <Swiper
         modules={[Navigation]}
         navigation
-        slidesPerView='auto'
-        centeredSlides
-        spaceBetween={10}
+        centeredSlides={false}
+        spaceBetween={0}
         loop
         speed={1000}
+        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         className='products-carousel'
+        breakpoints={{
+          0: { slidesPerView: 1 },
+          640: { slidesPerView: 1 },
+          768: { slidesPerView: 1.2 },
+          1024: { slidesPerView: 1.6 },
+          1280: { slidesPerView: 2 },
+        }}
       >
         {sliders.map((slider, index) => (
           <SwiperSlide
             key={index}
-            className='!w-[70%] md:!w-[60%] xl:!w-[50%] flex justify-center items-center transition-all duration-300'
+            className={cn(
+              "transition-all duration-300",
+              "w-full",
+              "sm:px-2 md:px-4 xl:px-6"
+            )}
           >
             <SwiperProductCard
               bgColor={slider.bgColor}
@@ -74,6 +87,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
               link={slider.url || ""}
               price={"6"}
               label={slider.label || ""}
+              isActive={index === activeIndex}
             />
           </SwiperSlide>
         ))}
