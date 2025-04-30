@@ -82,9 +82,13 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     (item) => item.variantId === currentVariant?.id
   )
 
+  const resolvedInventory = inventoryQuantity ?? 0
+
   const isOutOfStock =
-    !inventoryQuantity ||
-    (currentVariantInCart && currentVariantInCart.quantity >= inventoryQuantity)
+    resolvedInventory <= 0 ||
+    (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
+
+  console.log("isOutOfStock", isOutOfStock)
 
   // Calculate max quantity that can be added
   const maxQuantity =
@@ -289,62 +293,87 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           </div>
         ))}
       </div>
-      {isOutOfStock && (
-        <div className='flex items-center gap-2 text-red-700 text-sm bg-red-100 px-3 py-2 rounded-md'>
+      {(inventoryQuantity || 0) > 0 ? (
+        <div className='flex items-center text-green-600 text-sm gap-2'>
+          <LuCheck />
+          {showStockQuantityData?.data?.data?.value === "true"
+            ? `${currentVariant?.inventoryQuantity} in stock`
+            : "In stock"}
+        </div>
+      ) : (
+        <div className='flex items-center gap-2 text-red-500 text-sm'>
           <LuX />
           Out of stock
         </div>
       )}
 
-      {(currentVariant?.inventoryQuantity || 0) > 0 && (
-        <div className='md:flex items-center justify-between hidden'>
-          <div className='flex flex-1 max-w-md'>
-            <NativeSelect
-              classNames={{
-                wrapper: "h-full",
-                input:
-                  "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:opacity-50 disabled:cursor-not-allowed",
-              }}
-              rightSection={<IoChevronDown className='w-5 text-white h-5' />}
-              variant='unstyled'
-              value={quantity}
-              onChange={(event) => setQuantity(event.currentTarget.value)}
-              data={quantityOptions}
-              disabled={isOutOfStock}
-            />
-            <Divider orientation='vertical' />
+      <div className='md:flex items-center justify-between hidden'>
+        <div className='flex flex-1 max-w-md'>
+          <NativeSelect
+            classNames={{
+              wrapper: "h-full",
+              input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed
+      ${
+        isOutOfStock
+          ? "bg-gray-100 text-gray-500"
+          : "bg-[#AE235B] hover:bg-[#77183E]"
+      }`,
+            }}
+            rightSection={
+              <IoChevronDown
+                className={`w-5 h-5 ${
+                  isOutOfStock ? "text-gray-500" : "text-white"
+                }`}
+              />
+            }
+            variant='unstyled'
+            value={quantity}
+            onChange={(event) => setQuantity(event.currentTarget.value)}
+            data={quantityOptions}
+            disabled={isOutOfStock}
+          />
+
+          <Divider orientation='vertical' />
+          {isOutOfStock ? (
             <Button
-              variant='filled'
-              radius={0}
+              disabled
+              variant='light'
               size='lg'
-              classNames={{
-                inner: "justify-start",
-              }}
-              disabled={isOutOfStock}
+              className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+            >
+              Out of Stock
+            </Button>
+          ) : (
+            <Button
               onClick={handleAddToBasket}
-              className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm disabled:opacity-50 disabled:cursor-not-allowed'
+              size='lg'
+              className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
               color='primary'
             >
-              {isOutOfStock ? "Out of Stock" : "Add to Basket"}
+              Add to Basket
             </Button>
-          </div>
-          <ProductDetailWishlist variantId={currentVariant?.id as string} />
+          )}
         </div>
-      )}
+        <ProductDetailWishlist variantId={currentVariant?.id as string} />
+      </div>
 
       <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
         <div className='flex flex-1'>
           <NativeSelect
             classNames={{
               wrapper: "h-full",
-              input:
-                "h-full bg-[#AE235B] hover:bg-[#77183E] rounded-none rounded-l-full w-[68px] pl-[15px] text-white  disabled:cursor-not-allowed",
+              input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
+          ${
+            isOutOfStock
+              ? "bg-gray-100 text-gray-500"
+              : "bg-[#AE235B] hover:bg-[#77183E] text-white"
+          }`,
             }}
             rightSection={
               <IoChevronDown
-                className={cn("w-5 text-white  h-5", {
-                  "text-gray-500": isOutOfStock,
-                })}
+                className={`w-5 h-5 ${
+                  isOutOfStock ? "text-gray-500" : "text-white"
+                }`}
               />
             }
             variant='unstyled'
@@ -354,20 +383,25 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             disabled={isOutOfStock}
           />
           <Divider orientation='vertical' />
-          <Button
-            variant='filled'
-            radius={0}
-            size='md'
-            classNames={{
-              inner: "justify-start",
-            }}
-            disabled={isOutOfStock}
-            onClick={handleAddToBasket}
-            className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm !disabled:opacity-50 disabled:cursor-not-allowed'
-            color='primary'
-          >
-            {isOutOfStock ? "Out of Stock" : "Add to Basket"}
-          </Button>
+          {isOutOfStock ? (
+            <Button
+              disabled
+              variant='light'
+              size='lg'
+              className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+            >
+              Out of Stock
+            </Button>
+          ) : (
+            <Button
+              onClick={handleAddToBasket}
+              size='lg'
+              className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+              color='primary'
+            >
+              Add to Basket
+            </Button>
+          )}
         </div>
         <ProductDetailWishlist variantId={currentVariant?.id as string} />
       </div>

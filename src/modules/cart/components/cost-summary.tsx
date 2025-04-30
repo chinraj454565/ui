@@ -37,10 +37,6 @@ const paymentMethods = [
     name: "Discover",
     icon: "/payments/discover.svg",
   },
-  {
-    name: "PayPal",
-    icon: "/payments/paypal.svg",
-  },
 ]
 
 const CostSummary: FC<CostSummaryProps> = ({ cart }) => {

@@ -313,11 +313,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
               </Button>
             </Link>
           ) : (
-            <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4'>
+            <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-end justify-center pb-4'>
               <Button
                 color={isAdded ? "gray" : "pink"}
                 variant={isAdded ? "subtle" : "filled"}
-                className='w-[90%] mx-auto'
+                className='w-[90%] mx-auto pointer-events-auto'
                 onClick={(e) => {
                   e.preventDefault()
                   e.stopPropagation()
