@@ -59,7 +59,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
 
   return (
     <ProductProvider product={product} variant={product?.variants[0]}>
-      <div className='container mb-2'>
+      <div className='container my-5'>
         <Breadcrumbs
           separator={<LuChevronRight size={16} />}
           classNames={{
