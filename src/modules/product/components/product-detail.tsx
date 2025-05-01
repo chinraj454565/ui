@@ -257,26 +257,27 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 						))}
 				</div> */}
       </div>
+      <div className='mt-4 gap-2 flex flex-wrap'>
+        {product?.variants?.map((variant) => {
+          const isSelected = currentVariant?.id === variant?.id
 
-      <div className='mt-4 gap-2'>
-        {product?.variants?.map((variant) => (
-          <div
-            key={variant?.id}
-            className='relative cursor-pointer w-fit'
-            onMouseEnter={() => setHoverVariant(variant)}
-            onMouseLeave={() => setHoverVariant(null)}
-            onClick={() => setCurrentVariant(variant)}
-          >
+          return (
             <div
-              className={` rounded border-2 divide-y ${
-                currentVariant?.id === variant?.id
-                  ? "border-primary"
-                  : "border-gray-200"
-              }`}
+              key={variant?.id}
+              className={`relative cursor-pointer w-fit rounded border-2 p-2 transition 
+          ${isSelected ? "border-pink-500" : "border-gray-300"}`}
+              onClick={() => setCurrentVariant(variant)}
             >
+              {/* Tick in top-right corner inside the box */}
+              {isSelected && (
+                <div className='absolute top-1 right-1 bg-pink-500 text-white rounded-full p-[2px]'>
+                  <FaCheck size={10} />
+                </div>
+              )}
+
               {variant?.optionValues?.map((optionValue) => (
-                <div key={optionValue.id} className='py-1 px-1'>
-                  <p className='text-sm text-gray-500  capitalize'>
+                <div key={optionValue.id} className='text-center'>
+                  <p className='text-sm text-gray-500 capitalize'>
                     {optionValue.productOption.title}
                   </p>
                   <p className='text-sm text-gray-500 capitalize'>
@@ -285,14 +286,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                 </div>
               ))}
             </div>
-            {currentVariant?.id === variant?.id && (
-              <div className='absolute top-0 right-0 bg-primary text-white rounded-full p-1'>
-                <FaCheck size={8} />
-              </div>
-            )}
-          </div>
-        ))}
+          )
+        })}
       </div>
+
       {(inventoryQuantity || 0) > 0 ? (
         <div className='flex items-center text-green-600 text-sm gap-2'>
           <LuCheck />

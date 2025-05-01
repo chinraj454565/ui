@@ -36,11 +36,10 @@ const RelatedContent: FC<RelatedContentProps> = () => {
         ))} */}
       </div>
       <div className='flex flex-wrap gap-1'>
-        {product?.tags && product?.tags?.length > 0 && (
-          <>
-            <p className='text-sm font-semibold'>Tags: </p>
-
-            {product?.tags?.map((tag, index) => (
+        {product?.tags && product?.tags.length > 0 && (
+          <div className='w-full flex flex-wrap gap-1'>
+            <p className='text-sm font-semibold'>Tags:</p>
+            {product.tags.map((tag, index) => (
               <Anchor
                 key={`tags--${index}`}
                 component={Link}
@@ -48,30 +47,19 @@ const RelatedContent: FC<RelatedContentProps> = () => {
                 href={`/search?q=${encodeURIComponent(tag)}`}
               >
                 {tag}
-                {index < (product?.tags?.length ?? 0) - 1 && ","}
+                {index < product.tags.length - 1 && ","}
               </Anchor>
             ))}
-          </>
+          </div>
         )}
 
         {currentVariant?.sku && (
-          <>
+          <div className='w-full'>
             <p className='text-sm font-semibold'>
-              SKU: <strong>{currentVariant?.sku}</strong>{" "}
+              SKU: <strong>{currentVariant.sku}</strong>
             </p>
-          </>
+          </div>
         )}
-        {/* {product?.product.} */}
-        {/* {relatedItems.map((item, index) => (
-          <Link
-            className='text-xs self-end hover:underline'
-            key={index}
-            href={`/search?q=${encodeURIComponent(item)}`}
-          >
-            {item}
-            {","}
-          </Link>
-        ))} */}
       </div>
     </div>
   )

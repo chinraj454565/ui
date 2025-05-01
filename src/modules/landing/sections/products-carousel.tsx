@@ -55,18 +55,19 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
       <Swiper
         modules={[Navigation]}
         navigation
-        centeredSlides={false}
-        spaceBetween={0}
         loop
-        speed={1000}
+        centeredSlides={true}
+        speed={800}
+        spaceBetween={20}
+        slidesPerView={1.8}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         className='products-carousel'
         breakpoints={{
-          0: { slidesPerView: 1 },
-          640: { slidesPerView: 1 },
-          768: { slidesPerView: 1.2 },
-          1024: { slidesPerView: 1.6 },
-          1280: { slidesPerView: 2 },
+          0: { slidesPerView: 1.2 },
+          640: { slidesPerView: 1.3 },
+          768: { slidesPerView: 1.5 },
+          1024: { slidesPerView: 1.7 },
+          1280: { slidesPerView: 2.5 },
         }}
       >
         {sliders.map((slider, index) => (
@@ -74,8 +75,8 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
             key={index}
             className={cn(
               "transition-all duration-300",
-              "w-full",
-              "sm:px-2 md:px-4 xl:px-6"
+              "w-full"
+              // REMOVE horizontal paddings if using centeredSlides
             )}
           >
             <SwiperProductCard
