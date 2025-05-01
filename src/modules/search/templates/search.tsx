@@ -1,17 +1,17 @@
-"use client";
-import { cn } from "@/libs/cn";
-import { ISearchProductsParams } from "@/modules/types/search";
-import { Anchor, Button } from "@mantine/core";
-import Link from "next/link";
-import { useEffect, useState, type FC, type ReactNode } from "react";
-import { SearchProvider } from "../providers/search-provider";
-import { useSearchProducts } from "../queries/use-search";
-import SearchPage from "./search-page";
-import { usePathname } from "next/navigation";
+"use client"
+import { cn } from "@/libs/cn"
+import { ISearchProductsParams } from "@/modules/types/search"
+import { Anchor, Button } from "@mantine/core"
+import Link from "next/link"
+import { useEffect, useState, type FC, type ReactNode } from "react"
+import { SearchProvider } from "../providers/search-provider"
+import { useSearchProducts } from "../queries/use-search"
+import SearchPage from "./search-page"
+import { usePathname } from "next/navigation"
 
 interface SearchBoilerplateProps extends ISearchProductsParams {
-  sidebarContent?: ReactNode;
-  headerContent?: ReactNode;
+  sidebarContent?: ReactNode
+  headerContent?: ReactNode
 }
 
 const items = [
@@ -20,7 +20,7 @@ const items = [
   { title: "Blush", href: "/makeup/cheek/blush" },
 ].map((item, index) => (
   <Anchor
-    size="xs"
+    size='xs'
     className={cn("text-gray-500", {
       "text-black": index === 2,
     })}
@@ -30,7 +30,7 @@ const items = [
   >
     {item.title}
   </Anchor>
-));
+))
 
 const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   sidebarContent,
@@ -69,56 +69,56 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     sortBy: sortBy || undefined,
     currentPage,
     inStock: inStock ? String(inStock) : undefined,
-  });
+  })
 
   const [brandsState, setBrandsState] = useState<
     {
-      id: string;
-      handle: string;
-      name: string;
-      productCount: number;
+      id: string
+      handle: string
+      name: string
+      productCount: number
     }[]
-  >([]);
+  >([])
   const [attributesState, setAttributesState] = useState<
     {
-      title: string;
-      code: string;
+      title: string
+      code: string
       values: {
-        value: string;
-        productCount: number;
-      }[];
+        value: string
+        productCount: number
+      }[]
     }[]
-  >([]);
+  >([])
   const [ratingsCounts, setRatingsCounts] = useState<{
-    [key: string]: number;
-  }>({});
+    [key: string]: number
+  }>({})
 
   const allProducts =
     searchResponse?.pages.flatMap((page) => page.data?.data?.products || []) ||
-    [];
-  const lastPage = searchResponse?.pages[searchResponse.pages.length - 1];
-  const firstPage = searchResponse?.pages[0];
+    []
+  const lastPage = searchResponse?.pages[searchResponse.pages.length - 1]
+  const firstPage = searchResponse?.pages[0]
 
   useEffect(() => {
     if (lastPage && !isLoading && !isFetchingNextPage) {
-      setBrandsState(lastPage.data?.data?.brands || []);
-      setAttributesState(lastPage.data?.data?.attributes || []);
-      setRatingsCounts(lastPage.data?.data?.ratingsCounts || {});
+      setBrandsState(lastPage.data?.data?.brands || [])
+      setAttributesState(lastPage.data?.data?.attributes || [])
+      setRatingsCounts(lastPage.data?.data?.ratingsCounts || {})
     }
-  }, [lastPage, isLoading, isFetchingNextPage]);
+  }, [lastPage, isLoading, isFetchingNextPage])
 
-  const pathname = usePathname();
+  const pathname = usePathname()
 
-  let brandSlug = "";
+  let brandSlug = ""
 
   if (pathname.startsWith("/brands/")) {
-    brandSlug = pathname.split("/brands/")[1]?.split("/")[0] || "";
+    brandSlug = pathname.split("/brands/")[1]?.split("/")[0] || ""
   }
 
   const brandName =
-    brandsState.find((brand) => brand.handle === brandSlug)?.name || "";
+    brandsState.find((brand) => brand.handle === brandSlug)?.name || ""
 
-  console.log("brandName", brandName);
+  console.log("brandName", brandName)
 
   return (
     <SearchProvider
@@ -139,7 +139,9 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
       }
     >
       {brandSlug && (
-        <h1 className="text-xl font-bold text-center mb-6">{brandSlug}</h1>
+        <h1 className='text-2xl font-bold text-center my-6 capitalize text-[#AE235B] font-bold'>
+          {brandSlug}
+        </h1>
       )}
 
       <SearchPage
@@ -148,13 +150,13 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
       />
 
       {allProducts.length > 0 && (
-        <p className="text-sm text-gray-500 mb-4 text-center">
+        <p className='text-sm text-gray-500 mb-4 text-center'>
           Showing {allProducts.length} of{" "}
           {searchResponse?.pages[0]?.data?.meta?.total} results
         </p>
       )}
       {hasNextPage && (
-        <div className="text-center mb-4">
+        <div className='text-center mb-4'>
           <Button
             loading={isFetchingNextPage}
             onClick={() => fetchNextPage()}
@@ -165,7 +167,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
         </div>
       )}
     </SearchProvider>
-  );
-};
+  )
+}
 
-export default SearchBoilerplate;
+export default SearchBoilerplate
