@@ -153,9 +153,11 @@ const CheckoutTemplate: FC = () => {
             <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
           </div>
           <div className='lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6'>
-            <Card withBorder>
-              <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
-            </Card>
+            <div className='sticky top-4'>
+              <Card withBorder>
+                <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
+              </Card>
+            </div>
           </div>
         </div>
       )}

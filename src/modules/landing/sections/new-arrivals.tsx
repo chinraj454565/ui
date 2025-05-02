@@ -28,6 +28,7 @@ const NewArrivals: FC<NewArrivalsProps> = () => {
         <Anchor
           component={Link}
           href='/search?sortBy=new'
+          target='_blank'
           className='text-blue-500'
           size='xs'
         >

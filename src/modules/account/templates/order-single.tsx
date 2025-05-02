@@ -44,7 +44,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
   if (isLoading) {
     return (
       <>
-        <Skeleton className='w-full h-[56px] mb-3' />
+        <Skeleton className='w-full h-[56px] my-5' />
         <OrderCardLoading />
       </>
     )
@@ -53,7 +53,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
     const order = data?.data?.data
     return (
       <div>
-        <Breadcrumbs className='mb-3'>
+        <Breadcrumbs className='my-5'>
           {items.map((item) => (
             <Anchor
               className={cn({

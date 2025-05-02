@@ -117,7 +117,7 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({
   return (
     <>
       <div className='container mb-10'>
-        <div>
+        <div className='my-5'>
           <Breadcrumbs
             separator={<LuChevronRight size={12} />}
             separatorMargin='5'
