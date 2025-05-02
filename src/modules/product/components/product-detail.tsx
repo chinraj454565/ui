@@ -4,7 +4,6 @@ import { useAverageRating } from "@/modules/product-review/queries/use-average-r
 import { IProduct, IProductVariant } from "@/modules/types/product"
 import { Badge, Button, Divider, NativeSelect, Rating } from "@mantine/core"
 
-import { cn } from "@/libs/cn"
 import { useSocket } from "@/modules/common/hooks/use-socket"
 import useSetting from "@/modules/store-settings/queries/use-settings"
 import { useEffect, useState, type FC } from "react"
@@ -264,7 +263,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           return (
             <div
               key={variant?.id}
-              className={`relative cursor-pointer w-fit rounded border-2 p-2 transition 
+              className={`relative cursor-pointer w-fit rounded border-2 p-2 transition
           ${isSelected ? "border-pink-500" : "border-gray-300"}`}
               onClick={() => setCurrentVariant(variant)}
             >
@@ -289,7 +288,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           )
         })}
       </div>
-
       {(inventoryQuantity || 0) > 0 ? (
         <div className='flex items-center text-green-600 text-sm gap-2'>
           <LuCheck />

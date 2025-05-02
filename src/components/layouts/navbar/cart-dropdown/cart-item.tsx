@@ -6,7 +6,6 @@ import Rupee from "@/modules/common/components/rupee"
 import ProductImage from "@/modules/product/components/product-image"
 import { ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
-import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
 import { Anchor, Menu } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -19,8 +18,6 @@ interface CartItemProps {
 }
 
 const CartItem: FC<CartItemProps> = ({ lineItem }) => {
-  const removeMutation = useRemoveFromWishList()
-  const { addItemToCart } = useCartManager()
   const variant = lineItem?.productVariant
   const { cart, updateCartItemQuantity, removeCartItem } = useCartManager()
   const queryClient = useQueryClient()

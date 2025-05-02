@@ -2,7 +2,7 @@ import { api } from "@/api"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import ProductImage from "@/modules/product/components/product-image"
-import { useOutOfStock } from "@/modules/product/lib/stock"
+import { useOutOfStockForCart } from "@/modules/product/lib/stock"
 import { ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
@@ -26,7 +26,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
   const { customer } = useSession()
   const { setCurrentView } = useAuthModalStore()
 
-  const isOutOfStock = useOutOfStock(variant)
+  const isOutOfStock = useOutOfStockForCart(variant)
 
   const { data: isProductInWishList } = useIsProductInWishList(
     lineItem?.variantId

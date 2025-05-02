@@ -16,6 +16,8 @@ export class OrderClient extends CrudClient<IOrder> {
   }
 
   makePayment(orderId: string) {
-    return this.post<{ paymentUrl: string }>(`/${orderId}/make-payment`)
+    return this.post<{ paymentUrl: string; paymentMethod: string }>(
+      `/${orderId}/make-payment`
+    )
   }
 }
