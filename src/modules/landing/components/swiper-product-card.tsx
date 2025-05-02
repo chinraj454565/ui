@@ -15,6 +15,7 @@ interface SwiperProductCardProps {
   bgColor?: string
   textColor?: string
   label?: string
+  isActive?: boolean
 }
 
 const SwiperProductCard: FC<SwiperProductCardProps> = ({
@@ -27,16 +28,24 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
   bgColor,
   textColor,
   label,
+  isActive,
 }) => {
   return (
     <Card
       component={Link}
       href={link}
-      className={cn("w-full p-0 h-full")}
+      className={cn(
+        "w-full p-0 h-full transition-all duration-300 mx-1",
+        isActive
+          ? "opacity-100 scale-[1.02] md:rounded-2xl"
+          : "opacity-50 md:rounded-md"
+      )}
       styles={{
         root: {
           backgroundColor: bgColor,
           color: textColor,
+          border: "none",
+          boxShadow: "none",
         },
       }}
     >

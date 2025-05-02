@@ -24,6 +24,7 @@ const Menu: FC<MenuProps> = ({
       <Link
         href={href || "/product-category/all"}
         target={target}
+        onClick={() => setOpen(false)}
         onMouseOver={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'
@@ -54,14 +55,13 @@ const Menu: FC<MenuProps> = ({
         <>
           <div
             className='absolute top-full left-0 right-0 h-[100vh] bg-black/50 z-[999]'
-            onMouseEnter={() => setOpen(false)}
-            onClick={() => setOpen(false)}
+            onClick={() => setOpen(false)} // ✅ THIS is enough
           />
           <div className='absolute z-[1000] w-full top-full left-0 right-0'>
             <div
               onMouseOver={() => setOpen(true)}
               onMouseLeave={() => setOpen(false)}
-              className='  bg-white rounded-b px-4 py-8'
+              className='bg-white rounded-b px-4 '
             >
               <div className='container'>{children}</div>
             </div>

@@ -18,12 +18,12 @@ interface CostSummaryProps {
 
 const paymentMethods = [
   {
-    name: "BeautyBarn",
-    icon: "/logo.png",
-  },
-  {
     name: "Visa",
     icon: "/payments/visa.svg",
+  },
+  {
+    name: "UPI",
+    icon: "/payments/upi.png",
   },
   {
     name: "Mastercard",
@@ -36,18 +36,6 @@ const paymentMethods = [
   {
     name: "Discover",
     icon: "/payments/discover.svg",
-  },
-  {
-    name: "PayPal",
-    icon: "/payments/paypal.svg",
-  },
-  {
-    name: "Klarna",
-    icon: "/payments/klarna.svg",
-  },
-  {
-    name: "Afterpay",
-    icon: "/payments/afterpay.svg",
   },
 ]
 
