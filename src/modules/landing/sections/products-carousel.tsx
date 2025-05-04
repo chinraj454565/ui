@@ -59,15 +59,15 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
         centeredSlides={true}
         speed={800}
         spaceBetween={20}
-        slidesPerView={1.8}
+        slidesPerView={1.4}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         className='products-carousel'
         breakpoints={{
           0: { slidesPerView: 1.2 },
           640: { slidesPerView: 1.3 },
-          768: { slidesPerView: 1.5 },
-          1024: { slidesPerView: 1.7 },
-          1280: { slidesPerView: 2.5 },
+          768: { slidesPerView: 1.6 },
+          1024: { slidesPerView: 1.6 },
+          1280: { slidesPerView: 1.6 },
         }}
       >
         {sliders.map((slider, index) => (
