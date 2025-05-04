@@ -4,7 +4,7 @@ import { Anchor, Button, ScrollArea } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { FC, useMemo, useState } from "react"
+import { FC, useMemo } from "react"
 import Menu from "../../ui/menu"
 
 interface MenuItem {
@@ -20,7 +20,6 @@ interface MenuItem {
 
 const LowerNavbar: FC = () => {
   const pathname = usePathname()
-  const [openMenu, setOpenMenu] = useState<string | null>(null)
 
   const menuItems = useMemo<MenuItem[]>(
     () => [
@@ -381,12 +380,11 @@ const LowerNavbar: FC = () => {
 
   const renderSubItems = (
     subItems: MenuItem[],
-    images?: Array<{ src: string; title: string; url: string }>,
-    closeMenu?: () => void // ✅ add callback to close menu
+    images?: Array<{ src: string; title: string; url: string }>
   ) => {
     return (
       <div className='container mx-auto py-6 flex flex-col md:flex-row gap-8'>
-        {/* Left Section */}
+        {/* Left Section (Text Items) */}
         <div className='flex-1 grid grid-cols-2 md:grid-cols-3 gap-6'>
           {subItems.map((subItem) => (
             <div key={subItem.href} className='space-y-4'>
@@ -405,7 +403,6 @@ const LowerNavbar: FC = () => {
                         target={
                           item.href.startsWith("https") ? "_blank" : undefined
                         }
-                        onClick={closeMenu} // ✅ close dropdown on click
                       >
                         {item.label}
                       </Anchor>
@@ -424,7 +421,6 @@ const LowerNavbar: FC = () => {
               <Link
                 key={index}
                 href={image.url}
-                onClick={closeMenu} // ✅ also close on image click
                 className='w-[220px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
               >
                 <Image
@@ -446,26 +442,24 @@ const LowerNavbar: FC = () => {
       </div>
     )
   }
-  const renderTopLevelCategories = () =>
-    menuItems.map((item) => (
+
+  const renderTopLevelCategories = () => {
+    return menuItems.map((item) => (
       <Menu
+        containSubItem={!!item.subItems}
         key={item.href}
         href={item.href}
-        containSubItem={!!item.subItems}
         render={item.label}
         target={item.href.startsWith("https") ? "_blank" : undefined}
-        isOpen={openMenu === item.href}
-        setOpen={(val) => setOpenMenu(val ? item.href : null)}
       >
-        {item.subItems && openMenu === item.href && (
+        {item.subItems && (
           <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
-            {renderSubItems(item.subItems, item.images, () =>
-              setOpenMenu(null)
-            )}
+            {renderSubItems(item.subItems, item.images)}
           </div>
         )}
       </Menu>
     ))
+  }
 
   return (
     <>
