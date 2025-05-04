@@ -4,7 +4,7 @@ import { Anchor, Button, ScrollArea } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { FC, useMemo } from "react"
+import { FC, useMemo, useState } from "react"
 import Menu from "../../ui/menu"
 
 interface MenuItem {
@@ -20,6 +20,7 @@ interface MenuItem {
 
 const LowerNavbar: FC = () => {
   const pathname = usePathname()
+  const [openMenu, setOpenMenu] = useState<string | null>(null)
 
   const menuItems = useMemo<MenuItem[]>(
     () => [
@@ -445,7 +446,6 @@ const LowerNavbar: FC = () => {
       </div>
     )
   }
-
   const renderTopLevelCategories = () =>
     menuItems.map((item) => (
       <Menu
@@ -454,14 +454,14 @@ const LowerNavbar: FC = () => {
         containSubItem={!!item.subItems}
         render={item.label}
         target={item.href.startsWith("https") ? "_blank" : undefined}
+        isOpen={openMenu === item.href}
+        setOpen={(val) => setOpenMenu(val ? item.href : null)}
       >
-        {item.subItems && (
+        {item.subItems && openMenu === item.href && (
           <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
-            {renderSubItems(item.subItems, item.images, () => {
-              // ❗ this closes the menu
-              const evt = new MouseEvent("mouseleave", { bubbles: true })
-              document.dispatchEvent(evt)
-            })}
+            {renderSubItems(item.subItems, item.images, () =>
+              setOpenMenu(null)
+            )}
           </div>
         )}
       </Menu>
