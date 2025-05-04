@@ -18,6 +18,17 @@ export const useOutOfStock = (variant: IProductVariant | undefined) => {
   return isOutOfStock
 }
 
+export const useOutOfStockForCart = (variant: IProductVariant | undefined) => {
+  if (!variant) return true
+
+  // For cart display, we don't want to show "out of stock" for the item that's already in the cart
+  // unless there's truly no inventory left
+  const isOutOfStock =
+    variant.inventoryQuantity === null || variant.inventoryQuantity <= 0
+
+  return isOutOfStock
+}
+
 export const useIsCartItemsInStock = () => {
   const { cart } = useCartManager()
 

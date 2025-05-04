@@ -2,7 +2,12 @@ import { IAddress } from "@/modules/types/address"
 import { create } from "zustand"
 
 type CheckoutStep = "shipping" | "payment" | "review"
-export type PaymentMethod = "cashOnDelivery" | "card" | "phonepe" | null
+export type PaymentMethod =
+  | "cashOnDelivery"
+  | "card"
+  | "phonepe"
+  | "ccavenue"
+  | null
 
 interface CheckoutState {
   currentStep: CheckoutStep

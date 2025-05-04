@@ -62,6 +62,14 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         queryKey: ["averageRating", product?.id],
       })
 
+      queryClient.invalidateQueries({
+        queryKey: ["checkReview", product?.id],
+      })
+
+      queryClient.invalidateQueries({
+        queryKey: ["productReviews", product?.id],
+      })
+
       router.push(`/product/${handler}/review/success`)
     },
     onError: (error: IApiError) => {
