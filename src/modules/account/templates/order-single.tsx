@@ -28,7 +28,7 @@ interface OrderSingleTemplateProps {
 const items = [
   {
     title: "Your Account",
-    href: "/account",
+    href: "/account/info",
   },
   {
     title: "Orders",
