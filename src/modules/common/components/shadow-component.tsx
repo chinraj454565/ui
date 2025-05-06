@@ -6,19 +6,36 @@ const ShadowDOMComponent = ({ htmlContent }: { htmlContent: string }) => {
 
   useEffect(() => {
     const host = hostRef.current
-    if (host) {
-      if (!host.shadowRoot) {
-        const shadow = host.attachShadow({ mode: "open" })
-        const contentContainer = document.createElement("div")
-        contentContainer.innerHTML = htmlContent
-        shadow.appendChild(contentContainer)
-      }
+    if (!host) return
+
+    let shadow = host.shadowRoot
+    if (!shadow) {
+      shadow = host.attachShadow({ mode: "open" })
     }
 
-    return () => {
-      if (host?.shadowRoot) {
-        host.shadowRoot.innerHTML = ""
+    // Clear previous content
+    shadow.innerHTML = ""
+
+    // Inject scoped styles
+    const style = document.createElement("style")
+    style.textContent = `
+      * {
+        box-sizing: border-box;
       }
+      img {
+        max-width: 100%;
+
+      }
+    `
+    shadow.appendChild(style)
+
+    // Inject content
+    const contentContainer = document.createElement("div")
+    contentContainer.innerHTML = htmlContent
+    shadow.appendChild(contentContainer)
+
+    return () => {
+      shadow.innerHTML = ""
     }
   }, [htmlContent])
 
