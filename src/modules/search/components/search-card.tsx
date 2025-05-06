@@ -361,7 +361,10 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       </div>
 
       <Link target='_blank' href={`/product/${product?.handle}`}>
-        <p className='text-sm group-hover:underline font-semibold'>
+        <p
+          className='text-sm group-hover:underline font-semibold '
+          style={{ padding: "12px 0 10px 0" }}
+        >
           {product?.title}
         </p>
         <p className='text-sm'>{product?.variants?.length} variants</p>

@@ -465,7 +465,7 @@ const LowerNavbar: FC = () => {
     <>
       <div className='bg-primary hidden md:block sticky top-0 z-30'>
         <div className='relative'>
-          <div className='container mx-auto flex items-center justify-start gap-8 text-sm'>
+          <div className='p-0 container mx-auto flex items-center justify-start gap-8 text-sm'>
             {renderTopLevelCategories()}
           </div>
         </div>
