@@ -6,6 +6,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { FC, useMemo } from "react"
 import Menu from "../../ui/menu"
+import HeaderSocialBar from "./socialMedia-header"
 
 interface MenuItem {
   label: string
@@ -464,12 +465,27 @@ const LowerNavbar: FC = () => {
   return (
     <>
       <div className='bg-primary hidden md:block sticky top-0 z-30'>
-        <div className='relative'>
-          <div className='p-0 container mx-auto flex items-center justify-start gap-8 text-sm'>
-            {renderTopLevelCategories()}
+        <div className='relative bg-[#D93C7F] text-white'>
+          <div className='container mx-auto flex items-center justify-between '>
+            {/* Left: Top-level categories */}
+            <div className='flex items-center gap-8 text-sm'>
+              {renderTopLevelCategories()}
+            </div>
+
+            {/* Right: Social Icons */}
+            <div className='flex items-center gap-4 text-sm'>
+              <HeaderSocialBar />
+            </div>
           </div>
         </div>
       </div>
+
+      {/* <div className='flex'>
+            <div className='p-0 container mx-auto flex items-center justify-start gap-8 text-sm'>
+              {renderTopLevelCategories()}
+            </div>
+            <HeaderSocialBar />
+          </div> */}
 
       {pathname === "/" && (
         <div className='sticky top-0 z-30 md:hidden bg-primary'>
