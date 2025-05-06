@@ -47,8 +47,8 @@ const Brands: FC<BrandsProps> = () => {
         <Anchor
           component={Link}
           href='/brands'
-          className='text-blue-500'
-          size='xs'
+          className='text-blue-500 font-bold'
+          size='sm'
         >
           Show all
         </Anchor>
