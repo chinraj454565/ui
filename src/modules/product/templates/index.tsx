@@ -59,12 +59,12 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
 
   return (
     <ProductProvider product={product} variant={product?.variants[0]}>
-      <div className='container my-5'>
+      <div className='container my-5 overflow-hidden  '>
         <Breadcrumbs
           separator={<LuChevronRight size={16} />}
           classNames={{
-            root: "overflow-hidden",
-            separator: "flex-shrink-0",
+            root: "overflow-hidden max-w-[250px]",
+            separator: "flex-shrink-0  overflow-hidden max-w-[250px]",
           }}
         >
           {breadCrumbsItems}

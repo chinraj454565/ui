@@ -2,6 +2,7 @@
 import { useCartEligibility } from "@/modules/cart/hooks/use-cart-eligibility"
 import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import { getPaymentMethod } from "@/modules/core/lib/payment"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Divider } from "@mantine/core"
 import Link from "next/link"
@@ -139,11 +140,7 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
             <div>
               <h3 className='font-semibold mb-2'>Payment Method:</h3>
               <p className='text-sm capitalize'>
-                {selectedPaymentMethod === "cashOnDelivery"
-                  ? "Cash on Delivery"
-                  : selectedPaymentMethod === "phonepe"
-                  ? "Phonepe"
-                  : "Credit/Debit Card"}
+                {getPaymentMethod(selectedPaymentMethod)}
               </p>
             </div>
           </>

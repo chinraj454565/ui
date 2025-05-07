@@ -6,6 +6,7 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { FC, useMemo } from "react"
 import Menu from "../../ui/menu"
+import HeaderSocialBar from "./socialMedia-header"
 
 interface MenuItem {
   label: string
@@ -380,7 +381,8 @@ const LowerNavbar: FC = () => {
 
   const renderSubItems = (
     subItems: MenuItem[],
-    images?: Array<{ src: string; title: string; url: string }>
+    images?: Array<{ src: string; title: string; url: string }>,
+    onClose?: () => void
   ) => {
     return (
       <div className='container mx-auto py-6 flex flex-col md:flex-row gap-8'>
@@ -403,6 +405,7 @@ const LowerNavbar: FC = () => {
                         target={
                           item.href.startsWith("https") ? "_blank" : undefined
                         }
+                        onClick={onClose}
                       >
                         {item.label}
                       </Anchor>
@@ -422,6 +425,7 @@ const LowerNavbar: FC = () => {
                 key={index}
                 href={image.url}
                 className='w-[220px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
+                onClick={onClose}
               >
                 <Image
                   src={image.src}
@@ -452,11 +456,13 @@ const LowerNavbar: FC = () => {
         render={item.label}
         target={item.href.startsWith("https") ? "_blank" : undefined}
       >
-        {item.subItems && (
-          <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
-            {renderSubItems(item.subItems, item.images)}
-          </div>
-        )}
+        {({ onClose }) =>
+          item.subItems && (
+            <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
+              {renderSubItems(item.subItems, item.images, onClose)}
+            </div>
+          )
+        }
       </Menu>
     ))
   }
@@ -464,12 +470,27 @@ const LowerNavbar: FC = () => {
   return (
     <>
       <div className='bg-primary hidden md:block sticky top-0 z-30'>
-        <div className='relative'>
-          <div className='container mx-auto flex items-center justify-start gap-8 text-sm'>
-            {renderTopLevelCategories()}
+        <div className='relative bg-[#D93C7F] text-white'>
+          <div className='container mx-auto flex items-center justify-between '>
+            {/* Left: Top-level categories */}
+            <div className='flex items-center gap-8 text-sm'>
+              {renderTopLevelCategories()}
+            </div>
+
+            {/* Right: Social Icons */}
+            <div className='flex items-center gap-4 text-sm'>
+              <HeaderSocialBar />
+            </div>
           </div>
         </div>
       </div>
+
+      {/* <div className='flex'>
+            <div className='p-0 container mx-auto flex items-center justify-start gap-8 text-sm'>
+              {renderTopLevelCategories()}
+            </div>
+            <HeaderSocialBar />
+          </div> */}
 
       {pathname === "/" && (
         <div className='sticky top-0 z-30 md:hidden bg-primary'>
