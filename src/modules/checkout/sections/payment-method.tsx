@@ -106,6 +106,9 @@ const PaymentMethod: FC = () => {
     }
   }
 
+  const availableBalance =
+    parseInt(rewardPoints.toString()) - (cart?.rewardPointsApplied || 0)
+
   return (
     <div className='py-4'>
       <div className='flex justify-between items-center'>
@@ -147,9 +150,9 @@ const PaymentMethod: FC = () => {
                   Your available balance
                 </h2>
                 <p className='text-sm'>
-                  {parseInt(rewardPoints.toString())} (₹
+                  {parseInt(availableBalance.toString())} (₹
                   {parseInt(
-                    (parseInt(rewardPoints.toString()) / 10).toString()
+                    (parseInt(availableBalance.toString()) / 10).toString()
                   ).toString()}
                   )
                 </p>
