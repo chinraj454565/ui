@@ -52,8 +52,8 @@ const Blogs: FC<BlogsProps> = ({ posts }) => {
           <Anchor
             target='_blank'
             href='https://blog.beautybarn.in'
-            className='text-blue-500'
-            size='xs'
+            className='text-blue-500 font-bold'
+            size='sm'
           >
             Visit our blog
           </Anchor>

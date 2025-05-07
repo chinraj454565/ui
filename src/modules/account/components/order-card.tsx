@@ -94,17 +94,17 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
             </Popover>
           </div>
         </div>
-        <div className='order-1 md:order-2 flex flex-wrap mb-1 md:mb-0'>
+        <div className='order-1 md:order-2  flex-wrap mb-1 md:mb-0'>
           <p className='text-xs'>Order # {order.id}</p>
           {!single && (
-            <div className='flex justify-end'>
+            <div className='flex justify-end mt-1'>
               <Anchor
                 component={Link}
                 className='text-xs'
                 underline='always'
                 href={`/account/orders/${order.id}`}
               >
-                View Order
+                View Order Details
               </Anchor>
             </div>
           )}

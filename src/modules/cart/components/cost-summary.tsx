@@ -19,23 +19,7 @@ interface CostSummaryProps {
 const paymentMethods = [
   {
     name: "Visa",
-    icon: "/payments/visa.svg",
-  },
-  {
-    name: "UPI",
-    icon: "/payments/upi.png",
-  },
-  {
-    name: "Mastercard",
-    icon: "/payments/mastercard.svg",
-  },
-  {
-    name: "American Express",
-    icon: "/payments/americanExpress.svg",
-  },
-  {
-    name: "Discover",
-    icon: "/payments/discover.svg",
+    icon: "/payments/ccavenue.png",
   },
 ]
 

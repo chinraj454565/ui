@@ -151,8 +151,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
-        <div className='flex items-center gap-2'>
-          <h1 className='text-2xl font-bold'>{product?.title}</h1>
+        <div className='flex items-center gap-2 max-w-[250px] overflow-hidden'>
+          <h1 className='text-2xl font-bold max-w-full overflow-hidden'>
+            {product?.title}
+          </h1>
           {currentVariant &&
             currentVariant.originalPrice &&
             currentVariant.currentPrice &&

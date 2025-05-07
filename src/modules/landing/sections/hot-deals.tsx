@@ -29,8 +29,8 @@ const HotDeals: FC<HotDealsProps> = () => {
         <Anchor
           component={Link}
           href='/search?sortBy=best-selling'
-          className='text-blue-500'
-          size='xs'
+          className='text-blue-500 font-bold'
+          size='sm'
         >
           Show more
         </Anchor>
