@@ -94,3 +94,18 @@ select {
 :root {
   color-scheme: light !important;
 }
+
+/* Fix for slider initialization */
+.products-carousel.initializing .swiper-slide {
+  @apply !opacity-70 !scale-100;
+  transition: none !important;
+}
+
+.products-carousel.initializing .swiper-slide * {
+  transition: none !important;
+}
+
+/* Apply transitions only after initialization */
+.products-carousel:not(.initializing) .swiper-slide * {
+  @apply transition-all duration-300;
+}
