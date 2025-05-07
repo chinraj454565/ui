@@ -63,8 +63,8 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         <Breadcrumbs
           separator={<LuChevronRight size={16} />}
           classNames={{
-            root: "overflow-hidden max-w-[250px]",
-            separator: "flex-shrink-0  overflow-hidden max-w-[250px]",
+            root: "flex-nowrap overflow-hidden max-w-[300px] whitespace-nowrap",
+            separator: "flex-shrink-0 text-gray-400",
           }}
         >
           {breadCrumbsItems}

@@ -9,41 +9,51 @@ import { HiHeart, HiOutlineHeart } from "react-icons/hi2"
 
 interface ProductDetailWishlistProps {
   variantId: string
+  wishlistCount: number
+  setWishlistCount: (count: number) => void
 }
 
 const ProductDetailWishlist: FC<ProductDetailWishlistProps> = ({
   variantId,
+  wishlistCount,
+  setWishlistCount,
 }) => {
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
   const { data } = useIsProductInWishList(variantId)
   const { mutate: addToWishlist } = useAddToWishList()
   const { mutate: removeFromWishlist } = useRemoveFromWishList()
+
+  const handleClick = () => {
+    if (!isAuthenticated) {
+      setCurrentView("sign-in-email")
+      return
+    }
+
+    if (data) {
+      removeFromWishlist(variantId, {
+        onSuccess: () => setWishlistCount(wishlistCount - 1),
+      })
+    } else {
+      addToWishlist(variantId, {
+        onSuccess: () => setWishlistCount(wishlistCount + 1),
+      })
+    }
+  }
+
   return (
-    <>
-      <ActionIcon
-        onClick={() => {
-          if (isAuthenticated) {
-            if (data) {
-              removeFromWishlist(variantId)
-            } else {
-              addToWishlist(variantId)
-            }
-          } else {
-            setCurrentView("sign-in-email")
-          }
-        }}
-        variant='subtle'
-        size='lg'
-        color='primary'
-      >
-        {data ? (
-          <HiHeart className='w-7 h-7' />
-        ) : (
-          <HiOutlineHeart className='w-7 h-7' />
-        )}
-      </ActionIcon>
-    </>
+    <ActionIcon
+      onClick={handleClick}
+      variant='subtle'
+      size='lg'
+      color='primary'
+    >
+      {data ? (
+        <HiHeart className='w-7 h-7' />
+      ) : (
+        <HiOutlineHeart className='w-7 h-7' />
+      )}
+    </ActionIcon>
   )
 }
 export default ProductDetailWishlist
