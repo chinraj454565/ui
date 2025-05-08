@@ -51,6 +51,7 @@ const ModalsQuickLookModal: FC<ModalsQuickLookModalProps> = ({
       parseInt(quantity)
     )
   }
+  const [wishlistCount, setWishlistCount] = useState<number>(0)
   return (
     <Modal
       size='65rem'
@@ -192,6 +193,8 @@ const ModalsQuickLookModal: FC<ModalsQuickLookModalProps> = ({
               </div>
               <ProductDetailWishlist
                 variantId={selectedVariant?.id as string}
+                wishlistCount={wishlistCount}
+                setWishlistCount={setWishlistCount}
               />
             </div>
           </div>
