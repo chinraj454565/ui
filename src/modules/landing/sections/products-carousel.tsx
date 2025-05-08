@@ -1,11 +1,11 @@
 "use client"
-import { useState, type FC } from "react"
+import { useEffect, useState, type FC } from "react"
 
+import { cn } from "@/libs/cn"
 import { ILandingSlider } from "@/modules/types/landing-slider"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import SwiperProductCard from "../components/swiper-product-card"
-import { cn } from "@/libs/cn"
 
 const banners = [
   {
@@ -50,8 +50,20 @@ interface ProductsCarouselProps {
 
 const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
   const [activeIndex, setActiveIndex] = useState(0)
+  const [isInitialized, setIsInitialized] = useState(false)
+
+  // Use effect to ensure initialization state is properly set
+  useEffect(() => {
+    // Set a small delay to ensure CSS is applied before initialization
+    const timer = setTimeout(() => {
+      setIsInitialized(true)
+    }, 100)
+
+    return () => clearTimeout(timer)
+  }, [])
+
   return (
-    <div className='relative w-full  mt-2'>
+    <div className='relative w-full mt-2'>
       <Swiper
         modules={[Navigation]}
         navigation
@@ -61,7 +73,11 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
         spaceBetween={20}
         slidesPerView={1.4}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        className='products-carousel'
+        onInit={() => {
+          // Set a small delay to ensure the swiper is fully initialized
+          setTimeout(() => setIsInitialized(true), 50)
+        }}
+        className={`products-carousel ${!isInitialized ? "initializing" : ""}`}
         breakpoints={{
           0: { slidesPerView: 1.2 },
           640: { slidesPerView: 1.3 },
@@ -74,8 +90,8 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
           <SwiperSlide
             key={index}
             className={cn(
-              "transition-all duration-300",
-              "w-full"
+              "w-full",
+              isInitialized ? "transition-all duration-300" : ""
               // REMOVE horizontal paddings if using centeredSlides
             )}
           >
