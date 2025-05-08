@@ -115,10 +115,10 @@ const CheckoutTemplate: FC = () => {
       router.push("/cart")
     }
 
-    if (cart?.totalItems === 0) {
-      router.push("/cart")
-      return
-    }
+    // if (cart?.totalItems === 0) {
+    //   router.push("/cart")
+    //   return
+    // }
   }, [cart, router])
 
   if (!cart) {
