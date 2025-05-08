@@ -3,6 +3,7 @@
 import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
+import { getPaymentMethod } from "@/modules/core/lib/payment"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Button, Card, Divider, Radio } from "@mantine/core"
 import Image from "next/image"
@@ -115,7 +116,7 @@ const PaymentMethod: FC = () => {
         <h2 className='text-lg md:text-xl font-bold'>Payment Method</h2>
         <div className='flex items-center gap-2'>
           {cart?.paymentMethod && !editingPaymentMethod && (
-            <p>{renderPaymentMethodText(cart.paymentMethod)}</p>
+            <p>{getPaymentMethod(cart.paymentMethod)}</p>
           )}
           {cart?.paymentMethod && (
             <Anchor
@@ -140,7 +141,7 @@ const PaymentMethod: FC = () => {
       </div>
 
       {!editingPaymentMethod && cart?.paymentMethod ? (
-        <p className='mt-2'>{renderPaymentMethodText(cart.paymentMethod)}</p>
+        <p className='mt-2'>{getPaymentMethod(cart.paymentMethod)}</p>
       ) : (
         <>
           <Card className='shadow-card my-3'>

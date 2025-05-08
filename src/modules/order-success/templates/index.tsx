@@ -1,5 +1,6 @@
 "use client"
 
+import { getPaymentMethod } from "@/modules/core/lib/payment"
 import ProductImage from "@/modules/product/components/product-image"
 import { PaymentStatus } from "@/modules/types/order"
 import {
@@ -173,14 +174,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                     Payment Information
                   </h3>
                   <div className='text-xs space-y-1'>
-                    <p>
-                      Method:{" "}
-                      {order?.payments?.method === "cashOnDelivery"
-                        ? "Cash on Delivery"
-                        : order?.payments?.method === "phonepe"
-                        ? "PhonePe"
-                        : "Card"}
-                    </p>
+                    <p>Method: {getPaymentMethod(order?.payments?.method)}</p>
                   </div>
                 </Card>
 

@@ -4,7 +4,7 @@ import { ReactNode, useState, type FC } from "react"
 
 interface MenuProps {
   render: ReactNode
-  children: ReactNode
+  children: (props: { onClose: () => void }) => ReactNode
   href?: string
   containSubItem?: boolean
   target?: string
@@ -18,15 +18,16 @@ const Menu: FC<MenuProps> = ({
   target,
 }) => {
   const [open, setOpen] = useState(false)
+  const onClose = () => setOpen(false)
 
   return (
     <div>
       <Link
         href={href || "/product-category/all"}
         target={target}
-        onClick={() => setOpen(false)}
+        onClick={onClose}
         onMouseOver={() => setOpen(true)}
-        onMouseLeave={() => setOpen(false)}
+        onMouseLeave={onClose}
         className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'
       >
         {render}
@@ -55,15 +56,15 @@ const Menu: FC<MenuProps> = ({
         <>
           <div
             className='absolute top-full left-0 right-0 h-[100vh] bg-black/50 z-[999]'
-            onClick={() => setOpen(false)} // ✅ THIS is enough
+            onClick={onClose}
           />
           <div className='absolute z-[1000] w-full top-full left-0 right-0'>
             <div
               onMouseOver={() => setOpen(true)}
-              onMouseLeave={() => setOpen(false)}
+              onMouseLeave={onClose}
               className='bg-white rounded-b px-4 '
             >
-              <div className='container'>{children}</div>
+              <div className='container'>{children({ onClose })}</div>
             </div>
           </div>
         </>

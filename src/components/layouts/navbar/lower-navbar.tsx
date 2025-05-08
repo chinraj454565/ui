@@ -381,7 +381,8 @@ const LowerNavbar: FC = () => {
 
   const renderSubItems = (
     subItems: MenuItem[],
-    images?: Array<{ src: string; title: string; url: string }>
+    images?: Array<{ src: string; title: string; url: string }>,
+    onClose?: () => void
   ) => {
     return (
       <div className='container mx-auto py-6 flex flex-col md:flex-row gap-8'>
@@ -404,6 +405,7 @@ const LowerNavbar: FC = () => {
                         target={
                           item.href.startsWith("https") ? "_blank" : undefined
                         }
+                        onClick={onClose}
                       >
                         {item.label}
                       </Anchor>
@@ -422,7 +424,8 @@ const LowerNavbar: FC = () => {
               <Link
                 key={index}
                 href={image.url}
-                className='w-[260px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
+                className='w-[220px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
+                onClick={onClose}
               >
                 <Image
                   src={image.src}
@@ -453,11 +456,13 @@ const LowerNavbar: FC = () => {
         render={item.label}
         target={item.href.startsWith("https") ? "_blank" : undefined}
       >
-        {item.subItems && (
-          <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
-            {renderSubItems(item.subItems, item.images)}
-          </div>
-        )}
+        {({ onClose }) =>
+          item.subItems && (
+            <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
+              {renderSubItems(item.subItems, item.images, onClose)}
+            </div>
+          )
+        }
       </Menu>
     ))
   }
