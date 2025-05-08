@@ -6,7 +6,7 @@ import { IProduct, IProductVariant } from "@/modules/types/product"
 import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
 import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Badge, Button, Rating } from "@mantine/core"
+import { ActionIcon, Badge, Button, Rating, Text } from "@mantine/core"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import type { FC } from "react"
@@ -219,9 +219,15 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                             </div>
                           )}
                         </button>
-                        <p className='text-xs mt-1 font-medium text-center truncate'>
+                        <p className='text-xs mt-1 line-clamp-2 font-medium text-center truncate'>
                           {variant.title}
                         </p>
+                        {/* <Text
+                          className='line-clamp-2 text-xs font-light text-white'
+                          style={{ width: 140 }}
+                        >
+                          {variant.title}
+                        </Text> */}
                         <p className='text-xs text-center text-gray-600'>
                           Rs. {Math.floor(variant.currentPrice || 0)}
                         </p>
@@ -362,8 +368,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 
       <Link target='_blank' href={`/product/${product?.handle}`}>
         <p
-          className='text-sm group-hover:underline font-semibold '
-          style={{ padding: "12px 0 10px 0" }}
+          className='text-sm group-hover:underline font-semibold line-clamp-2'
+          style={{ margin: "12px 0 10px 0" }}
         >
           {product?.title}
         </p>

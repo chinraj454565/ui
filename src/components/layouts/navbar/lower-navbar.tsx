@@ -419,7 +419,7 @@ const LowerNavbar: FC = () => {
 
         {/* Right Section (Images) */}
         {images && images.length > 0 && (
-          <div className='col-span-12 md:col-span-5 grid auto-cols-max grid-flow-col gap-4 overflow-x-auto'>
+          <div className='col-span-12 md:col-span-5 grid auto-cols-max grid-flow-col gap-12 overflow-x-auto'>
             {images.map((image, index) => (
               <Link
                 key={index}
@@ -430,7 +430,7 @@ const LowerNavbar: FC = () => {
                 <Image
                   src={image.src}
                   alt={image.title}
-                  width={400}
+                  width={300}
                   height={300}
                   className='w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 rounded-lg'
                 />

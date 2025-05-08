@@ -2,7 +2,14 @@
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
 import { IProduct, IProductVariant } from "@/modules/types/product"
-import { Badge, Button, Divider, NativeSelect, Rating } from "@mantine/core"
+import {
+  Badge,
+  Button,
+  Divider,
+  NativeSelect,
+  Rating,
+  Tooltip,
+} from "@mantine/core"
 
 import { useSocket } from "@/modules/common/hooks/use-socket"
 import useSetting from "@/modules/store-settings/queries/use-settings"
@@ -26,6 +33,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const [selectedOptions, setSelectedOptions] = useState<
     Record<string, string>
   >({})
+
+  const [wishlistCount, setWishlistCount] = useState<number>(
+    product?._count?.lists || 0
+  )
 
   const { data: showStockQuantityData, isLoading: isShowStockQuantityLoading } =
     useSetting({
@@ -151,10 +162,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
-        <div className='flex items-center gap-2 max-w-[250px] overflow-hidden'>
-          <h1 className='text-2xl font-bold max-w-full overflow-hidden'>
-            {product?.title}
-          </h1>
+        <div className='flex items-center gap-2  overflow-hidden'>
+          <Tooltip label={product?.title} multiline withArrow>
+            <h1 className='text-2xl font-bold max-w-full line-clamp-2 cursor-help'>
+              {product?.title}
+            </h1>
+          </Tooltip>
           {currentVariant &&
             currentVariant.originalPrice &&
             currentVariant.currentPrice &&
@@ -209,7 +222,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             <span className='ml-1 text-sm whitespace-nowrap text-gray-600'>
               {Intl.NumberFormat("en-US", {
                 notation: "compact",
-              }).format(product?._count.lists || 0)}{" "}
+              }).format(wishlistCount)}{" "}
               loves
             </span>
           </div>
@@ -351,7 +364,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             </Button>
           )}
         </div>
-        <ProductDetailWishlist variantId={currentVariant?.id as string} />
+        <ProductDetailWishlist
+          variantId={currentVariant?.id as string}
+          wishlistCount={wishlistCount}
+          setWishlistCount={setWishlistCount}
+        />
       </div>
 
       <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
@@ -400,7 +417,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             </Button>
           )}
         </div>
-        <ProductDetailWishlist variantId={currentVariant?.id as string} />
+        <ProductDetailWishlist
+          variantId={currentVariant?.id as string}
+          wishlistCount={wishlistCount}
+          setWishlistCount={setWishlistCount}
+        />
       </div>
     </div>
   )
