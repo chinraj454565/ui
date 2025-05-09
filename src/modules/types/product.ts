@@ -178,3 +178,18 @@ export interface IProductOptionValue {
   createdById: string | null
   productOption: IProductOption
 }
+
+export interface IProductSubscribePayload {
+  email: string
+  variantId: string
+}
+
+export interface IProductSubscriptionStatus {
+  isSubscribed: boolean
+}
+
+export interface IProductSubscribeResponse {
+  success: boolean
+  message: string
+  inStock: boolean
+}
