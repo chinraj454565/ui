@@ -273,7 +273,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       </div>
       <div className='mt-4 gap-2 flex flex-wrap'>
         {product?.variants?.map((variant) => {
-          const isSelected = currentVariant?.id === variant?.id
+          console.log("variant=======", product?.variants[1])
+          const isSelected =
+            product?.variants.length > 1
+              ? currentVariant?.id === variant?.id
+              : product?.variants[0]
 
           return (
             <div

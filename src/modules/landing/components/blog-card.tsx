@@ -25,7 +25,7 @@ const BlogCard: FC<BlogCardProps> = ({ post }) => {
       <Image
         unoptimized
         src={
-          post._embedded?.["wp:featuredmedia"]?.[0].media_details.sizes.medium
+          post._embedded?.["wp:featuredmedia"]?.[0].media_details?.sizes?.medium
             .source_url || ""
         }
         alt={post.title.rendered}

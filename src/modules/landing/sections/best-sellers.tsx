@@ -21,8 +21,8 @@ const BestSellers: FC<BestSellersProps> = () => {
   )
   return (
     <div className='container'>
-      <div className='justify-between flex items-center mb-4'>
-        <h2 className='ml-2 text-xl font-bold my-4'>Best Sellers</h2>
+      <div className='justify-between flex items-center '>
+        <h2 className='ml-2 text-xl font-bold '>Best Sellers</h2>
         <Anchor
           component={Link}
           href='/search?sortBy=best-selling'
