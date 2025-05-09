@@ -124,54 +124,50 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
               Package {order.deliveredAt ? "was" : "will be"} handed to resident
             </p>
           </div>
-          <div className='flex flex-col justify-center gap-2 items-center'>
-            <Badge
-              variant='light'
-              color={
-                order.status === OrderStatus.CANCELLED
-                  ? "red"
-                  : order.payments?.method === "cashOnDelivery"
-                  ? "yellow"
+          {order.status !== OrderStatus.CANCELLED && (
+            <div className='flex flex-col justify-center gap-2 items-center'>
+              <Badge
+                variant='light'
+                color={
+                  order.payments?.method === "cashOnDelivery"
+                    ? "yellow"
+                    : order.payments?.status === PaymentStatus.PAID
+                    ? "green"
+                    : order.payments?.status === PaymentStatus.PENDING
+                    ? "yellow"
+                    : order.payments?.status === PaymentStatus.REFUNDED
+                    ? "blue"
+                    : "gray"
+                }
+              >
+                {order.payments?.method === "cashOnDelivery"
+                  ? "COD"
                   : order.payments?.status === PaymentStatus.PAID
-                  ? "green"
+                  ? "Paid"
                   : order.payments?.status === PaymentStatus.PENDING
-                  ? "yellow"
+                  ? "Payment Pending"
                   : order.payments?.status === PaymentStatus.FAILED
-                  ? "red"
+                  ? "Payment Failed"
                   : order.payments?.status === PaymentStatus.REFUNDED
-                  ? "blue"
-                  : "gray"
-              }
-            >
-              {order.status === OrderStatus.CANCELLED
-                ? "Cancelled"
-                : order.payments?.method === "cashOnDelivery"
-                ? "COD"
-                : order.payments?.status === PaymentStatus.PAID
-                ? "Paid"
-                : order.payments?.status === PaymentStatus.PENDING
-                ? "Payment Pending"
-                : order.payments?.status === PaymentStatus.FAILED
-                ? "Payment Failed"
-                : order.payments?.status === PaymentStatus.REFUNDED
-                ? "Refunded"
-                : "Unknown Status"}
-            </Badge>
+                  ? "Refunded"
+                  : null}
+              </Badge>
 
-            {order?.payments?.status !== PaymentStatus.PAID &&
-              order?.status !== OrderStatus.CANCELLED &&
-              (order?.payments?.method === "phonepe" ||
-                order?.payments?.method === "ccavenue") && (
-                <Button
-                  variant='outline'
-                  size='xs'
-                  loading={makePaymentOrderMutation.isPending}
-                  onClick={handleRetryPayment}
-                >
-                  Retry Payment
-                </Button>
-              )}
-          </div>
+              {order.payments?.status !== PaymentStatus.PAID &&
+                (order.payments?.method === "phonepe" ||
+                  order.payments?.method === "ccavenue") && (
+                  <Button
+                    variant='outline'
+                    size='xs'
+                    loading={makePaymentOrderMutation.isPending}
+                    onClick={handleRetryPayment}
+                  >
+                    Retry Payment
+                  </Button>
+                )}
+            </div>
+          )}
+
           <div className='flex gap-2 w-[230px]'>
             {order.status !== OrderStatus.CANCELLED && (
               <Button
