@@ -1,4 +1,6 @@
 import typography from "@tailwindcss/typography"
+import lineClamp from "@tailwindcss/line-clamp"
+
 import type { Config } from "tailwindcss"
 
 const config: Config = {
@@ -20,6 +22,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [typography],
+  plugins: [typography, lineClamp],
 }
 export default config

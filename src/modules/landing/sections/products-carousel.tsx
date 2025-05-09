@@ -7,43 +7,6 @@ import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import SwiperProductCard from "../components/swiper-product-card"
 
-const banners = [
-  {
-    color: "bg-primary text-white",
-    image: "/banner-2.png",
-    title: "Gentle Black Cleansing Puff",
-    description: "Double cleanse like a pro",
-    link: "/product",
-    price: "6",
-  },
-  {
-    color: "bg-stone-500 text-white",
-    image: "/banner-3.png",
-    title: "I’m from Ginseng Mask 120g",
-    description:
-      "I’m from Ginseng Mask 120g | FREE CO2 CARBOXY THERAPY FACIAL BRUSH",
-    link: "/product",
-    price: "6",
-  },
-  {
-    color: "bg-green-500 text-white",
-    image: "/banner-4.png",
-    title: "New Farmacy Honey Vanilla Cream",
-    description: "The Fan Fave formula in a limited edition scent",
-    link: "/product",
-    price: "6",
-  },
-  {
-    color: "bg-primary text-white",
-    image: "/banner-2.png",
-    title: "Gentle Black Cleansing Puff",
-    description: "Double cleanse like a pro",
-
-    link: "/product",
-    price: "6",
-  },
-]
-
 interface ProductsCarouselProps {
   sliders: ILandingSlider[]
 }
@@ -52,13 +15,16 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
   const [activeIndex, setActiveIndex] = useState(0)
   const [isInitialized, setIsInitialized] = useState(false)
 
-  // Use effect to ensure initialization state is properly set
+  // Clone slides if fewer than 4 to prevent white gaps
+  const adjustedSliders =
+    sliders.length < 4
+      ? [...sliders, ...sliders.slice(0, 4 - sliders.length)]
+      : sliders
+
   useEffect(() => {
-    // Set a small delay to ensure CSS is applied before initialization
     const timer = setTimeout(() => {
       setIsInitialized(true)
     }, 100)
-
     return () => clearTimeout(timer)
   }, [])
 
@@ -68,15 +34,12 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
         modules={[Navigation]}
         navigation
         loop
-        centeredSlides={true}
+        centeredSlides={adjustedSliders.length >= 4}
         speed={800}
         spaceBetween={20}
         slidesPerView={1.4}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-        onInit={() => {
-          // Set a small delay to ensure the swiper is fully initialized
-          setTimeout(() => setIsInitialized(true), 50)
-        }}
+        onInit={() => setTimeout(() => setIsInitialized(true), 50)}
         className={`products-carousel ${!isInitialized ? "initializing" : ""}`}
         breakpoints={{
           0: { slidesPerView: 1.2 },
@@ -86,13 +49,12 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
           1280: { slidesPerView: 1.6 },
         }}
       >
-        {sliders.map((slider, index) => (
+        {adjustedSliders.map((slider, index) => (
           <SwiperSlide
             key={index}
             className={cn(
               "w-full",
               isInitialized ? "transition-all duration-300" : ""
-              // REMOVE horizontal paddings if using centeredSlides
             )}
           >
             <SwiperProductCard
