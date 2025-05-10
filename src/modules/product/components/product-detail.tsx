@@ -54,9 +54,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     currentVariant?.inventoryQuantity ?? null
   )
 
-  console.log("currentVariant", currentVariant)
-  console.log("customer", customer)
-
   const { emit, on, off, isConnected } = useSocket(
     `${process.env.NEXT_PUBLIC_API_URL}/store/me/product-inventory`
   )
@@ -91,7 +88,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     }
   }, [currentVariant?.id, isConnected, emit, on, off, currentVariant])
 
-  // Check if current variant is in cart
   const currentVariantInCart = cart?.lineItems?.find(
     (item) => item.variantId === currentVariant?.id
   )
@@ -102,15 +98,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     resolvedInventory <= 0 ||
     (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
 
-  console.log("isOutOfStock", isOutOfStock)
-
-  // Calculate max quantity that can be added
   const maxQuantity =
     inventoryQuantity !== null
       ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
       : 10
 
-  // Generate quantity options based on available inventory
   const quantityOptions = Array.from(
     { length: Math.min(10, Math.max(0, maxQuantity)) },
     (_, i) => (i + 1).toString()
@@ -160,8 +152,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       parseInt(quantity)
     )
   }
-
-  console.log("isOutOfStock", isOutOfStock)
 
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
@@ -277,7 +267,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       </div>
       <div className='mt-4 gap-2 flex flex-wrap'>
         {product?.variants?.map((variant) => {
-          console.log("variant=======", product?.variants[1])
           const isSelected =
             product?.variants.length > 1
               ? currentVariant?.id === variant?.id
