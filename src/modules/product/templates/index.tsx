@@ -23,8 +23,6 @@ interface ProductTemplateProps {
 const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
   const { currentVariant, setCurrentVariant } = useProductContext()
 
-  console.log(product.breadCrumbs)
-
   const breadCrumbsItems = useMemo(() => {
     const items: { label: string; href: string; disabled?: boolean }[] = []
 

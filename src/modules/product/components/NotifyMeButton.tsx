@@ -15,18 +15,21 @@ const NotifyMeButton: React.FC<NotifyMeButtonProps> = ({
   variantId,
 }) => {
   const { mutate, isPending } = useSubscribeToStockNotification()
-  const [subscribed, setSubscribed] = useState(false)
-
-  const { isSubscribed, isLoading: isChecking } = useCheckStockNotification({
+  const {
+    isSubscribed: fetchedIsSubscribed,
+    isLoading: isChecking,
+    isError,
+  } = useCheckStockNotification({
     email,
     variantId,
   })
+  const [subscribed, setSubscribed] = useState(fetchedIsSubscribed)
 
   useEffect(() => {
-    if (isSubscribed) {
+    if (fetchedIsSubscribed) {
       setSubscribed(true)
     }
-  }, [isSubscribed])
+  }, [fetchedIsSubscribed])
 
   const handleSubscribe = () => {
     mutate(
@@ -40,6 +43,10 @@ const NotifyMeButton: React.FC<NotifyMeButtonProps> = ({
   }
 
   if (!email || !variantId || isChecking) return null
+
+  if (isError) {
+    return <div>Error checking subscription status</div>
+  }
 
   return (
     <Button
