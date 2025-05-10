@@ -95,39 +95,36 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
               <div>
                 <h3 className='font-semibold mb-2'>Payment Methods</h3>
                 <p>{getPaymentMethod(data?.data?.data?.payments?.method)}</p>
-                <Badge
-                  variant='light'
-                  color={
-                    order.status === OrderStatus.CANCELLED
-                      ? "red"
-                      : order.payments?.method === "cashOnDelivery"
+                {order.status === OrderStatus.CANCELLED && (
+                  <Badge
+                    variant='light'
+                    color={
+                      order.payments?.method === "cashOnDelivery"
                         ? "yellow"
                         : order.payments?.status === PaymentStatus.PAID
-                          ? "green"
-                          : order.payments?.status === PaymentStatus.PENDING
-                            ? "yellow"
-                            : order.payments?.status === PaymentStatus.FAILED
-                              ? "red"
-                              : order.payments?.status ===
-                                  PaymentStatus.REFUNDED
-                                ? "blue"
-                                : "gray"
-                  }
-                >
-                  {order.status === OrderStatus.CANCELLED
-                    ? "Cancelled"
-                    : order.payments?.method === "cashOnDelivery"
+                        ? "green"
+                        : order.payments?.status === PaymentStatus.PENDING
+                        ? "yellow"
+                        : order.payments?.status === PaymentStatus.FAILED
+                        ? "red"
+                        : order.payments?.status === PaymentStatus.REFUNDED
+                        ? "blue"
+                        : "gray"
+                    }
+                  >
+                    {order.payments?.method === "cashOnDelivery"
                       ? "COD"
                       : order.payments?.status === PaymentStatus.PAID
-                        ? "Paid"
-                        : order.payments?.status === PaymentStatus.PENDING
-                          ? "Payment Pending"
-                          : order.payments?.status === PaymentStatus.FAILED
-                            ? "Payment Failed"
-                            : order.payments?.status === PaymentStatus.REFUNDED
-                              ? "Refunded"
-                              : "Unknown Status"}
-                </Badge>
+                      ? "Paid"
+                      : order.payments?.status === PaymentStatus.PENDING
+                      ? "Payment Pending"
+                      : order.payments?.status === PaymentStatus.FAILED
+                      ? "Payment Failed"
+                      : order.payments?.status === PaymentStatus.REFUNDED
+                      ? "Refunded"
+                      : "Unknown Status"}
+                  </Badge>
+                )}
               </div>
             </div>
             <Card
