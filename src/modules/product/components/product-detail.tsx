@@ -178,15 +178,22 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               </Badge>
             )}
         </div>
-        <div className='flex items-center gap-2'>
+        <div className='flex items-center gap-2 '>
           <button
             onClick={() => {
               const el = document.getElementById("ratings")
               el?.scrollIntoView({ behavior: "smooth" })
             }}
-            className='flex items-center gap-1'
+            className='flex items-center gap-1 '
           >
-            <Rating value={averageRatingData?.averageRating || 0} readOnly />
+            <Rating
+              value={averageRatingData?.averageRating || 0}
+              readOnly
+              styles={{
+                root: { cursor: "pointer" },
+                symbolBody: { cursor: "pointer" },
+              }}
+            />
           </button>
 
           <button
