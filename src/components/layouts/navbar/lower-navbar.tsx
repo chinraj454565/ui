@@ -424,7 +424,7 @@ const LowerNavbar: FC = () => {
               <Link
                 key={index}
                 href={image.url}
-                className='w-[220px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
+                className='w-[270px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
                 onClick={onClose}
               >
                 <Image
