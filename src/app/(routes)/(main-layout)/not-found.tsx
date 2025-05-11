@@ -1,9 +1,4 @@
 import Link from "next/link"
-import TopHeader from "@/components/layouts/navbar/top-header"
-import Navbar from "@/components/layouts/navbar/navbar"
-import LowerNavbar from "@/components/layouts/navbar/lower-navbar"
-import Footer from "@/components/layouts/footer/footer"
-import FooterNavbar from "@/components/layouts/footer/footer-navbar"
 
 export default function NotFound() {
   return (
