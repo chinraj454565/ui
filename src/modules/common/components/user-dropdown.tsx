@@ -70,7 +70,10 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
               <Image src='/me-active.svg' alt='user' width={32} height={32} />
               <div className='flex flex-col'>
                 <span className='text-xs font-bold text-left'>
-                  Hi, {customer.firstName}
+                  Hi,{" "}
+                  {customer.firstName.length > 10
+                    ? customer.firstName.slice(0, 10) + "…"
+                    : customer.firstName}
                 </span>
                 <Link
                   href='/account/rewards'
@@ -120,7 +123,10 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                 <p className='text-sm font-bold leading-tight'>
                   Happy{" "}
                   {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
-                  {customer.firstName}
+                  Hi,{" "}
+                  {customer.firstName.length > 10
+                    ? customer.firstName.slice(0, 10) + "…"
+                    : customer.firstName}
                 </p>
                 <p className='text-sm'>{customer.email}</p>
               </div>
