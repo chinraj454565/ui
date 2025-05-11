@@ -301,56 +301,45 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
 
-        {/* Hover overlay */}
-        {product.variants.length === 1 ? (
-          isSingleVariantOutOfStock ? (
-            <Link
-              className='absolute inset-0 flex items-end justify-center pb-4'
-              target='_blank'
-              href={`/product/${product?.handle}`}
+        <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 pointer-events-none'>
+          {product.variants.length === 1 ? (
+            <Button
+              color={
+                isSingleVariantOutOfStock ? "gray" : isAdded ? "gray" : "pink"
+              }
+              variant={
+                isSingleVariantOutOfStock
+                  ? "light"
+                  : isAdded
+                  ? "subtle"
+                  : "filled"
+              }
+              className='w-[90%] mx-auto pointer-events-auto'
+              disabled={isSingleVariantOutOfStock}
+              onClick={(e) => {
+                e.preventDefault()
+                e.stopPropagation()
+                if (!isAdded && !isSingleVariantOutOfStock) {
+                  handleAddToCart(product.variants[0])
+                }
+              }}
             >
-              <Button
-                color='gray'
-                variant='light'
-                className='w-[90%] mx-auto'
-                disabled
-              >
-                Out of Stock
-              </Button>
-            </Link>
-          ) : (
-            <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-end justify-center pb-4'>
-              <Button
-                color={isAdded ? "gray" : "pink"}
-                variant={isAdded ? "subtle" : "filled"}
-                className='w-[90%] mx-auto pointer-events-auto'
-                onClick={(e) => {
-                  e.preventDefault()
-                  e.stopPropagation()
-                  if (!isAdded) handleAddToCart(product.variants[0])
-                }}
-              >
-                {isAdded ? "Added" : "Add to Cart"}
-              </Button>
-            </div>
-          )
-        ) : areAllVariantsOutOfStock ? (
-          <Link
-            className='absolute inset-0 flex items-end justify-center pb-4'
-            target='_blank'
-            href={`/product/${product?.handle}`}
-          >
+              {isSingleVariantOutOfStock
+                ? "Out of Stock"
+                : isAdded
+                ? "Added"
+                : "Add to Cart"}
+            </Button>
+          ) : areAllVariantsOutOfStock ? (
             <Button
               color='gray'
               variant='light'
-              className='w-[90%] mx-auto'
+              className='w-[90%] mx-auto pointer-events-auto'
               disabled
             >
               Out of Stock
             </Button>
-          </Link>
-        ) : (
-          <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 pointer-events-none'>
+          ) : (
             <Button
               color='pink'
               className='w-[90%] mx-auto pointer-events-auto'
@@ -362,8 +351,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             >
               Preview Variants
             </Button>
-          </div>
-        )}
+          )}
+        </div>
       </div>
 
       <Link target='_blank' href={`/product/${product?.handle}`}>
