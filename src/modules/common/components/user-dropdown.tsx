@@ -29,11 +29,11 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
     }, 10)
 
     setTimeout(() => {
-      setCurrentView(view) // ONLY set the modal page
-      setIsModalOpened(true) // open modal AFTER fade
+      setCurrentView(view)
+      setIsModalOpened(true)
       setShowOverlay(false)
       setIsTransitioning(false)
-    }, 900) // 900ms delay
+    }, 900)
   }
 
   const handleSignOut = () => {
@@ -169,25 +169,36 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
             </div>
           )}
           <Menu.Divider />
-
           <UserDropdownItem
             icon='track'
             title='Orders'
             description='View and track your orders'
-            href='/account/orders'
+            href={customer ? "/account/orders" : undefined}
+            onClick={
+              !customer ? () => handleOpenAuthModal("sign-up-email") : undefined
+            }
           />
+
           <UserDropdownItem
             icon='heart'
             title='Loves'
             description='View saved products'
-            href='/wish-list'
+            href={customer ? "/wish-list" : undefined}
+            onClick={
+              !customer ? () => handleOpenAuthModal("sign-up-email") : undefined
+            }
           />
+
           <Menu.Divider />
+
           <UserDropdownItem
             icon='account'
-            href='/account/info'
             title='Account Settings'
             description='Manage your account settings'
+            href={customer ? "/account/info" : undefined}
+            onClick={
+              !customer ? () => handleOpenAuthModal("sign-up-email") : undefined
+            }
           />
 
           {customer && (
