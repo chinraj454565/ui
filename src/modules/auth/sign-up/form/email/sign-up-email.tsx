@@ -133,7 +133,7 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
           radius='xl'
           color='primary'
           className=' w-1/2'
-          disabled={!isVerified}
+          // disabled={!isVerified}
         >
           Sign Up
         </Button>

@@ -61,7 +61,7 @@ const Footer: FC<FooterProps> = () => {
               <p className='text-xs'>Download Now</p>
             </div>
           </Link> */}
-          <Link href='/' className='flex items-center group gap-2'>
+          {/* <Link href='/' className='flex items-center group gap-2'>
             <Image
               src='/icons/sms-ko.svg'
               alt='find-store'
@@ -74,7 +74,7 @@ const Footer: FC<FooterProps> = () => {
               </p>
               <p className='text-xs'>Sign Up Now</p>
             </div>
-          </Link>
+          </Link> */}
           <Link href='/reward-points' className='flex items-center group gap-2'>
             {/* <Image
               src='/icons/cc-outline-ko.svg'
