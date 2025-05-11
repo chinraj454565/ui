@@ -54,9 +54,10 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
           </ProtectedLink>
         ) : null}
       </div>
-      <div className='max-w-4xl mx-auto grid md:grid-cols-2'>
-        <div className='md:border-r pr-10'>
-          <div>
+      <div className='flex flex-wrap md:flex-nowrap'>
+        {/* Left Section: max-width 80%, aligned left */}
+        <div className='w-full md:w-1/2 max-w-[40%]'>
+          <div className='pr-6'>
             <p className='text-sm mb-3'>Summary</p>
             <div className='flex items-center gap-5'>
               <div className='space-y-3 flex-1'>
@@ -95,17 +96,22 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
             </div>
           </div>
         </div>
-        <div className=' items-center p-5 text-xs mt-10 md:mt-0'>
-          Product reviews are managed by a third party to verify authenticity
-          and compliance with our{" "}
-          <Anchor
-            className='text-blue-500 text-xs'
-            href='/ratings-and-review-guidelines'
-          >
-            Ratings & Reviews Guidelines
-          </Anchor>
+
+        {/* Right Section: max-width 80%, centered */}
+        <div className='w-full md:w-1/2 max-w-[40%] mx-auto flex justify-center items-center p-5 text-xs mt-10 md:mt-0 text-center'>
+          <div>
+            Product reviews are managed by a third party to verify authenticity
+            and compliance with our{" "}
+            <Anchor
+              className='text-blue-500 text-xs'
+              href='/ratings-and-review-guidelines'
+            >
+              Ratings & Reviews Guidelines
+            </Anchor>
+          </div>
         </div>
       </div>
+
       {/* <div className='mt-10'>
 				<div className='text-sm'>Images From Reviews</div>
 				<Swiper
