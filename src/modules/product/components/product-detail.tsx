@@ -158,7 +158,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       <div className='flex flex-col gap-2'>
         <div className='flex items-center gap-2  overflow-hidden'>
           <Tooltip label={product?.title} multiline withArrow>
-            <h1 className='text-2xl font-bold max-w-full line-clamp-2 cursor-help'>
+            <h1 className='text-2xl font-bold max-w-full line-clamp-1 cursor-help'>
               {product?.title}
             </h1>
           </Tooltip>
