@@ -52,9 +52,9 @@ const NotifyMeButton: React.FC<NotifyMeButtonProps> = ({
     <Button
       size='lg'
       fullWidth
-      className={`rounded-full font-semibold text-sm mt-2 ${
+      className={`rounded-full  text-lg mt-2 ${
         subscribed
-          ? "bg-gray-300 text-gray-600 cursor-not-allowed"
+          ? "bg-gray-300 text-gray-500 cursor-not-allowed"
           : "bg-[#AE235B] hover:bg-[#77183E] text-white"
       }`}
       onClick={handleSubscribe}
