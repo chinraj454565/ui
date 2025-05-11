@@ -191,7 +191,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               readOnly
               styles={{
                 root: { cursor: "pointer" },
-                symbolBody: { cursor: "pointer" },
+                symbolBody: { cursor: "pointer", marginLeft: "5px 0 3px" },
               }}
             />
           </button>
