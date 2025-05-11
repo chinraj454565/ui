@@ -27,7 +27,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
     const items: { label: string; href: string; disabled?: boolean }[] = []
 
     if (product?.breadCrumbs) {
-      product?.breadCrumbs.forEach((breadcrumb) => {
+      product.breadCrumbs.forEach((breadcrumb) => {
         items.push({
           label: breadcrumb.label,
           href: `/product-category/${breadcrumb.handle}`,
@@ -46,9 +46,13 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         component={Link}
         key={item.label}
         href={item.disabled ? "#" : item.href}
-        className={cn("text-xs truncate", {
-          "text-gray-500 hover:no-underline": item.disabled,
-        })}
+        className={cn(
+          "text-xs max-w-[120px] truncate inline-block align-bottom",
+          "hover:max-w-[1000px] hover:whitespace-normal hover:overflow-visible hover:text-clip",
+          {
+            "text-gray-500 hover:no-underline": item.disabled,
+          }
+        )}
       >
         {item.label}
       </Anchor>
@@ -57,11 +61,11 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
 
   return (
     <ProductProvider product={product} variant={product?.variants[0]}>
-      <div className='container my-5 overflow-hidden  '>
+      <div className='container my-5   '>
         <Breadcrumbs
           separator={<LuChevronRight size={16} />}
           classNames={{
-            root: "flex-nowrap overflow-hidden max-w-[300px] whitespace-nowrap",
+            root: "flex-nowrap  whitespace-nowrap",
             separator: "flex-shrink-0 text-gray-400",
           }}
         >
