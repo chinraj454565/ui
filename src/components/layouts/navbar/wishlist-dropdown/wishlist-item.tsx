@@ -35,7 +35,7 @@ const WishlistItem: FC<WishlistItemProps> = ({ product }) => {
               />
             </div>
             <div>
-              <p className='text-xs font-semibold '>
+              <p className='text-xs font-semibold line-clamp-2'>
                 {product?.product?.title}
               </p>
 
