@@ -6,7 +6,7 @@ export const useCategory = (handler: string) => {
     queryKey: ["category", handler],
     queryFn: () => api.category.one(handler),
   })
-
+  console.log("data.data===================================", data)
   return {
     category: data?.data?.data,
     isLoading,

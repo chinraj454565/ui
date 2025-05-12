@@ -178,46 +178,47 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               </Badge>
             )}
         </div>
-        <div className='flex items-center gap-2 '>
-          <button
-            onClick={() => {
-              const el = document.getElementById("ratings")
-              el?.scrollIntoView({ behavior: "smooth" })
-            }}
-            className='flex items-center gap-1 '
-          >
-            <Rating
-              value={averageRatingData?.averageRating || 0}
-              readOnly
-              styles={{
-                root: { cursor: "pointer" },
-                symbolBody: { cursor: "pointer", marginLeft: "5px 0 3px" },
+        <div className='flex items-center gap-2'>
+          {/* Group hover only on stars */}
+          <div className='flex items-center gap-1 group'>
+            <button
+              onClick={() => {
+                const el = document.getElementById("ratings")
+                el?.scrollIntoView({ behavior: "smooth" })
               }}
-            />
-          </button>
+            >
+              <Rating
+                value={averageRatingData?.averageRating || 0}
+                readOnly
+                styles={{
+                  root: {},
+                  symbolBody: {
+                    cursor: "pointer",
+                    marginLeft: "5px 0 3px",
+                  },
+                }}
+              />
+            </button>
 
-          <button
-            onClick={() => {
-              const el = document.getElementById("ratings")
-              el?.scrollIntoView({ behavior: "smooth" })
-            }}
-          >
-            <p className='text-sm text-gray-500'>
+            <span className='text-sm text-gray-500 cursor-pointer'>
               {averageRatingData?.averageRating?.toFixed(1) || 0}/5.0
-            </p>
-          </button>
+            </span>
 
-          <button
-            onClick={() => {
-              const el = document.getElementById("reviews")
-              el?.scrollIntoView({ behavior: "smooth" })
-            }}
-          >
-            <p className='text-sm text-gray-500'>
-              ({averageRatingData?.totalReviews || 0} ratings)
-            </p>
-          </button>
+            <button
+              className='cursor-pointer'
+              onClick={() => {
+                const el = document.getElementById("reviews")
+                el?.scrollIntoView({ behavior: "smooth" })
+              }}
+            >
+              <span className='text-sm text-gray-500 border-b-2 border-transparent group-hover:border-gray-400 transition'>
+                ({averageRatingData?.totalReviews || 0} ratings)
+              </span>
+            </button>
+          </div>
+
           <Divider orientation='vertical' />
+
           <div className='flex items-center'>
             <IoHeart className='w-4 h-4 text-gray-600' />
             <span className='ml-1 text-sm whitespace-nowrap text-gray-600'>
@@ -228,6 +229,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             </span>
           </div>
         </div>
+
         {/* <p className='text-sm text-gray-500 font-medium'>
           Highly rated by customers for:{" "}
           <strong className='text-primary'>smell, satisfaction, frizz</strong>
