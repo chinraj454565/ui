@@ -11,10 +11,18 @@ interface FooterAccordionProps {
     title: string
     href: string
     target?: string
+    requiresAuth?: boolean
   }[]
+  customer?: any
+  onAuthRequired?: () => void
 }
 
-const FooterAccordion: FC<FooterAccordionProps> = ({ title, links }) => {
+const FooterAccordion: FC<FooterAccordionProps> = ({
+  title,
+  links,
+  customer,
+  onAuthRequired,
+}) => {
   const [isOpen, setIsOpen] = useState(false)
   return (
     <div className='border-b border-gray-600'>
@@ -38,13 +46,23 @@ const FooterAccordion: FC<FooterAccordionProps> = ({ title, links }) => {
       >
         {links.map((link) => (
           <div key={link.title}>
-            <Link
-              className='hover:underline text-xs inline-block'
-              href={link.href}
-              target={link.target || "_self"}
-            >
-              {link.title}
-            </Link>
+            {link.requiresAuth && !customer ? (
+              <button
+                type='button'
+                className='hover:underline text-xs inline-block text-left'
+                onClick={onAuthRequired}
+              >
+                {link.title}
+              </button>
+            ) : (
+              <Link
+                className='hover:underline text-xs inline-block'
+                href={link.href}
+                target={link.target || "_self"}
+              >
+                {link.title}
+              </Link>
+            )}
           </div>
         ))}
       </div>

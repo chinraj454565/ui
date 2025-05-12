@@ -118,8 +118,6 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   const brandName =
     brandsState.find((brand) => brand.handle === brandSlug)?.name || ""
 
-  console.log("brandName", brandName)
-
   return (
     <SearchProvider
       products={allProducts}

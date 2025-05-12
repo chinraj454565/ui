@@ -91,11 +91,11 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({
     const items: { label: string; href: string; disabled?: boolean }[] = []
 
     if (category?.breadcrumbs) {
-      category?.breadcrumbs.forEach((breadcrumb, i) => {
+      category.breadcrumbs.forEach((breadcrumb, i) => {
         items.push({
           label: breadcrumb.label,
           href: `/product-category/${breadcrumb.handle}`,
-          disabled: i === category?.breadcrumbs.length - 1,
+          disabled: i === category.breadcrumbs.length - 1,
         })
       })
     }
@@ -105,9 +105,13 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({
         component={Link}
         key={item.label}
         href={item.disabled ? "#" : item.href}
-        className={cn("text-xs", {
-          "text-gray-500 hover:no-underline": item.disabled,
-        })}
+        className={cn(
+          "text-xs max-w-[120px] truncate inline-block align-bottom",
+          "hover:max-w-[1000px] hover:whitespace-normal hover:overflow-visible hover:text-clip",
+          {
+            "text-gray-500 hover:no-underline": item.disabled,
+          }
+        )}
       >
         {item.label}
       </Anchor>

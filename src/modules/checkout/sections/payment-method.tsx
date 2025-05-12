@@ -187,19 +187,6 @@ const PaymentMethod: FC = () => {
                           </div>
                         }
                       />
-
-                      <Radio
-                        value='phonepe'
-                        label={
-                          <div className='flex flex-col gap-2'>
-                            <p className='font-bold'>UPI</p>
-                            <p className='text-xs'>
-                              Pay using UPI.{" "}
-                              {/* <Anchor className='text-xs'>Know More</Anchor> */}
-                            </p>
-                          </div>
-                        }
-                      />
                     </div>
                   </Radio.Group>
 

@@ -29,11 +29,11 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
     }, 10)
 
     setTimeout(() => {
-      setCurrentView(view) // ONLY set the modal page
-      setIsModalOpened(true) // open modal AFTER fade
+      setCurrentView(view)
+      setIsModalOpened(true)
       setShowOverlay(false)
       setIsTransitioning(false)
-    }, 900) // 900ms delay
+    }, 900)
   }
 
   const handleSignOut = () => {
@@ -70,7 +70,10 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
               <Image src='/me-active.svg' alt='user' width={32} height={32} />
               <div className='flex flex-col'>
                 <span className='text-xs font-bold text-left'>
-                  Hi, {customer.firstName}
+                  Hi,{" "}
+                  {customer.firstName.length > 10
+                    ? customer.firstName.slice(0, 10) + "…"
+                    : customer.firstName}
                 </span>
                 <Link
                   href='/account/rewards'
@@ -120,7 +123,10 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                 <p className='text-sm font-bold leading-tight'>
                   Happy{" "}
                   {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
-                  {customer.firstName}
+                  Hi,{" "}
+                  {customer.firstName.length > 10
+                    ? customer.firstName.slice(0, 10) + "…"
+                    : customer.firstName}
                 </p>
                 <p className='text-sm'>{customer.email}</p>
               </div>
@@ -169,25 +175,36 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
             </div>
           )}
           <Menu.Divider />
-
           <UserDropdownItem
             icon='track'
             title='Orders'
             description='View and track your orders'
-            href='/account/orders'
+            href={customer ? "/account/orders" : undefined}
+            onClick={
+              !customer ? () => handleOpenAuthModal("sign-up-email") : undefined
+            }
           />
+
           <UserDropdownItem
             icon='heart'
             title='Loves'
             description='View saved products'
-            href='/wish-list'
+            href={customer ? "/wish-list" : undefined}
+            onClick={
+              !customer ? () => handleOpenAuthModal("sign-up-email") : undefined
+            }
           />
+
           <Menu.Divider />
+
           <UserDropdownItem
             icon='account'
-            href='/account/info'
             title='Account Settings'
             description='Manage your account settings'
+            href={customer ? "/account/info" : undefined}
+            onClick={
+              !customer ? () => handleOpenAuthModal("sign-up-email") : undefined
+            }
           />
 
           {customer && (

@@ -54,9 +54,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     currentVariant?.inventoryQuantity ?? null
   )
 
-  console.log("currentVariant", currentVariant)
-  console.log("customer", customer)
-
   const { emit, on, off, isConnected } = useSocket(
     `${process.env.NEXT_PUBLIC_API_URL}/store/me/product-inventory`
   )
@@ -91,7 +88,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     }
   }, [currentVariant?.id, isConnected, emit, on, off, currentVariant])
 
-  // Check if current variant is in cart
   const currentVariantInCart = cart?.lineItems?.find(
     (item) => item.variantId === currentVariant?.id
   )
@@ -102,15 +98,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     resolvedInventory <= 0 ||
     (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
 
-  console.log("isOutOfStock", isOutOfStock)
-
-  // Calculate max quantity that can be added
   const maxQuantity =
     inventoryQuantity !== null
       ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
       : 10
 
-  // Generate quantity options based on available inventory
   const quantityOptions = Array.from(
     { length: Math.min(10, Math.max(0, maxQuantity)) },
     (_, i) => (i + 1).toString()
@@ -161,14 +153,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     )
   }
 
-  console.log("isOutOfStock", isOutOfStock)
-
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
         <div className='flex items-center gap-2  overflow-hidden'>
           <Tooltip label={product?.title} multiline withArrow>
-            <h1 className='text-2xl font-bold max-w-full line-clamp-2 cursor-help'>
+            <h1 className='text-2xl font-bold max-w-full line-clamp-1 cursor-help'>
               {product?.title}
             </h1>
           </Tooltip>
@@ -188,15 +178,22 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               </Badge>
             )}
         </div>
-        <div className='flex items-center gap-2'>
+        <div className='flex items-center gap-2 '>
           <button
             onClick={() => {
               const el = document.getElementById("ratings")
               el?.scrollIntoView({ behavior: "smooth" })
             }}
-            className='flex items-center gap-1'
+            className='flex items-center gap-1 '
           >
-            <Rating value={averageRatingData?.averageRating || 0} readOnly />
+            <Rating
+              value={averageRatingData?.averageRating || 0}
+              readOnly
+              styles={{
+                root: { cursor: "pointer" },
+                symbolBody: { cursor: "pointer", marginLeft: "5px 0 3px" },
+              }}
+            />
           </button>
 
           <button
@@ -277,7 +274,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       </div>
       <div className='mt-4 gap-2 flex flex-wrap'>
         {product?.variants?.map((variant) => {
-          console.log("variant=======", product?.variants[1])
           const isSelected =
             product?.variants.length > 1
               ? currentVariant?.id === variant?.id
