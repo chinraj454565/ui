@@ -6,7 +6,7 @@ import { IProduct, IProductVariant } from "@/modules/types/product"
 import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
 import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Badge, Button, Rating, Text } from "@mantine/core"
+import { ActionIcon, Badge, Button, Rating } from "@mantine/core"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import type { FC } from "react"
@@ -281,7 +281,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       )}
 
       <div className='relative h-[316.66px]'>
-        <Link href={`/product/${product?.handle} `} target='_blank'>
+        <Link href={`/product/${product?.handle}`}>
           <ProductImage
             className='w-full h-full'
             product={product}
