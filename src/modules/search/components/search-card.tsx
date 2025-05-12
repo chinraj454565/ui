@@ -362,7 +362,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         >
           {product?.title}
         </p>
-        <p className='text-sm'>{product?.variants?.length} variants</p>
+        {/* <p className='text-sm'>{product?.variants?.length} variants</p> */}
         <div className='flex items-center gap-1'>
           <Rating
             readOnly
