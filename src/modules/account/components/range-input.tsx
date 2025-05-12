@@ -44,7 +44,7 @@ const rangeOptions = [
     value: "2021",
   },
   {
-    label: "Custom",
+    label: "Older",
     value: "custom",
   },
 ]
@@ -61,7 +61,7 @@ const RangeInput: FC<RangeInputProps> = () => {
         <Menu.Target>
           <Button rightSection={<IoChevronDown />} variant='default' size='xs'>
             {currentRange === "custom"
-              ? "Custom"
+              ? "Older"
               : rangeOptions.find((range) => range.value === currentRange)
                   ?.label}
           </Button>

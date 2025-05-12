@@ -21,8 +21,8 @@ const HotDeals: FC<HotDealsProps> = () => {
 
   return (
     <div className='container'>
-      <div className='justify-between flex items-center my-4'>
-        <div className='flex items-center mb-4'>
+      <div className='justify-between flex items-center mt-4'>
+        <div className='flex items-center '>
           <HiOutlineLightBulb size={24} className='mr-2' />
           <h2 className='text-xl font-bold '>Hot Deals</h2>
         </div>

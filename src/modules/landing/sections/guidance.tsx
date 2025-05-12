@@ -149,11 +149,11 @@ const Guidance: FC<GuidanceProps> = () => {
     <div className='container '>
       <h2 className='text-lg font-bold mt-5'>Need the guidance?</h2>
 
-      <div className='flex flex-col gap-5 mt-6'>
+      <div className='flex flex-col gap-5 mt-2'>
         {guidance.map((section) => (
           <div key={section.title}>
             <h3 className='text-xl font-semibold'>{section.title}</h3>
-            <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7 gap-4 my-8'>
+            <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 xl:grid-cols-7 gap-4 my-3'>
               {section?.items.map((item) => (
                 <Card
                   component={Link}

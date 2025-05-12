@@ -43,7 +43,7 @@ const Brands: FC<BrandsProps> = () => {
   return (
     <div className='container'>
       <div className='justify-between flex mb-3 items-center'>
-        <h2 className='ml-2 text-xl font-bold my-8'>Featured Brands</h2>
+        <h2 className='ml-2 text-xl font-bold '>Featured Brands</h2>
         <Anchor
           component={Link}
           href='/brands'

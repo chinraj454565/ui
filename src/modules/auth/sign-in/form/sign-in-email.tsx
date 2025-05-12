@@ -12,9 +12,8 @@ import {
   Popover,
   Text,
 } from "@mantine/core"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useMutation } from "@tanstack/react-query"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import { type FC } from "react"
 import { useForm } from "react-hook-form"
 import { PasswordInput, TextInput } from "react-hook-form-mantine"
@@ -29,8 +28,6 @@ import {
 interface SignInEmailFormProps {}
 
 const SignInEmailForm: FC<SignInEmailFormProps> = () => {
-  const router = useRouter()
-  const queryClient = useQueryClient()
   const { setCurrentView } = useAuthModalStore()
   const { TurnstileComponent, isVerified: isTurnstileVerified } = useTurnstile()
 
@@ -45,12 +42,28 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
   const mutation = useMutation({
     mutationFn: (data: SigninEmailFormSchema) => api.auth.loginWithEmail(data),
     onSuccess: (response) => {
-      toast.success("You're now logged in successfully.")
+      // Check if this was an account recovery
+      const wasDeleted = response.data?.data?.wasDeleted || false
+
+      if (wasDeleted) {
+        toast.success(
+          "Your account has been successfully restored! Welcome back."
+        )
+      } else {
+        toast.success("You're now logged in successfully.")
+      }
 
       window.location.reload()
     },
     onError: (error: IApiError) => {
+      // Check if the error is due to account being permanently deleted
+      // if (error.response?.data?.code === "ACCOUNT_PERMANENTLY_DELETED") {
+      //   toast.error(
+      //     "This account has been permanently deleted and cannot be recovered."
+      //   )
+      // } else {
       populateError(form, error)
+      // }
     },
   })
 

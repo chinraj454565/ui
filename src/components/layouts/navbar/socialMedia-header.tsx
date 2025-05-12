@@ -28,15 +28,6 @@ const HeaderSocialBar: FC = () => {
         <Link href='https://www.youtube.com/beautybarnindia' target='_blank'>
           <FaYoutube className='text-white hover:text-gray-300 w-5 h-5 transition-colors duration-200' />
         </Link>
-
-        <div className='flex items-center gap-2 text-white text-sm'>
-          <a
-            href='tel:+916009437477'
-            className='flex items-center gap-2 hover:text-gray-300 cursor-pointer transition-colors duration-200'
-          >
-            <FaPhoneAlt className='w-5 h-5' />
-          </a>
-        </div>
       </div>
     </div>
   )

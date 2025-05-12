@@ -22,6 +22,7 @@ import { renderOptionValues } from "../lib/render-option-value"
 import { useProduct } from "../provider/product-provider"
 import Amount from "./amount"
 import ProductDetailWishlist from "./product-detail-wishlist"
+import NotifyMeButton from "./NotifyMeButton"
 
 interface ProductDetailProps {}
 
@@ -87,7 +88,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     }
   }, [currentVariant?.id, isConnected, emit, on, off, currentVariant])
 
-  // Check if current variant is in cart
   const currentVariantInCart = cart?.lineItems?.find(
     (item) => item.variantId === currentVariant?.id
   )
@@ -98,15 +98,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     resolvedInventory <= 0 ||
     (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
 
-  console.log("isOutOfStock", isOutOfStock)
-
-  // Calculate max quantity that can be added
   const maxQuantity =
     inventoryQuantity !== null
       ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
       : 10
 
-  // Generate quantity options based on available inventory
   const quantityOptions = Array.from(
     { length: Math.min(10, Math.max(0, maxQuantity)) },
     (_, i) => (i + 1).toString()
@@ -157,14 +153,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     )
   }
 
-  console.log("isOutOfStock", isOutOfStock)
-
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
         <div className='flex items-center gap-2  overflow-hidden'>
           <Tooltip label={product?.title} multiline withArrow>
-            <h1 className='text-2xl font-bold max-w-full line-clamp-2 cursor-help'>
+            <h1 className='text-2xl font-bold max-w-full line-clamp-1 cursor-help'>
               {product?.title}
             </h1>
           </Tooltip>
@@ -184,15 +178,22 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               </Badge>
             )}
         </div>
-        <div className='flex items-center gap-2'>
+        <div className='flex items-center gap-2 '>
           <button
             onClick={() => {
               const el = document.getElementById("ratings")
               el?.scrollIntoView({ behavior: "smooth" })
             }}
-            className='flex items-center gap-1'
+            className='flex items-center gap-1 '
           >
-            <Rating value={averageRatingData?.averageRating || 0} readOnly />
+            <Rating
+              value={averageRatingData?.averageRating || 0}
+              readOnly
+              styles={{
+                root: { cursor: "pointer" },
+                symbolBody: { cursor: "pointer", marginLeft: "5px 0 3px" },
+              }}
+            />
           </button>
 
           <button
@@ -273,7 +274,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       </div>
       <div className='mt-4 gap-2 flex flex-wrap'>
         {product?.variants?.map((variant) => {
-          const isSelected = currentVariant?.id === variant?.id
+          const isSelected =
+            product?.variants.length > 1
+              ? currentVariant?.id === variant?.id
+              : product?.variants[0]
 
           return (
             <div
@@ -318,52 +322,62 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       )}
 
       <div className='md:flex items-center justify-between hidden'>
-        <div className='flex flex-1 max-w-md'>
-          <NativeSelect
-            classNames={{
-              wrapper: "h-full",
-              input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed
-      ${
-        isOutOfStock
-          ? "bg-gray-100 text-gray-500"
-          : "bg-[#AE235B] hover:bg-[#77183E]"
-      }`,
-            }}
-            rightSection={
-              <IoChevronDown
-                className={`w-5 h-5 ${
-                  isOutOfStock ? "text-gray-500" : "text-white"
-                }`}
-              />
-            }
-            variant='unstyled'
-            value={quantity}
-            onChange={(event) => setQuantity(event.currentTarget.value)}
-            data={quantityOptions}
-            disabled={isOutOfStock}
-          />
+        <div className='flex flex-col flex-1 max-w-md gap-2'>
+          <div className='flex w-full'>
+            <NativeSelect
+              classNames={{
+                wrapper: "h-full",
+                input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed ${
+                  isOutOfStock
+                    ? "bg-gray-100 text-gray-500"
+                    : "bg-[#AE235B] hover:bg-[#77183E]"
+                }`,
+              }}
+              rightSection={
+                <IoChevronDown
+                  className={`w-5 h-5 ${
+                    isOutOfStock ? "text-gray-500" : "text-white"
+                  }`}
+                />
+              }
+              variant='unstyled'
+              value={quantity}
+              onChange={(event) => setQuantity(event.currentTarget.value)}
+              data={quantityOptions}
+              disabled={isOutOfStock}
+            />
 
-          <Divider orientation='vertical' />
-          {isOutOfStock ? (
-            <Button
-              disabled
-              variant='light'
-              size='lg'
-              className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
-            >
-              Out of Stock
-            </Button>
-          ) : (
-            <Button
-              onClick={handleAddToBasket}
-              size='lg'
-              className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
-              color='primary'
-            >
-              Add to Basket
-            </Button>
+            <Divider orientation='vertical' />
+
+            {isOutOfStock ? (
+              <Button
+                disabled
+                variant='light'
+                size='lg'
+                className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+              >
+                Out of Stock
+              </Button>
+            ) : (
+              <Button
+                onClick={handleAddToBasket}
+                size='lg'
+                className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+                color='primary'
+              >
+                Add to Basket
+              </Button>
+            )}
+          </div>
+
+          {isOutOfStock && customer?.email && currentVariant?.id && (
+            <NotifyMeButton
+              email={customer.email}
+              variantId={currentVariant.id}
+            />
           )}
         </div>
+
         <ProductDetailWishlist
           variantId={currentVariant?.id as string}
           wishlistCount={wishlistCount}
@@ -372,51 +386,63 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       </div>
 
       <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
-        <div className='flex flex-1'>
-          <NativeSelect
-            classNames={{
-              wrapper: "h-full",
-              input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
-          ${
-            isOutOfStock
-              ? "bg-gray-100 text-gray-500"
-              : "bg-[#AE235B] hover:bg-[#77183E] text-white"
-          }`,
-            }}
-            rightSection={
-              <IoChevronDown
-                className={`w-5 h-5 ${
-                  isOutOfStock ? "text-gray-500" : "text-white"
-                }`}
-              />
-            }
-            variant='unstyled'
-            value={quantity}
-            onChange={(event) => setQuantity(event.currentTarget.value)}
-            data={quantityOptions}
-            disabled={isOutOfStock}
-          />
-          <Divider orientation='vertical' />
-          {isOutOfStock ? (
-            <Button
-              disabled
-              variant='light'
-              size='lg'
-              className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
-            >
-              Out of Stock
-            </Button>
-          ) : (
-            <Button
-              onClick={handleAddToBasket}
-              size='lg'
-              className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
-              color='primary'
-            >
-              Add to Basket
-            </Button>
+        <div className='flex flex-col flex-1 gap-2'>
+          <div className='flex w-full'>
+            <NativeSelect
+              classNames={{
+                wrapper: "h-full",
+                input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
+        ${
+          isOutOfStock
+            ? "bg-gray-100 text-gray-500"
+            : "bg-[#AE235B] hover:bg-[#77183E] text-white"
+        }`,
+              }}
+              rightSection={
+                <IoChevronDown
+                  className={`w-5 h-5 ${
+                    isOutOfStock ? "text-gray-500" : "text-white"
+                  }`}
+                />
+              }
+              variant='unstyled'
+              value={quantity}
+              onChange={(event) => setQuantity(event.currentTarget.value)}
+              data={quantityOptions}
+              disabled={isOutOfStock}
+            />
+
+            <Divider orientation='vertical' />
+
+            {isOutOfStock ? (
+              <Button
+                disabled
+                variant='light'
+                size='lg'
+                className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+              >
+                Out of Stock
+              </Button>
+            ) : (
+              <Button
+                onClick={handleAddToBasket}
+                size='lg'
+                className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+                color='primary'
+              >
+                Add to Basket
+              </Button>
+            )}
+          </div>
+
+          {isOutOfStock && customer?.email && currentVariant?.id && (
+            <NotifyMeButton
+              email={customer.email}
+              variantId={currentVariant.id}
+            />
           )}
         </div>
+
         <ProductDetailWishlist
           variantId={currentVariant?.id as string}
           wishlistCount={wishlistCount}

@@ -92,21 +92,6 @@ const PaymentMethod: FC = () => {
 
   const rewardPoints = useCustomerRewardPoints()
 
-  const renderPaymentMethodText = (method: PaymentMethodType) => {
-    switch (method) {
-      case "cashOnDelivery":
-        return "Cash on Delivery"
-      case "phonepe":
-        return "Phonepe"
-      case "ccavenue":
-        return "Credit/Debit Card (CCAvenue)"
-      case "card":
-        return "Credit/Debit Card"
-      default:
-        return ""
-    }
-  }
-
   const availableBalance =
     parseInt(rewardPoints.toString()) - (cart?.rewardPointsApplied || 0)
 
@@ -183,19 +168,6 @@ const PaymentMethod: FC = () => {
                             <p className='text-xs'>
                               Secure payments via CCAvenue. All major cards
                               accepted.
-                            </p>
-                          </div>
-                        }
-                      />
-
-                      <Radio
-                        value='phonepe'
-                        label={
-                          <div className='flex flex-col gap-2'>
-                            <p className='font-bold'>UPI</p>
-                            <p className='text-xs'>
-                              Pay using UPI.{" "}
-                              {/* <Anchor className='text-xs'>Know More</Anchor> */}
                             </p>
                           </div>
                         }
