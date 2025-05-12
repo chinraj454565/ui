@@ -355,7 +355,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         </div>
       </div>
 
-      <Link target='_blank' href={`/product/${product?.handle}`}>
+      <Link href={`/product/${product?.handle}`}>
         <p
           className='text-sm group-hover:underline font-semibold line-clamp-2 leading-snug h-[40px]'
           style={{ margin: "12px 0 10px 0" }}
