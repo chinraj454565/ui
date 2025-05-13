@@ -180,12 +180,12 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                   ) : (
                     ""
                   )}
-                  <TableTr>
+                  {/* <TableTr>
                     <TableTd>Tax</TableTd>
                     <TableTd className='text-right'>
                       {formatPrice(order?.taxTotal || 0)}
                     </TableTd>
-                  </TableTr>
+                  </TableTr> */}
                   <TableTr>
                     <TableTd className='font-bold'>Order Total</TableTd>
                     <TableTd className='text-right font-bold'>

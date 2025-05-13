@@ -4,10 +4,14 @@ import { useAverageRating } from "@/modules/product-review/queries/use-average-r
 import { IProduct, IProductVariant } from "@/modules/types/product"
 import {
   Badge,
+  Box,
   Button,
+  Card,
   Divider,
+  Group,
   NativeSelect,
   Rating,
+  Text,
   Tooltip,
 } from "@mantine/core"
 
@@ -23,11 +27,16 @@ import { useProduct } from "../provider/product-provider"
 import Amount from "./amount"
 import ProductDetailWishlist from "./product-detail-wishlist"
 import NotifyMeButton from "./NotifyMeButton"
+import { BsCash } from "react-icons/bs"
+import { LiaHandHoldingHeartSolid } from "react-icons/lia"
+import { TfiSupport } from "react-icons/tfi"
 
 interface ProductDetailProps {}
 
 const ProductDetail: FC<ProductDetailProps> = () => {
   const { product } = useProduct()
+
+  console.log("Product===============", product)
   const { customer } = useSession()
   const [quantity, setQuantity] = useState("1")
   const { addItemToCart, cart } = useCartManager()
@@ -153,12 +162,44 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     )
   }
 
+  const InfoBox = ({
+    description,
+    icon,
+  }: {
+    title: string
+    description: string
+    icon: React.ReactNode
+  }) => (
+    <Card
+      shadow='sm'
+      padding='sm'
+      withBorder
+      style={{
+        flex: 1,
+        maxWidth: "300px",
+        display: "flex",
+        padding: "18px 7px 18px 7px",
+        // flexDirection: "column",
+        alignItems: "center",
+        textAlign: "center",
+      }}
+    >
+      <div style={{ marginBottom: "12px", color: "#AE235B", fontSize: "22px" }}>
+        {icon}
+      </div>
+
+      <Text size='sm' c='dimmed'>
+        {description}
+      </Text>
+    </Card>
+  )
+
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
         <div className='flex items-center gap-2  overflow-hidden'>
           <Tooltip label={product?.title} multiline withArrow>
-            <h1 className='text-2xl font-bold max-w-full line-clamp-1 cursor-help'>
+            <h1 className='text-2xl font-bold max-w-full line-clamp-3 cursor-help'>
               {product?.title}
             </h1>
           </Tooltip>
@@ -180,13 +221,14 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </div>
         <div className='flex items-center gap-2'>
           {/* Group hover only on stars */}
-          <div className='flex items-center gap-1 group'>
-            <button
-              onClick={() => {
-                const el = document.getElementById("ratings")
-                el?.scrollIntoView({ behavior: "smooth" })
-              }}
-            >
+          <div
+            className='flex items-center gap-1 group'
+            onClick={() => {
+              const el = document.getElementById("related")
+              el?.scrollIntoView({ behavior: "smooth" })
+            }}
+          >
+            <button>
               <Rating
                 value={averageRatingData?.averageRating || 0}
                 readOnly
@@ -207,7 +249,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             <button
               className='cursor-pointer'
               onClick={() => {
-                const el = document.getElementById("reviews")
+                const el = document.getElementById("related")
                 el?.scrollIntoView({ behavior: "smooth" })
               }}
             >
@@ -251,9 +293,9 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       </div>
 
       <div className='mt-4'>
-        <div className='flex gap-2'>
+        {/* <div className='flex gap-2'>
           {renderOptionValues(hoverVariant || currentVariant)}
-        </div>
+        </div> */}
 
         {/* <div className='flex gap-2'>
 					{product?.options
@@ -274,7 +316,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 						))}
 				</div> */}
       </div>
-      <div className='mt-4 gap-2 flex flex-wrap'>
+      {/* <div className='mt-4 gap-2 flex flex-wrap'>
         {product?.variants?.map((variant) => {
           const isSelected =
             product?.variants.length > 1
@@ -288,7 +330,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           ${isSelected ? "border-pink-500" : "border-gray-300"}`}
               onClick={() => setCurrentVariant(variant)}
             >
-              {/* Tick in top-right corner inside the box */}
               {isSelected && (
                 <div className='absolute top-1 right-1 bg-pink-500 text-white rounded-full p-[2px]'>
                   <FaCheck size={10} />
@@ -308,7 +349,33 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             </div>
           )
         })}
-      </div>
+      </div> */}
+      <Box
+        style={{
+          display: "flex",
+          justifyContent: "center",
+          gap: "6px",
+          flexWrap: "wrap",
+          margin: "20px 0",
+          maxWidth: "100%",
+        }}
+      >
+        <InfoBox
+          title=''
+          description='Earn points with Beauty Barn Rewards'
+          icon={<BsCash />}
+        />
+        <InfoBox
+          title=''
+          description='The Beauty Barn Guarantee'
+          icon={<LiaHandHoldingHeartSolid />}
+        />
+        <InfoBox
+          title='Bespoke Skincare Consultation'
+          description='Bespoke Skincare Consultation'
+          icon={<TfiSupport />}
+        />
+      </Box>
       {(inventoryQuantity || 0) > 0 ? (
         <div className='flex items-center text-green-600 text-sm gap-2'>
           <LuCheck />

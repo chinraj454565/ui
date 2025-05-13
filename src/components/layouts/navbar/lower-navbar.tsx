@@ -262,11 +262,11 @@ const LowerNavbar: FC = () => {
             title: "Conscious Beauty",
             url: "https://beautybarn.in/conscious-beauty/",
           },
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
+          // {
+          //   src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
+          //   title: "Conscious Beauty",
+          //   url: "https://beautybarn.in/conscious-beauty/",
+          // },
         ],
         subItems: [
           {
@@ -274,11 +274,11 @@ const LowerNavbar: FC = () => {
             href: "",
             subItems: [
               {
-                label: "Pigmentation/Melasma/Dark Spots",
+                label: "Pigmentation / Melasma / Dark Spots",
                 href: "/search?q=&attributes={%22ROUTINE%22:[%22Pigmentation/Melasma/Dark Spots%22]}",
               },
               {
-                label: "Anti-Aging/Fine Lines/Sun Spots",
+                label: "Anti-Aging / Fine Lines / Sun Spots",
                 href: "/search?q=&attributes={%22ROUTINE%22:[%22Anti-Aging/Fine Lines/Sun Spots%22]}",
               },
               {
@@ -286,11 +286,11 @@ const LowerNavbar: FC = () => {
                 href: "/search?q=&attributes={%22ROUTINE%22:[%22Acne-Prone Skin / Severe Breakouts / Scars%22]}",
               },
               {
-                label: "Dry/Dull/Tired/Dehydrated Skin",
+                label: "Dry / Dull / Tired / Dehydrated Skin",
                 href: "/search?q=&attributes={%22ROUTINE%22:[%22Dry/Dull/Tired/Dehydrated Skin%22]}",
               },
               {
-                label: "Oily Skin/Blackheads/Clogged, Enlarged Pores",
+                label: "Oily Skin / Blackheads / Clogged, Enlarged Pores",
                 href: "/search?q=&attributes={%22ROUTINE%22:[%22Oily Skin/Blackheads/Clogged, Enlarged Pores%22]}",
               },
               {
@@ -298,7 +298,7 @@ const LowerNavbar: FC = () => {
                 href: "/search?q=&attributes={%22ROUTINE%22:[%22Combination Skin%22]}",
               },
               {
-                label: "Sensitive/Redness-Prone/Rosacea Skin",
+                label: "Sensitive / Redness-Prone / Rosacea Skin",
                 href: "/search?q=&attributes={%22ROUTINE%22:[%22Sensitive/Redness-Prone/Rosacea Skin%22]}",
               },
               {
@@ -387,7 +387,7 @@ const LowerNavbar: FC = () => {
     return (
       <div className='container mx-auto py-6 flex flex-col md:flex-row gap-8'>
         {/* Left Section (Text Items) */}
-        <div className='flex-1 grid grid-cols-2 md:grid-cols-3 gap-6'>
+        <div className='flex-1 grid grid-cols-2 md:grid-cols-4 gap-6'>
           {subItems.map((subItem) => (
             <div key={subItem.href} className='space-y-4'>
               <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
@@ -399,7 +399,7 @@ const LowerNavbar: FC = () => {
                     <li key={item.href}>
                       <Anchor
                         underline='hover'
-                        className='text-sm text-gray-600 hover:text-gray-900'
+                        className='text-sm text-gray-600 hover:text-gray-900 whitespace-nowrap'
                         component={Link}
                         href={item.href}
                         target={
@@ -424,7 +424,7 @@ const LowerNavbar: FC = () => {
               <Link
                 key={index}
                 href={image.url}
-                className='w-[270px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
+                className='w-[150px] sm:w-[180px] md:w-[210px] lg:w-[210px] xl:w-[240px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
                 onClick={onClose}
               >
                 <Image

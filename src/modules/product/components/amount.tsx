@@ -12,33 +12,29 @@ const Amount: FC<AmountProps> = ({ variant }) => {
 
   const price = variant.currentPrice ?? 0
   const originalPrice = variant.originalPrice ?? 0
-  const salePrice = variant.salePrices?.[0] ?? null
 
-  // const displayPrice = salePrice ?? price;
-  // const discount = salePrice
-  // 	? Math.round(((originalPrice - salePrice) / originalPrice) * 100)
-  // 	: 0;
-
-  const displayPrice = price
-  const discount = 0
+  const hasDiscount = originalPrice > price
+  const discountPercent = hasDiscount
+    ? Math.round(((originalPrice - price) / originalPrice) * 100)
+    : 0
 
   return (
-    <div className='flex gap-2'>
-      <p className='text-2xl font-semibold'>₹ {displayPrice ?? 0}</p>
-      {originalPrice > price && (
-        <>
-          <p className='line-through text-gray-400 font-semibold'>
-            ₹ {originalPrice}
-          </p>
-        </>
-      )}
-      {salePrice && salePrice < originalPrice && (
-        <>
-          <p className='line-through text-gray-400 font-semibold'>
-            ₹ {originalPrice}
-          </p>
-        </>
-      )}
+    <div className='flex flex-col gap-1'>
+      <div className='flex gap-2 items-center'>
+        <p className='text-2xl font-semibold text-black'>₹ {price}</p>
+
+        {hasDiscount && (
+          <>
+            <p className='line-through text-gray-400 font-semibold'>
+              ₹ {originalPrice}
+            </p>
+            <p className='text-pink-600 font-semibold'>
+              {discountPercent}% OFF
+            </p>
+          </>
+        )}
+      </div>
+      <p className='text-sm text-gray-500'>inclusive of all taxes</p>
     </div>
   )
 }
