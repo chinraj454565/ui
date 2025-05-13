@@ -197,7 +197,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       <div className='flex flex-col gap-2'>
         <div className='flex items-center gap-2  overflow-hidden'>
           <Tooltip label={product?.title} multiline withArrow>
-            <h1 className='text-2xl font-bold max-w-full line-clamp-1 cursor-help'>
+            <h1 className='text-2xl font-bold max-w-full line-clamp-3 cursor-help'>
               {product?.title}
             </h1>
           </Tooltip>
@@ -219,13 +219,14 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </div>
         <div className='flex items-center gap-2'>
           {/* Group hover only on stars */}
-          <div className='flex items-center gap-1 group'>
-            <button
-              onClick={() => {
-                const el = document.getElementById("ratings")
-                el?.scrollIntoView({ behavior: "smooth" })
-              }}
-            >
+          <div
+            className='flex items-center gap-1 group'
+            onClick={() => {
+              const el = document.getElementById("ratings")
+              el?.scrollIntoView({ behavior: "smooth" })
+            }}
+          >
+            <button>
               <Rating
                 value={averageRatingData?.averageRating || 0}
                 readOnly
