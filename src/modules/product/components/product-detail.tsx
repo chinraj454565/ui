@@ -163,7 +163,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   }
 
   const InfoBox = ({
-    title,
     description,
     icon,
   }: {
@@ -173,20 +172,23 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   }) => (
     <Card
       shadow='sm'
-      padding='xs'
+      padding='sm'
       withBorder
       style={{
         flex: 1,
         maxWidth: "300px",
         display: "flex",
+        padding: "18px 7px 18px 7px",
         // flexDirection: "column",
         alignItems: "center",
         textAlign: "center",
       }}
     >
-      <div style={{ marginBottom: "12px", color: "#AE235B" }}>{icon}</div>
+      <div style={{ marginBottom: "12px", color: "#AE235B", fontSize: "22px" }}>
+        {icon}
+      </div>
 
-      <Text size='xs' c='dimmed'>
+      <Text size='sm' c='dimmed'>
         {description}
       </Text>
     </Card>
@@ -222,7 +224,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           <div
             className='flex items-center gap-1 group'
             onClick={() => {
-              const el = document.getElementById("ratings")
+              const el = document.getElementById("related")
               el?.scrollIntoView({ behavior: "smooth" })
             }}
           >
@@ -247,7 +249,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             <button
               className='cursor-pointer'
               onClick={() => {
-                const el = document.getElementById("reviews")
+                const el = document.getElementById("related")
                 el?.scrollIntoView({ behavior: "smooth" })
               }}
             >
