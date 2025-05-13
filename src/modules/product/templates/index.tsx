@@ -79,7 +79,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
       <div className='container'>
         <ProductDescription />
         {/* <CompareProduct /> */}
-        <SimilarProducts />
+        <SimilarProducts brand={product?.brand?.handle} />
         <Divider className='my-4' />
         {/* <Questions /> */}
         <RelatedContent />
