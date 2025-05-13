@@ -92,7 +92,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
               </td>
             </tr>
           )}
-          <tr>
+          {/* <tr>
             <td className='text-left text-sm'>
               <button className='flex items-center gap-2'>
                 <span>Estimated Tax</span>
@@ -102,7 +102,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             <td className='text-right text-sm'>
               {calculateFinalPrice({ d: [taxTotal], s: 0, e: 0 })}
             </td>
-          </tr>
+          </tr> */}
         </table>
       </div>
       <Divider className='mt-4 mb-3' />
