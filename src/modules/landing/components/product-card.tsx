@@ -26,6 +26,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
       <Link
         prefetch
         href={`/product/${product.handle}/`}
+        target='_blank'
         className='h-[222px] w-full relative'
       >
         <ProductImage
@@ -69,6 +70,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
       )}
       <Link
         href={`/product/${product.handle}/`}
+        target='_blank'
         className='flex flex-col p-3 gap-1'
       >
         <Text lineClamp={3} className='text-sm font-bold'>
