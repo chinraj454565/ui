@@ -53,46 +53,47 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   }
 
   return (
-    <Card className='shadow-card w-full'>
-      <ShippingHandling
-        opened={shippingDetailsOpen}
-        onClose={closeShippingDetails}
-      />
-      <div className='w-full gap-2'>
-        <table className='w-full'>
-          <tr>
-            <td className='text-left text-sm'>Subtotal</td>
-            <td className='text-right text-sm'>
-              {calculateFinalPrice({ d: [subtotal], s: 0, e: 0 })}
-            </td>
-          </tr>
-          <tr>
-            <td className='text-left text-sm'>
-              <button
-                className='flex items-center gap-2'
-                onClick={toggleShippingDetails}
-              >
-                <span>Shipping & Handling</span>
-                <PiInfoLight size='18' />
-              </button>
-            </td>
-            <td className='text-right text-sm'>
-              {shippingTotal === 0 ? (
-                <span className='text-red-500'>FREE</span>
-              ) : (
-                calculateFinalPrice({ d: [shippingTotal], s: 0, e: 0 })
-              )}
-            </td>
-          </tr>
-          {discountTotal > 0 && (
+    <>
+      <Card className='shadow-card w-full'>
+        <ShippingHandling
+          opened={shippingDetailsOpen}
+          onClose={closeShippingDetails}
+        />
+        <div className='w-full gap-2'>
+          <table className='w-full'>
             <tr>
-              <td className='text-left text-sm'>Discount</td>
-              <td className='text-right text-sm text-red-500'>
-                -{calculateFinalPrice({ d: [discountTotal], s: 0, e: 0 })}
+              <td className='text-left text-sm'>Subtotal</td>
+              <td className='text-right text-sm'>
+                {calculateFinalPrice({ d: [subtotal], s: 0, e: 0 })}
               </td>
             </tr>
-          )}
-          <tr>
+            <tr>
+              <td className='text-left text-sm'>
+                <button
+                  className='flex items-center gap-2'
+                  onClick={toggleShippingDetails}
+                >
+                  <span>Shipping & Handling</span>
+                  <PiInfoLight size='18' />
+                </button>
+              </td>
+              <td className='text-right text-sm'>
+                {shippingTotal === 0 ? (
+                  <span className='text-red-500'>FREE</span>
+                ) : (
+                  calculateFinalPrice({ d: [shippingTotal], s: 0, e: 0 })
+                )}
+              </td>
+            </tr>
+            {discountTotal > 0 && (
+              <tr>
+                <td className='text-left text-sm'>Discount</td>
+                <td className='text-right text-sm text-red-500'>
+                  -{calculateFinalPrice({ d: [discountTotal], s: 0, e: 0 })}
+                </td>
+              </tr>
+            )}
+            {/* <tr>
             <td className='text-left text-sm'>
               <button className='flex items-center gap-2'>
                 <span>Estimated Tax</span>
@@ -102,57 +103,10 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             <td className='text-right text-sm'>
               {calculateFinalPrice({ d: [taxTotal], s: 0, e: 0 })}
             </td>
-          </tr>
-        </table>
-      </div>
-      <Divider className='mt-4 mb-3' />
-      <table className='w-full'>
-        <tr>
-          <td className='text-left font-bold'>Estimated Total</td>
-          <td className='text-right font-bold'>
-            {calculateFinalPrice({ d: [total], s: 0, e: 0 })}
-          </td>
-        </tr>
-      </table>
-      <p className='text-xs text-gray-500 mt-2'>
-        Shipping and taxes calculated during checkout.
-      </p>
-      <Button
-        disabled={cart?.lineItems.length <= 0 || !stockStatus?.status}
-        onClick={handleCheckout}
-        className='mt-4 hidden md:block w-full'
-        radius='xl'
-      >
-        {stockStatusLoading
-          ? "Checking stock..."
-          : stockStatus?.status === 0
-          ? "Out of Stock"
-          : "Checkout"}
-      </Button>
-
-      <Divider className='mt-6 mb-3' />
-
-      <div>
-        <p className='text-xs text-gray-500'>Supported Payment Methods</p>
-        <div className='grid grid-cols-[repeat(5,50px)] mt-1 gap-[4px_2px]'>
-          {paymentMethods.map((method) => (
-            <Image
-              src={method.icon}
-              alt={method.name}
-              className='w-full h-full object-contain'
-              width={50}
-              height={50}
-              key={method.name}
-            />
-          ))}
+          </tr> */}
+          </table>
         </div>
-        <p className='text-xs text-gray-500 mt-2'>
-          *Some payment methods may not be available for certain items or
-          fulfillment methods.
-        </p>
-      </div>
-
-      <div className='fixed bottom-16 left-0 shadow-card z-[200] px-5 py-2 bg-white w-full md:hidden'>
+        <Divider className='mt-4 mb-3' />
         <table className='w-full'>
           <tr>
             <td className='text-left font-bold'>Estimated Total</td>
@@ -161,16 +115,71 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             </td>
           </tr>
         </table>
+        <p className='text-xs text-gray-500 mt-2'>
+          Shipping and taxes calculated during checkout.
+        </p>
         <Button
-          disabled={cart?.lineItems.length <= 0}
+          disabled={cart?.lineItems.length <= 0 || !stockStatus?.status}
           onClick={handleCheckout}
-          className='w-full'
+          className='mt-4 hidden md:block w-full'
           radius='xl'
         >
-          Checkout
+          {stockStatusLoading
+            ? "Checking stock..."
+            : stockStatus?.status === 0
+            ? "Out of Stock"
+            : "Checkout"}
         </Button>
-      </div>
-    </Card>
+        <div className='text-center mt-4'>
+          <span className='text-md text-[#5c8f71] font-semibold'>
+            Earn
+            {" " + (subtotal / 10).toFixed() + " "}
+            reward points on this purchase
+          </span>
+        </div>
+
+        <Divider className='mt-4 mb-3' />
+
+        <div>
+          <p className='text-xs text-gray-500'>Supported Payment Methods</p>
+          <div className='grid grid-cols-[repeat(5,50px)] mt-1 gap-[4px_2px]'>
+            {paymentMethods.map((method) => (
+              <Image
+                src={method.icon}
+                alt={method.name}
+                className='w-full h-full object-contain'
+                width={50}
+                height={50}
+                key={method.name}
+              />
+            ))}
+          </div>
+          <p className='text-xs text-gray-500 mt-2'>
+            *Some payment methods may not be available for certain items or
+            fulfillment methods.
+          </p>
+        </div>
+
+        <div className='fixed bottom-16 left-0 shadow-card z-[200] px-5 py-2 bg-white w-full md:hidden'>
+          <table className='w-full'>
+            <tr>
+              <td className='text-left font-bold'>Estimated Total</td>
+              <td className='text-right font-bold'>
+                {calculateFinalPrice({ d: [total], s: 0, e: 0 })}
+              </td>
+            </tr>
+          </table>
+          <Button
+            disabled={cart?.lineItems.length <= 0}
+            onClick={handleCheckout}
+            className='w-full'
+            radius='xl'
+          >
+            Checkout
+          </Button>
+        </div>
+      </Card>
+    </>
   )
 }
 

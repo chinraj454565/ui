@@ -1,19 +1,27 @@
 "use client"
+
+import React, { useState, type FC } from "react"
 import ProductCard from "@/modules/landing/components/product-card"
-import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import { useProducts } from "../queries/use-products"
+import { useSearchProducts } from "@/modules/search/queries/use-search"
 
-interface SimilarProductsProps {}
+interface SimilarProductsProps {
+  brand: string
+}
 
-const SimilarProducts: FC<SimilarProductsProps> = () => {
-  const { products, isLoading } = useProducts({
-    limit: 10,
-  })
+const SimilarProducts: FC<SimilarProductsProps> = ({ brand }) => {
   const [trendingPicksSwiper, setSimilarProductsSwiper] =
     useState<DSwiper | null>(null)
+
+  const { data, isLoading } = useSearchProducts({
+    brands: brand,
+    inStock: "true",
+  })
+
+  const products =
+    data?.pages.flatMap((page) => page.data?.data?.products || []) || []
 
   return (
     <div className='container'>

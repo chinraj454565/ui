@@ -19,7 +19,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children }) => {
       {/* <HeaderSocialBar /> */}
       <Navbar />
       <LowerNavbar />
-      <div className='mt-4'>{children}</div>
+      <div className='mt-2'>{children}</div>
       <SubscriptionSection />
       <Feedback />
 

@@ -36,26 +36,28 @@ const LowerNavbar: FC = () => {
         ],
         subItems: [
           {
-            label: "START HERE",
+            label: "SHOP",
             href: "#",
             subItems: [
-              { label: "Shop All", href: "/search" },
-              { label: "Newly Curated", href: "/search?sortBy=new" },
-              { label: "Best Sellers", href: "/search?sortBy=top-rated" },
-              {
-                label: "Sets & Routines",
-                href: "/product-category/sets-routines",
-              },
-              { label: "Soko Steals", href: "/product-tag/soko-steals" },
-              { label: "Soko Rewards", href: "/rewards" },
-              { label: "Soko Merch", href: "/product-category/merch" },
-              { label: "Gift Cards", href: "/gift-cards" },
+              { label: "All Products", href: "/search" },
+              { label: "New Arrivals", href: "/new-arrivals" },
+              { label: "Best Sellers", href: "/best-sellers" },
+              { label: "Travel Kits & Minis", href: "/travel-kits" },
+              { label: "Bundles", href: "/bundles" },
+              { label: "Merch", href: "/merch" },
+              { label: "Sale", href: "/sale" },
             ],
           },
           {
-            label: "FEATURED COLLECTIONS",
+            label: "SKIN CARE",
             href: "#",
             subItems: [
+              { label: "Double Cleansing Products", href: "/double-cleansing" },
+              { label: "Exfoliators", href: "/exfoliators" },
+              { label: "Toners", href: "/toners" },
+              { label: "Essences", href: "/essences" },
+              { label: "Serums & Ampoules", href: "/serums-ampoules" },
+              { label: "Masks", href: "/masks" },
               {
                 label: "Best of K-Beauty®",
                 href: "/search?q=Best+of+K-Beauty®",
@@ -177,23 +179,7 @@ const LowerNavbar: FC = () => {
       {
         label: "Routines",
         href: "#",
-        images: [
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
-        ],
+
         subItems: [
           {
             label: "",
@@ -243,14 +229,13 @@ const LowerNavbar: FC = () => {
           },
         ],
       },
-      { label: "Hot Deals", href: "/product-tag/hot-deals?q=Hot+Deals" },
       {
         label: "Brands",
         href: "/brands",
         subItems: [
           {
             label: "Featured Brands",
-            href: "/brands",
+            href: "/brands/featured",
             subItems: [
               { label: "By Wishtrend", href: "/brands/bywishtrend" },
               { label: "I'm from", href: "/brands/im-from" },
@@ -262,8 +247,8 @@ const LowerNavbar: FC = () => {
             ],
           },
           {
-            label: "More Brands",
-            href: "/brands",
+            label: "More",
+            href: "/brands/more",
             subItems: [
               { label: "Beauty of Joseon", href: "/brands/beauty-of-joseon" },
               { label: "Benton", href: "/brands/benton" },
@@ -302,6 +287,8 @@ const LowerNavbar: FC = () => {
           },
         ],
       },
+      { label: "Hot Deals", href: "/product-tag/hot-deals?q=Hot+Deals" },
+
       { label: "Blog", href: "https://blog.beautybarn.in" },
       { label: "Rewards", href: "/rewards" },
       { label: "Ask Us", href: "/consult-with-our-beauty-experts" },
@@ -317,19 +304,21 @@ const LowerNavbar: FC = () => {
     return (
       <div className='container mx-auto py-6 flex flex-col md:flex-row gap-8'>
         {/* Left Section (Text Items) */}
-        <div className='flex-1 grid grid-cols-2 md:grid-cols-3 gap-6'>
+        <div className='flex-1 grid grid-cols-2 md:grid-cols-4 gap-6'>
           {subItems.map((subItem) => (
             <div key={subItem.href} className='space-y-4'>
-              <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
-                {subItem.label}
-              </h3>
+              {subItem.label && (
+                <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
+                  {subItem.label}
+                </h3>
+              )}
               {subItem.subItems && (
                 <ul className='space-y-2.5'>
                   {subItem.subItems.map((item) => (
                     <li key={item.href}>
                       <Anchor
                         underline='hover'
-                        className='text-sm text-gray-600 hover:text-gray-900'
+                        className='text-sm text-gray-600 hover:text-gray-900 whitespace-nowrap '
                         component={Link}
                         href={item.href}
                         target={
@@ -354,7 +343,7 @@ const LowerNavbar: FC = () => {
               <Link
                 key={index}
                 href={image.url}
-                className='w-[270px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
+                className='w-[150px] sm:w-[180px] md:w-[210px] lg:w-[210px] xl:w-[240px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
                 onClick={onClose}
               >
                 <Image
@@ -403,12 +392,12 @@ const LowerNavbar: FC = () => {
         <div className='relative bg-[#D93C7F] text-white'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
-            <div className='flex items-center gap-8 text-sm'>
+            <div className='flex items-center gap-8 text-sm flex-nowrap'>
               {renderTopLevelCategories()}
             </div>
 
             {/* Right: Social Icons */}
-            <div className='flex items-center gap-4 text-sm'>
+            <div className='hidden lg:flex items-center gap-4 text-sm'>
               <HeaderSocialBar />
             </div>
           </div>
