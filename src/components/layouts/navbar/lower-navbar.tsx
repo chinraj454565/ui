@@ -106,23 +106,7 @@ const LowerNavbar: FC = () => {
       {
         label: "Routines",
         href: "#",
-        images: [
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
-          // {
-          //   src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-          //   title: "Conscious Beauty",
-          //   url: "https://beautybarn.in/conscious-beauty/",
-          // },
-        ],
+
         subItems: [
           {
             label: "",
@@ -172,7 +156,6 @@ const LowerNavbar: FC = () => {
           },
         ],
       },
-      { label: "Hot Deals", href: "/product-tag/hot-deals?q=Hot+Deals" },
       {
         label: "Brands",
         href: "/brands",
@@ -199,12 +182,6 @@ const LowerNavbar: FC = () => {
               { label: "Etude House", href: "/brands/etude-house" },
               { label: "Halka Halka", href: "/brands/halka-halka" },
               { label: "JMtsolution", href: "/brands/jmtsolution" },
-            ],
-          },
-          {
-            label: "",
-            href: "#",
-            subItems: [
               { label: "Loneige", href: "/brands/loneige" },
               { label: "Lilybyred", href: "/brands/lilybyred" },
               { label: "Medicube", href: "/brands/medicube" },
@@ -212,6 +189,7 @@ const LowerNavbar: FC = () => {
               { label: "Priseda", href: "/brands/priseda" },
             ],
           },
+
           {
             label: "SKINIO04",
             href: "/brands/skinio04",
@@ -230,6 +208,8 @@ const LowerNavbar: FC = () => {
           },
         ],
       },
+      { label: "Hot Deals", href: "/product-tag/hot-deals?q=Hot+Deals" },
+
       { label: "Blog", href: "https://blog.beautybarn.in" },
       { label: "Rewards", href: "/rewards" },
       { label: "Ask Us", href: "/consult-with-our-beauty-experts" },
@@ -248,16 +228,18 @@ const LowerNavbar: FC = () => {
         <div className='flex-1 grid grid-cols-2 md:grid-cols-4 gap-6'>
           {subItems.map((subItem) => (
             <div key={subItem.href} className='space-y-4'>
-              <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
-                {subItem.label}
-              </h3>
+              {subItem.label && (
+                <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
+                  {subItem.label}
+                </h3>
+              )}
               {subItem.subItems && (
                 <ul className='space-y-2.5'>
                   {subItem.subItems.map((item) => (
                     <li key={item.href}>
                       <Anchor
                         underline='hover'
-                        className='text-sm text-gray-600 hover:text-gray-900 whitespace-nowrap'
+                        className='text-sm text-gray-600 hover:text-gray-900 whitespace-nowrap '
                         component={Link}
                         href={item.href}
                         target={
@@ -336,7 +318,7 @@ const LowerNavbar: FC = () => {
             </div>
 
             {/* Right: Social Icons */}
-            <div className='flex items-center gap-4 text-sm'>
+            <div className='hidden lg:flex items-center gap-4 text-sm'>
               <HeaderSocialBar />
             </div>
           </div>
