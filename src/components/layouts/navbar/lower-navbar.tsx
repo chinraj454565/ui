@@ -57,11 +57,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Double Cleansing Products",
-                href: `/search?attributes={"PRODUCT_TYPE":["Double Cleaning Products"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Double Cleansing Products"]}`,
               },
               {
                 label: "Exfoliators",
-                href: `/search?attributes={"PRODUCT_TYPE":["Chemical Exfoliators", "Physical Exfoliators"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Chemical & Physical Exfoliator"]}`,
               },
               {
                 label: "Toners",
@@ -81,7 +81,7 @@ const LowerNavbar: FC = () => {
               },
               {
                 label: "Best Acne Spots Treatment",
-                href: "/search?q=Best Acne Care",
+                href: `/search?attributes={"PRODUCT_TYPE":["Best Acne Spots Treatment"]}`,
               },
               {
                 label: "Eye Creams & Serums",
@@ -89,7 +89,7 @@ const LowerNavbar: FC = () => {
               },
               {
                 label: "Moisturizers",
-                href: `/search?attributes={"PRODUCT_TYPE":["Moisturiser"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Moisturizers & Lotions"]}`,
               },
               {
                 label: "Sunscreen",
