@@ -36,7 +36,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
         loop
         centeredSlides={adjustedSliders.length >= 4}
         speed={800}
-        spaceBetween={16}
+        spaceBetween={0}
         slidesPerView={1.4}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         onInit={() => setTimeout(() => setIsInitialized(true), 50)}
@@ -53,7 +53,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
           <SwiperSlide
             key={index}
             className={cn(
-              "w-full",
+              "w-full px-1",
               isInitialized ? "transition-all duration-300" : ""
             )}
           >
