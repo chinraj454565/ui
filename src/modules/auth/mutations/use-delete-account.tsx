@@ -46,13 +46,13 @@ export const useConfirmDeleteAccount = () => {
     mutationFn: async (otp: string) => {
       return api.auth.confirmDeleteAccount(otp)
     },
-    onSuccess: () => {
-      toast.success(
-        "Your account has been deactivated successfully. You can recover it within 30 days by logging in."
-      )
+    onSuccess: (response) => {
+      // Only invalidate the session query to log the user out
       queryClient.invalidateQueries({ queryKey: ["session"] })
-      // Redirect to home page after successful deletion
-      window.location.href = "/"
+
+      // Return the response data for further processing
+      // (we'll show a modal instead of redirecting)
+      return response.data?.data
     },
     onError: (error: IApiError) => {
       toast.error(
