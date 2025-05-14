@@ -9,3 +9,9 @@ export interface ISession {
     exp: number
   }
 }
+
+export interface IAccountStatus {
+  isDeleted: boolean
+  expirationDate?: string
+  customer?: ICustomer
+}

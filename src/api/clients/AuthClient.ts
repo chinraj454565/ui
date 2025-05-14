@@ -53,4 +53,20 @@ export class AuthClient extends BaseClient {
   async resetPassword(data: ResetPasswordSchema) {
     return await this.post("/reset-password/email", data)
   }
+
+  async requestDeleteAccount() {
+    return await this.post("/request-delete-account")
+  }
+
+  async verifyDeleteAccountOtp(otp: string) {
+    return await this.post("/verify-delete-account-otp", { otp })
+  }
+
+  async confirmDeleteAccount(otp: string) {
+    return await this.post("/confirm-delete-account", { otp })
+  }
+
+  async getAccountStatus() {
+    return await this.get("/account-status")
+  }
 }

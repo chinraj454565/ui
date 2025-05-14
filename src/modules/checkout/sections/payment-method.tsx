@@ -92,21 +92,6 @@ const PaymentMethod: FC = () => {
 
   const rewardPoints = useCustomerRewardPoints()
 
-  const renderPaymentMethodText = (method: PaymentMethodType) => {
-    switch (method) {
-      case "cashOnDelivery":
-        return "Cash on Delivery"
-      case "phonepe":
-        return "Phonepe"
-      case "ccavenue":
-        return "Credit/Debit Card (CCAvenue)"
-      case "card":
-        return "Credit/Debit Card"
-      default:
-        return ""
-    }
-  }
-
   const availableBalance =
     parseInt(rewardPoints.toString()) - (cart?.rewardPointsApplied || 0)
 
