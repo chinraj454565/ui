@@ -57,85 +57,55 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Double Cleansing Products",
-                href: `/search?q=Double+Cleansing+Products`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Double Cleaning Products"]}`,
               },
               {
                 label: "Exfoliators",
-                href: `/search?q=Exfoliators`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Chemical Exfoliators", "Physical Exfoliators"]}`,
               },
               {
                 label: "Toners",
-                href: `/search?q=Toners`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Facial Mists & Toners"]}`,
               },
               {
                 label: "Essences",
-                href: `/search?q=Essences`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Essence Toner & serum"]}`,
               },
               {
                 label: "Serums & Ampoules",
-                href: `/search?q=Serums+&+Ampoules`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Face Serum & Ampoule"]}`,
               },
               {
                 label: "Masks",
-                href: `/search?q=Masks`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Sheet & Wash-Off Face Masks"]}`,
               },
               {
-                label: "Best of K-Beauty®",
-                href: "/search?q=Best+of+K-Beauty®",
-              },
-              { label: "Exclusives", href: "/search?q=Exclusives" },
-              { label: "The MINI Edit", href: "/search?q=The+MINI+Edit" },
-              { label: "Vitamin C", href: "/search?q=Vitamin+C" },
-              { label: "Retinol", href: "/search?q=Retinol" },
-              {
-                label: "Clean Skin Care",
-                href: "/search?q=Clean+Skin+Care",
-              },
-              { label: "Vegan Skin Care", href: "/search?q=Vegan+Skin+Care" },
-            ],
-          },
-          {
-            label: "PRODUCT TYPE",
-            href: "#",
-            subItems: [
-              {
-                label: "Double Cleanse",
-                href: `/search?attributes={"PRODUCT_TYPE":["Double+Cleanse"]}`,
+                label: "Best Acne Spots Treatment",
+                href: "/search?q=Best Acne Care",
               },
               {
-                label: "Exfoliators",
-                href: `/search?attributes={"PRODUCT_TYPE":["Exfoliators"]}`,
-              },
-              {
-                label: "Toners",
-                href: `/search?attributes={"PRODUCT_TYPE":["Toners"]}`,
-              },
-              {
-                label: "Treatments",
-                href: `/search?attributes={"PRODUCT_TYPE":["Treatments"]}`,
-              },
-              {
-                label: "Masks",
-                href: `/search?attributes={"PRODUCT_TYPE":["Masks"]}`,
-              },
-              {
-                label: "Eye Care",
-                href: `/search?attributes={"PRODUCT_TYPE":["Eye+Care"]}`,
+                label: "Eye Creams & Serums",
+                href: `/search?attributes={"PRODUCT_TYPE":["Eye Creams & Serums"]}`,
               },
               {
                 label: "Moisturizers",
-                href: `/search?attributes={"PRODUCT_TYPE":["Moisturizers"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["Moisturiser"]}`,
               },
               {
-                label: "Sun Protection",
-                href: `/search?attributes={"PRODUCT_TYPE":["Sun+Protection"]}`,
+                label: "Sunscreen",
+                href: `/search?attributes={"PRODUCT_TYPE":["Sunscreen"]}`,
               },
               {
-                label: "Hair & Body",
-                href: `/search?attributes={"PRODUCT_TYPE":["Hair+&+Body"]}`,
+                label: "Hair and Body",
+                href: `/search?attributes={"PRODUCT_TYPE":["Hair and Body"]}`,
+              },
+              {
+                label: "Makeup and Tools",
+                href: `/search?attributes={"PRODUCT_TYPE":["Makeup and Tools"]}`,
               },
             ],
           },
+
           {
             label: "SKIN TYPE",
             href: "#",
@@ -163,32 +133,32 @@ const LowerNavbar: FC = () => {
             href: "#",
             subItems: [
               {
-                label: "Acne",
-                href: `/search?attributes={"SKIN_CONCERN":["Acne"]}`,
+                label: "Acne-Prone Skin",
+                href: `/search?attributes={"SKIN_CONCERN":["Effective Acne Skin Care Products"]}`,
               },
               {
-                label: "Anti-Aging / Wrinkles",
-                href: `/search?attributes={"SKIN_CONCERN":["Anti-Aging / Wrinkles"]}`,
+                label: "Anti-Aging",
+                href: `/search?attributes={"SKIN_CONCERN":["Best Anti-Aging Products Online"]}`,
               },
               {
-                label: "Dryness / Hydration",
-                href: `/search?attributes={"SKIN_CONCERN":["Dryness / Hydration"]}`,
+                label: "Dry and Dehydrated Skin",
+                href: `/search?attributes={"SKIN_CONCERN":["Hydrating Dry Skin Care Products"]}`,
               },
               {
-                label: "Oil Control / Pores",
-                href: `/search?attributes={"SKIN_CONCERN":["Oil Control / Pores"]}`,
+                label: "Oil Control & Enlarged Pores",
+                href: `/search?attributes={"SKIN_CONCERN":["Open Pores / Oil Control Skin Care Products"]}`,
               },
               {
-                label: "Pigmentation",
-                href: `/search?attributes={"SKIN_CONCERN":["Pigmentation"]}`,
+                label: "Pigmentation & Dark Spots",
+                href: `/search?attributes={"SKIN_CONCERN":["Pigmentation Skin Care Products"]}`,
               },
               {
-                label: "Redness",
-                href: `/search?attributes={"SKIN_CONCERN":["Redness"]}`,
+                label: "Redness & Irritated Skin",
+                href: `/search?attributes={"SKIN_CONCERN":["Facial Redness Reducing Products"]}`,
               },
               {
                 label: "Sensitive",
-                href: `/search?attributes={"SKIN_CONCERN":["Sensitive"]}`,
+                href: `/search?attributes={"SKIN_CONCERN":["Sensitive Skin Products"]}`,
               },
             ],
           },
@@ -214,43 +184,43 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Pigmentation/Melasma/Dark Spots",
-                href: "/search?q=Pigmentation/Melasma/Dark Spots",
+                href: "/search?q=Pigmentation / Melasma / Dark Spots Routine",
               },
               {
                 label: "Anti-Aging/Fine Lines/Sun Spots",
-                href: "/search?q=Anti-Aging/Fine Lines/Sun Spots",
+                href: "/search?q=Anti-Aging / Fine Lines / Sun Spots Routine",
               },
               {
                 label: "Acne-Prone Skin / Severe Breakouts / Scars",
-                href: "/search?q=Acne-Prone Skin / Severe Breakouts / Scars",
+                href: "/search?q=Acne-Prone Skin / Severe Breakouts / Scars Routine",
               },
               {
                 label: "Dry/Dull/Tired/Dehydrated Skin",
-                href: "/search?q=Dry/Dull/Tired/Dehydrated Skin",
+                href: "/search?q=Dry / Dull / Tired / Dehydrated Skin Routine",
               },
               {
                 label: "Oily Skin/Blackheads/Clogged, Enlarged Pores",
-                href: "/search?q=Oily Skin/Blackheads/Clogged, Enlarged Pores",
+                href: "/search?q=Oily Skin / Blackheads / Clogged",
               },
               {
                 label: "Combination Skin",
-                href: "/search?q=Combination Skin",
+                href: "/search?q=Combination Skin Routine",
               },
               {
                 label: "Sensitive/Redness-Prone/Rosacea Skin",
-                href: "/search?q=Sensitive/Redness-Prone/Rosacea Skin",
+                href: "/search?q=Sensitive / Redness-Prone / Rosacea Skin Routine",
               },
               {
                 label: "Beginner's Skincare",
-                href: "/search?q=Beginner's Skincare",
+                href: "/search?q=Beginner’s Skincare Routine",
               },
               {
                 label: "Teen Skincare",
-                href: "/search?q=Teen Skincare",
+                href: "/search?q=Teen Skincare Routine",
               },
               {
                 label: "Men's Skincare",
-                href: "/search?q=Men's Skincare",
+                href: "/search?q=Men’s Skincare Routine",
               },
             ],
           },
