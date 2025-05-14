@@ -57,13 +57,28 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Double Cleansing Products",
-                href: "/collections/clean-skin-care",
+                href: `/search?q=Double+Cleansing+Products`,
               },
-              { label: "Exfoliators", href: "/exfoliators" },
-              { label: "Toners", href: "/toners" },
-              { label: "Essences", href: "/essences" },
-              { label: "Serums & Ampoules", href: "/serums-ampoules" },
-              { label: "Masks", href: "/masks" },
+              {
+                label: "Exfoliators",
+                href: `/search?q=Exfoliators`,
+              },
+              {
+                label: "Toners",
+                href: `/search?q=Toners`,
+              },
+              {
+                label: "Essences",
+                href: `/search?q=Essences`,
+              },
+              {
+                label: "Serums & Ampoules",
+                href: `/search?q=Serums+&+Ampoules`,
+              },
+              {
+                label: "Masks",
+                href: `/search?q=Masks`,
+              },
               {
                 label: "Best of K-Beauty®",
                 href: "/search?q=Best+of+K-Beauty®",
@@ -85,39 +100,39 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Double Cleanse",
-                href: "/search?attributes[PRODUCT_TYPE]=Double+Cleanse",
+                href: `/search?attributes={"PRODUCT_TYPE":["Double+Cleanse"]}`,
               },
               {
                 label: "Exfoliators",
-                href: "/search?attributes[PRODUCT_TYPE]=Exfoliators",
+                href: `/search?attributes={"PRODUCT_TYPE":["Exfoliators"]}`,
               },
               {
                 label: "Toners",
-                href: "/search?attributes[PRODUCT_TYPE]=Toners",
+                href: `/search?attributes={"PRODUCT_TYPE":["Toners"]}`,
               },
               {
                 label: "Treatments",
-                href: "/search?attributes[PRODUCT_TYPE]=Treatments",
+                href: `/search?attributes={"PRODUCT_TYPE":["Treatments"]}`,
               },
               {
                 label: "Masks",
-                href: "/search?attributes[PRODUCT_TYPE]=Masks",
+                href: `/search?attributes={"PRODUCT_TYPE":["Masks"]}`,
               },
               {
                 label: "Eye Care",
-                href: "/search?attributes[PRODUCT_TYPE]=Eye+Care",
+                href: `/search?attributes={"PRODUCT_TYPE":["Eye+Care"]}`,
               },
               {
                 label: "Moisturizers",
-                href: "/search?attributes[PRODUCT_TYPE]=Moisturizers",
+                href: `/search?attributes={"PRODUCT_TYPE":["Moisturizers"]}`,
               },
               {
                 label: "Sun Protection",
-                href: "/search?attributes[PRODUCT_TYPE]=Sun+Protection",
+                href: `/search?attributes={"PRODUCT_TYPE":["Sun+Protection"]}`,
               },
               {
                 label: "Hair & Body",
-                href: "/search?attributes[PRODUCT_TYPE]=Hair+&+Body",
+                href: `/search?attributes={"PRODUCT_TYPE":["Hair+&+Body"]}`,
               },
             ],
           },
@@ -127,14 +142,20 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Oily",
-                href: "/search?attributes[SKIN_TYPE]=Oily",
+                href: `/search?attributes={"SKIN_TYPE":["Oily"]}`,
               },
-              { label: "Dry", href: "/search?attributes[SKIN_TYPE]=Dry" },
+              {
+                label: "Dry",
+                href: `/search?attributes={"SKIN_TYPE":["Dry"]}`,
+              },
               {
                 label: "Combination",
-                href: "/search?attributes[SKIN_TYPE]=Combination",
+                href: `/search?attributes={"SKIN_TYPE":["Combination"]}`,
               },
-              { label: "Normal", href: "/search?attributes[SKIN_TYPE]=Normal" },
+              {
+                label: "Normal",
+                href: `/search?attributes={"SKIN_TYPE":["Normal"]}`,
+              },
             ],
           },
           {
@@ -143,31 +164,31 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Acne",
-                href: "/search?attributes[SKIN_CONCERN]=Acne",
+                href: `/search?attributes={"SKIN_CONCERN":["Acne"]}`,
               },
               {
                 label: "Anti-Aging / Wrinkles",
-                href: "/search?attributes[SKIN_CONCERN]=Anti-Aging+/+Wrinkles",
+                href: `/search?attributes={"SKIN_CONCERN":["Anti-Aging / Wrinkles"]}`,
               },
               {
                 label: "Dryness / Hydration",
-                href: "/search?attributes[SKIN_CONCERN]=Dryness+/+Hydration",
+                href: `/search?attributes={"SKIN_CONCERN":["Dryness / Hydration"]}`,
               },
               {
                 label: "Oil Control / Pores",
-                href: "/search?attributes[SKIN_CONCERN]=Oil+Control+/+Pores",
+                href: `/search?attributes={"SKIN_CONCERN":["Oil Control / Pores"]}`,
               },
               {
                 label: "Pigmentation",
-                href: "/search?attributes[SKIN_CONCERN]=Pigmentation",
+                href: `/search?attributes={"SKIN_CONCERN":["Pigmentation"]}`,
               },
               {
                 label: "Redness",
-                href: "/search?attributes[SKIN_CONCERN]=Redness",
+                href: `/search?attributes={"SKIN_CONCERN":["Redness"]}`,
               },
               {
                 label: "Sensitive",
-                href: "/search?attributes[SKIN_CONCERN]=Sensitive",
+                href: `/search?attributes={"SKIN_CONCERN":["Sensitive"]}`,
               },
             ],
           },
