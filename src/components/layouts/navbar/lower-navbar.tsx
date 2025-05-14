@@ -40,12 +40,15 @@ const LowerNavbar: FC = () => {
             href: "#",
             subItems: [
               { label: "All Products", href: "/search" },
-              { label: "New Arrivals", href: "/new-arrivals" },
-              { label: "Best Sellers", href: "/best-sellers" },
-              { label: "Travel Kits & Minis", href: "/travel-kits" },
-              { label: "Bundles", href: "/bundles" },
-              { label: "Merch", href: "/merch" },
-              { label: "Sale", href: "/sale" },
+              { label: "New Arrivals", href: "/search?sortBy=new" },
+              { label: "Best Sellers", href: "/search?sortBy=top-rated" },
+              {
+                label: "Travel Kits & Minis",
+                href: "/product-category/travel-kits",
+              },
+              { label: "Bundles", href: "/product-tag/bundles" },
+              { label: "Merch", href: "/product-category/merch" },
+              { label: "Sale", href: "/product-tag/sale" },
             ],
           },
           {
@@ -401,7 +404,10 @@ const LowerNavbar: FC = () => {
       >
         {({ onClose }) =>
           item.subItems && (
-            <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
+            <div
+              className='absolute left-0 right-0 bg-white shadow-lg border-t '
+              style={{ zIndex: "1000" }}
+            >
               {renderSubItems(item.subItems, item.images, onClose)}
             </div>
           )

@@ -5,13 +5,14 @@ import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
-import { FC, useEffect, useState } from "react"
+import { FC, useEffect, useMemo, useState } from "react"
 import { toast } from "react-toastify"
 import CartSummary from "../components/cart-summary"
 import Delivery from "../sections/delivery"
 import PaymentMethod from "../sections/payment-method"
 import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 
 const CheckoutTemplate: FC = () => {
   const { cart } = useCartManager()
@@ -28,6 +29,18 @@ const CheckoutTemplate: FC = () => {
     orderNote,
     reset,
   } = useCheckoutStore()
+
+  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
+    {
+      key: "reward_product_purchase_reward_amount",
+    }
+  )
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+
+  const rewardPoint = useMemo(() => {
+    if (!cart?.subtotal) return 0
+    return (cart.subtotal / 100) * rewardPercent
+  }, [cart?.subtotal, rewardPercent])
 
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) =>
@@ -157,6 +170,17 @@ const CheckoutTemplate: FC = () => {
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
               </Card>
+              <div className='text-center mt-4'>
+                <span className='text-sm text-[rgb(0,199,82)] font-semibold'>
+                  Rewards earn on this purchase
+                  {isRewartPointLoading
+                    ? 0
+                    : " " +
+                      rewardPoint +
+                      " " +
+                      `(${(rewardPoint / 10).toFixed()}₹)`}
+                </span>
+              </div>
             </div>
           </div>
         </div>
