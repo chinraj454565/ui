@@ -108,12 +108,12 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
                   </td>
                 </tr>
               )}
-              <tr>
+              {/* <tr>
                 <td className='text-left'>Tax:</td>
                 <td className='text-right'>
                   {formatPrice(cart?.taxTotal || 0)}
                 </td>
-              </tr>
+              </tr> */}
             </tbody>
           </table>
         </div>

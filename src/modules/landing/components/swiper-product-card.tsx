@@ -35,13 +35,13 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
       component={Link}
       href={link}
       className={cn(
-        "w-full p-0 h-full mx-1",
+        "w-full p-0 h-full ",
         "transition-opacity duration-300",
         isActive !== undefined
           ? isActive
-            ? "opacity-100 scale-100 md:scale-[1.02] md:rounded-2xl"
+            ? "opacity-100 scale-100  md:rounded-md"
             : "opacity-50 scale-100 md:rounded-md"
-          : "opacity-70 scale-100 md:rounded-md" // Default state when isActive is undefined (during initialization)
+          : "opacity-70 scale-100 md:rounded-md"
       )}
       styles={{
         root: {

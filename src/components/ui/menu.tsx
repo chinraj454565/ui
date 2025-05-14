@@ -1,6 +1,7 @@
 "use client"
 import Link from "next/link"
 import { ReactNode, useState, type FC } from "react"
+import { FiChevronDown } from "react-icons/fi"
 
 interface MenuProps {
   render: ReactNode
@@ -28,24 +29,35 @@ const Menu: FC<MenuProps> = ({
         onClick={onClose}
         onMouseOver={() => setOpen(true)}
         onMouseLeave={onClose}
-        className='text-white py-4 px-4 flex text-sm hover:cursor-pointer relative'
+        className='flex items-center whitespace-nowrap text-white py-4 px-4 text-sm hover:cursor-pointer relative group'
       >
         {render}
+
+        {containSubItem && (
+          <span
+            className={`ml-1 transition-transform duration-300 ${
+              open ? "rotate-180" : "rotate-0"
+            }`}
+          >
+            <FiChevronDown size={16} />
+          </span>
+        )}
+
         {containSubItem && (
           <span
             className='absolute top-full left-1/2 -translate-x-1/2 -translate-y-1/2
-         opacity-0 transition-opacity pointer-events-none'
+     opacity-0 transition-opacity pointer-events-none'
             style={{
               opacity: open ? 1 : 0,
-              borderWidth: "0px 0.5em 0.625em",
-              borderLeftStyle: "solid",
-              borderLeftColor: "transparent",
-              borderRightStyle: "solid",
-              borderRightColor: "transparent",
-              borderTopStyle: "initial",
-              borderTopColor: "initial",
-              borderBottomStyle: "solid",
-              borderBottomColor: "white",
+              // borderWidth: "0px 0.5em 0.625em",
+              // borderLeftStyle: "solid",
+              // borderLeftColor: "transparent",
+              // borderRightStyle: "solid",
+              // borderRightColor: "transparent",
+              // borderTopStyle: "initial",
+              // borderTopColor: "initial",
+              // borderBottomStyle: "solid",
+              // borderBottomColor: "white",
               fontSize: "1.25em",
               display: "block",
             }}
