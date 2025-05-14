@@ -11,6 +11,7 @@ import { toast } from "react-toastify"
 import ShippingHandling from "../models/shipping-handling"
 import { useCartStockStatus } from "../queries/use-cart-stock-status"
 import { calculateFinalPrice } from "../utils"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 
 interface CostSummaryProps {
   cart: ICart
@@ -51,6 +52,15 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
       setCurrentView("sign-in-email")
     }
   }
+
+  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
+    {
+      key: "reward_product_purchase_reward_amount",
+    }
+  )
+
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+  const rewardPoint = (subtotal / 100) * rewardPercent
 
   return (
     <>
@@ -131,10 +141,11 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             : "Checkout"}
         </Button>
         <div className='text-center mt-4'>
-          <span className='text-md text-[#5c8f71] font-semibold'>
-            Earn
-            {" " + (subtotal / 10).toFixed() + " "}
-            reward points on this purchase
+          <span className='text-md text-[rgb(0,199,82)] font-semibold'>
+            Rewards earn on this purchase
+            {isRewartPointLoading
+              ? 0
+              : " " + rewardPoint + " " + `(${(rewardPoint / 10).toFixed()}₹)`}
           </span>
         </div>
 
