@@ -1,6 +1,7 @@
 "use client"
 import { useSession } from "@/modules/auth/queries/use-session"
 import type { FC } from "react"
+import DeleteAccount from "../rows/delete-account"
 import EmailUpdate from "../rows/email-update"
 import NameUpdate from "../rows/name-update"
 import PasswordUpdate from "../rows/password-update"
@@ -17,8 +18,9 @@ const ProfileTemplate: FC<ProfileTemplateProps> = () => {
         <EmailUpdate />
         {customer?.provider == "local" && <PasswordUpdate />}
         <PhoneUpdate />
-        
-          {/* <tr>
+        <DeleteAccount />
+
+        {/* <tr>
           <td className='text-sm font-medium'>Birthday</td>
           <td className='text-sm'>
             <div>
