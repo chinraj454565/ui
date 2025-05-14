@@ -166,7 +166,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     description,
     icon,
   }: {
-    title: string
     description: string
     icon: React.ReactNode
   }) => (
@@ -361,17 +360,14 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         }}
       >
         <InfoBox
-          title=''
           description='Earn points with Beauty Barn Rewards'
           icon={<BsCash />}
         />
         <InfoBox
-          title=''
           description='The Beauty Barn Guarantee'
           icon={<LiaHandHoldingHeartSolid />}
         />
         <InfoBox
-          title='Bespoke Skincare Consultation'
           description='Bespoke Skincare Consultation'
           icon={<TfiSupport />}
         />
