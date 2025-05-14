@@ -5,7 +5,7 @@ import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
-import { FC, useEffect, useState } from "react"
+import { FC, useEffect, useMemo, useState } from "react"
 import { toast } from "react-toastify"
 import CartSummary from "../components/cart-summary"
 import Delivery from "../sections/delivery"
@@ -29,6 +29,18 @@ const CheckoutTemplate: FC = () => {
     orderNote,
     reset,
   } = useCheckoutStore()
+
+  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
+    {
+      key: "reward_product_purchase_reward_amount",
+    }
+  )
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+
+  const rewardPoint = useMemo(() => {
+    if (!cart?.subtotal) return 0
+    return (cart.subtotal / 100) * rewardPercent
+  }, [cart?.subtotal, rewardPercent])
 
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) =>
@@ -141,15 +153,6 @@ const CheckoutTemplate: FC = () => {
       </div>
     )
   }
-
-  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
-    {
-      key: "reward_product_purchase_reward_amount",
-    }
-  )
-
-  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
-  const rewardPoint = (cart.subtotal / 100) * rewardPercent
 
   return (
     <div className='max-w-6xl mx-auto lg:px-4'>
