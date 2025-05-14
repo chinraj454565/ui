@@ -42,4 +42,14 @@ export class ProductClient extends CrudClient<IProduct> {
     )
     return response
   }
+
+  async getSimilarProducts(id: string, limit: number) {
+    const response = await af.get<IApiResponse<IProduct[]>>(
+      `/store/product/${id}/similar`,
+      {
+        params: { limit },
+      }
+    )
+    return response
+  }
 }
