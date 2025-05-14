@@ -130,15 +130,15 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             ? "Out of Stock"
             : "Checkout"}
         </Button>
-        <div className='text-center mt-2'>
-          <span className='text-sm text-[#78b68f] font-semibold'>
+        <div className='text-center mt-4'>
+          <span className='text-md text-[#5c8f71] font-semibold'>
             Earn
             {" " + (subtotal / 10).toFixed() + " "}
             reward points on this purchase
           </span>
         </div>
 
-        <Divider className='mt-6 mb-3' />
+        <Divider className='mt-4 mb-3' />
 
         <div>
           <p className='text-xs text-gray-500'>Supported Payment Methods</p>
@@ -179,13 +179,6 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
           </Button>
         </div>
       </Card>
-      <div className='text-center  fond-bold m-0 p-0'>
-        <span className='text-lg '>
-          {subtotal > 1499
-            ? "- Free sheeping on all order above 1499 value"
-            : "- Flat Rs 70 for shipping for orders below 1499"}
-        </span>
-      </div>
     </>
   )
 }
