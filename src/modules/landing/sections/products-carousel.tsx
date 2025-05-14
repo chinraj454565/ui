@@ -29,14 +29,14 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
   }, [])
 
   return (
-    <div className='relative w-full mt-2'>
+    <div className='relative w-full my-2'>
       <Swiper
         modules={[Navigation]}
         navigation
         loop
         centeredSlides={adjustedSliders.length >= 4}
         speed={800}
-        spaceBetween={20}
+        spaceBetween={16}
         slidesPerView={1.4}
         onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
         onInit={() => setTimeout(() => setIsInitialized(true), 50)}
