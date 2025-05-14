@@ -11,7 +11,7 @@ interface ShippingHandlingProps {
 }
 
 const ShippingHandling: FC<ShippingHandlingProps> = ({ opened, onClose }) => {
-  const { data, isLoading, isError } = usePageByHandle("shipping-handling") // Adjust the handle string as needed
+  const { data, isLoading, isError } = usePageByHandle("shipping-handling")
 
   const htmlContent = data?.data?.content ?? ""
 

@@ -144,7 +144,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             : "Checkout"}
         </Button>
         <div className='text-center mt-4'>
-          <span className='text-md text-[rgb(0,199,82)] font-semibold'>
+          <span className='text-md text-[rgb(0,199,82)] '>
             Rewards earn on this purchase
             {isRewartPointLoading
               ? 0

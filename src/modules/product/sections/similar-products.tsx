@@ -18,7 +18,6 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
 
   const { data, isLoading } = useSimilarProducts(productId)
 
-  console.log("data===============", data?.data?.data)
   const products = data?.data?.data
   return (
     <div className='container'>
