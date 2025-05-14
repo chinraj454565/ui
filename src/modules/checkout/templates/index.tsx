@@ -12,6 +12,7 @@ import Delivery from "../sections/delivery"
 import PaymentMethod from "../sections/payment-method"
 import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 
 const CheckoutTemplate: FC = () => {
   const { cart } = useCartManager()
@@ -141,6 +142,15 @@ const CheckoutTemplate: FC = () => {
     )
   }
 
+  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
+    {
+      key: "reward_product_purchase_reward_amount",
+    }
+  )
+
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+  const rewardPoint = (cart.subtotal / 100) * rewardPercent
+
   return (
     <div className='max-w-6xl mx-auto lg:px-4'>
       {cart && (
@@ -157,6 +167,17 @@ const CheckoutTemplate: FC = () => {
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
               </Card>
+              <div className='text-center mt-4'>
+                <span className='text-sm text-[rgb(0,199,82)] font-semibold'>
+                  Rewards earn on this purchase
+                  {isRewartPointLoading
+                    ? 0
+                    : " " +
+                      rewardPoint +
+                      " " +
+                      `(${(rewardPoint / 10).toFixed()}₹)`}
+                </span>
+              </div>
             </div>
           </div>
         </div>
