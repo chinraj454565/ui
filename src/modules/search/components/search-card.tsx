@@ -112,11 +112,6 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   }
 
   const handleAddToCart = (variant: IProductVariant) => {
-    if (!isAuthenticated) {
-      setCurrentView("sign-in-email")
-      return
-    }
-
     if (isVariantOutOfStock(variant)) return
 
     addItemToCart(

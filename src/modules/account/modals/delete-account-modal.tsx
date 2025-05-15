@@ -13,6 +13,7 @@ import {
   Text,
   TextInput,
 } from "@mantine/core"
+import { useQueryClient } from "@tanstack/react-query"
 import { addDays, format } from "date-fns"
 import { useState, type FC } from "react"
 import { TbAlertCircle } from "react-icons/tb"
@@ -42,6 +43,8 @@ const DeleteAccountModal: FC<DeleteAccountModalProps> = ({ open, onClose }) => {
   const verifyOtpMutation = useVerifyDeleteAccountOtp()
   const confirmDeleteAccountMutation = useConfirmDeleteAccount()
 
+  const queryClient = useQueryClient()
+
   // Handle request OTP
   const handleRequestOtp = () => {
     requestDeleteAccountMutation.mutate(undefined, {
@@ -69,6 +72,7 @@ const DeleteAccountModal: FC<DeleteAccountModalProps> = ({ open, onClose }) => {
   const handleConfirmDeletion = () => {
     confirmDeleteAccountMutation.mutate(verifiedOtp, {
       onSuccess: () => {
+        queryClient.invalidateQueries({ queryKey: ["session"] })
         // Show the account deleted modal
         setShowDeletedModal(true)
         // Close the current modal
