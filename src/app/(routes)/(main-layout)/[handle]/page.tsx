@@ -65,12 +65,15 @@ export default async function Page({ params }: { params: { handle: string } }) {
 
   return (
     <article className='max-w-7xl mx-auto py-10 px-4'>
-      <h1 className='text-3xl  font-bold text-center border-b-4 border-primary mb-2 pb-2 inline-block'>
-        {pageData?.title}
-      </h1>
-      <div className='prose max-w-none'>
-        <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
-      </div>
+      {pageData?.template === "html" ? (
+        <div className=''>
+          <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
+        </div>
+      ) : (
+        <div className='prose max-w-none'>
+          <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
+        </div>
+      )}
 
       {pageData?.schema && pageData?.schema !== "{}" && (
         <script

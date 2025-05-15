@@ -48,7 +48,7 @@ const LowerNavbar: FC = () => {
               { label: "Best Sellers", href: "/search?sortBy=top-rated" },
               {
                 label: "Travel Kits & Minis",
-                href: "/search?q=Travel Kits & Minis",
+                href: `/search?q=${urlEncode("Travel Kits & Minis")}`,
               },
               { label: "Bundles", href: "/search?q=Bundles" },
               { label: "Merch", href: "/search?q=Merch" },
