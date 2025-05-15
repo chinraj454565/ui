@@ -58,7 +58,7 @@ const WishlistItem: FC<WishlistItemProps> = ({ product }) => {
             className=' items-center flex justify-center'
             size='xs'
           >
-            {isOutOfStock ? "Out of Stock" : "Add to Basket"}
+            {isOutOfStock ? "Sold out" : "Add to Basket"}
           </Button>
         </div>
       </div>

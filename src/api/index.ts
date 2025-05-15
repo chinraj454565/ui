@@ -11,6 +11,7 @@ import { ProductReviewClient } from "./clients/ProductReviewClient"
 import { StoreSettingClient } from "./clients/StoreSettingClient"
 import { WishListClient } from "./clients/WishListClient"
 import { StockNotificationClient } from "./clients/StockNotificationClient"
+import { PageClient } from "./clients/PageClient"
 
 export const api = {
   cart: new CartClient(),
@@ -26,4 +27,5 @@ export const api = {
   storeSetting: new StoreSettingClient(),
   activityLog: new ActivityLogClient(),
   stockNotification: new StockNotificationClient(),
+  page: new PageClient(),
 }

@@ -382,7 +382,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       ) : (
         <div className='flex items-center gap-2 text-red-500 text-sm'>
           <LuX />
-          Out of stock
+          Sold out
         </div>
       )}
 
@@ -421,7 +421,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                 size='lg'
                 className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
               >
-                Out of Stock
+                Sold out
               </Button>
             ) : (
               <Button
@@ -486,7 +486,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                 size='lg'
                 className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
               >
-                Out of Stock
+                Sold out
               </Button>
             ) : (
               <Button

@@ -5,7 +5,7 @@ import { Button, Card, Divider } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import type { FC } from "react"
+import { useMemo, type FC } from "react"
 import { PiInfoLight } from "react-icons/pi"
 import { toast } from "react-toastify"
 import ShippingHandling from "../models/shipping-handling"
@@ -38,6 +38,18 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 
   const { subtotal, shippingTotal, discountTotal, taxTotal, total } = cart ?? {}
 
+  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
+    {
+      key: "reward_product_purchase_reward_amount",
+    }
+  )
+
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+  const rewardPoint = useMemo(() => {
+    if (!cart?.subtotal) return 0
+    return Number(((cart.subtotal / 100) * rewardPercent).toFixed(2))
+  }, [cart?.subtotal, rewardPercent])
+
   const router = useRouter()
 
   const handleCheckout = () => {
@@ -52,15 +64,6 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
       setCurrentView("sign-in-email")
     }
   }
-
-  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
-    {
-      key: "reward_product_purchase_reward_amount",
-    }
-  )
-
-  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
-  const rewardPoint = (subtotal / 100) * rewardPercent
 
   return (
     <>
@@ -137,11 +140,11 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
           {stockStatusLoading
             ? "Checking stock..."
             : stockStatus?.status === 0
-            ? "Out of Stock"
+            ? "Sold out"
             : "Checkout"}
         </Button>
         <div className='text-center mt-4'>
-          <span className='text-md text-[rgb(0,199,82)] font-semibold'>
+          <span className='text-md text-[rgb(0,199,82)] '>
             Rewards earn on this purchase
             {isRewartPointLoading
               ? 0
