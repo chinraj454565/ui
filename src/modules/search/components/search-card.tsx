@@ -214,7 +214,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                           {(isOutOfStock || isAdded) && (
                             <div className='absolute inset-0 flex items-center justify-center bg-white/80'>
                               <p className='text-xs font-medium text-gray-600'>
-                                {isAdded ? "Added" : "Out of Stock"}
+                                {isAdded ? "Added" : "Sold out"}
                               </p>
                             </div>
                           )}
@@ -325,7 +325,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
               }}
             >
               {isSingleVariantOutOfStock
-                ? "Out of Stock"
+                ? "Sold out"
                 : isAdded
                 ? "Added"
                 : "Add to Cart"}
@@ -337,7 +337,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
               className='w-[90%] mx-auto pointer-events-auto'
               disabled
             >
-              Out of Stock
+              Sold out
             </Button>
           ) : (
             <Button

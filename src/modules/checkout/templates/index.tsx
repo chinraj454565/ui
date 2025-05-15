@@ -171,7 +171,7 @@ const CheckoutTemplate: FC = () => {
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
               </Card>
               <div className='text-center mt-4'>
-                <span className='text-sm text-[rgb(0,199,82)] font-semibold'>
+                <span className='text-xs text-[rgb(0,199,82)] '>
                   Rewards earn on this purchase
                   {isRewartPointLoading
                     ? 0

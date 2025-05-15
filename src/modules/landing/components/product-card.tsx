@@ -54,20 +54,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, number, label }) => {
             New
           </div>
         )}
-      {number && (
-        <div
-          className='absolute top-0 right-0 w-0 h-0
-                        border-t-[60px] border-l-[60px]
-                        border-t-primary border-l-transparent'
-        >
-          <span
-            className='absolute top-[-51px] right-[5px]
-                           text-white  font-bold'
-          >
-            #{number}
-          </span>
-        </div>
-      )}
+
       <Link
         href={`/product/${product.handle}/`}
         target='_blank'

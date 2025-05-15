@@ -6,23 +6,19 @@ import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import { useSearchProducts } from "@/modules/search/queries/use-search"
+import useSimilarProducts from "../queries/use-similarProduct"
 
 interface SimilarProductsProps {
-  brand: string
+  productId: string
 }
 
-const SimilarProducts: FC<SimilarProductsProps> = ({ brand }) => {
+const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
   const [trendingPicksSwiper, setSimilarProductsSwiper] =
     useState<DSwiper | null>(null)
 
-  const { data, isLoading } = useSearchProducts({
-    brands: brand,
-    inStock: "true",
-  })
+  const { data, isLoading } = useSimilarProducts(productId)
 
-  const products =
-    data?.pages.flatMap((page) => page.data?.data?.products || []) || []
-
+  const products = data?.data?.data
   return (
     <div className='container'>
       <h2 className=' text-xl font-bold mt-5'>Similar Products</h2>

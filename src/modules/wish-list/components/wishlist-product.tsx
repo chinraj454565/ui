@@ -67,7 +67,7 @@ const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
             addItemToCart(product?.variant?.id, product?.product?.id, 1)
           }
         >
-          {isOutOfStock ? "Out of Stock" : "Add to Basket"}
+          {isOutOfStock ? "Sold out" : "Add to Basket"}
         </Button>
         <Tooltip label='Remove from Wishlist'>
           <ActionIcon

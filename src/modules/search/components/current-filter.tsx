@@ -129,7 +129,7 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
   }
 
   const getStockStatus = (stock: boolean) => {
-    return stock ? "In Stock" : "Out of Stock"
+    return stock ? "In Stock" : "Sold out"
   }
 
   const removeAllFilters = () => {

@@ -109,7 +109,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
               )}
               {isOutOfStock && (
                 <Badge className='mt-3' color='red'>
-                  Out of Stock
+                  Sold out
                 </Badge>
               )}
             </div>

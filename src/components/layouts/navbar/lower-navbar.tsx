@@ -19,6 +19,10 @@ interface MenuItem {
   }>
 }
 
+const urlEncode = (str: string) => {
+  return encodeURIComponent(str)
+}
+
 const LowerNavbar: FC = () => {
   const pathname = usePathname()
 
@@ -44,11 +48,10 @@ const LowerNavbar: FC = () => {
               { label: "Best Sellers", href: "/search?sortBy=top-rated" },
               {
                 label: "Travel Kits & Minis",
-                href: "/product-category/travel-kits",
+                href: "/search?q=Travel Kits & Minis",
               },
-              { label: "Bundles", href: "/product-tag/bundles" },
-              { label: "Merch", href: "/product-category/merch" },
-              { label: "Sale", href: "/product-tag/sale" },
+              { label: "Bundles", href: "/search?q=Bundles" },
+              { label: "Merch", href: "/search?q=Merch" },
             ],
           },
           {
@@ -57,51 +60,75 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Double Cleansing Products",
-                href: `/search?attributes={"PRODUCT_TYPE":["Double Cleansing Products"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Double Cleansing Products"
+                )}"]}`,
               },
               {
                 label: "Exfoliators",
-                href: `/search?attributes={"PRODUCT_TYPE":["Chemical & Physical Exfoliator"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Chemical & Physical Exfoliator"
+                )}"]}`,
               },
               {
                 label: "Toners",
-                href: `/search?attributes={"PRODUCT_TYPE":["Facial Mists & Toners"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Facial Mists & Toners"
+                )}"]}`,
               },
               {
                 label: "Essences",
-                href: `/search?attributes={"PRODUCT_TYPE":["Essence Toner & serum"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Essence Toner & serum"
+                )}"]}`,
               },
               {
                 label: "Serums & Ampoules",
-                href: `/search?attributes={"PRODUCT_TYPE":["Face Serum & Ampoule"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Face Serum & Ampoule"
+                )}"]}`,
               },
               {
                 label: "Masks",
-                href: `/search?attributes={"PRODUCT_TYPE":["Sheet & Wash-Off Face Masks"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Sheet & Wash-Off Face Masks"
+                )}"]}`,
               },
               {
                 label: "Best Acne Spots Treatment",
-                href: `/search?attributes={"PRODUCT_TYPE":["Best Acne Spots Treatment"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Best Acne Spots Treatment"
+                )}"]}`,
               },
               {
                 label: "Eye Creams & Serums",
-                href: `/search?attributes={"PRODUCT_TYPE":["Eye Creams & Serums"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Eye Creams & Serums"
+                )}"]}`,
               },
               {
                 label: "Moisturizers",
-                href: `/search?attributes={"PRODUCT_TYPE":["Moisturizers & Lotions"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Moisturizers & Lotions"
+                )}"]}`,
               },
               {
                 label: "Sunscreen",
-                href: `/search?attributes={"PRODUCT_TYPE":["Sunscreen"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Sunscreen"
+                )}"]}`,
               },
               {
                 label: "Hair and Body",
-                href: `/search?attributes={"PRODUCT_TYPE":["Hair and Body"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Hair and Body"
+                )}"]}`,
               },
               {
                 label: "Makeup and Tools",
-                href: `/search?attributes={"PRODUCT_TYPE":["Makeup and Tools"]}`,
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Makeup and Tools"
+                )}"]}`,
               },
             ],
           },
@@ -112,19 +139,27 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Oily",
-                href: `/search?attributes={"SKIN_TYPE":["Oily"]}`,
+                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+                  "Oily"
+                )}"]}`,
               },
               {
                 label: "Dry",
-                href: `/search?attributes={"SKIN_TYPE":["Dry"]}`,
+                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+                  "Dry"
+                )}"]}`,
               },
               {
                 label: "Combination",
-                href: `/search?attributes={"SKIN_TYPE":["Combination"]}`,
+                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+                  "Combination"
+                )}"]}`,
               },
               {
                 label: "Normal",
-                href: `/search?attributes={"SKIN_TYPE":["Normal"]}`,
+                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+                  "Normal"
+                )}"]}`,
               },
             ],
           },
@@ -134,31 +169,45 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Acne-Prone Skin",
-                href: `/search?attributes={"SKIN_CONCERN":["Effective Acne Skin Care Products"]}`,
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Effective Acne Skin Care Products"
+                )}"]}`,
               },
               {
                 label: "Anti-Aging",
-                href: `/search?attributes={"SKIN_CONCERN":["Best Anti-Aging Products Online"]}`,
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Best Anti-Aging Products Online"
+                )}"]}`,
               },
               {
                 label: "Dry and Dehydrated Skin",
-                href: `/search?attributes={"SKIN_CONCERN":["Hydrating Dry Skin Care Products"]}`,
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Hydrating Dry Skin Care Products"
+                )}"]}`,
               },
               {
                 label: "Oil Control & Enlarged Pores",
-                href: `/search?attributes={"SKIN_CONCERN":["Open Pores / Oil Control Skin Care Products"]}`,
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Open Pores / Oil Control Skin Care Products"
+                )}"]}`,
               },
               {
                 label: "Pigmentation & Dark Spots",
-                href: `/search?attributes={"SKIN_CONCERN":["Pigmentation Skin Care Products"]}`,
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Pigmentation Skin Care Products"
+                )}"]}`,
               },
               {
                 label: "Redness & Irritated Skin",
-                href: `/search?attributes={"SKIN_CONCERN":["Facial Redness Reducing Products"]}`,
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Facial Redness Reducing Products"
+                )}"]}`,
               },
               {
                 label: "Sensitive",
-                href: `/search?attributes={"SKIN_CONCERN":["Sensitive Skin Products"]}`,
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Sensitive Skin Products"
+                )}"]}`,
               },
             ],
           },
