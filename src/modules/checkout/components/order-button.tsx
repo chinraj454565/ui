@@ -225,7 +225,7 @@ const OrderButton: FC<OrderButtonProps> = ({
       {...props}
     >
       {!stockStatusLoading && !stockStatus?.status
-        ? "Some items are out of stock"
+        ? "Some items are Sold out"
         : buttonText}
     </Button>
   )
