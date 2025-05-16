@@ -1,3 +1,4 @@
+import { urlEncode } from "@/libs/url-encode"
 import { Anchor } from "@mantine/core"
 import Link from "next/link"
 import type { FC } from "react"
@@ -11,7 +12,7 @@ const RelatedContent: FC<RelatedContentProps> = () => {
   return (
     <div className='py-8 border-b'>
       <div className='flex flex-wrap gap-1'>
-        {product?.productCategory && product?.productCategory?.name && (
+        {/* {product?.productCategory && product?.productCategory?.name && (
           <>
             <p className='text-sm font-semibold'>Category: </p>
             <Anchor
@@ -22,7 +23,8 @@ const RelatedContent: FC<RelatedContentProps> = () => {
               {product?.productCategory?.name}
             </Anchor>
           </>
-        )}
+        )} */}
+
         {/* {product?.product.} */}
         {/* {relatedItems.map((item, index) => (
           <Link
@@ -36,6 +38,25 @@ const RelatedContent: FC<RelatedContentProps> = () => {
         ))} */}
       </div>
       <div className='flex flex-wrap gap-1'>
+        {product?.productValuesForAttribute &&
+          product?.productValuesForAttribute.length > 0 && (
+            <div className='w-full flex flex-wrap gap-1'>
+              <p className='text-sm font-semibold'>Categories:</p>
+              {product?.productValuesForAttribute?.map((item, index) => (
+                <Anchor
+                  key={item.productAttribute.id}
+                  component={Link}
+                  className='text-sm'
+                  href={`/search?attributes={"${
+                    item.productAttribute.code
+                  }":["${urlEncode(item.productAttributeValue.value)}"]}`}
+                >
+                  {item.productAttributeValue.value}
+                  {index < product?.productValuesForAttribute.length - 1 && ","}
+                </Anchor>
+              ))}
+            </div>
+          )}
         {product?.tags && product?.tags.length > 0 && (
           <div className='w-full flex flex-wrap gap-1'>
             <p className='text-sm font-semibold'>Tags:</p>

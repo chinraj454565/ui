@@ -1,5 +1,6 @@
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 import { ICart } from "@/modules/types/cart"
 import { Button, Card, Divider } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
@@ -11,7 +12,6 @@ import { toast } from "react-toastify"
 import ShippingHandling from "../models/shipping-handling"
 import { useCartStockStatus } from "../queries/use-cart-stock-status"
 import { calculateFinalPrice } from "../utils"
-import useSetting from "@/modules/store-settings/queries/use-settings"
 
 interface CostSummaryProps {
   cart: ICart
@@ -132,14 +132,17 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
           Shipping and taxes calculated during checkout.
         </p>
         <Button
-          disabled={cart?.lineItems.length <= 0 || !stockStatus?.status}
+          disabled={
+            cart?.lineItems.length <= 0 ||
+            !stockStatus?.data?.data?.status?.status
+          }
           onClick={handleCheckout}
           className='mt-4 hidden md:block w-full'
           radius='xl'
         >
           {stockStatusLoading
             ? "Checking stock..."
-            : stockStatus?.status === 0
+            : stockStatus?.data?.data?.status?.status === false
             ? "Sold out"
             : "Checkout"}
         </Button>

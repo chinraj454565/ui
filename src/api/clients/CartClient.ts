@@ -26,7 +26,11 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async getCartStockStatus(id: string) {
-    return this.get<{ status: boolean }>(`/stock-status/${id}`)
+    return this.get<{
+      status: {
+        status: boolean
+      }
+    }>(`/stock-status/${id}`)
   }
 
   async updateItemQuantity(id: string, lineId: string, quantity: number) {

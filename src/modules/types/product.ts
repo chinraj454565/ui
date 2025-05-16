@@ -39,7 +39,7 @@ export interface IProduct {
 
   tags: string[]
 
-  productAttributeForValues: {
+  productValuesForAttribute: {
     productAttribute: IProductAttribute
     productAttributeValue: IProductAttributeValue
   }[]
