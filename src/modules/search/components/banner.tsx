@@ -8,6 +8,7 @@ interface BannerProps {
   attributes?: string | null | undefined
   brands?: string | null | undefined
   categories?: string | null | undefined
+  tag?: string | null | undefined
 }
 
 const banners = [

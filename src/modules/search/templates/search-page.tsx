@@ -37,6 +37,7 @@ const items = [
 
 const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
   const [q] = useQueryState("q")
+  const [tag] = useQueryState("tag")
   const { products, brands, attributes, meta, loading } = useSearch()
 
   return (

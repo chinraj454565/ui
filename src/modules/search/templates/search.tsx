@@ -3,11 +3,11 @@ import { cn } from "@/libs/cn"
 import { ISearchProductsParams } from "@/modules/types/search"
 import { Anchor, Button } from "@mantine/core"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useState, type FC, type ReactNode } from "react"
 import { SearchProvider } from "../providers/search-provider"
 import { useSearchProducts } from "../queries/use-search"
 import SearchPage from "./search-page"
-import { usePathname } from "next/navigation"
 
 interface SearchBoilerplateProps extends ISearchProductsParams {
   sidebarContent?: ReactNode
@@ -48,6 +48,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   sortBy,
   currentPage,
   inStock,
+  tag,
 }) => {
   const {
     data: searchResponse,
@@ -69,6 +70,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     sortBy: sortBy || undefined,
     currentPage,
     inStock: inStock ? String(inStock) : undefined,
+    tag: tag || undefined,
   })
 
   const [brandsState, setBrandsState] = useState<

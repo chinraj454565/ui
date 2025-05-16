@@ -45,13 +45,13 @@ const LowerNavbar: FC = () => {
             subItems: [
               { label: "All Products", href: "/search" },
               { label: "New Arrivals", href: "/search?sortBy=new" },
-              { label: "Best Sellers", href: "/search?sortBy=top-rated" },
+              { label: "Best Sellers", href: "/product-tag?tag=Bestsellers" },
               {
                 label: "Travel Kits & Minis",
-                href: `/search?q=${urlEncode("Travel Kits & Minis")}`,
+                href: `/product-tag?tag=Travel+Kits+%26+Minis`,
               },
-              { label: "Bundles", href: "/search?q=Bundles" },
-              { label: "Merch", href: "/search?q=Merch" },
+              { label: "Bundles", href: "/product-tag?tag=Bundles" },
+              { label: "Merch", href: "/product-tag?tag=Merch" },
             ],
           },
           {
@@ -215,7 +215,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Best Sellers",
-        href: "/product-tag/best-sellers?q=Best+Seller",
+        href: "/product-tag?tag=Bestsellers",
         image: {
           src: "/images/featured/hanyul.jpg",
           title: "HANYUL",
@@ -233,43 +233,59 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Pigmentation/Melasma/Dark Spots",
-                href: "/search?q=Pigmentation / Melasma / Dark Spots Routine",
+                href: `/product-tag?tag=${urlEncode(
+                  "Pigmentation / Melasma / Dark Spots Routine"
+                )}`,
               },
               {
                 label: "Anti-Aging/Fine Lines/Sun Spots",
-                href: "/search?q=Anti-Aging / Fine Lines / Sun Spots Routine",
+                href: `/product-tag?tag=${urlEncode(
+                  "Anti-Aging / Fine Lines / Sun Spots Routine"
+                )}`,
               },
               {
                 label: "Acne-Prone Skin / Severe Breakouts / Scars",
-                href: "/search?q=Acne-Prone Skin / Severe Breakouts / Scars Routine",
+                href: `/product-tag?tag=${urlEncode(
+                  "Acne-Prone Skin / Severe Breakouts / Scars Routine"
+                )}`,
               },
               {
                 label: "Dry/Dull/Tired/Dehydrated Skin",
-                href: "/search?q=Dry / Dull / Tired / Dehydrated Skin Routine",
+                href: `/product-tag?tag=${urlEncode(
+                  "Dry / Dull / Tired / Dehydrated Skin Routine"
+                )}`,
               },
               {
                 label: "Oily Skin/Blackheads/Clogged, Enlarged Pores",
-                href: "/search?q=Oily Skin / Blackheads / Clogged",
+                href: `/product-tag?tag=${urlEncode(
+                  "Oily Skin / Blackheads / Clogged"
+                )}`,
               },
               {
                 label: "Combination Skin",
-                href: "/search?q=Combination Skin Routine",
+                href: `/product-tag?tag=${urlEncode(
+                  "Combination Skin Routine"
+                )}`,
               },
               {
                 label: "Sensitive/Redness-Prone/Rosacea Skin",
-                href: "/search?q=Sensitive / Redness-Prone / Rosacea Skin Routine",
+                href: `/product-tag?tag=${urlEncode(
+                  "Sensitive / Redness-Prone / Rosacea Skin Routine"
+                )}`,
               },
               {
                 label: "Beginner's Skincare",
-                href: "/search?q=Beginner’s Skincare Routine",
+                href: `/product-tag?tag=${urlEncode(
+                  "Beginner’s Skincare Routine"
+                )}`,
               },
               {
                 label: "Teen Skincare",
-                href: "/search?q=Teen Skincare Routine",
+                href: `/product-tag?tag=${urlEncode("Teen Skincare Routine")}`,
               },
               {
                 label: "Men's Skincare",
-                href: "/search?q=Men’s Skincare Routine",
+                href: `/product-tag?tag=${urlEncode("Men’s Skincare Routine")}`,
               },
             ],
           },
@@ -333,7 +349,10 @@ const LowerNavbar: FC = () => {
           },
         ],
       },
-      { label: "Hot Deals", href: "/product-tag/hot-deals?q=Hot+Deals" },
+      {
+        label: "Hot Deals",
+        href: "/product-tag?tag=Hot+Deals",
+      },
 
       { label: "Blog", href: "https://blog.beautybarn.in" },
       { label: "Rewards", href: "/rewards" },

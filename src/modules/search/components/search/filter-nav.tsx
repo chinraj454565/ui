@@ -18,20 +18,6 @@ const FilterNav: FC<FilterNavProps> = () => {
         <ActionIcon size='lg' color='primary' radius='xl' onClick={open}>
           <HiOutlineAdjustmentsHorizontal size='20' />
         </ActionIcon>
-        {/* <Button
-          variant='filled'
-          className='font-normal text-xs'
-          size='sm'
-          radius='xl'
-          color='primary'
-          rightSection={<HiOutlineChevronDown size='12' />}
-        >
-          Sort:{" "}
-          <strong>
-            {sortByOptions.find((option) => option.value === sortBy)?.label ??
-              "Relevance"}
-          </strong>
-        </Button> */}
       </div>
 
       <FilterModal opened={opened} onClose={close} />

@@ -10,33 +10,7 @@ const RelatedContent: FC<RelatedContentProps> = () => {
   const { product, currentVariant } = useProduct()
 
   return (
-    <div className='py-8 border-b'>
-      <div className='flex flex-wrap gap-1'>
-        {/* {product?.productCategory && product?.productCategory?.name && (
-          <>
-            <p className='text-sm font-semibold'>Category: </p>
-            <Anchor
-              component={Link}
-              className='text-sm'
-              href={`/product-category/${product?.productCategory?.handle}`}
-            >
-              {product?.productCategory?.name}
-            </Anchor>
-          </>
-        )} */}
-
-        {/* {product?.product.} */}
-        {/* {relatedItems.map((item, index) => (
-          <Link
-            className='text-xs self-end hover:underline'
-            key={index}
-            href={`/search?q=${encodeURIComponent(item)}`}
-          >
-            {item}
-            {","}
-          </Link>
-        ))} */}
-      </div>
+    <div className='py-8 pb-4'>
       <div className='flex flex-wrap gap-1'>
         {product?.productValuesForAttribute &&
           product?.productValuesForAttribute.length > 0 && (
@@ -65,7 +39,7 @@ const RelatedContent: FC<RelatedContentProps> = () => {
                 key={`tags--${index}`}
                 component={Link}
                 className='text-sm'
-                href={`/search?q=${encodeURIComponent(tag)}`}
+                href={`/product-tag?tag=${urlEncode(tag)}`}
               >
                 {tag}
                 {index < product.tags.length - 1 && ","}

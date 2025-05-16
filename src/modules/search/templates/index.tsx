@@ -19,7 +19,6 @@ const SearchTemplate: FC<SearchTemplateProps> = ({}) => {
   const [minRating] = useQueryState("minRating")
   const [inStock] = useQueryState("inStock")
   const [sortBy] = useQueryState("sortBy")
-
   return (
     <SearchBoilerplate
       q={q}

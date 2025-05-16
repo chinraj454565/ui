@@ -20,4 +20,5 @@ export interface ISearchProductsParams {
     | string
     | null
   inStock?: string | null
+  tag?: string | null
 }

@@ -37,7 +37,7 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
 }) => {
   const searchParams = useSearchParams()
   const allInObject = Object.fromEntries(searchParams.entries())
-  const except = ["page", "limit", "sortBy", "q"]
+  const except = ["page", "limit", "sortBy", "q", "tag"]
 
   const filtered = Object.entries({
     ...allInObject,

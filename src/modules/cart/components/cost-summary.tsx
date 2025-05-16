@@ -106,17 +106,6 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
                 </td>
               </tr>
             )}
-            {/* <tr>
-            <td className='text-left text-sm'>
-              <button className='flex items-center gap-2'>
-                <span>Estimated Tax</span>
-                <PiInfoLight size='18' />
-              </button>
-            </td>
-            <td className='text-right text-sm'>
-              {calculateFinalPrice({ d: [taxTotal], s: 0, e: 0 })}
-            </td>
-          </tr> */}
           </table>
         </div>
         <Divider className='mt-4 mb-3' />
@@ -128,9 +117,9 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             </td>
           </tr>
         </table>
-        <p className='text-xs text-gray-500 mt-2'>
+        {/* <p className='text-xs text-gray-500 mt-2'>
           Shipping and taxes calculated during checkout.
-        </p>
+        </p> */}
         <Button
           disabled={
             cart?.lineItems.length <= 0 ||
@@ -186,13 +175,28 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
               </td>
             </tr>
           </table>
-          <Button
+          {/* <Button
             disabled={cart?.lineItems.length <= 0}
             onClick={handleCheckout}
             className='w-full'
             radius='xl'
           >
             Checkout
+          </Button> */}
+          <Button
+            disabled={
+              cart?.lineItems.length <= 0 ||
+              !stockStatus?.data?.data?.status?.status
+            }
+            onClick={handleCheckout}
+            className='mt-4 block md:hidden w-full'
+            radius='xl'
+          >
+            {stockStatusLoading
+              ? "Checking stock..."
+              : stockStatus?.data?.data?.status?.status === false
+              ? "Sold out"
+              : "Checkout"}
           </Button>
         </div>
       </Card>
