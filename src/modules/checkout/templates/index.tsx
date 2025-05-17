@@ -2,6 +2,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
@@ -12,7 +13,6 @@ import Delivery from "../sections/delivery"
 import PaymentMethod from "../sections/payment-method"
 import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
-import useSetting from "@/modules/store-settings/queries/use-settings"
 
 const CheckoutTemplate: FC = () => {
   const { cart } = useCartManager()
@@ -39,7 +39,7 @@ const CheckoutTemplate: FC = () => {
 
   const rewardPoint = useMemo(() => {
     if (!cart?.subtotal) return 0
-    return (cart.subtotal / 100) * rewardPercent
+    return Math.floor((cart.subtotal / 100) * rewardPercent)
   }, [cart?.subtotal, rewardPercent])
 
   const completeCartMutation = useMutation({
@@ -172,19 +172,31 @@ const CheckoutTemplate: FC = () => {
               </Card>
               <div className='text-center mt-4'>
                 <span className='text-xs text-[rgb(0,199,82)] '>
-                  Rewards earn on this purchase
+                  Rewards earned on this purchase
                   {isRewartPointLoading
                     ? 0
                     : " " +
-                      rewardPoint +
+                      Math.floor(rewardPoint) +
                       " " +
-                      `(${(rewardPoint / 10).toFixed()}₹)`}
+                      `(${Math.floor(rewardPoint / 10)}₹)`}
                 </span>
               </div>
             </div>
           </div>
         </div>
       )}
+
+      <div className='mt-8 mb-4 px-10'>
+        <div className='bg-yellow-50 border border-yellow-100 rounded px-4 py-3 text-[13px] text-yellow-900'>
+          <span className='font-semibold block mb-1'>Please Note</span>
+          <span>
+            Please note that our Sale Events might restrict the use of reward
+            points. This is because while offering you some of our deepest
+            discounts yet! However, this can vary depending on the terms and
+            conditions of each specific sale or promotion.
+          </span>
+        </div>
+      </div>
     </div>
   )
 }

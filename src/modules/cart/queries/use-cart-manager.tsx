@@ -156,31 +156,81 @@ export const useCartManager = () => {
       addressId: string
       cartId: string
     }) => {
-      if (!cartId) return
-      return api.cart.updateCartById(cartId, {
+      console.log(
+        "updateCartShippingAddress - Updating cart:",
+        cartId,
+        "with address:",
+        addressId
+      )
+
+      // Validate cart ID
+      if (!cartId || cartId === "undefined") {
+        console.error("updateCartShippingAddress - Invalid cart ID:", cartId)
+        throw new Error("Invalid cart ID")
+      }
+
+      const response = await api.cart.updateCartById(cartId, {
         shippingAddressId: addressId,
       })
+
+      console.log(
+        "updateCartShippingAddress - Response:",
+        response.data?.data?.id
+      )
+      return response
     },
-    onSuccess: () => {
+    onSuccess: (data) => {
+      console.log("Shipping address updated successfully:", data)
       queryClient.invalidateQueries({ queryKey: ["cart"] })
+    },
+    onError: (error) => {
+      console.error("Error updating shipping address:", error)
+      toast.error("Failed to update shipping address")
     },
   })
 
   const handleAddressSelection = useCallback(
     async (address: IAddress) => {
-      if (!cart?.id) return
-      await updateCartShippingAddress.mutateAsync(
-        {
-          addressId: address.id,
-          cartId: cart.id,
-        },
-        {
-          onSuccess: () => {
-            queryClient.invalidateQueries({ queryKey: ["cart"] })
-            toast.success("Shipping address updated")
-          },
-        }
+      console.log(
+        "handleAddressSelection - Address:",
+        address.id,
+        "Cart ID:",
+        cart?.id
       )
+
+      if (!cart?.id) {
+        console.error("handleAddressSelection - No cart ID available")
+        toast.error(
+          "Cannot update shipping address: cart information is missing"
+        )
+        return
+      }
+
+      try {
+        console.log(
+          "handleAddressSelection - Updating cart shipping address for cart:",
+          cart.id
+        )
+        await updateCartShippingAddress.mutateAsync(
+          {
+            addressId: address.id,
+            cartId: cart.id,
+          },
+          {
+            onSuccess: (response) => {
+              console.log(
+                "handleAddressSelection - Address update successful:",
+                response
+              )
+              queryClient.invalidateQueries({ queryKey: ["cart"] })
+              toast.success("Shipping address updated")
+            },
+          }
+        )
+      } catch (error) {
+        console.error("handleAddressSelection - Error updating address:", error)
+        toast.error("Failed to update shipping address")
+      }
     },
     [cart?.id, updateCartShippingAddress, queryClient]
   )

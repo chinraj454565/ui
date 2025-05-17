@@ -38,7 +38,8 @@ const items = [
 const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
   const [q] = useQueryState("q")
   const [tag] = useQueryState("tag")
-  const { products, brands, attributes, meta, loading } = useSearch()
+  const { products, brands, attributes, meta, loading, loadingMore } =
+    useSearch()
 
   return (
     <div className='container mb-10'>
@@ -76,6 +77,7 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
           <ResponseRender
             data={products}
             loading={loading}
+            loadingMore={loadingMore}
             loader={
               <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
                 {Array.from({ length: 10 }).map((_, index) => (
@@ -93,8 +95,11 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
             empty={
               <div className='text-center py-10'>
                 <h2 className='text-2xl font-bold text-gray-700'>
-                  No products found
+                  Sorry, there are no products that match your filter choices.
                 </h2>
+                <p className='text-gray-500 mt-2'>
+                  Try changing some of your filters to see product results.
+                </p>
                 {q && (
                   <p className='text-gray-500 mt-2'>
                     for the keyword:{" "}

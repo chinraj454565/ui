@@ -32,6 +32,7 @@ interface ISearchContext {
     [key: number]: number
   }
   loading: boolean
+  loadingMore: boolean
 }
 
 export const SearchContext = createContext<ISearchContext>({
@@ -52,6 +53,7 @@ export const SearchContext = createContext<ISearchContext>({
     1: 0,
   },
   loading: false,
+  loadingMore: false,
 })
 
 interface ISearchProviderProps {
@@ -71,6 +73,7 @@ interface ISearchProviderProps {
     [key: number]: number
   }
   loading: boolean
+  loadingMore: boolean
 }
 
 export const SearchProvider = ({
@@ -80,6 +83,7 @@ export const SearchProvider = ({
   attributes,
   meta,
   loading,
+  loadingMore,
   ratingsCounts,
 }: ISearchProviderProps) => {
   return (
@@ -91,6 +95,7 @@ export const SearchProvider = ({
         meta,
         ratingsCounts,
         loading,
+        loadingMore,
       }}
     >
       {children}

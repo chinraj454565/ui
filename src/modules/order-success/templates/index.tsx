@@ -2,6 +2,7 @@
 
 import { getPaymentMethod } from "@/modules/core/lib/payment"
 import ProductImage from "@/modules/product/components/product-image"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 import { PaymentStatus } from "@/modules/types/order"
 import {
   Button,
@@ -13,9 +14,8 @@ import {
   TableTd,
   TableTr,
 } from "@mantine/core"
-import Image from "next/image"
 import Link from "next/link"
-import type { FC } from "react"
+import { useMemo, type FC } from "react"
 import { FaChevronRight } from "react-icons/fa"
 import { GoCheckCircle } from "react-icons/go"
 import useOrder from "../queries/use-order"
@@ -26,6 +26,17 @@ interface OrderSuccessTemplateProps {
 
 const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
   const { data: orderRes, isLoading } = useOrder(id)
+
+  const { data: showRewardPoint } = useSetting({
+    key: "reward_product_purchase_reward_amount",
+  })
+
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+  const rewardPoint = useMemo(() => {
+    if (!orderRes?.data?.data?.subTotal) return 0
+    return Math.floor((orderRes?.data?.data?.subTotal / 100) * rewardPercent)
+  }, [orderRes?.data?.data?.subTotal, rewardPercent])
+
   if (isLoading)
     return (
       <div className='container mx-auto min-h-[400px] flex items-center justify-center'>
@@ -116,6 +127,38 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                 <p className='text-sm text-green-600'>
                   Your payment of {formatPrice(order?.payments?.amount)} has
                   been successfully processed
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {rewardPoint > 0 && (
+          <div className='mb-4'>
+            <div className='flex items-center gap-3 p-4 bg-blue-50 border border-blue-200 rounded-md'>
+              <div className='w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center'>
+                <svg
+                  className='w-6 h-6 text-blue-600'
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'
+                >
+                  <path
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                    strokeWidth={2}
+                    d='M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3 className='font-medium text-blue-800'>
+                  Reward Points Coming Soon
+                </h3>
+                <p className='text-sm text-blue-600'>
+                  You&apos;ll be credited {rewardPoint} reward points (₹
+                  {Math.floor(rewardPoint / 10)}) to your account, after the
+                  order is marked as completed.
                 </p>
               </div>
             </div>
@@ -296,16 +339,6 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   </Button>
                 </div>
               </div>
-            </div>
-            <div className='flex justify-center items-center md:w-[400px] h-[300px]'>
-              <Image
-                src='/wheel.png'
-                className='w-full h-full object-cover'
-                alt='review'
-                quality={100}
-                width={400}
-                height={300}
-              />
             </div>
           </div>
         </div>

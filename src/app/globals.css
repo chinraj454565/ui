@@ -109,3 +109,29 @@ select {
 .products-carousel:not(.initializing) .swiper-slide * {
   @apply transition-all duration-300;
 }
+
+/* Table for prose */
+
+/* Prose class extensions for tables - for backward compatibility */
+.prose table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  border: 1px solid #e2e8f0;
+}
+
+.prose table thead th,
+.prose table th {
+  font-weight: 600;
+  padding: 0.75em 1em;
+  text-align: left;
+  background-color: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+
+.prose table td {
+  padding: 0.75em 1em;
+  border: 1px solid #e2e8f0;
+}

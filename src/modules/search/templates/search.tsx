@@ -113,20 +113,14 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
 
   let brandSlug = ""
 
-  if (pathname.startsWith("/brands/")) {
-    brandSlug = pathname.split("/brands/")[1]?.split("/")[0] || ""
-  }
-
-  const brandName =
-    brandsState.find((brand) => brand.handle === brandSlug)?.name || ""
-
   return (
     <SearchProvider
       products={allProducts}
       brands={brandsState}
       currentPage={currentPage}
       attributes={attributesState}
-      loading={isLoading || isFetchingNextPage}
+      loading={isLoading}
+      loadingMore={isFetchingNextPage}
       ratingsCounts={ratingsCounts}
       meta={
         lastPage?.data?.meta || {
@@ -138,12 +132,6 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
         }
       }
     >
-      {brandSlug && (
-        <h1 className='text-2xl font-bold text-center my-6 capitalize text-[#AE235B] font-bold'>
-          {brandSlug}
-        </h1>
-      )}
-
       <SearchPage
         sidebarContent={sidebarContent}
         headerContent={headerContent}

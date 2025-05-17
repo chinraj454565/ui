@@ -6,6 +6,7 @@ interface ResponseRenderProps<T> {
   render: (data: T) => React.ReactNode
   empty?: React.ReactNode
   loading?: boolean
+  loadingMore?: boolean
   loader?: React.ReactNode
 }
 
@@ -14,9 +15,11 @@ function ResponseRender<T>({
   render,
   empty,
   loading,
+  loadingMore,
   loader,
 }: ResponseRenderProps<T>) {
-  if (loading) {
+  // Only show loader for initial loading, not when loading more
+  if (loading && !loadingMore) {
     return loader ? <>{loader}</> : <Loader />
   }
 

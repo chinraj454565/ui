@@ -43,10 +43,19 @@ const PaymentMethod: FC = () => {
   )
 
   const handleUsePaymentMethod = useCallback(() => {
-    if (selectedPaymentMethod) {
+    if (selectedPaymentMethod && cart?.id) {
+      console.log(
+        "Attempting to update payment method for cart:",
+        cart.id,
+        "to",
+        selectedPaymentMethod
+      )
+
+      // Ensure we're using the correct cart ID
       updatePaymentMethodMutation
         .mutateAsync(selectedPaymentMethod)
-        .then(() => {
+        .then((response) => {
+          console.log("Payment method update response:", response)
           setPaymentMethodSelected(selectedPaymentMethod)
           setCurrentStep("review")
           setEditingPaymentMethod(false)
@@ -56,9 +65,19 @@ const PaymentMethod: FC = () => {
           console.error("Error updating payment method:", error)
           toast.error("Failed to update payment method")
         })
+    } else {
+      console.error(
+        "Cannot update payment method: missing cart ID or payment method",
+        {
+          cartId: cart?.id,
+          selectedPaymentMethod,
+        }
+      )
+      toast.error("Cannot update payment method: cart information is missing")
     }
   }, [
     selectedPaymentMethod,
+    cart?.id,
     updatePaymentMethodMutation,
     setCurrentStep,
     setEditingPaymentMethod,

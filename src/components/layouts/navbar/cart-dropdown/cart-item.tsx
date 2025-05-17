@@ -90,7 +90,6 @@ const CartItem: FC<CartItemProps> = ({ lineItem }) => {
                 </Link>
 
                 <div className='flex'>
-                  {renderOptionValues(variant)}
                   {lineItem.quantity > 1 && (
                     <p className='text-[10px]'>&nbsp;(x {lineItem.quantity})</p>
                   )}

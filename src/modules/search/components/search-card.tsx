@@ -276,7 +276,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       )}
 
       <div className='relative h-[316.66px]'>
-        <Link href={`/product/${product?.handle}`}>
+        <Link href={`/product/${product?.handle}`} target='_blank'>
           <ProductImage
             className='w-full h-full'
             product={product}
@@ -350,7 +350,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         </div>
       </div>
 
-      <Link href={`/product/${product?.handle}`}>
+      <Link href={`/product/${product?.handle}`} target='_blank'>
         <p
           className='text-sm group-hover:underline font-semibold line-clamp-2 leading-snug h-[40px]'
           style={{ margin: "12px 0 10px 0" }}
@@ -367,7 +367,13 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             fractions={2}
           />
           <p className='text-xs font-semibold'>
-            {product?.averageRating?.toFixed(1)}
+            {product?.averageRating?.toFixed(1)} (
+            {product?.reviews?.length > 0
+              ? product?.reviews?.length > 999
+                ? `${(product?.reviews?.length / 1000).toFixed(1)}K`
+                : product?.reviews?.length
+              : 0}
+            )
           </p>
         </div>
         <div className='flex items-center gap-2'>

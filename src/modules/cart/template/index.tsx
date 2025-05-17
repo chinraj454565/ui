@@ -77,48 +77,6 @@ const CartTemplate: FC<CartTemplateProps> = () => {
         </div>
       </div>
 
-      {/* <div className=''>
-        <h2 className='md:text-xl text-base font-bold'>Add These Under ₹15</h2>
-        <div className='mt-2'>
-          <Swiper
-            modules={[Navigation]}
-            navigation
-            slidesPerView={"auto"}
-            spaceBetween={10}
-          >
-            {Array.from({ length: 10 }).map((_, index) => (
-              <SwiperSlide
-                className='md:w-[408px] w-[287px] py-3 px-3'
-                key={index}
-              >
-                <RelatedProductCard />
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </div>
-        <div className='mt-3'>
-          <h2 className='md:text-xl text-base  font-bold'>
-            Recommended For You
-          </h2>
-          <div className='mt-2'>
-            <Swiper
-              modules={[Navigation]}
-              navigation
-              slidesPerView={"auto"}
-              spaceBetween={10}
-            >
-              {Array.from({ length: 10 }).map((_, index) => (
-                <SwiperSlide
-                  className='md:w-[408px] w-[287px] py-3 px-3'
-                  key={index}
-                >
-                  <RelatedProductCard />
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          </div>
-        </div>
-      </div> */}
       <div className='xl:hidden flex-col flex  gap-6 mb-5'>
         <CostSummary cart={cart as ICart} />
         <Card withBorder className='space-y-2'>

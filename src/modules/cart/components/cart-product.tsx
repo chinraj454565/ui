@@ -96,8 +96,6 @@ const CartProduct: FC<CartProductProps> = (props) => {
                 </strong>
               </Link>
 
-              {renderOptionValues(variant)}
-
               <p className='mt-3 '>
                 <strong>₹{variant?.currentPrice}</strong>
               </p>
@@ -224,98 +222,6 @@ const CartProduct: FC<CartProductProps> = (props) => {
           </div>
         )}
       </div>
-      {/* <Radio.Group defaultValue='get-shipped'>
-				<div className='p-4 md:flex flex-col hidden gap-2'>
-					<Radio
-						value='same-day'
-						classNames={{
-							labelWrapper: 'flex-1',
-						}}
-						label={
-							<>
-								<div className='flex w-full justify-between'>
-									<button className='flex-col flex group text-left'>
-										<p className='text-sm font-semibold group-hover:underline'>
-											Same-Day Delivery
-										</p>
-										<p className='text-xs inline group-hover:underline'>
-											Select to see availability for
-											<strong>your location</strong>
-											<IoChevronDown className='inline ml-1' />
-										</p>
-										<p className='text-blue-500 text-xs'>Change Location</p>
-									</button>
-									<IconStandardCart size={24} color='#000000' />
-								</div>
-							</>
-						}
-					/>
-					<Radio
-						value='get-shipped'
-						classNames={{
-							labelWrapper: 'flex-1',
-						}}
-						label={
-							<>
-								<div className='flex w-full justify-between'>
-									<button className='flex-col flex group text-left'>
-										<p className='text-sm font-semibold group-hover:underline'>
-											Get it shipped
-										</p>
-									</button>
-									<IconDelivery size={24} color='#000000' />
-								</div>
-							</>
-						}
-					/>
-					<Radio
-						disabled
-						value='online-pickup'
-						classNames={{
-							labelWrapper: 'flex-1',
-						}}
-						label={
-							<>
-								<div className='flex w-full justify-between'>
-									<button className='flex-col flex group text-left'>
-										<p className='text-sm font-semibold group-hover:underline'>
-											Buy Online and Pick Up
-										</p>
-										<p className='text-xs inline group-hover:underline'>
-											<strong className='text-red-500'>Out of Stock</strong> at
-											stores near you <IoChevronDown className='inline ml-1' />
-										</p>
-										<p className='text-blue-500 text-xs'>Change Location</p>
-									</button>
-									<IconStore size={24} color='#000000' />
-								</div>
-							</>
-						}
-					/>
-					<Radio
-						disabled
-						value='auto-replenish'
-						classNames={{
-							labelWrapper: 'flex-1',
-						}}
-						label={
-							<>
-								<div className='flex w-full justify-between'>
-									<button className='flex-col flex group text-left'>
-										<p className='text-sm font-semibold group-hover:underline'>
-											Auto-Replenish
-										</p>
-										<p className='text-xs inline group-hover:underline'>
-											Please enroll from the product page.
-										</p>
-									</button>
-									<IconReplenish size={24} color='#000000' />
-								</div>
-							</>
-						}
-					/>
-				</div>
-			</Radio.Group> */}
     </div>
   )
 }

@@ -1,9 +1,9 @@
 "use client"
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
-import TrendingPicks from "@/modules/landing/sections/trending-picks"
 import { ActionIcon, Card, Divider } from "@mantine/core"
 import type { FC } from "react"
 import { CiBarcode } from "react-icons/ci"
+import RewardProductSection from "../components/reward-product-section"
 
 interface RewardTemplateProps {}
 
@@ -21,7 +21,8 @@ const RewardTemplate: FC<RewardTemplateProps> = () => {
                     Rewards Bazaar
                   </p>
                   <p className='md:text-sm text-xs'>
-                    Use your points to redeem items, samples, and more.
+                    Get rewards on each purchase & use across all products on
+                    BeautyBarn!
                   </p>
                 </div>
                 <ActionIcon
@@ -44,7 +45,7 @@ const RewardTemplate: FC<RewardTemplateProps> = () => {
                   <div>
                     <p className='text-xs md:text-sm'>Your Points</p>
                     <p className='lg:text-4xl text-3xl  font-semibold'>
-                      {rewardPoints}
+                      {Math.floor(rewardPoints)}
                     </p>
                   </div>
                 </div>
@@ -56,17 +57,22 @@ const RewardTemplate: FC<RewardTemplateProps> = () => {
             </div>
           </div>
         </Card>
-        <TrendingPicks title='New to Rewards' />
+
+        {/* Replace one of the sections with our new RewardProductSection component */}
+        <RewardProductSection
+          title='100-499 Points Rewards'
+          minPoint={100}
+          maxPoint={499}
+        />
         <Divider />
-        <TrendingPicks title='100 Points' />
+
+        <RewardProductSection
+          title='500-999 Points Rewards'
+          minPoint={500}
+          maxPoint={999}
+        />
         <Divider />
-        <TrendingPicks title='250-499 Points' />
-        <Divider />
-        <TrendingPicks title='500-749 Points' />
-        <Divider />
-        <TrendingPicks title='750-2999 Points' />
-        <Divider />
-        <TrendingPicks title='3000-4999 Points' />
+        <RewardProductSection title='1000+ Points Rewards' minPoint={1000} />
       </div>
     </>
   )

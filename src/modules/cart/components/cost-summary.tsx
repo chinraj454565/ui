@@ -47,7 +47,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
   const rewardPoint = useMemo(() => {
     if (!cart?.subtotal) return 0
-    return Number(((cart.subtotal / 100) * rewardPercent).toFixed(2))
+    return (cart.subtotal / 100) * rewardPercent
   }, [cart?.subtotal, rewardPercent])
 
   const router = useRouter()
@@ -117,9 +117,9 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             </td>
           </tr>
         </table>
-        {/* <p className='text-xs text-gray-500 mt-2'>
-          Shipping and taxes calculated during checkout.
-        </p> */}
+        <p className='text-xs text-gray-500 mt-2'>
+          Prices inclusive of all taxes & shipping
+        </p>
         <Button
           disabled={
             cart?.lineItems.length <= 0 ||
@@ -137,17 +137,20 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
         </Button>
         <div className='text-center mt-4'>
           <span className='text-md text-[rgb(0,199,82)] '>
-            Rewards earn on this purchase
+            Rewards earned on this purchase
             {isRewartPointLoading
               ? 0
-              : " " + rewardPoint + " " + `(${(rewardPoint / 10).toFixed()}₹)`}
+              : " " +
+                Math.floor(rewardPoint) +
+                " " +
+                `(₹${Math.floor(rewardPoint / 10)})`}
           </span>
         </div>
 
         <Divider className='mt-4 mb-3' />
 
         <div>
-          <p className='text-xs text-gray-500'>Supported Payment Methods</p>
+          <p className='text-xs text-gray-500'>Secure payment provided by</p>
           <div className='grid grid-cols-[repeat(5,50px)] mt-1 gap-[4px_2px]'>
             {paymentMethods.map((method) => (
               <Image
@@ -161,8 +164,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             ))}
           </div>
           <p className='text-xs text-gray-500 mt-2'>
-            *Some payment methods may not be available for certain items or
-            fulfillment methods.
+            *Some payment methods may not be available at certain times.
           </p>
         </div>
 
