@@ -3,7 +3,7 @@ import SearchCard from "@/modules/search/components/search-card"
 import SearchCardLoader from "@/modules/search/components/search-card-loader"
 import { useSearchProducts } from "@/modules/search/queries/use-search"
 import { IProduct } from "@/modules/types/product"
-import { Skeleton, Text } from "@mantine/core"
+import { Badge, Skeleton, Text } from "@mantine/core"
 import { FC, useEffect, useState } from "react"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
@@ -118,9 +118,14 @@ const RewardProductList: FC<RewardProductListProps> = ({
                 >
                   <div className='relative'>
                     <SearchCard product={product} />
-                    <div className='absolute rounded-tr-md top-0 right-0 bg-green-500 text-white px-2 py-1 text-xs font-bold rounded-bl-md'>
+                    <Badge
+                      className='absolute top-8 left-2'
+                      color='green'
+                      variant='filled'
+                      size='sm'
+                    >
                       {requiredPoints} Points
-                    </div>
+                    </Badge>
                   </div>
                 </SwiperSlide>
               )

@@ -18,6 +18,7 @@ export async function GET(request: NextRequest) {
     path: "/",
   })
 
-  // Redirect to the homepage after setting the token
-  return NextResponse.redirect(new URL("/", request.url))
+  // Get the origin from the request URL to maintain the same domain
+  const origin = request.nextUrl.origin
+  return NextResponse.redirect(new URL("/", origin))
 }

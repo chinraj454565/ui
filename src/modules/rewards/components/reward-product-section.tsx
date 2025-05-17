@@ -24,7 +24,7 @@ const RewardProductSection: FC<RewardProductSectionProps> = ({
   return (
     <div className='mb-10'>
       <div className='mb-4'>
-        <Title order={2} className='text-xl font-bold'>
+        <Title order={2} className='text-lg md:text-xl font-bold'>
           {title}
         </Title>
       </div>

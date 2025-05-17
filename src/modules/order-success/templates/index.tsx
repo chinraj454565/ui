@@ -158,7 +158,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                 <p className='text-sm text-blue-600'>
                   You&apos;ll be credited {rewardPoint} reward points (₹
                   {Math.floor(rewardPoint / 10)}) to your account, after the
-                  order is marked as completed.
+                  order is completed.
                 </p>
               </div>
             </div>

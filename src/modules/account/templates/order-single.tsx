@@ -187,7 +187,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                       )}) have been credited to your account.`
                     : `You'll be credited ${rewardPoint} reward points (₹${Math.floor(
                         rewardPoint / 10
-                      )}) to your account, after the order is marked as completed.`}
+                      )}) to your account, after the order is completed.`}
                 </p>
               </div>
             </div>

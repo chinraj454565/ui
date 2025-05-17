@@ -1,6 +1,6 @@
 "use client"
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
-import { ActionIcon, Card, Divider } from "@mantine/core"
+import { ActionIcon, Card } from "@mantine/core"
 import type { FC } from "react"
 import { CiBarcode } from "react-icons/ci"
 import RewardProductSection from "../components/reward-product-section"
@@ -60,19 +60,17 @@ const RewardTemplate: FC<RewardTemplateProps> = () => {
 
         {/* Replace one of the sections with our new RewardProductSection component */}
         <RewardProductSection
-          title='100-499 Points Rewards'
+          title='100 to 199 rewards on purchase'
           minPoint={100}
+          maxPoint={199}
+        />
+        <RewardProductSection
+          title='200 to 499 rewards on purchase'
+          minPoint={200}
           maxPoint={499}
         />
-        <Divider />
 
-        <RewardProductSection
-          title='500-999 Points Rewards'
-          minPoint={500}
-          maxPoint={999}
-        />
-        <Divider />
-        <RewardProductSection title='1000+ Points Rewards' minPoint={1000} />
+        <RewardProductSection title='500+ rewards on purchase' minPoint={500} />
       </div>
     </>
   )
