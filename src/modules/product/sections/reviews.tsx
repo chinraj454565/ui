@@ -103,6 +103,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
             Product reviews are managed by a third party to verify authenticity
             and compliance with our{" "}
             <Anchor
+              target='_blank'
               className='text-blue-500 text-xs'
               href='/ratings-and-review-guidelines'
             >

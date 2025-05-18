@@ -199,7 +199,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   return (
     <div className='flex gap-2 px-3 flex-col h-full justify-between'>
       <div className='flex flex-col gap-2'>
-        {/* Product title and sale badge with loading state */}
         <div className='flex items-center gap-2 overflow-hidden'>
           {isPriceLoading ? (
             <div className='flex items-center gap-2 w-full'>
@@ -232,7 +231,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           )}
         </div>
         <div className='flex items-center gap-2'>
-          {/* Reviews section with loading state */}
           {isReviewsLoading ? (
             <div className='flex items-center gap-1 group'>
               <Skeleton height={20} width={100} />
@@ -281,7 +279,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 
           <Divider orientation='vertical' />
 
-          {/* Loves count with loading state */}
           {isLovesCountLoading ? (
             <div className='flex items-center'>
               <Skeleton height={16} width={16} radius='xl' className='mr-1' />
@@ -300,7 +297,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           )}
         </div>
       </div>
-      {/* Price section with loading state */}
+
       <div className='flex max-w-md flex-col gap-2'>
         {isPriceLoading ? (
           <div className='flex flex-col gap-1'>
@@ -316,7 +313,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         )}
       </div>
 
-      {/* Info boxes with loading state */}
       <Box
         style={{
           display: "flex",
@@ -351,7 +347,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         )}
       </Box>
 
-      {/* Inventory status with loading state */}
       {isInventoryLoading ? (
         <div className='flex items-center gap-2'>
           <Skeleton height={16} width={16} radius='xl' />
@@ -371,7 +366,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </div>
       )}
 
-      {/* Desktop order button with loading state */}
       <div className='md:flex items-center justify-between hidden'>
         <div className='flex flex-col flex-1 max-w-md gap-2'>
           <div className='flex w-full'>
@@ -452,7 +446,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         )}
       </div>
 
-      {/* Mobile order button with loading state */}
       <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
         <div className='flex flex-col flex-1 gap-2'>
           <div className='flex w-full'>

@@ -4,7 +4,6 @@ import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
-import { usePagination } from "@/modules/common/hooks/usePagination"
 import { populateError } from "@/modules/core/lib/error"
 import ProductImage from "@/modules/product/components/product-image"
 import { IProduct } from "@/modules/types/product"
@@ -30,10 +29,6 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   const { customer } = useSession()
   const router = useRouter()
 
-  const handleRatingChange = (value: number) => {
-    form.setValue("rating", value)
-  }
-
   const form = useForm<ReviewFormValues>({
     defaultValues: {
       rating: 0,
@@ -43,7 +38,6 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
     resolver: zodResolver(reviewSchema),
   })
 
-  const { requestParams } = usePagination()
   const queryClient = useQueryClient()
 
   const mutation = useMutation({

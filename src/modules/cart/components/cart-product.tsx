@@ -6,7 +6,8 @@ import { useOutOfStockForCart } from "@/modules/product/lib/stock"
 import { ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Badge, Button, Indicator } from "@mantine/core"
+import { ActionIcon, Badge, Button, Indicator, Text } from "@mantine/core"
+import { modals } from "@mantine/modals"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import Link from "next/link"
 import type { FC } from "react"
@@ -134,7 +135,22 @@ const CartProduct: FC<CartProductProps> = (props) => {
                   <ActionIcon
                     variant='outline'
                     onClick={(e) => {
-                      removeCartItem(lineItem?.id)
+                      modals.openConfirmModal({
+                        title: "Remove item from cart",
+                        children: (
+                          <Text>
+                            Are you sure you want to remove this item from your
+                            cart?
+                          </Text>
+                        ),
+                        labels: {
+                          confirm: "Remove",
+                          cancel: "Cancel",
+                        },
+                        onConfirm: () => {
+                          removeCartItem(lineItem?.id)
+                        },
+                      })
                     }}
                     color='gray'
                     size='sm'
@@ -187,8 +203,23 @@ const CartProduct: FC<CartProductProps> = (props) => {
                 )}
               </select>
               <ActionIcon
-                onClick={(e) => {
-                  removeCartItem(lineItem?.id)
+                onClick={() => {
+                  modals.openConfirmModal({
+                    title: "Remove item from cart",
+                    children: (
+                      <Text>
+                        Are you sure you want to remove this item from your
+                        cart?
+                      </Text>
+                    ),
+                    labels: {
+                      confirm: "Remove",
+                      cancel: "Cancel",
+                    },
+                    onConfirm: () => {
+                      removeCartItem(lineItem?.id)
+                    },
+                  })
                 }}
                 variant='outline'
                 color='gray'
