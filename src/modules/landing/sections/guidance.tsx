@@ -1,4 +1,5 @@
 "use client"
+import { urlEncode } from "@/libs/url-encode"
 import { Card } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
@@ -13,25 +14,27 @@ const guidance = [
       {
         title: "Oily",
         description: "Products for oily and acne-prone skin",
-        link: "/search?q=&attributes={%22SKIN_TY%22:[%22Oily%22]}",
+        link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Oily")}"]}`,
         image: "/guidance/skin-type/oily.jpg",
       },
       {
         title: "Dry",
         description: "Products for dry and dehydrated skin",
-        link: "/search?q=&attributes={%22SKIN_TY%22:[%22Dry%22]}",
+        link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Dry")}"]}`,
         image: "/guidance/skin-type/dry.jpg",
       },
       {
         title: "Combination",
         description: "Products for combination skin types",
-        link: "/search?q=&attributes={%22SKIN_TY%22:[%22Combination%22]}",
+        link: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+          "Combination"
+        )}"]}`,
         image: "/guidance/skin-type/combination.jpg",
       },
       {
         title: "Normal",
         description: "Products for balanced skin",
-        link: "/search?q=&attributes={%22SKIN_TY%22:[%22Normal%22]}",
+        link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Normal")}"]}`,
         image: "/guidance/skin-type/normal.jpg",
       },
     ],
@@ -42,37 +45,49 @@ const guidance = [
       {
         title: "Acne",
         description: "Products to treat and prevent breakouts",
-        link: "/search?q=&attributes={%22SKIN_CONC%22:[%22Acne%22]}",
+        link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+          "Effective Acne Skin Care Products"
+        )}"]}`,
         image: "/guidance/skin-concern/acne.jpg",
       },
       {
         title: "Anti-Aging",
         description: "Products to reduce signs of aging",
-        link: "/search?q=&attributes={%22SKIN_CONC%22:[%22Anti-Aging%22]}",
+        link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+          "Best Anti-Aging Products Online"
+        )}"]}`,
         image: "/guidance/skin-concern/anti-aging.jpg",
       },
       {
         title: "Dryness",
         description: "Products to restore moisture and hydration",
-        link: "/search?q=&attributes={%22SKIN_CONC%22:[%22Dryness%22]}",
+        link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+          "Hydrating Dry Skin Care Products"
+        )}"]}`,
         image: "/guidance/skin-concern/dryness.jpg",
       },
       {
         title: "Oil Control",
         description: "Products to manage excess oil production",
-        link: "/search?q=&attributes={%22SKIN_CONC%22:[%22Oil%20Control%22]}",
+        link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+          "Open Pores / Oil Control Skin Care Products"
+        )}"]}`,
         image: "/guidance/skin-concern/oil-control.jpg",
       },
       {
         title: "Pigmentation",
         description: "Products to even skin tone and reduce dark spots",
-        link: "/search?q=&attributes={%22SKIN_CONC%22:[%22Pigmentation%22]}",
+        link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+          "Pigmentation Skin Care Products"
+        )}"]}`,
         image: "/guidance/skin-concern/pigmentation.jpg",
       },
       {
         title: "Sensitive",
         description: "Gentle products for sensitive skin",
-        link: "/search?q=&attributes={%22SKIN_CONC%22:[%22Sensitive%22]}",
+        link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+          "Sensitive Skin Products"
+        )}"]}`,
         image: "/guidance/skin-concern/sensitive.jpg",
       },
     ],
@@ -83,61 +98,81 @@ const guidance = [
       {
         title: "Oil Cleansers",
         description: "First step cleansers to remove makeup and sunscreen",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Oil%20Cleanser%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Double Cleansing Products"
+        )}"]}`,
         image: "/guidance/routines/oil-cleanser.jpg",
       },
       {
         title: "Water Cleansers",
         description: "Second step cleansers for deep cleaning",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Water%20Cleanser%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Double Cleansing Products"
+        )}"]}`,
         image: "/guidance/routines/water-cleanser.jpg",
       },
       {
         title: "Exfoliators",
         description: "Products to remove dead skin cells",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Exfoliators%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Chemical & Physical Exfoliator"
+        )}"]}`,
         image: "/guidance/routines/exfoliator.jpg",
       },
       {
         title: "Toners",
         description: "Balance and prep skin for next steps",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Toners%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Facial Mists & Toners"
+        )}"]}`,
         image: "/guidance/routines/toner.jpg",
       },
       {
         title: "Essences",
         description: "Lightweight hydrating treatments",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Essences%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Essence Toner & serum"
+        )}"]}`,
         image: "/guidance/routines/essence.jpg",
       },
       {
         title: "Treatments",
         description: "Targeted solutions for skin concerns",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Treatments%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Face Serum & Ampoule"
+        )}"]}`,
         image: "/guidance/routines/treatment.jpg",
       },
       {
         title: "Sheet Masks",
         description: "Intensive treatment masks",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Masks%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Sheet & Wash-Off Face Masks"
+        )}"]}`,
         image: "/guidance/routines/sheet-mask.jpg",
       },
       {
         title: "Eye Cream",
         description: "Specialized care for eye area",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Eye%20Creams%20%26%20Serums%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Eye Creams & Serums"
+        )}"]}`,
         image: "/guidance/routines/eye-cream.jpg",
       },
       {
         title: "Moisturizers",
         description: "Lock in hydration",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22Moisturizer%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Moisturizers & Lotions"
+        )}"]}`,
         image: "/guidance/routines/moisturizer.jpg",
       },
       {
         title: "SPF",
         description: "Daily sun protection",
-        link: "/search?q=&attributes={%22SK_CON%22:[%22SPF%22]}",
+        link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Sunscreen"
+        )}"]}`,
         image: "/guidance/routines/spf.jpg",
       },
     ],

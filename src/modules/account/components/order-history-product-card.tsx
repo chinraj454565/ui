@@ -27,7 +27,7 @@ const OrderProductCard: FC<OrderProductCardProps> = ({ orderItem }) => {
           >
             {orderItem.product?.title}
           </Link>
-          <p className='text-xs'>Variant: {orderItem.productVariant?.title}</p>
+          <p className='text-xs'>x{orderItem.quantity}</p>
 
           <p className='text-xs text-primary'>₹ {orderItem.unitPrice}</p>
         </div>

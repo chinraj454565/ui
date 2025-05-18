@@ -47,19 +47,6 @@ const TabsPage: FC<TabsPageProps> = ({ tab }) => {
           <Tabs.Tab value='not_shipped'>Not Yet Shipped</Tabs.Tab>
           <Tabs.Tab value='cancelled'>Cancelled Orders</Tabs.Tab>
         </Tabs.List>
-
-        {/* <Tabs.Panel value='orders'>
-        <OrderTabs />
-      </Tabs.Panel>
-      <Tabs.Panel value='buy_again'>
-        <BuyAgain />
-      </Tabs.Panel>
-      <Tabs.Panel value='not_shipped'>
-        <NotShipped />
-      </Tabs.Panel>
-      <Tabs.Panel value='cancelled'>
-        <CancelledOrder />
-      </Tabs.Panel> */}
       </Tabs>
       <OrderLists />
 

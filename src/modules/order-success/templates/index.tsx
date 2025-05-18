@@ -14,6 +14,7 @@ import {
   TableTd,
   TableTr,
 } from "@mantine/core"
+import Image from "next/image"
 import Link from "next/link"
 import { useMemo, type FC } from "react"
 import { FaChevronRight } from "react-icons/fa"
@@ -339,6 +340,16 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   </Button>
                 </div>
               </div>
+            </div>
+            <div className='flex justify-center items-center md:w-[400px] h-[300px]'>
+              <Image
+                src='/thank-you.jpg'
+                className='w-full h-full object-cover'
+                alt='review'
+                quality={100}
+                width={400}
+                height={300}
+              />
             </div>
           </div>
         </div>
