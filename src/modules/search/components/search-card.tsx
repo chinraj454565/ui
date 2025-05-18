@@ -367,11 +367,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             fractions={2}
           />
           <p className='text-xs font-semibold'>
-            {product?.averageRating?.toFixed(1)} (
-            {product?.reviews?.length > 0 && product?.reviews?.length > 999
-              ? `${(product?.reviews?.length / 1000).toFixed(1)}K`
-              : product?.reviews?.length}
-            )
+            {product?.averageRating?.toFixed(1)}
+            {product?.reviews?.length > 0 &&
+              (product?.reviews?.length > 999
+                ? `${(product?.reviews?.length / 1000).toFixed(1)}K`
+                : `(${product?.reviews?.length})`)}
           </p>
         </div>
         <div className='flex items-center gap-2'>
