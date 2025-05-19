@@ -21,7 +21,7 @@ const FooterNavbar: FC<FooterNavbarProps> = () => {
           <p className='text-xs mt-1 font-light'>Home</p>
         </Link>
         <Link
-          href='/'
+          href='/product-tag?tag=Hot+Deals'
           className='active:bg-gray-100 flex items-center flex-col justify-center '
         >
           <HiOutlineFire className='w-6 h-6 text-gray-700' />

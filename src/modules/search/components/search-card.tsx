@@ -78,7 +78,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   const isVariantOutOfStock = useCallback(
     (variant: IProductVariant) => {
       const variantInCart = cart?.lineItems?.find(
-        (item) => item.variantId === variant.id
+        (item: any) => item.variantId === variant.id
       )
       return (
         variant.inventoryQuantity <= 0 ||
@@ -296,7 +296,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
 
-        <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 pointer-events-none'>
+        <div className='absolute inset-0 bg-black/5 lg:opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 pointer-events-none'>
           {product.variants.length === 1 ? (
             <Button
               color={
