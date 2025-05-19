@@ -57,8 +57,8 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
           src={image}
           className='w-full aspect-[23/9] object-cover rounded-none'
           alt={title}
-          width={600}
-          height={400}
+          width={1500}
+          height={1000}
         />
       </Card.Section>
 
