@@ -12,6 +12,13 @@ export const sortByOptions = [
   { label: "New", value: "new" },
 ]
 
+export const currentSortBy = (sortBy: string) => {
+  return (
+    sortByOptions.find((option) => option.value === sortBy)?.label ??
+    "Relevance"
+  )
+}
+
 interface SorterProps {}
 
 const Sorter: FC<SorterProps> = ({}) => {

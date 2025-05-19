@@ -1,9 +1,10 @@
 "use client"
 
-import { Anchor, Modal, Stack } from "@mantine/core"
-import type { FC } from "react"
-import { usePageByHandle } from "@/modules/common/queries/use-handle-page"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import ShadowDOMComponent from "@/modules/common/components/shadow-component"
+import { usePageByHandle } from "@/modules/common/queries/use-handle-page"
+import { Stack } from "@mantine/core"
+import type { FC } from "react"
 
 interface ShippingHandlingProps {
   opened: boolean
@@ -16,7 +17,7 @@ const ShippingHandling: FC<ShippingHandlingProps> = ({ opened, onClose }) => {
   const htmlContent = data?.data?.content ?? ""
 
   return (
-    <Modal
+    <ResponsiveModal
       opened={opened}
       onClose={onClose}
       title='Shipping and Handling'
@@ -33,7 +34,7 @@ const ShippingHandling: FC<ShippingHandlingProps> = ({ opened, onClose }) => {
           <ShadowDOMComponent htmlContent={htmlContent} />
         )}
       </Stack>
-    </Modal>
+    </ResponsiveModal>
   )
 }
 

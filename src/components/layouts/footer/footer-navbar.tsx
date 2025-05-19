@@ -11,7 +11,7 @@ interface FooterNavbarProps {}
 
 const FooterNavbar: FC<FooterNavbarProps> = () => {
   return (
-    <div className='z-[200]'>
+    <div className='z-[1000]'>
       <div className='grid px-2 border-t grid-cols-5 h-16 gap-3 md:hidden bg-white fixed w-full bottom-0 left-0 z-[200]'>
         <Link
           href='/'

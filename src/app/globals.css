@@ -10,6 +10,16 @@
   }
 }
 
+/* Hide scrollbar for a cleaner appearance */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
 @media (max-width: 768px) {
   .Toastify__toast-container--bottom-right {
     @apply !bottom-[150px];

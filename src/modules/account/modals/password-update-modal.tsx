@@ -1,4 +1,4 @@
-import { Modal } from "@mantine/core"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import type { FC } from "react"
 import PasswordForm from "../forms/password/form"
 
@@ -12,9 +12,9 @@ const PasswordUpdateModal: FC<PasswordUpdateModalProps> = ({
   onClose,
 }) => {
   return (
-    <Modal opened={opened} onClose={onClose} title='Update Password'>
+    <ResponsiveModal opened={opened} onClose={onClose} title='Update Password'>
       <PasswordForm onSuccess={onClose} />
-    </Modal>
+    </ResponsiveModal>
   )
 }
 

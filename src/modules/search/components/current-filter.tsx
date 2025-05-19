@@ -42,9 +42,7 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
   const filtered = Object.entries({
     ...allInObject,
     ...temporaryFilters,
-  }).filter(([key]) => !except.includes(key))
-
-  console.log(filtered)
+  }).filter(([key, value]) => !except.includes(key) && value !== "")
 
   const [, setBrandsQuery] = useQueryState("brands")
   const [, setMinRatingQuery] = useQueryState("minRating")
@@ -147,96 +145,94 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
   }
 
   return (
-    <>
-      <div className='flex flex-wrap gap-2'>
-        {filtered
-          .filter(([_, value]) => value !== "")
-          .map(([key, value]) => {
-            if (key === "attributes") {
-              const attributes = JSON.parse(value)
-              return Object.entries(attributes).map(([attrKey, attrValues]) =>
-                (attrValues as string[]).map((attrValue) => (
-                  <FilterTag
-                    key={`${attrKey}-${attrValue}`}
-                    label={attrValue}
-                    onRemove={() => removeFilter("attributes", attrValue)}
-                  />
-                ))
-              )
-            } else if (key === "minPrice" || key === "maxPrice") {
-              // Only render the price FilterTag once
-              if (key === "minPrice") {
-                const minPrice = allInObject["minPrice"] || null
-                const maxPrice = allInObject["maxPrice"] || null
-                const priceRange = formatPriceRange(minPrice, maxPrice)
+    <div className='flex flex-nowrap lg:flex-wrap w-full items-center gap-2 overflow-x-auto pb-2 pr-2 hide-scrollbar touch-pan-x max-w-full'>
+      {filtered
+        .filter(([_, value]) => value !== "")
+        .map(([key, value]) => {
+          if (key === "attributes") {
+            const attributes = JSON.parse(value)
+            return Object.entries(attributes).map(([attrKey, attrValues]) =>
+              (attrValues as string[]).map((attrValue) => (
+                <FilterTag
+                  key={`${attrKey}-${attrValue}`}
+                  label={attrValue}
+                  onRemove={() => removeFilter("attributes", attrValue)}
+                />
+              ))
+            )
+          } else if (key === "minPrice" || key === "maxPrice") {
+            // Only render the price FilterTag once
+            if (key === "minPrice") {
+              const minPrice = allInObject["minPrice"] || null
+              const maxPrice = allInObject["maxPrice"] || null
+              const priceRange = formatPriceRange(minPrice, maxPrice)
 
-                if (priceRange) {
-                  return (
-                    <FilterTag
-                      key='price-range'
-                      label={priceRange}
-                      onRemove={() => {
-                        setMinPriceQuery(null)
-                        setMaxPriceQuery(null)
-                      }}
-                    />
-                  )
-                }
-              }
-              return null
-            } else if (key === "minRating") {
-              return (
-                <FilterTag
-                  key={key}
-                  label={
-                    <div className='flex items-center'>
-                      <Rating
-                        value={parseInt(value)}
-                        color='primary'
-                        readOnly
-                        size='sm'
-                      />
-                    </div>
-                  }
-                  onRemove={() => removeFilter(key, value)}
-                />
-              )
-            } else if (key === "brands") {
-              return value
-                .split(",")
-                .map((brandHandle) => (
+              if (priceRange) {
+                return (
                   <FilterTag
-                    key={`brand-${brandHandle}`}
-                    label={getBrandName(brandHandle)}
-                    onRemove={() => removeFilter(key, brandHandle)}
+                    key='price-range'
+                    label={priceRange}
+                    onRemove={() => {
+                      setMinPriceQuery(null)
+                      setMaxPriceQuery(null)
+                    }}
                   />
-                ))
-            } else if (key === "inStock") {
-              return (
-                <FilterTag
-                  key={key}
-                  label={getStockStatus(value === "true")}
-                  onRemove={() => removeFilter(key, value)}
-                />
-              )
-            } else {
-              return (
-                <FilterTag
-                  key={key}
-                  label={value}
-                  onRemove={() => removeFilter(key, value)}
-                />
-              )
+                )
+              }
             }
-          })}
-      </div>
+            return null
+          } else if (key === "minRating") {
+            return (
+              <FilterTag
+                key={key}
+                label={
+                  <div className='flex items-center'>
+                    <Rating
+                      value={parseInt(value)}
+                      color='primary'
+                      readOnly
+                      size='sm'
+                    />
+                  </div>
+                }
+                onRemove={() => removeFilter(key, value)}
+              />
+            )
+          } else if (key === "brands") {
+            return value
+              .split(",")
+              .map((brandHandle) => (
+                <FilterTag
+                  key={`brand-${brandHandle}`}
+                  label={getBrandName(brandHandle)}
+                  onRemove={() => removeFilter(key, brandHandle)}
+                />
+              ))
+          } else if (key === "inStock") {
+            return (
+              <FilterTag
+                key={key}
+                label={getStockStatus(value === "true")}
+                onRemove={() => removeFilter(key, value)}
+              />
+            )
+          } else {
+            return (
+              <FilterTag
+                key={key}
+                label={value}
+                onRemove={() => removeFilter(key, value)}
+              />
+            )
+          }
+        })}
       {children &&
         children({
           removeFilter,
           removeAllFilters,
           filtered,
         })}
-    </>
+    </div>
   )
 }
 
@@ -246,9 +242,12 @@ interface FilterTagProps {
 }
 
 const FilterTag: FC<FilterTagProps> = ({ label, onRemove }) => (
-  <div className='flex items-center bg-gray-100 rounded-full px-3 py-1'>
-    <span className='text-sm mr-2 capitalize'>{label}</span>
-    <button onClick={onRemove} className='text-gray-500 hover:text-gray-700'>
+  <div className='flex items-center bg-gray-100 rounded-full px-3 py-1 max-w-full'>
+    <span className='text-sm mr-2 capitalize truncate'>{label}</span>
+    <button
+      onClick={onRemove}
+      className='text-gray-500 hover:text-gray-700 flex-shrink-0'
+    >
       <LuX size={16} />
     </button>
   </div>

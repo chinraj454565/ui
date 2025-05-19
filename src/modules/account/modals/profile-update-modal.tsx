@@ -1,4 +1,4 @@
-import { Modal } from "@mantine/core"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import type { FC } from "react"
 import ProfileForm from "../forms/profile/form"
 
@@ -9,9 +9,9 @@ interface ProfileUpdateModalProps {
 
 const ProfileUpdateModal: FC<ProfileUpdateModalProps> = ({ open, onClose }) => {
   return (
-    <Modal opened={open} onClose={onClose} title='Update Profile'>
+    <ResponsiveModal opened={open} onClose={onClose} title='Update Profile'>
       <ProfileForm onSuccess={onClose} />
-    </Modal>
+    </ResponsiveModal>
   )
 }
 

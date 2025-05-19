@@ -1,6 +1,6 @@
 "use client"
 
-import { Anchor, Button, ScrollArea } from "@mantine/core"
+import { Anchor, Button } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -460,7 +460,7 @@ const LowerNavbar: FC = () => {
         <div className='relative bg-[#D93C7F] text-white'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
-            <div className='flex items-center gap-8 text-sm flex-nowrap'>
+            <div className='flex items-center gap-8 text-sm flex-nowrap hide-scrollbar touch-pan-x'>
               {renderTopLevelCategories()}
             </div>
 
@@ -481,8 +481,8 @@ const LowerNavbar: FC = () => {
 
       {pathname === "/" && (
         <div className='sticky top-12 z-30 md:hidden bg-primary'>
-          <ScrollArea h={40} className='w-full'>
-            <div className='flex container gap-2 py-2'>
+          <div className='hide-scrollbar touch-pan-x overflow-x-auto flex flex-nowrap items-center gap-2'>
+            <div className='flex container gap-2 py-2 pr-3'>
               {menuItems.map((item) => (
                 <Button
                   component={Link}
@@ -498,7 +498,7 @@ const LowerNavbar: FC = () => {
                 </Button>
               ))}
             </div>
-          </ScrollArea>
+          </div>
         </div>
       )}
     </>
