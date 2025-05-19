@@ -137,13 +137,9 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
         </Button>
         <div className='text-center mt-4'>
           <span className='text-md text-[rgb(0,199,82)] '>
-            Rewards earned on this purchase
-            {isRewartPointLoading
-              ? 0
-              : " " +
-                Math.floor(rewardPoint) +
-                " " +
-                `(₹${Math.floor(rewardPoint / 10)})`}
+            Earn {isRewartPointLoading ? 0 : Math.floor(rewardPoint)} reward
+            points on this purchase (₹
+            {isRewartPointLoading ? 0 : Math.floor(rewardPoint / 10)})
           </span>
         </div>
 
