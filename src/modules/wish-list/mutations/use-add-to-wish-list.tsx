@@ -25,7 +25,7 @@ export const useAddToWishList = () => {
 
           refetchType: "all",
         })
-        toast.success("Product added to wish list")
+        toast.success("Product added to wishlist")
       }
     },
   })

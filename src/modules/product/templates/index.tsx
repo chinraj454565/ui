@@ -47,7 +47,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         key={item.label}
         href={item.disabled ? "#" : item.href}
         className={cn(
-          "text-xs max-w-[120px] truncate inline-block align-bottom",
+          "text-xs max-w-[240px] truncate inline-block align-bottom",
           "hover:max-w-[1000px] hover:whitespace-normal hover:overflow-visible hover:text-clip",
           {
             "text-gray-500 hover:no-underline": item.disabled,
@@ -61,7 +61,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
 
   return (
     <ProductProvider product={product} variant={product?.variants[0]}>
-      <div className='container my-5   '>
+      <div className='container my-5'>
         <Breadcrumbs
           separator={<LuChevronRight size={16} />}
           classNames={{

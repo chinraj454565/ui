@@ -154,8 +154,14 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         {TurnstileComponent}
 
         <Button
-          disabled={!isVerified}
           loading={mutation.isPending}
+          disabled={
+            !isVerified ||
+            form.watch("rating") <= 0 ||
+            !form.watch("title")?.trim() ||
+            !form.watch("review")?.trim() ||
+            form.watch("review")?.trim().length < 50
+          }
           fullWidth
           color='primary'
           type='submit'

@@ -23,9 +23,9 @@ const RelatedContent: FC<RelatedContentProps> = () => {
                   className='text-sm'
                   href={`/search?attributes={"${
                     item.productAttribute.code
-                  }":["${urlEncode(item.productAttributeValue.value)}"]}`}
+                  }":["${urlEncode(item?.productAttributeValue?.value)}"]}`}
                 >
-                  {item.productAttributeValue.value}
+                  {item?.productAttributeValue?.value}
                   {index < product?.productValuesForAttribute.length - 1 && ","}
                 </Anchor>
               ))}
