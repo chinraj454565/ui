@@ -135,13 +135,15 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             ? "Sold out"
             : "Checkout"}
         </Button>
-        <div className='text-center mt-4'>
-          <span className='text-md text-[rgb(0,199,82)] '>
-            Earn {isRewartPointLoading ? 0 : Math.floor(rewardPoint)} reward
-            points on this purchase (₹
-            {isRewartPointLoading ? 0 : Math.floor(rewardPoint / 10)})
-          </span>
-        </div>
+        {cart?.lineItems.length > 0 && (
+          <div className='text-center mt-4'>
+            <span className='text-md text-[rgb(0,199,82)] '>
+              Earn {isRewartPointLoading ? 0 : Math.floor(rewardPoint)} reward
+              points on this purchase (₹
+              {isRewartPointLoading ? 0 : Math.floor(rewardPoint / 10)})
+            </span>
+          </div>
+        )}
 
         <Divider className='mt-4 mb-3' />
 

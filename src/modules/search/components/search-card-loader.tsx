@@ -9,7 +9,7 @@ const SearchCardLoader = () => {
         <ActionIcon
           variant='subtle'
           radius='xl'
-          className='absolute top-2 right-2'
+          className='absolute top-2 right-2 hidden md:block'
           disabled
         >
           <HiOutlineHeart />
@@ -23,6 +23,12 @@ const SearchCardLoader = () => {
         <Skeleton height={14} width={24} radius='sm' />
       </div>
       <Skeleton height={16} mt={4} width={120} radius='sm' />
+
+      {/* Mobile Action Buttons Skeleton */}
+      <div className='flex gap-2 mt-3 md:hidden'>
+        <Skeleton height={36} width='33%' radius='xl' />
+        <Skeleton height={36} width='67%' radius='xl' />
+      </div>
     </div>
   )
 }
