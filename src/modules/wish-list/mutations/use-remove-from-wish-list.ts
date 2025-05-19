@@ -28,7 +28,7 @@ export const useRemoveFromWishList = ({
           queryKey: ["wish-lists"],
           type: "all",
         })
-        toast.success("Product removed from wish list")
+        toast.success("Product removed from wishlist")
         onSuccess?.()
       }
     },

@@ -116,6 +116,9 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 src={currentVariant.thumbnail ?? "/no-image.jpg"}
                 width={500}
                 height={500}
+                magnifierWidth={200}
+                magnifierHeight={200}
+                zoomLevel={4}
                 alt={product?.title ?? ""}
                 className='border rounded border-gray-50 w-full h-full object-contain relative'
               />
@@ -127,6 +130,9 @@ const ProductImages: FC<ProductImagesProps> = () => {
                   src={product.thumbnail ?? "/no-image.jpg"}
                   width={500}
                   height={500}
+                  magnifierWidth={200}
+                  magnifierHeight={200}
+                  zoomLevel={4}
                   alt={product?.title ?? ""}
                   className='border rounded border-gray-50 w-full h-full object-contain relative'
                 />
@@ -146,6 +152,9 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 width={500}
                 height={500}
                 alt={product?.title ?? ""}
+                magnifierWidth={200}
+                magnifierHeight={200}
+                zoomLevel={4}
                 className='border rounded border-gray-50 w-full h-full object-contain relative'
               />
             </SwiperSlide>
