@@ -140,7 +140,10 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
       {allProducts.length > 0 && (
         <p className='text-sm text-gray-500 mb-4 text-center'>
           Showing {allProducts.length} of{" "}
-          {searchResponse?.pages[0]?.data?.meta?.total} results
+          {searchResponse?.pages[0]?.data?.meta?.total}{" "}
+          {searchResponse?.pages[0]?.data?.meta?.total === 1
+            ? "result"
+            : "results"}{" "}
         </p>
       )}
       {hasNextPage && (
