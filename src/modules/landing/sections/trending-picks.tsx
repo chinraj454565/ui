@@ -50,7 +50,7 @@ const TrendingPicks: FC<TrendingPicksProps> = ({
               return (
                 <SwiperSlide
                   key={product.id}
-                  className='h-auto max-h-[365px] py-3 w-[180px] md:w-[199px]'
+                  className='h-auto max-h-[365px] lg:max-h-[320px] py-3 w-[180px] md:w-[199px]'
                 >
                   <ProductCard product={product} number={index + 1} />
                 </SwiperSlide>

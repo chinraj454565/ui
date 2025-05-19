@@ -456,7 +456,7 @@ const LowerNavbar: FC = () => {
 
   return (
     <>
-      <div className='bg-primary hidden md:block sticky top-0 z-30'>
+      <div className='bg-primary hidden md:block sticky top-16   z-30'>
         <div className='relative bg-[#D93C7F] text-white'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
@@ -480,7 +480,7 @@ const LowerNavbar: FC = () => {
           </div> */}
 
       {pathname === "/" && (
-        <div className='sticky top-0 z-30 md:hidden bg-primary'>
+        <div className='sticky top-12 z-30 md:hidden bg-primary'>
           <ScrollArea h={40} className='w-full'>
             <div className='flex container gap-2 py-2'>
               {menuItems.map((item) => (

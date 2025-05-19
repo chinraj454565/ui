@@ -1,10 +1,10 @@
 "use client"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import {
   Accordion,
   Anchor,
   Button,
   Checkbox,
-  Modal,
   NumberInput,
   Radio,
   Rating,
@@ -144,7 +144,12 @@ const FilterModal: FC<FilterModalProps> = ({
   }
 
   return (
-    <Modal opened={opened} onClose={onClose} title='Filters' size='lg'>
+    <ResponsiveModal
+      opened={opened}
+      onClose={onClose}
+      title='Filters'
+      size='lg'
+    >
       <Accordion multiple value={activeTabs} onChange={setActiveTabs}>
         <Accordion.Item value='sort'>
           <Accordion.Control>Sort By</Accordion.Control>
@@ -431,7 +436,7 @@ const FilterModal: FC<FilterModalProps> = ({
           )}
         </CurrentFilter>
       </div>
-    </Modal>
+    </ResponsiveModal>
   )
 }
 
