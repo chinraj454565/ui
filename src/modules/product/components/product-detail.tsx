@@ -485,6 +485,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   }
                   variant='unstyled'
                   value={quantity}
+                  size='compact-lg'
                   onChange={(event) => setQuantity(event.currentTarget.value)}
                   data={quantityOptions}
                   disabled={isOutOfStock}
@@ -496,6 +497,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   <Button
                     disabled
                     variant='light'
+                    size='compact-lg'
                     className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
                   >
                     Sold out
@@ -503,7 +505,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                 ) : (
                   <Button
                     onClick={handleAddToBasket}
-                    size='lg'
+                    size='compact-lg'
                     className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
                     color='primary'
                   >

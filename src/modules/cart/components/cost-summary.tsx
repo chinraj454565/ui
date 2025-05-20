@@ -1,3 +1,4 @@
+import { cn } from "@/libs/cn"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { useReward } from "@/modules/common/hooks/use-reward"
@@ -158,7 +159,14 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
           </p>
         </div>
 
-        <div className='fixed bottom-16 left-0 shadow-card z-[200] px-5 py-2 bg-white w-full md:hidden'>
+        <div
+          className={cn(
+            "fixed bottom-16 left-0 shadow-card z-[200] px-5 py-2 bg-white w-full md:hidden",
+            {
+              hidden: !cart?.lineItems.length,
+            }
+          )}
+        >
           <table className='w-full'>
             <tr>
               <td className='text-left font-bold'>Estimated Total</td>
