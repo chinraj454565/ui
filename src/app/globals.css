@@ -135,3 +135,12 @@ select {
   padding: 0.75em 1em;
   border: 1px solid #e2e8f0;
 }
+
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none; 
+  scrollbar-width: none;   
+}
