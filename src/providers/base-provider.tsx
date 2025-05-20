@@ -74,7 +74,6 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
           }}
         >
           <QueryClientProvider client={queryClient}>
-            <Toaster />
             <LoaderProvider />
             <Suspense>
               <CartProvider>
@@ -89,6 +88,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
 
                   <GoogleTagManagerScript />
                 </CheckoutProvider>
+                <Toaster />
               </CartProvider>
             </Suspense>
             <ReactQueryDevtools />
