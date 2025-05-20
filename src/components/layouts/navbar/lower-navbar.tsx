@@ -460,12 +460,12 @@ const LowerNavbar: FC = () => {
         <div className='relative bg-[#D93C7F] text-white'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
-            <div className='flex items-center gap-8 text-sm flex-nowrap'>
+            <div className='flex items-center xl:gap-8 lg:gap-5 text-sm flex-nowrap'>
               {renderTopLevelCategories()}
             </div>
 
             {/* Right: Social Icons */}
-            <div className='hidden lg:flex items-center gap-4 text-sm'>
+            <div className='hidden lg:flex items-center xl:gap-4 lg:gap-2 text-sm'>
               <HeaderSocialBar />
             </div>
           </div>
