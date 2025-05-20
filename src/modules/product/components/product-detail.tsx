@@ -212,7 +212,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           ) : (
             <>
               <Tooltip label={product?.title} multiline withArrow>
-                <h1 className='text-2xl font-bold max-w-full line-clamp-3 cursor-help'>
+                <h1 className='text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help'>
                   {product?.title}
                 </h1>
               </Tooltip>
