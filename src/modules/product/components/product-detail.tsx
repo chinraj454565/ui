@@ -454,13 +454,15 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         )}
       </div>
 
+      {/* Mobile View Cart Button */}
+
       <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
         <div className='flex flex-col flex-1 gap-2'>
           <div className='flex w-full'>
             {isInventoryLoading ? (
               <div className='flex w-full'>
-                <Skeleton height={40} width={68} className='rounded-l-full' />
-                <Skeleton height={40} width='100%' className='rounded-r-full' />
+                <Skeleton height={32} width={68} className='rounded-l-full' />
+                <Skeleton height={32} width='100%' className='rounded-r-full' />
               </div>
             ) : (
               <>
@@ -494,7 +496,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   <Button
                     disabled
                     variant='light'
-                    size='lg'
                     className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
                   >
                     Sold out
