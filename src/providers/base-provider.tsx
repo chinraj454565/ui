@@ -9,7 +9,6 @@ import Toaster from "@/modules/core/components/toaster"
 import { MantineProvider } from "@mantine/core"
 import { ModalsProvider } from "@mantine/modals"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar"
 import { Suspense, type FC, type ReactNode } from "react"
 import LoaderProvider from "./loader-provider"
@@ -87,7 +86,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
                 </CheckoutProvider>
               </CartProvider>
             </Suspense>
-            <ReactQueryDevtools />
+            {/* <ReactQueryDevtools /> */}
           </QueryClientProvider>
         </ModalsProvider>
       </div>
