@@ -212,7 +212,7 @@ const FilterModal: FC<FilterModalProps> = ({
               onChange={(e) => setBrandSearch(e.target.value)}
               leftSection={<LuSearch />}
             />
-            <div className='mt-2 grid grid-cols-3 gap-2'>
+            <div className='mt-2 grid grid-cols-2 md:grid-cols-3 gap-2'>
               {filteredBrands.map((brand) => (
                 <Checkbox
                   key={brand.id}
@@ -261,7 +261,7 @@ const FilterModal: FC<FilterModalProps> = ({
                   handleAttributeChange(attribute.code, value)
                 }
               >
-                <div className='grid grid-cols-3 gap-2'>
+                <div className='grid grid-cols-2 md:grid-cols-3 gap-2'>
                   {attribute.values.map((value) => (
                     <Checkbox
                       key={value.value}
