@@ -15,6 +15,7 @@ import {
   Tooltip,
 } from "@mantine/core"
 
+import { useReward } from "@/modules/common/hooks/use-reward"
 import { useSocket } from "@/modules/common/hooks/use-socket"
 import useSetting from "@/modules/store-settings/queries/use-settings"
 import { useEffect, useState, type FC } from "react"
@@ -55,7 +56,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   )
 
   const { currentVariant, setCurrentVariant } = useProduct()
-  const [hoverVariant, setHoverVariant] = useState<IProductVariant | null>(null)
   const [inventoryQuantity, setInventoryQuantity] = useState<number | null>(
     currentVariant?.inventoryQuantity ?? null
   )
@@ -158,6 +158,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       parseInt(quantity)
     )
   }
+
+  const { rewardPoint, isRewartPointLoading } = useReward({
+    amount: currentVariant?.currentPrice ?? 0,
+  })
 
   const InfoBox = ({
     description,
@@ -297,6 +301,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           )}
         </div>
       </div>
+
+      <p className='text-sm text-gray-500'>
+        Earn <strong className='font-bold'>{rewardPoint}</strong> Reward Points
+      </p>
 
       <div className='flex max-w-md flex-col gap-2'>
         {isPriceLoading ? (

@@ -18,7 +18,6 @@ function ResponseRender<T>({
   loadingMore,
   loader,
 }: ResponseRenderProps<T>) {
-  // Only show loader for initial loading, not when loading more
   if (loading && !loadingMore) {
     return loader ? <>{loader}</> : <Loader />
   }

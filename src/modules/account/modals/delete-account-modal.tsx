@@ -3,11 +3,11 @@ import {
   useRequestDeleteAccount,
   useVerifyDeleteAccountOtp,
 } from "@/modules/auth/mutations/use-delete-account"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import {
   Alert,
   Button,
   Group,
-  Modal,
   Stack,
   Stepper,
   Text,
@@ -96,7 +96,7 @@ const DeleteAccountModal: FC<DeleteAccountModalProps> = ({ open, onClose }) => {
 
   return (
     <>
-      <Modal
+      <ResponsiveModal
         opened={open}
         onClose={handleClose}
         title='Delete Your Account'
@@ -232,7 +232,7 @@ const DeleteAccountModal: FC<DeleteAccountModalProps> = ({ open, onClose }) => {
             </Stepper.Step>
           </Stepper>
         </Stack>
-      </Modal>
+      </ResponsiveModal>
 
       {/* Account deleted success modal */}
       <AccountDeletedModal

@@ -8,9 +8,7 @@ import { LuChevronRight } from "react-icons/lu"
 import ProductDescription from "../components/product-description"
 import ProductDetail from "../components/product-detail"
 import ProductImages from "../components/product-images"
-import ProductProvider, {
-  useProduct as useProductContext,
-} from "../provider/product-provider"
+import ProductProvider from "../provider/product-provider"
 import AboutBrand from "../sections/about-brand"
 import RelatedContent from "../sections/related-content"
 import Reviews from "../sections/reviews"
@@ -21,8 +19,6 @@ interface ProductTemplateProps {
 }
 
 const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
-  const { currentVariant, setCurrentVariant } = useProductContext()
-
   const breadCrumbsItems = useMemo(() => {
     const items: { label: string; href: string; disabled?: boolean }[] = []
 

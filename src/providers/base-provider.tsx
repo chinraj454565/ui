@@ -58,6 +58,11 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
               radius: "xl",
             },
           },
+          Modal: {
+            defaultProps: {
+              zIndex: 5000,
+            },
+          },
         },
         primaryColor: "primary",
       }}

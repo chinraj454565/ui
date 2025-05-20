@@ -2,11 +2,11 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import useSetting from "@/modules/store-settings/queries/use-settings"
+import { useReward } from "@/modules/common/hooks/use-reward"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
-import { FC, useEffect, useMemo, useState } from "react"
+import { FC, useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import CartSummary from "../components/cart-summary"
 import Delivery from "../sections/delivery"
@@ -30,17 +30,9 @@ const CheckoutTemplate: FC = () => {
     reset,
   } = useCheckoutStore()
 
-  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
-    {
-      key: "reward_product_purchase_reward_amount",
-    }
-  )
-  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
-
-  const rewardPoint = useMemo(() => {
-    if (!cart?.subtotal) return 0
-    return Math.floor((cart.subtotal / 100) * rewardPercent)
-  }, [cart?.subtotal, rewardPercent])
+  const { rewardPoint, isRewartPointLoading } = useReward({
+    amount: cart?.subtotal ?? 0,
+  })
 
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) =>
@@ -127,11 +119,6 @@ const CheckoutTemplate: FC = () => {
     if (!cart) {
       router.push("/cart")
     }
-
-    // if (cart?.totalItems === 0) {
-    //   router.push("/cart")
-    //   return
-    // }
   }, [cart, router])
 
   if (!cart) {

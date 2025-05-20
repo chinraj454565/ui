@@ -1,6 +1,7 @@
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import ShadowDOMComponent from "@/modules/common/components/shadow-component"
 import { usePageByHandle } from "@/modules/common/queries/use-handle-page"
-import { Anchor, Button, Modal, Stack } from "@mantine/core"
+import { Button, Stack } from "@mantine/core"
 import type { FC } from "react"
 
 interface FreeReturnsModalProps {
@@ -13,7 +14,7 @@ const FreeReturnsModal: FC<FreeReturnsModalProps> = ({ opened, onClose }) => {
 
   const htmlContent = data?.data?.content ?? ""
   return (
-    <Modal
+    <ResponsiveModal
       opened={opened}
       onClose={onClose}
       title='Free Returns'
@@ -33,7 +34,7 @@ const FreeReturnsModal: FC<FreeReturnsModalProps> = ({ opened, onClose }) => {
       <Button onClick={onClose} color='primary' className='mt-6' radius='xl'>
         Got it
       </Button>
-    </Modal>
+    </ResponsiveModal>
   )
 }
 
