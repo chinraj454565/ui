@@ -32,7 +32,7 @@ const OrderProductCard: FC<OrderProductCardProps> = ({ orderItem }) => {
           <p className='text-xs text-primary'>₹ {orderItem.unitPrice}</p>
         </div>
       </div>
-      <div className='md:w-[230px] flex flex-col md:flex-row w-full lg:block md:space-y-2 gap-2'>
+      <div className='md:w-[230px] flex flex-col lg:flex-row w-full lg:block md:space-y-2 gap-2'>
         <Button
           component={Link}
           href={`https://web.whatsapp.com/send?phone=916009573246&text=Need help with order id: ${orderItem.orderId}`}

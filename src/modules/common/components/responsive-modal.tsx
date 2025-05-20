@@ -192,6 +192,12 @@ export default function ResponsiveModal({
         }}
         trapFocus={trapFocus}
         returnFocus={returnFocus}
+        transitionProps={{
+          transition: "slide-down",
+          duration: 300,
+          timingFunction: "ease-out",
+          exitDuration: 300,
+        }}
         {...props}
       >
         {children}
@@ -203,8 +209,9 @@ export default function ResponsiveModal({
   return createPortal(
     <div
       className={cn(
-        "fixed inset-0 z-[5000] flex items-end justify-center",
-        !opened && "pointer-events-none",
+        "fixed inset-0 z-[5000] flex items-end justify-center transition-opacity duration-300",
+        !opened && "pointer-events-none opacity-0",
+        opened && "opacity-100",
         classNames?.root
       )}
       aria-modal='true'

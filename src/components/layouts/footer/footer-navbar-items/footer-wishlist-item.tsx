@@ -1,18 +1,18 @@
 "use client"
-import IconHeart from "@/components/icons/icon-heart"
-import IconHeartFill from "@/components/icons/icon-heart-fill"
 import ProtectedLink from "@/modules/common/components/protected-link"
 import { useWishListsCount } from "@/modules/wish-list/queries/use-wish-list-count"
 import { Indicator } from "@mantine/core"
 import { usePathname } from "next/navigation"
-import { useState, type FC } from "react"
+import { type FC } from "react"
+import { HiHeart, HiOutlineHeart } from "react-icons/hi2"
 
 interface FooterWishlistItemProps {}
 
 const FooterWishlistItem: FC<FooterWishlistItemProps> = ({}) => {
-  const { data, isPending } = useWishListsCount()
+  const { data } = useWishListsCount()
   const pathname = usePathname()
-  const [focused, setFocused] = useState(false)
+  const isActive = pathname === "/wish-list"
+
   return (
     <ProtectedLink
       href='/wish-list'
@@ -21,16 +21,22 @@ const FooterWishlistItem: FC<FooterWishlistItemProps> = ({}) => {
       <Indicator
         label={data?.data?.data?.count || 0}
         classNames={{
-          indicator: "w-5 h-5  text-xs",
+          indicator: "w-5 h-5 text-xs",
         }}
         className='flex flex-col items-center justify-center'
       >
-        {focused || pathname === "/wish-list" ? (
-          <IconHeartFill className='w-6 h-6' />
+        {isActive ? (
+          <HiHeart className='w-6 h-6 text-primary' />
         ) : (
-          <IconHeart className='w-6 h-6' />
+          <HiOutlineHeart className='w-6 h-6 text-gray-700' />
         )}
-        <p className='text-xs mt-1 font-light'>Wishlist</p>
+        <p
+          className={`text-xs mt-1 font-light ${
+            isActive ? "text-primary" : ""
+          }`}
+        >
+          Wishlist
+        </p>
       </Indicator>
     </ProtectedLink>
   )

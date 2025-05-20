@@ -1,6 +1,7 @@
+import ResponseRender from "@/components/common/response-render"
 import { cn } from "@/libs/cn"
 import { usePagination } from "@/modules/common/hooks/usePagination"
-import { Card, Pagination, Table, Title } from "@mantine/core"
+import { Card, Pagination, Skeleton, Table, Title } from "@mantine/core"
 import dayjs from "dayjs"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
@@ -13,7 +14,7 @@ const CustomerRewardTransactionsTable: FC<
 > = ({}) => {
   const [page, setPage] = useQueryState("page")
   const { requestParams } = usePagination()
-  const { data } = useRewardTransactions(requestParams())
+  const { data, isLoading } = useRewardTransactions(requestParams())
 
   // Create responsive column definitions
   const columns = [
@@ -69,13 +70,15 @@ const CustomerRewardTransactionsTable: FC<
         </Table>
       </Table.ScrollContainer>
 
-      <Table.ScrollContainer className='md:hidden' minWidth={300}>
-        <Table stickyHeader highlightOnHover>
-          <Table.Tbody>
-            {data?.data?.data?.map((transaction) => (
-              <Table.Tr key={transaction.id}>
-                <Table.Td>
-                  <p>
+      <ResponseRender
+        loading={isLoading}
+        data={data?.data?.data}
+        render={(transactions) => (
+          <div className='space-y-4 md:hidden'>
+            {transactions?.map((transaction) => (
+              <Card key={transaction.id} withBorder shadow='sm'>
+                <div className='space-y-2'>
+                  <div className='flex items-center gap-2'>
                     {transaction.type === "ADD" ? (
                       <span className='text-green-500'>+</span>
                     ) : (
@@ -89,33 +92,32 @@ const CustomerRewardTransactionsTable: FC<
                     >
                       {transaction.points}
                     </span>
-                  </p>
-                  <p>{transaction.reason}</p>
-                  <p>
-                    {transaction.expiresAt ? (
-                      <span>
-                        Expires:{" "}
-                        {new Date(transaction.expiresAt).toLocaleDateString(
-                          "en-US",
-                          {
-                            month: "2-digit",
-                            day: "2-digit",
-                            year: "numeric",
-                          }
-                        )}
-                      </span>
-                    ) : null}
-                  </p>
-                  <p className='text-gray-600'>
+                  </div>
+                  <p className='text-sm'>{transaction.reason}</p>
+                  {transaction.expiresAt && (
+                    <p className='text-sm text-gray-600'>
+                      Expires:{" "}
+                      {new Date(transaction.expiresAt).toLocaleDateString(
+                        "en-US",
+                        {
+                          month: "2-digit",
+                          day: "2-digit",
+                          year: "numeric",
+                        }
+                      )}
+                    </p>
+                  )}
+                  <p className='text-sm text-gray-600'>
                     Received On:{" "}
                     {dayjs(transaction.createdAt).format("MMM D, YYYY")}
                   </p>
-                </Table.Td>
-              </Table.Tr>
+                </div>
+              </Card>
             ))}
-          </Table.Tbody>
-        </Table>
-      </Table.ScrollContainer>
+          </div>
+        )}
+        loader={<Skeleton height={100} />}
+      />
 
       <Pagination
         mt='md'
