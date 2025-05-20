@@ -1,12 +1,12 @@
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
-import useSetting from "@/modules/store-settings/queries/use-settings"
+import { useReward } from "@/modules/common/hooks/use-reward"
 import { ICart } from "@/modules/types/cart"
 import { Button, Card, Divider } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
-import { useMemo, type FC } from "react"
+import { type FC } from "react"
 import { PiInfoLight } from "react-icons/pi"
 import { toast } from "react-toastify"
 import ShippingHandling from "../models/shipping-handling"
@@ -38,17 +38,9 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 
   const { subtotal, shippingTotal, discountTotal, taxTotal, total } = cart ?? {}
 
-  const { data: showRewardPoint, isLoading: isRewartPointLoading } = useSetting(
-    {
-      key: "reward_product_purchase_reward_amount",
-    }
-  )
-
-  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
-  const rewardPoint = useMemo(() => {
-    if (!cart?.subtotal) return 0
-    return (cart.subtotal / 100) * rewardPercent
-  }, [cart?.subtotal, rewardPercent])
+  const { rewardPoint, isRewartPointLoading } = useReward({
+    amount: cart?.subtotal ?? 0,
+  })
 
   const router = useRouter()
 

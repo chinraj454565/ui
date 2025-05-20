@@ -1,6 +1,6 @@
 "use client"
 
-import ProductCard from "@/modules/landing/components/product-card"
+import SearchCard from "@/modules/search/components/search-card"
 import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
@@ -36,10 +36,10 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
             {products.map((product, index) => {
               return (
                 <SwiperSlide
+                  className='h-auto py-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px] '
                   key={product.id}
-                  className='h-auto max-h-[365px] lg:max-h-[320px] py-3 w-[180px] md:w-[199px]'
                 >
-                  <ProductCard product={product} number={index + 1} />
+                  <SearchCard product={product} />
                 </SwiperSlide>
               )
             })}
