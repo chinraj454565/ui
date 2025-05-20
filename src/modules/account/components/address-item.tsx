@@ -3,8 +3,8 @@
 import { Anchor, Text } from "@mantine/core"
 import { useState, type FC } from "react"
 
+import { modals } from "@/modules/common/components/modal-manager"
 import { IAddress } from "@/modules/types/address"
-import { modals } from "@mantine/modals"
 import AddressForm from "../forms/address/form"
 import { useDeleteAddressMutation } from "../mutations/use-delete-address"
 interface AddressItemProps {
