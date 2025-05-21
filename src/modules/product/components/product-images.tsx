@@ -1,6 +1,5 @@
 "use client"
 
-import ImageMagnifier from "@/components/common/image-maginifier"
 import OImage from "@/modules/common/components/o-image"
 import { useState, type FC } from "react"
 import { Swiper as ISwiper } from "swiper"
@@ -112,13 +111,10 @@ const ProductImages: FC<ProductImagesProps> = () => {
         >
           {currentVariant?.thumbnail ? (
             <SwiperSlide className='w-[315px] h-full aspect-square'>
-              <ImageMagnifier
+              <OImage
                 src={currentVariant.thumbnail ?? "/no-image.jpg"}
                 width={500}
                 height={500}
-                magnifierWidth={200}
-                magnifierHeight={200}
-                zoomLevel={4}
                 alt={product?.title ?? ""}
                 className='border rounded border-gray-50 w-full h-full object-contain relative'
               />
@@ -126,13 +122,10 @@ const ProductImages: FC<ProductImagesProps> = () => {
           ) : (
             product?.thumbnail && (
               <SwiperSlide className='w-[315px] h-full aspect-square'>
-                <ImageMagnifier
+                <OImage
                   src={product.thumbnail ?? "/no-image.jpg"}
                   width={500}
                   height={500}
-                  magnifierWidth={200}
-                  magnifierHeight={200}
-                  zoomLevel={4}
                   alt={product?.title ?? ""}
                   className='border rounded border-gray-50 w-full h-full object-contain relative'
                 />
@@ -147,14 +140,11 @@ const ProductImages: FC<ProductImagesProps> = () => {
               key={image.id}
               className='w-[315px] h-full aspect-square'
             >
-              <ImageMagnifier
+              <OImage
                 src={image.image}
                 width={500}
                 height={500}
                 alt={product?.title ?? ""}
-                magnifierWidth={200}
-                magnifierHeight={200}
-                zoomLevel={4}
                 className='border rounded border-gray-50 w-full h-full object-contain relative'
               />
             </SwiperSlide>
