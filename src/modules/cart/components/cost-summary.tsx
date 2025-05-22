@@ -124,8 +124,8 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
           {stockStatusLoading
             ? "Checking stock..."
             : stockStatus?.data?.data?.status?.status === false
-            ? "Sold out"
-            : "Checkout"}
+              ? "Sold out"
+              : "Checkout"}
         </Button>
         {cart?.lineItems.length > 0 && (
           <div className='text-center mt-4'>
@@ -141,18 +141,19 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 
         <div>
           <p className='text-xs text-gray-500'>Secure payment provided by</p>
-          <div className='grid grid-cols-[repeat(5,50px)] mt-1 gap-[4px_2px]'>
+          <div className='flex flex-wrap gap-2 mt-1'>
             {paymentMethods.map((method) => (
               <Image
                 src={method.icon}
                 alt={method.name}
-                className='w-full h-full object-contain'
-                width={50}
-                height={50}
+                className='w-[100px] h-auto object-contain'
+                width={100}
+                height={0}
                 key={method.name}
               />
             ))}
           </div>
+
           <p className='text-xs text-gray-500 mt-2'>
             *Some payment methods may not be available at certain times.
           </p>
@@ -187,8 +188,8 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             {stockStatusLoading
               ? "Checking stock..."
               : stockStatus?.data?.data?.status?.status === false
-              ? "Sold out"
-              : "Checkout"}
+                ? "Sold out"
+                : "Checkout"}
           </Button>
         </div>
       </Card>
