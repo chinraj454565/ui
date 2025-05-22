@@ -53,7 +53,11 @@ const Navbar: FC<NavbarProps> = () => {
             }}
             className='border w-16 flex-1 items-center bg-gray-100 flex h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
           >
+            <button 
+            type="submit"
+            >
             <LuSearch className='w-4 h-4' />
+            </button>
             <input
               type='search'
               name='q'

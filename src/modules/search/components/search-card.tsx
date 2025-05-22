@@ -26,6 +26,7 @@ interface SearchCardProps {
 }
 
 const SearchCard: FC<SearchCardProps> = ({ product }) => {
+
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
   const { addItemToCart, updateCartItemQuantity, removeCartItem, cart } =
@@ -458,8 +459,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             {product?.averageRating?.toFixed(1)}
             {product?.reviews?.length > 0 &&
               (product?.reviews?.length > 999
-                ? `${(product?.reviews?.length / 1000).toFixed(1)}K`
-                : `(${product?.reviews?.length})`)}
+                ? <span className="text-gray-500"> ({(product?.reviews?.length / 1000).toFixed(1)})K</span>
+                : <span className="text-gray-500"> ({product?.reviews?.length})</span>)}
           </p>
         </div>
         <div className='flex items-center gap-2'>
