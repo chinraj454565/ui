@@ -27,9 +27,6 @@ interface SearchCardProps {
 
 const SearchCard: FC<SearchCardProps> = ({ product }) => {
 
-  product.averageRating = 5.1
-  product.reviews.length = 900
-
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
   const { addItemToCart, updateCartItemQuantity, removeCartItem, cart } =
