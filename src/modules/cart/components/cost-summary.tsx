@@ -32,12 +32,12 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   ] = useDisclosure()
 
   const { data: stockStatus, isLoading: stockStatusLoading } =
-    useCartStockStatus({ cartId: cart.id })
+    useCartStockStatus({ cartId: cart?.id || "" })
 
   const { customer } = useSession()
   const { setCurrentView } = useAuthModalStore()
 
-  const { subtotal, shippingTotal, discountTotal, taxTotal, total } = cart ?? {}
+  const { subtotal, shippingTotal, discountTotal, total } = cart ?? {}
 
   const { rewardPoint, isRewartPointLoading } = useReward({
     amount: cart?.subtotal ?? 0,

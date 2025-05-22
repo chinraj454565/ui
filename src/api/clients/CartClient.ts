@@ -48,6 +48,14 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async getCartStockStatus(id: string) {
+    if (!id || id === "undefined") {
+      console.error("CartClient.getCartStockStatus - Invalid cart ID:", id)
+      throw new Error("Invalid cart ID provided to getCartStockStatus")
+    }
+    console.log(
+      "CartClient.getCartStockStatus - Checking stock status for cart:",
+      id
+    )
     return this.get<{
       status: {
         status: boolean
