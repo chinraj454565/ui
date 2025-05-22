@@ -3,11 +3,11 @@ import { cn } from "@/libs/cn"
 import { ISearchProductsParams } from "@/modules/types/search"
 import { Anchor, Button } from "@mantine/core"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useEffect, useState, type FC, type ReactNode } from "react"
 import { SearchProvider } from "../providers/search-provider"
 import { useSearchProducts } from "../queries/use-search"
 import SearchPage from "./search-page"
-import { usePathname } from "next/navigation"
 
 interface SearchBoilerplateProps extends ISearchProductsParams {
   sidebarContent?: ReactNode
@@ -48,6 +48,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   sortBy,
   currentPage,
   inStock,
+  tag,
 }) => {
   const {
     data: searchResponse,
@@ -69,6 +70,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     sortBy: sortBy || undefined,
     currentPage,
     inStock: inStock ? String(inStock) : undefined,
+    tag: tag || undefined,
   })
 
   const [brandsState, setBrandsState] = useState<
@@ -111,20 +113,14 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
 
   let brandSlug = ""
 
-  if (pathname.startsWith("/brands/")) {
-    brandSlug = pathname.split("/brands/")[1]?.split("/")[0] || ""
-  }
-
-  const brandName =
-    brandsState.find((brand) => brand.handle === brandSlug)?.name || ""
-
   return (
     <SearchProvider
       products={allProducts}
       brands={brandsState}
       currentPage={currentPage}
       attributes={attributesState}
-      loading={isLoading || isFetchingNextPage}
+      loading={isLoading}
+      loadingMore={isFetchingNextPage}
       ratingsCounts={ratingsCounts}
       meta={
         lastPage?.data?.meta || {
@@ -136,12 +132,6 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
         }
       }
     >
-      {brandSlug && (
-        <h1 className='text-2xl font-bold text-center my-6 capitalize text-[#AE235B] font-bold'>
-          {brandSlug}
-        </h1>
-      )}
-
       <SearchPage
         sidebarContent={sidebarContent}
         headerContent={headerContent}
@@ -150,7 +140,10 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
       {allProducts.length > 0 && (
         <p className='text-sm text-gray-500 mb-4 text-center'>
           Showing {allProducts.length} of{" "}
-          {searchResponse?.pages[0]?.data?.meta?.total} results
+          {searchResponse?.pages[0]?.data?.meta?.total}{" "}
+          {searchResponse?.pages[0]?.data?.meta?.total === 1
+            ? "result"
+            : "results"}{" "}
         </p>
       )}
       {hasNextPage && (

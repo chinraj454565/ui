@@ -100,22 +100,7 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({
       })
     }
 
-    return items.map((item) => (
-      <Anchor
-        component={Link}
-        key={item.label}
-        href={item.disabled ? "#" : item.href}
-        className={cn(
-          "text-xs max-w-[120px] truncate inline-block align-bottom",
-          "hover:max-w-[1000px] hover:whitespace-normal hover:overflow-visible hover:text-clip",
-          {
-            "text-gray-500 hover:no-underline": item.disabled,
-          }
-        )}
-      >
-        {item.label}
-      </Anchor>
-    ))
+    return items
   }, [category?.breadcrumbs])
 
   return (
@@ -123,11 +108,25 @@ const CategoryTemplate: FC<CategoryTemplateProps> = ({
       <div className='container mb-10'>
         <div className='my-5'>
           <Breadcrumbs
-            separator={<LuChevronRight size={12} />}
-            separatorMargin='5'
-            mt='xs'
+            separator={<LuChevronRight size={16} />}
+            classNames={{
+              root: "flex-nowrap md:flex-wrap flex gap-1 text-sm w-max md:w-full",
+              separator: "text-gray-400",
+            }}
           >
-            {breadCrumbsItems}
+            {breadCrumbsItems.map((item) => (
+              <Anchor
+                component={Link}
+                key={item.label}
+                href={item.disabled ? "#" : item.href}
+                className={cn(
+                  "text-xs whitespace-nowrap md:whitespace-normal break-words md:break-words max-w-full md:max-w-[95%] text-ellipsis leading-snug line-clamp-3",
+                  item.disabled ? "text-gray-500 hover:no-underline" : ""
+                )}
+              >
+                {item.label}
+              </Anchor>
+            ))}
           </Breadcrumbs>
         </div>
 

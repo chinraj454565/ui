@@ -1,6 +1,7 @@
 import { PaymentMethod } from "../checkout/store/use-checkout-store"
 import { ICustomer } from "./customer"
 import { IProduct, IProductVariant } from "./product"
+import { IRewardTransaction } from "./reward-transaction"
 
 export enum OrderStatus {
   PENDING_PAYMENT = "PENDING_PAYMENT",
@@ -150,6 +151,8 @@ export interface IOrder {
   deliveredAt?: Date
   completedAt?: Date
   refundedAt?: Date
+
+  rewardTransactions: IRewardTransaction[]
 }
 
 export interface IUpdateOrderDto {

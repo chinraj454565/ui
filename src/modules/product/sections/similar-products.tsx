@@ -1,20 +1,23 @@
 "use client"
-import ProductCard from "@/modules/landing/components/product-card"
+
+import SearchCard from "@/modules/search/components/search-card"
 import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
-import { useProducts } from "../queries/use-products"
+import useSimilarProducts from "../queries/use-similarProduct"
 
-interface SimilarProductsProps {}
+interface SimilarProductsProps {
+  productId: string
+}
 
-const SimilarProducts: FC<SimilarProductsProps> = () => {
-  const { products, isLoading } = useProducts({
-    limit: 10,
-  })
+const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
   const [trendingPicksSwiper, setSimilarProductsSwiper] =
     useState<DSwiper | null>(null)
 
+  const { data, isLoading } = useSimilarProducts(productId)
+
+  const products = data?.data?.data
   return (
     <div className='container'>
       <h2 className=' text-xl font-bold mt-5'>Similar Products</h2>
@@ -33,10 +36,10 @@ const SimilarProducts: FC<SimilarProductsProps> = () => {
             {products.map((product, index) => {
               return (
                 <SwiperSlide
+                  className='h-auto py-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px] '
                   key={product.id}
-                  className='h-auto max-h-[365px] py-3 w-[180px] md:w-[199px]'
                 >
-                  <ProductCard product={product} number={index + 1} />
+                  <SearchCard product={product} />
                 </SwiperSlide>
               )
             })}

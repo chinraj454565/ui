@@ -1,6 +1,5 @@
-import { Modal } from "@mantine/core"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import type { FC } from "react"
-import EmailForm from "../forms/email/form"
 import PhoneForm from "../forms/phone/form"
 
 interface PhoneUpdateModalProps {
@@ -10,9 +9,13 @@ interface PhoneUpdateModalProps {
 
 const PhoneUpdateModal: FC<PhoneUpdateModalProps> = ({ open, onClose }) => {
   return (
-    <Modal opened={open} onClose={onClose} title='Update Phone Number'>
+    <ResponsiveModal
+      opened={open}
+      onClose={onClose}
+      title='Update Phone Number'
+    >
       <PhoneForm onSuccess={onClose} />
-    </Modal>
+    </ResponsiveModal>
   )
 }
 

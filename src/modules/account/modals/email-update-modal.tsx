@@ -1,4 +1,4 @@
-import { Modal } from "@mantine/core"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import type { FC } from "react"
 import EmailForm from "../forms/email/form"
 
@@ -9,9 +9,9 @@ interface EmailUpdateModalProps {
 
 const EmailUpdateModal: FC<EmailUpdateModalProps> = ({ open, onClose }) => {
   return (
-    <Modal opened={open} onClose={onClose} title='Update Email'>
+    <ResponsiveModal opened={open} onClose={onClose} title='Update Email'>
       <EmailForm onSuccess={onClose} />
-    </Modal>
+    </ResponsiveModal>
   )
 }
 

@@ -31,7 +31,7 @@ const Navbar: FC<NavbarProps> = () => {
 
   return (
     <>
-      <header className=' bg-white shadow-card top-0 z-10'>
+      <header className=' bg-white shadow-card sticky top-0 z-[1000]'>
         <div className='container  flex items-center gap-2 py-2 sm:gap-5'>
           <Link
             href='/'
@@ -67,32 +67,7 @@ const Navbar: FC<NavbarProps> = () => {
               className='outline-none flex-1 w-full p-2  sm:w-full  text-sm border-none bg-transparent'
             />
           </form>
-          {/* <div className='border-r pr-3 hidden lg:block'>
-            <div className='flex '>
-              <Link
-                href=''
-                className='flex px-2 py-2 group items-center md:gap-2'
-              >
-                <IconStore className='w-7 h-7 group-hover:fill-black' />
-                <div className='flex flex-col'>
-                  <span className='text-xs font-bold'>Preferences</span>
-                  <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                    Choose your style
-                  </span>
-                </div>
-              </Link>
-              <Link
-                href=''
-                className='flex group px-2 py-2 items-center md:gap-2'
-              >
-                <IconCommunity className='w-7 h-7 group-hover:fill-black' />
 
-                <span className='text-xs font-bold group-hover:border-black border-b-2 border-transparent'>
-                  Community
-                </span>
-              </Link>
-            </div>
-          </div> */}
           <div className=' flex items-center gap-2 md:gap-4'>
             <SignedOut>
               <UserDropdown />

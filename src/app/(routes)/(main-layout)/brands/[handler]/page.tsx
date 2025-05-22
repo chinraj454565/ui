@@ -17,6 +17,9 @@ const BrandsPage: FC<BrandsPageProps> = async ({ params }) => {
 
   return (
     <>
+      <h1 className='text-2xl  text-center my-6 mb-2 capitalize text-[#AE235B] font-bold'>
+        {brand?.data?.title}
+      </h1>
       <BrandsSearchTemplate
         banner={banner?.data}
         brands={handler}

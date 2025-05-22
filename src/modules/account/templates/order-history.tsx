@@ -30,17 +30,6 @@ const OrderHistoryTemplate: FC<OrderHistoryTemplateProps> = ({ tab }) => {
     <OrderProvider>
       <div className='flex justify-between border-b-4 border-black pb-4'>
         <h1 className='text-lg md:text-2xl font-bold'>Your Orders</h1>
-        {/* <form onSubmit={handleSubmit} className='flex items-center gap-1'>
-          <TextInput
-            placeholder='Search orders by title'
-            leftSection={<CiSearch />}
-            value={inputValue}
-            onChange={(e) => setInputValue(e.currentTarget.value)}
-          />
-          <Button type='submit' radius='xl'>
-            Search Orders
-          </Button>
-        </form> */}
       </div>
       <TabsPage tab={tab} />
     </OrderProvider>

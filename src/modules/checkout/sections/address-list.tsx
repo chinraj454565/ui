@@ -2,6 +2,7 @@
 import { IAddress } from "@/modules/types/address"
 import { Anchor, Button, Group, Radio, Text } from "@mantine/core"
 import React, { useEffect } from "react"
+import { toast } from "react-toastify"
 import { AddressItem } from "../components/address-item"
 import { useCheckoutStore } from "../store/use-checkout-store"
 
@@ -45,8 +46,25 @@ export const AddressList: React.FC<AddressListProps> = ({
   }
 
   const handleConfirmAddress = () => {
+    console.log("handleConfirmAddress - Selected address ID:", tempSelectedId)
+
+    if (!tempSelectedId) {
+      console.log("handleConfirmAddress - No address selected")
+      return
+    }
+
     const address = addresses.find((address) => address?.id === tempSelectedId)
-    if (address) setSelectedAddress(address)
+
+    if (address) {
+      console.log("handleConfirmAddress - Found address:", address.id)
+      setSelectedAddress(address)
+    } else {
+      console.error(
+        "handleConfirmAddress - Address not found for ID:",
+        tempSelectedId
+      )
+      toast.error("Selected address not found")
+    }
   }
 
   return (

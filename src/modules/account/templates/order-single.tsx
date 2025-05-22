@@ -3,6 +3,7 @@ import { cn } from "@/libs/cn"
 import { formatPrice } from "@/libs/util"
 import { getPaymentMethod } from "@/modules/core/lib/payment"
 import useOrder from "@/modules/order-success/queries/use-order"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 import { OrderStatus, PaymentStatus } from "@/modules/types/order"
 import {
   Anchor,
@@ -18,7 +19,7 @@ import {
 } from "@mantine/core"
 import dayjs from "dayjs"
 import { notFound } from "next/navigation"
-import type { FC } from "react"
+import { useMemo, type FC } from "react"
 import OrderCard from "../components/order-card"
 import OrderCardLoading from "../components/order-card-loading"
 
@@ -42,6 +43,18 @@ const items = [
 
 const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
   const { data, isLoading } = useOrder(id)
+
+  const { data: showRewardPoint } = useSetting({
+    key: "reward_product_purchase_reward_amount",
+  })
+
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+
+  const rewardPoint = useMemo(() => {
+    if (!data?.data?.data?.subTotal) return 0
+    return Math.floor((data?.data?.data?.subTotal / 100) * rewardPercent)
+  }, [data?.data?.data?.subTotal, rewardPercent])
+
   if (isLoading) {
     return (
       <>
@@ -77,7 +90,110 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
           <p className='text-sm text-gray-600'>
             Order # {data?.data?.data?.id}
           </p>
+          <Divider className='hidden md:block' orientation='vertical' />
+          <Badge
+            variant='light'
+            color={
+              order.status === OrderStatus.COMPLETED ||
+              order.status === OrderStatus.DELIVERED
+                ? "green"
+                : order.status === OrderStatus.CANCELLED
+                ? "red"
+                : order.status === OrderStatus.PROCESSING
+                ? "blue"
+                : order.status === OrderStatus.PENDING_PAYMENT
+                ? "yellow"
+                : "gray"
+            }
+          >
+            {order.status.replace("_", " ")}
+          </Badge>
         </div>
+
+        {(order.status === OrderStatus.COMPLETED ||
+          order.status === OrderStatus.DELIVERED ||
+          order.status === OrderStatus.PROCESSING) && (
+          <Card
+            withBorder
+            mb='md'
+            className={
+              order.status === OrderStatus.COMPLETED ||
+              order.status === OrderStatus.DELIVERED
+                ? "bg-green-50 border-green-200"
+                : "bg-blue-50 border-blue-200"
+            }
+          >
+            <div className='flex items-center gap-3'>
+              <div
+                className={`w-12 h-12 rounded-full ${
+                  order.status === OrderStatus.COMPLETED ||
+                  order.status === OrderStatus.DELIVERED
+                    ? "bg-green-100"
+                    : "bg-blue-100"
+                } flex items-center justify-center`}
+              >
+                <svg
+                  className={`w-6 h-6 ${
+                    order.status === OrderStatus.COMPLETED ||
+                    order.status === OrderStatus.DELIVERED
+                      ? "text-green-600"
+                      : "text-blue-600"
+                  }`}
+                  fill='none'
+                  stroke='currentColor'
+                  viewBox='0 0 24 24'
+                >
+                  <path
+                    strokeLinecap='round'
+                    strokeLinejoin='round'
+                    strokeWidth={2}
+                    d={
+                      order.status === OrderStatus.COMPLETED ||
+                      order.status === OrderStatus.DELIVERED
+                        ? "M5 13l4 4L19 7"
+                        : "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                    }
+                  />
+                </svg>
+              </div>
+              <div>
+                <h3
+                  className={`font-medium ${
+                    order.status === OrderStatus.COMPLETED ||
+                    order.status === OrderStatus.DELIVERED
+                      ? "text-green-800"
+                      : "text-blue-800"
+                  }`}
+                >
+                  {order.status === OrderStatus.COMPLETED ||
+                  order.status === OrderStatus.DELIVERED
+                    ? "Reward Points Credited"
+                    : "Reward Points Coming Soon"}
+                </h3>
+                <p
+                  className={`text-sm ${
+                    order.status === OrderStatus.COMPLETED ||
+                    order.status === OrderStatus.DELIVERED
+                      ? "text-green-600"
+                      : "text-blue-600"
+                  }`}
+                >
+                  {order.status === OrderStatus.COMPLETED ||
+                  order.status === OrderStatus.DELIVERED
+                    ? `${
+                        order?.rewardTransactions?.[0]?.points
+                      } reward points (₹${Math.floor(
+                        order?.rewardTransactions?.[0]?.points / 10
+                      )}) have been credited to your account.`
+                    : `You'll be credited ${rewardPoint} reward points (₹${Math.floor(
+                        rewardPoint / 10
+                      )}) to your account, after the order is completed.`}
+                </p>
+              </div>
+            </div>
+          </Card>
+        )}
+
         <Card withBorder mb='md'>
           <div className='grid grid-cols-1 gap-4 md:grid-cols-[1fr_350px]'>
             <div className='flex flex-col md:flex-row w-full gap-2'>
@@ -180,12 +296,12 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                   ) : (
                     ""
                   )}
-                  <TableTr>
+                  {/* <TableTr>
                     <TableTd>Tax</TableTd>
                     <TableTd className='text-right'>
                       {formatPrice(order?.taxTotal || 0)}
                     </TableTd>
-                  </TableTr>
+                  </TableTr> */}
                   <TableTr>
                     <TableTd className='font-bold'>Order Total</TableTd>
                     <TableTd className='text-right font-bold'>

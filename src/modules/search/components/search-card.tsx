@@ -6,12 +6,11 @@ import { IProduct, IProductVariant } from "@/modules/types/product"
 import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
 import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Badge, Button, Rating } from "@mantine/core"
+import { ActionIcon, Badge, Button, Group, Rating } from "@mantine/core"
 import Link from "next/link"
-import { useRouter } from "next/navigation"
 import type { FC } from "react"
 import { useCallback, useEffect, useMemo, useState } from "react"
-import { HiHeart, HiOutlineHeart } from "react-icons/hi2"
+import { HiHeart, HiMinus, HiOutlineHeart, HiPlus } from "react-icons/hi2"
 
 const calculateDiscount = (
   currentPrice?: number,
@@ -27,12 +26,17 @@ interface SearchCardProps {
 }
 
 const SearchCard: FC<SearchCardProps> = ({ product }) => {
-  const router = useRouter()
+
+  product.averageRating = 5.1
+  product.reviews.length = 900
+
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
-  const { addItemToCart, cart } = useCartManager()
+  const { addItemToCart, updateCartItemQuantity, removeCartItem, cart } =
+    useCartManager()
   const [showVariants, setShowVariants] = useState(false)
   const [isAdded, setIsAdded] = useState(false)
+  const [isLoading, setIsLoading] = useState(false)
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(
     null
   )
@@ -75,17 +79,33 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     }
   }, [isAdded])
 
+  const getVariantCartItem = useCallback(
+    (variant: IProductVariant) => {
+      return (
+        cart?.lineItems?.find((item: any) => item.variantId === variant.id) ||
+        null
+      )
+    },
+    [cart]
+  )
+
+  const getVariantCartQuantity = useCallback(
+    (variant: IProductVariant) => {
+      const cartItem = getVariantCartItem(variant)
+      return cartItem ? cartItem.quantity : 0
+    },
+    [getVariantCartItem]
+  )
+
   const isVariantOutOfStock = useCallback(
     (variant: IProductVariant) => {
-      const variantInCart = cart?.lineItems?.find(
-        (item) => item.variantId === variant.id
-      )
+      const variantInCart = getVariantCartItem(variant)
       return (
         variant.inventoryQuantity <= 0 ||
         (variantInCart && variantInCart.quantity >= variant.inventoryQuantity)
       )
     },
-    [cart]
+    [getVariantCartItem]
   )
 
   useEffect(() => {
@@ -112,13 +132,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   }
 
   const handleAddToCart = (variant: IProductVariant) => {
-    if (!isAuthenticated) {
-      setCurrentView("sign-in-email")
-      return
-    }
-
     if (isVariantOutOfStock(variant)) return
 
+    setIsLoading(true)
     addItemToCart(
       {
         selectedVariant: {
@@ -130,9 +146,43 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       product.id,
       1
     )
-    setShowVariants(false)
-    setIsAdded(true)
-    setSelectedVariantId(null)
+      .then(() => {
+        setShowVariants(false)
+        setIsAdded(true)
+        setSelectedVariantId(null)
+      })
+      .finally(() => {
+        setIsLoading(false)
+      })
+  }
+
+  const handleIncreaseQuantity = (variant: IProductVariant) => {
+    if (isVariantOutOfStock(variant)) return
+
+    const cartItem = getVariantCartItem(variant)
+    if (!cartItem) return
+
+    setIsLoading(true)
+    updateCartItemQuantity(cartItem.id, cartItem.quantity + 1).finally(() => {
+      setIsLoading(false)
+    })
+  }
+
+  const handleDecreaseQuantity = (variant: IProductVariant) => {
+    const cartItem = getVariantCartItem(variant)
+    if (!cartItem) return
+
+    setIsLoading(true)
+
+    if (cartItem.quantity === 1) {
+      removeCartItem(cartItem.id).finally(() => {
+        setIsLoading(false)
+      })
+    } else {
+      updateCartItemQuantity(cartItem.id, cartItem.quantity - 1).finally(() => {
+        setIsLoading(false)
+      })
+    }
   }
 
   const isSingleVariantOutOfStock =
@@ -214,7 +264,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                           {(isOutOfStock || isAdded) && (
                             <div className='absolute inset-0 flex items-center justify-center bg-white/80'>
                               <p className='text-xs font-medium text-gray-600'>
-                                {isAdded ? "Added" : "Out of Stock"}
+                                {isAdded ? "Added" : "Sold out"}
                               </p>
                             </div>
                           )}
@@ -281,13 +331,13 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       )}
 
       <div className='relative h-[316.66px]'>
-        <Link href={`/product/${product?.handle}`}>
+        <Link href={`/product/${product?.handle}`} target='_blank'>
           <ProductImage
             className='w-full h-full'
             product={product}
             alt={product?.title as string}
-            width={238}
-            height={318}
+            width={476}
+            height={636}
           />
         </Link>
 
@@ -296,40 +346,77 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           radius='xl'
           loading={isAddingToWishList || isRemovingFromWishList}
           onClick={handleHeartClick}
-          className='absolute top-2 right-2 z-10'
+          className='absolute top-2 right-2 z-10 lg:block hidden'
         >
           {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
 
-        <div className='absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity flex items-end justify-center pb-4 pointer-events-none'>
+        <div className='absolute inset-0 bg-black/5 lg:opacity-0 group-hover:opacity-100 transition-opacity items-end justify-center pb-4 pointer-events-none hidden lg:flex'>
           {product.variants.length === 1 ? (
-            <Button
-              color={
-                isSingleVariantOutOfStock ? "gray" : isAdded ? "gray" : "pink"
-              }
-              variant={
-                isSingleVariantOutOfStock
-                  ? "light"
-                  : isAdded
-                  ? "subtle"
-                  : "filled"
-              }
-              className='w-[90%] mx-auto pointer-events-auto'
-              disabled={isSingleVariantOutOfStock}
-              onClick={(e) => {
-                e.preventDefault()
-                e.stopPropagation()
-                if (!isAdded && !isSingleVariantOutOfStock) {
-                  handleAddToCart(product.variants[0])
-                }
-              }}
-            >
-              {isSingleVariantOutOfStock
-                ? "Out of Stock"
-                : isAdded
-                ? "Added"
-                : "Add to Cart"}
-            </Button>
+            <>
+              {getVariantCartQuantity(product.variants[0]) > 0 ? (
+                <Group className='w-[90%] mx-auto pointer-events-auto bg-primary rounded-full flex justify-between items-center h-[36px]'>
+                  <ActionIcon
+                    variant='transparent'
+                    color='white'
+                    className='h-full aspect-square flex items-center justify-center'
+                    onClick={(e) => {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      if (!isLoading) {
+                        handleDecreaseQuantity(product.variants[0])
+                      }
+                    }}
+                    loading={isLoading}
+                    disabled={isLoading}
+                  >
+                    <HiMinus className='w-4 h-4' />
+                  </ActionIcon>
+                  <span className='text-white font-medium flex-1 text-center'>
+                    {getVariantCartQuantity(product.variants[0])}
+                  </span>
+                  <ActionIcon
+                    variant='transparent'
+                    color='white'
+                    className='h-full aspect-square flex items-center justify-center'
+                    onClick={(e) => {
+                      e.preventDefault()
+                      e.stopPropagation()
+                      if (
+                        !isLoading &&
+                        !isVariantOutOfStock(product.variants[0])
+                      ) {
+                        handleIncreaseQuantity(product.variants[0])
+                      }
+                    }}
+                    loading={isLoading}
+                    disabled={
+                      isLoading ||
+                      Boolean(isVariantOutOfStock(product.variants[0]))
+                    }
+                  >
+                    <HiPlus className='w-4 h-4' />
+                  </ActionIcon>
+                </Group>
+              ) : (
+                <Button
+                  color={isSingleVariantOutOfStock ? "gray" : "pink"}
+                  variant={isSingleVariantOutOfStock ? "light" : "filled"}
+                  className='w-[90%] mx-auto pointer-events-auto'
+                  disabled={Boolean(isSingleVariantOutOfStock) || isLoading}
+                  loading={isLoading}
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    if (!isLoading && !isSingleVariantOutOfStock) {
+                      handleAddToCart(product.variants[0])
+                    }
+                  }}
+                >
+                  {isSingleVariantOutOfStock ? "Sold out" : "Add to Cart"}
+                </Button>
+              )}
+            </>
           ) : areAllVariantsOutOfStock ? (
             <Button
               color='gray'
@@ -337,7 +424,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
               className='w-[90%] mx-auto pointer-events-auto'
               disabled
             >
-              Out of Stock
+              Sold out
             </Button>
           ) : (
             <Button
@@ -355,7 +442,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         </div>
       </div>
 
-      <Link href={`/product/${product?.handle}`}>
+      <Link href={`/product/${product?.handle}`} target='_blank'>
         <p
           className='text-sm group-hover:underline font-semibold line-clamp-2 leading-snug h-[40px]'
           style={{ margin: "12px 0 10px 0" }}
@@ -373,6 +460,10 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           />
           <p className='text-xs font-semibold'>
             {product?.averageRating?.toFixed(1)}
+            {product?.reviews?.length > 0 &&
+              (product?.reviews?.length > 999
+                ? <span className="text-gray-500"> ({(product?.reviews?.length / 1000).toFixed(1)})K</span>
+                : <span className="text-gray-500"> ({product?.reviews?.length})</span>)}
           </p>
         </div>
         <div className='flex items-center gap-2'>
@@ -394,6 +485,109 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           )}
         </div>
       </Link>
+
+      {/* Mobile Action Buttons */}
+      <div className='flex gap-2 mt-3 lg:hidden'>
+        <ActionIcon
+          variant='light'
+          radius='md'
+          size='lg'
+          loading={isAddingToWishList || isRemovingFromWishList}
+          onClick={handleHeartClick}
+          className='w-[20px] h-[30px]'
+          color={isProductInWishList ? "pink" : "gray"}
+        >
+          {isProductInWishList ? (
+            <HiHeart className='text-primary' />
+          ) : (
+            <HiOutlineHeart className='text-primary' />
+          )}
+        </ActionIcon>
+
+        {product.variants.length === 1 ? (
+          <>
+            {getVariantCartQuantity(product.variants[0]) > 0 ? (
+              <Group className='w-full pointer-events-auto bg-primary rounded-md flex justify-between items-center h-[33px]'>
+                <ActionIcon
+                  variant='transparent'
+                  color='white'
+                  className='h-full aspect-square flex items-center justify-center'
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    if (!isLoading) {
+                      handleDecreaseQuantity(product.variants[0])
+                    }
+                  }}
+                  loading={isLoading}
+                  disabled={isLoading}
+                >
+                  <HiMinus className='w-4 h-4' />
+                </ActionIcon>
+                <span className='text-white font-medium flex-1 text-center'>
+                  {getVariantCartQuantity(product.variants[0])}
+                </span>
+                <ActionIcon
+                  variant='transparent'
+                  color='white'
+                  className='h-full aspect-square flex items-center justify-center'
+                  onClick={(e) => {
+                    e.preventDefault()
+                    e.stopPropagation()
+                    if (
+                      !isLoading &&
+                      !isVariantOutOfStock(product.variants[0])
+                    ) {
+                      handleIncreaseQuantity(product.variants[0])
+                    }
+                  }}
+                  loading={isLoading}
+                  disabled={
+                    isLoading ||
+                    Boolean(isVariantOutOfStock(product.variants[0]))
+                  }
+                >
+                  <HiPlus className='w-4 h-4' />
+                </ActionIcon>
+              </Group>
+            ) : (
+              <Button
+                color={isSingleVariantOutOfStock ? "gray" : "pink"}
+                variant={isSingleVariantOutOfStock ? "light" : "filled"}
+                className='w-full'
+                radius='md'
+                disabled={Boolean(isSingleVariantOutOfStock) || isLoading}
+                loading={isLoading}
+                onClick={(e) => {
+                  e.preventDefault()
+                  e.stopPropagation()
+                  if (!isLoading && !isSingleVariantOutOfStock) {
+                    handleAddToCart(product.variants[0])
+                  }
+                }}
+              >
+                {isSingleVariantOutOfStock ? "Sold out" : "Add to Cart"}
+              </Button>
+            )}
+          </>
+        ) : areAllVariantsOutOfStock ? (
+          <Button color='gray' variant='light' className='w-full' disabled>
+            Sold out
+          </Button>
+        ) : (
+          <Button
+            color='pink'
+            className='w-full'
+            onClick={(e) => {
+              e.preventDefault()
+              e.stopPropagation()
+              setShowVariants(true)
+            }}
+          >
+            Preview Variants
+          </Button>
+        )}
+      </div>
     </div>
   )
 }

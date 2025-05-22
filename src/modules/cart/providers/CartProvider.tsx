@@ -73,8 +73,10 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
           refetchCart()
           toast.success("Cart synchronized successfully")
         })
-        .catch(() => {
-          toast.error("Failed to synchronize cart")
+        .catch((error) => {
+          console.error("Cart sync error:", error)
+          // Even if sync fails, try to refetch the cart
+          refetchCart()
         })
     }
   }, [
@@ -85,60 +87,127 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     refetchCart,
   ])
 
+  // Ensure we always have a valid cart for authenticated users
+  useEffect(() => {
+    if (isAuthenticated && !isLoadingSession && !cart?.data) {
+      // If we don't have a cart, try to fetch it
+      refetchCart()
+    }
+  }, [isAuthenticated, isLoadingSession, cart?.data, refetchCart])
+
   const addItemToCart = useCallback(
     async (dto: AddItemToCartDto) => {
-      const result = await addItemMutation.mutateAsync(dto)
+      try {
+        const result = await addItemMutation.mutateAsync(dto)
 
-      // Store cart ID in localStorage for guest users
-      if (result?.data?.cartId && !isAuthenticated) {
-        setLocalStorageCartId(result.data.cartId)
+        // Store cart ID in localStorage for guest users
+        if (result?.data?.cartId && !isAuthenticated) {
+          setLocalStorageCartId(result.data.cartId)
+        }
+
+        // Always refetch the cart after adding an item to ensure UI is updated
+        refetchCart()
+      } catch (error) {
+        console.error("Error adding item to cart:", error)
+        // If there was an error, try to refetch the cart to ensure UI is in sync
+        refetchCart()
+        throw error
       }
     },
-    [addItemMutation, isAuthenticated, setLocalStorageCartId]
+    [addItemMutation, isAuthenticated, setLocalStorageCartId, refetchCart]
   )
 
   const applyCoupon = useCallback(
     async (dto: { cartId: string; code: string }) => {
-      await applyCouponMutation.mutateAsync(dto)
+      try {
+        await applyCouponMutation.mutateAsync(dto)
+        refetchCart()
+      } catch (error) {
+        console.error("Error applying coupon:", error)
+        refetchCart()
+        throw error
+      }
     },
-    [applyCouponMutation]
+    [applyCouponMutation, refetchCart]
   )
 
   const removeCoupon = useCallback(async () => {
-    await removeCouponMutation.mutateAsync()
-  }, [removeCouponMutation])
+    try {
+      await removeCouponMutation.mutateAsync()
+      refetchCart()
+    } catch (error) {
+      console.error("Error removing coupon:", error)
+      refetchCart()
+      throw error
+    }
+  }, [removeCouponMutation, refetchCart])
 
   const removeItem = useCallback(
     async (dto: { cartId: string; itemId: string }) => {
-      await removeItemMutation.mutateAsync(dto)
+      try {
+        await removeItemMutation.mutateAsync(dto)
+        refetchCart()
+      } catch (error) {
+        console.error("Error removing item:", error)
+        refetchCart()
+        throw error
+      }
     },
-    [removeItemMutation]
+    [removeItemMutation, refetchCart]
   )
 
   const updateItemQuantity = useCallback(
     async (dto: { cartId: string; itemId: string; quantity: number }) => {
-      await updateItemQuantityMutation.mutateAsync(dto)
+      try {
+        await updateItemQuantityMutation.mutateAsync(dto)
+        refetchCart()
+      } catch (error) {
+        console.error("Error updating item quantity:", error)
+        refetchCart()
+        throw error
+      }
     },
-    [updateItemQuantityMutation]
+    [updateItemQuantityMutation, refetchCart]
   )
 
   const applyRewardPoints = useCallback(
     async (dto: { cartId: string; points: number }) => {
-      await applyRewardPointsMutation.mutateAsync(dto)
+      try {
+        await applyRewardPointsMutation.mutateAsync(dto)
+        refetchCart()
+      } catch (error) {
+        console.error("Error applying reward points:", error)
+        refetchCart()
+        throw error
+      }
     },
-    [applyRewardPointsMutation]
+    [applyRewardPointsMutation, refetchCart]
   )
 
   const updateRewardPoints = useCallback(
     async (dto: { cartId: string; points: number }) => {
-      await updateRewardPointsMutation.mutateAsync(dto)
+      try {
+        await updateRewardPointsMutation.mutateAsync(dto)
+        refetchCart()
+      } catch (error) {
+        console.error("Error updating reward points:", error)
+        refetchCart()
+        throw error
+      }
     },
-    [updateRewardPointsMutation]
+    [updateRewardPointsMutation, refetchCart]
   )
 
   const removeRewardPoints = useCallback(async () => {
-    await removeRewardPointsMutation.mutateAsync()
-  }, [removeRewardPointsMutation])
+    try {
+      await removeRewardPointsMutation.mutateAsync()
+      refetchCart()
+    } catch (error) {
+      console.error("Error removing reward points:", error)
+      refetchCart()
+      throw error
+    }
+  }, [removeRewardPointsMutation, refetchCart])
 
   return (
     <CartContext.Provider

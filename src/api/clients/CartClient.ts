@@ -10,7 +10,10 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async mine() {
-    return this.get<ICart>("/me")
+    console.log("CartClient.mine - Fetching user's cart with /me endpoint")
+    const response = await this.get<ICart>("/me")
+    console.log("CartClient.mine - Response cart ID:", response.data?.data?.id)
+    return response
   }
 
   async one(id: string) {
@@ -18,6 +21,25 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async addItem(dto: AddItemToCartDto) {
+    console.log("CartClient.addItem - Input DTO:", {
+      ...dto,
+      cartId: dto.cartId || "undefined",
+    })
+
+    // Only create a new cart if we don't have a valid cartId
+    if (!dto.cartId || dto.cartId === "undefined") {
+      console.log(
+        "CartClient.addItem - Creating new cart (no valid cartId provided)"
+      )
+      return this.post<ICart>("/me", {
+        ...dto,
+        type: dto.type || "PRODUCT",
+        cartId: undefined, // Let the API create a new cart
+      })
+    }
+
+    // Use existing cart
+    console.log("CartClient.addItem - Using existing cart:", dto.cartId)
     return this.post<ICart>("/me", {
       ...dto,
       type: dto.type || "PRODUCT",
@@ -26,7 +48,11 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async getCartStockStatus(id: string) {
-    return this.get<{ status: boolean }>(`/stock-status/${id}`)
+    return this.get<{
+      status: {
+        status: boolean
+      }
+    }>(`/stock-status/${id}`)
   }
 
   async updateItemQuantity(id: string, lineId: string, quantity: number) {
@@ -78,7 +104,22 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async updateCartById(id: string, data: IUpdateCart) {
-    return this.put<ICart>(`/${id}`, data)
+    console.log(
+      "CartClient.updateCartById - Updating cart:",
+      id,
+      "with data:",
+      data
+    )
+    if (!id || id === "undefined") {
+      console.error("CartClient.updateCartById - Invalid cart ID:", id)
+      throw new Error("Invalid cart ID provided to updateCartById")
+    }
+    const response = await this.put<ICart>(`/${id}`, data)
+    console.log(
+      "CartClient.updateCartById - Response:",
+      response.data?.data?.id
+    )
+    return response
   }
 
   async addItemToWishlist(data: IAddItemToWishlist) {
@@ -102,6 +143,18 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async syncCartWithLocalStorage(localStorageCartId: string) {
-    return this.post<ICart>("/sync", { localStorageCartId })
+    try {
+      // Only attempt to sync if we have a valid localStorageCartId
+      if (localStorageCartId && localStorageCartId !== "undefined") {
+        return this.post<ICart>("/sync", { localStorageCartId })
+      } else {
+        // If no valid localStorageCartId, just get the current cart
+        return this.mine()
+      }
+    } catch (error) {
+      console.error("Error syncing cart with localStorage:", error)
+      // If sync fails, try to get the current cart
+      return this.mine()
+    }
   }
 }

@@ -1,6 +1,5 @@
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import ProductImage from "@/modules/product/components/product-image"
-import { renderOptionValues } from "@/modules/product/lib/render-option-value"
 import { useOutOfStock } from "@/modules/product/lib/stock"
 import { IUserListProduct } from "@/modules/types/user-list"
 import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
@@ -41,9 +40,6 @@ const WishlistItem: FC<WishlistItemProps> = ({ product }) => {
 
               <div className='mt-2 group-hover:underline'>
                 <p className='text-[10px]'>{product?.product?.subtitle}</p>
-                <p className='text-[10px] text-gray-400'>
-                  {renderOptionValues(product?.variant)}
-                </p>
               </div>
             </div>
           </Link>
@@ -58,7 +54,7 @@ const WishlistItem: FC<WishlistItemProps> = ({ product }) => {
             className=' items-center flex justify-center'
             size='xs'
           >
-            {isOutOfStock ? "Out of Stock" : "Add to Basket"}
+            {isOutOfStock ? "Sold out" : "Add to Basket"}
           </Button>
         </div>
       </div>

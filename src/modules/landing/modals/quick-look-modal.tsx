@@ -1,5 +1,6 @@
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import Rupee from "@/modules/common/components/rupee"
 import ProductDetailWishlist from "@/modules/product/components/product-detail-wishlist"
 import ProductImage from "@/modules/product/components/product-image"
@@ -10,7 +11,6 @@ import {
   Button,
   CloseButton,
   Divider,
-  Modal,
   NativeSelect,
   Rating,
 } from "@mantine/core"
@@ -53,7 +53,7 @@ const ModalsQuickLookModal: FC<ModalsQuickLookModalProps> = ({
   }
   const [wishlistCount, setWishlistCount] = useState<number>(0)
   return (
-    <Modal
+    <ResponsiveModal
       size='65rem'
       centered
       withCloseButton={false}
@@ -205,7 +205,7 @@ const ModalsQuickLookModal: FC<ModalsQuickLookModalProps> = ({
           className='absolute top-0 right-0'
         ></CloseButton>
       </div>
-    </Modal>
+    </ResponsiveModal>
   )
 }
 

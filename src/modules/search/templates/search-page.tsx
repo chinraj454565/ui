@@ -37,7 +37,9 @@ const items = [
 
 const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
   const [q] = useQueryState("q")
-  const { products, brands, attributes, meta, loading } = useSearch()
+  const [tag] = useQueryState("tag")
+  const { products, brands, attributes, meta, loading, loadingMore } =
+    useSearch()
 
   return (
     <div className='container mb-10'>
@@ -52,12 +54,15 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
         </div>
 
         <div className=''>
-          <div className='flex items-center flex-wrap gap-2 mb-3'>
+          <div className='flex items-center gap-2 mb-3 w-full overflow-hidden'>
             <CurrentFilter>
               {({ removeAllFilters, filtered }) => (
                 <>
                   {filtered.length > 0 && (
-                    <Anchor className='text-sm' onClick={removeAllFilters}>
+                    <Anchor
+                      className='text-sm text-nowrap flex-shrink-0'
+                      onClick={removeAllFilters}
+                    >
                       Clear All
                     </Anchor>
                   )}
@@ -67,14 +72,17 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
           </div>
           <div className='flex justify-between'>
             <p className='text-gray-500 text-sm'>
-              {meta?.total} result {q ? `for "${q}"` : ""}
+              {meta?.total} {meta?.total === 1 ? "result" : "results"}{" "}
+              {q ? `for "${q}"` : ""}
             </p>
+
             <Sorter />
           </div>
           {headerContent}
           <ResponseRender
             data={products}
             loading={loading}
+            loadingMore={loadingMore}
             loader={
               <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4'>
                 {Array.from({ length: 10 }).map((_, index) => (
@@ -92,8 +100,11 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
             empty={
               <div className='text-center py-10'>
                 <h2 className='text-2xl font-bold text-gray-700'>
-                  No products found
+                  Sorry, there are no products that match your filter choices.
                 </h2>
+                <p className='text-gray-500 mt-2'>
+                  Try changing some of your filters to see product results.
+                </p>
                 {q && (
                   <p className='text-gray-500 mt-2'>
                     for the keyword:{" "}

@@ -2,6 +2,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import { useReward } from "@/modules/common/hooks/use-reward"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
@@ -28,6 +29,10 @@ const CheckoutTemplate: FC = () => {
     orderNote,
     reset,
   } = useCheckoutStore()
+
+  const { rewardPoint, isRewartPointLoading } = useReward({
+    amount: cart?.subtotal ?? 0,
+  })
 
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) =>
@@ -114,11 +119,6 @@ const CheckoutTemplate: FC = () => {
     if (!cart) {
       router.push("/cart")
     }
-
-    // if (cart?.totalItems === 0) {
-    //   router.push("/cart")
-    //   return
-    // }
   }, [cart, router])
 
   if (!cart) {
@@ -157,10 +157,30 @@ const CheckoutTemplate: FC = () => {
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
               </Card>
+              <div className='text-center mt-4'>
+                <span className='text-[14px] text-xs text-[rgb(0,199,82)] '>
+                  Earn{" "}
+                  {isRewartPointLoading ? 0 : Math.floor(rewardPoint) + " "}
+                  reward points on this purchase (₹
+                  {isRewartPointLoading ? 0 : Math.floor(rewardPoint / 10)})
+                </span>
+              </div>
             </div>
           </div>
         </div>
       )}
+
+      <div className='mt-8 mb-4 px-10'>
+        <div className='bg-yellow-50 border border-yellow-100 rounded px-4 py-3 text-[13px] text-yellow-900'>
+          <span className='font-semibold block mb-1'>Please Note</span>
+          <span>
+            Please note that our Sale Events might restrict the use of reward
+            points. This is because while offering you some of our deepest
+            discounts yet! However, this can vary depending on the terms and
+            conditions of each specific sale or promotion.
+          </span>
+        </div>
+      </div>
     </div>
   )
 }

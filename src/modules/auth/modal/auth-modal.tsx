@@ -1,4 +1,5 @@
-import { CloseButton, Modal } from "@mantine/core"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
+import { CloseButton } from "@mantine/core"
 import { useQueryState } from "nuqs"
 import { useEffect, useMemo, type FC } from "react"
 import EmailForgotPasswordTemplate from "../forgot-password/templates/email-forgot-password"
@@ -38,7 +39,7 @@ const AuthModal: FC<AuthModalProps> = () => {
   }, [view, setCurrentView])
 
   return (
-    <Modal
+    <ResponsiveModal
       opened={isModalOpened}
       withCloseButton={false}
       size='lg'
@@ -49,7 +50,7 @@ const AuthModal: FC<AuthModalProps> = () => {
         onClick={() => setIsModalOpened(false)}
         className='absolute top-5 right-5'
       />
-    </Modal>
+    </ResponsiveModal>
   )
 }
 

@@ -58,7 +58,7 @@ const BestSellers: FC<BestSellersProps> = () => {
             {products?.pages[0].data?.data?.products.map((product) => {
               return (
                 <SwiperSlide
-                  className='h-auto py-3 max-h-[450px] w-[180px] md:w-[199px]'
+                  className='h-auto py-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px] '
                   key={product.id}
                 >
                   <SearchCard product={product} />

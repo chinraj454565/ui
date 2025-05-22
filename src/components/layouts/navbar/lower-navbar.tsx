@@ -1,6 +1,6 @@
 "use client"
 
-import { Anchor, Button, ScrollArea } from "@mantine/core"
+import { Anchor, Button } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
@@ -17,6 +17,10 @@ interface MenuItem {
     title: string
     url: string
   }>
+}
+
+const urlEncode = (str: string) => {
+  return encodeURIComponent(str)
 }
 
 const LowerNavbar: FC = () => {
@@ -36,212 +40,182 @@ const LowerNavbar: FC = () => {
         ],
         subItems: [
           {
-            label: "START HERE",
+            label: "SHOP",
             href: "#",
             subItems: [
-              { label: "Shop All", href: "/search" },
-              { label: "Newly Curated", href: "/search?sortBy=new" },
-              { label: "Best Sellers", href: "/search?sortBy=top-rated" },
+              { label: "All Products", href: "/search" },
+              { label: "New Arrivals", href: "/search?sortBy=new" },
+              { label: "Best Sellers", href: "/product-tag?tag=Bestsellers" },
               {
-                label: "Sets & Routines",
-                href: "/product-category/sets-routines",
+                label: "Travel Kits & Minis",
+                href: `/product-tag?tag=Travel+Kits+%26+Minis`,
               },
-              { label: "Soko Steals", href: "/product-tag/soko-steals" },
-              { label: "Soko Rewards", href: "/rewards" },
-              { label: "Soko Merch", href: "/product-category/merch" },
-              { label: "Gift Cards", href: "/gift-cards" },
+              { label: "Bundles", href: "/product-tag?tag=Bundles" },
+              { label: "Merch", href: "/product-tag?tag=Merch" },
             ],
           },
           {
-            label: "FEATURED COLLECTIONS",
+            label: "SKIN CARE",
             href: "#",
             subItems: [
               {
-                label: "Best of K-Beauty®",
-                href: "/collections/best-of-k-beauty",
-              },
-              { label: "Exclusives", href: "/collections/exclusives" },
-              { label: "The MINI Edit", href: "/collections/mini-edit" },
-              { label: "Vitamin C", href: "/collections/vitamin-c" },
-              { label: "Retinol", href: "/collections/retinol" },
-              {
-                label: "Clean Skin Care",
-                href: "/collections/clean-skin-care",
-              },
-              { label: "Vegan Skin Care", href: "/collections/vegan" },
-            ],
-          },
-          {
-            label: "PRODUCT TYPE",
-            href: "#",
-            subItems: [
-              {
-                label: "Double Cleanse",
-                href: "/product-category/double-cleanse",
-                subItems: [
-                  {
-                    label: "Cleansing Balms",
-                    href: "/product-category/cleansing-balms",
-                  },
-                  {
-                    label: "Oil Cleansers",
-                    href: "/product-category/oil-cleansers",
-                  },
-                  {
-                    label: "Water Cleansers",
-                    href: "/product-category/water-cleansers",
-                  },
-                ],
+                label: "Double Cleansing Products",
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Double Cleansing Products"
+                )}"]}`,
               },
               {
                 label: "Exfoliators",
-                href: "/product-category/exfoliators",
-                subItems: [
-                  {
-                    label: "Physical Exfoliators",
-                    href: "/product-category/physical-exfoliators",
-                  },
-                  {
-                    label: "Chemical Exfoliators",
-                    href: "/product-category/chemical-exfoliators",
-                  },
-                ],
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Chemical & Physical Exfoliator"
+                )}"]}`,
               },
               {
                 label: "Toners",
-                href: "/product-category/toners",
-                subItems: [
-                  {
-                    label: "Acid Toners",
-                    href: "/product-category/acid-toners",
-                  },
-                  {
-                    label: "Cleansing Toners",
-                    href: "/product-category/cleansing-toners",
-                  },
-                  { label: "Toner Pads", href: "/product-category/toner-pads" },
-                  {
-                    label: "Hydrating Toners",
-                    href: "/product-category/hydrating-toners",
-                  },
-                ],
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Facial Mists & Toners"
+                )}"]}`,
               },
               {
-                label: "Treatments",
-                href: "/product-category/treatments",
-                subItems: [
-                  { label: "Essences", href: "/product-category/essences" },
-                  {
-                    label: "Serums & Ampoules",
-                    href: "/product-category/serums-ampoules",
-                  },
-                  {
-                    label: "Spot Treatment",
-                    href: "/product-category/spot-treatment",
-                  },
-                ],
+                label: "Essences",
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Essence Toner & serum"
+                )}"]}`,
+              },
+              {
+                label: "Serums & Ampoules",
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Face Serum & Ampoule"
+                )}"]}`,
               },
               {
                 label: "Masks",
-                href: "/product-category/masks",
-                subItems: [
-                  {
-                    label: "Sheet Masks",
-                    href: "/product-category/sheet-masks",
-                  },
-                  {
-                    label: "Wash-off Masks",
-                    href: "/product-category/wash-off-masks",
-                  },
-                  {
-                    label: "Sleeping Masks",
-                    href: "/product-category/sleeping-masks",
-                  },
-                ],
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Sheet & Wash-Off Face Masks"
+                )}"]}`,
               },
               {
-                label: "Eye Care",
-                href: "/product-category/eye-care",
-                subItems: [
-                  { label: "Eye Cream", href: "/product-category/eye-cream" },
-                  { label: "Eye Masks", href: "/product-category/eye-masks" },
-                ],
+                label: "Best Acne Spots Treatment",
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Best Acne Spots Treatment"
+                )}"]}`,
+              },
+              {
+                label: "Eye Creams & Serums",
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Eye Creams & Serums"
+                )}"]}`,
               },
               {
                 label: "Moisturizers",
-                href: "/product-category/moisturizers",
-                subItems: [
-                  {
-                    label: "Facial Moisturizer",
-                    href: "/product-category/facial-moisturizer",
-                  },
-                  {
-                    label: "Facial Mist",
-                    href: "/product-category/facial-mist",
-                  },
-                  { label: "Facial Oil", href: "/product-category/facial-oil" },
-                ],
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Moisturizers & Lotions"
+                )}"]}`,
               },
               {
-                label: "Sun Protection",
-                href: "/product-category/sun-protection",
-                subItems: [
-                  { label: "Sunscreen", href: "/product-category/sunscreen" },
-                  {
-                    label: "Makeup & SPF",
-                    href: "/product-category/makeup-spf",
-                  },
-                ],
+                label: "Sunscreen",
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Sunscreen"
+                )}"]}`,
               },
               {
-                label: "Hair & Body",
-                href: "/product-category/hair-body",
-                subItems: [
-                  {
-                    label: "Makeup & Tools",
-                    href: "/product-category/makeup-tools",
-                  },
-                ],
+                label: "Hair and Body",
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Hair and Body"
+                )}"]}`,
+              },
+              {
+                label: "Makeup and Tools",
+                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+                  "Makeup and Tools"
+                )}"]}`,
               },
             ],
           },
+
           {
             label: "SKIN TYPE",
             href: "#",
             subItems: [
-              { label: "Oily", href: "/skin-type/oily" },
-              { label: "Dry", href: "/skin-type/dry" },
-              { label: "Combination", href: "/skin-type/combination" },
-              { label: "Normal", href: "/skin-type/normal" },
+              {
+                label: "Oily",
+                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+                  "Oily"
+                )}"]}`,
+              },
+              {
+                label: "Dry",
+                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+                  "Dry"
+                )}"]}`,
+              },
+              {
+                label: "Combination",
+                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+                  "Combination"
+                )}"]}`,
+              },
+              {
+                label: "Normal",
+                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
+                  "Normal"
+                )}"]}`,
+              },
             ],
           },
           {
             label: "SKIN CONCERN",
             href: "#",
             subItems: [
-              { label: "Acne", href: "/skin-concern/acne" },
               {
-                label: "Anti-Aging / Wrinkles",
-                href: "/skin-concern/anti-aging-wrinkles",
+                label: "Acne-Prone Skin",
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Effective Acne Skin Care Products"
+                )}"]}`,
               },
               {
-                label: "Dryness / Hydration",
-                href: "/skin-concern/dryness-hydration",
+                label: "Anti-Aging",
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Best Anti-Aging Products Online"
+                )}"]}`,
               },
               {
-                label: "Oil Control / Pores",
-                href: "/skin-concern/oil-control-pores",
+                label: "Dry and Dehydrated Skin",
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Hydrating Dry Skin Care Products"
+                )}"]}`,
               },
-              { label: "Pigmentation", href: "/skin-concern/pigmentation" },
-              { label: "Redness", href: "/skin-concern/redness" },
-              { label: "Sensitive", href: "/skin-concern/sensitive" },
+              {
+                label: "Oil Control & Enlarged Pores",
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Open Pores / Oil Control Skin Care Products"
+                )}"]}`,
+              },
+              {
+                label: "Pigmentation & Dark Spots",
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Pigmentation Skin Care Products"
+                )}"]}`,
+              },
+              {
+                label: "Redness & Irritated Skin",
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Facial Redness Reducing Products"
+                )}"]}`,
+              },
+              {
+                label: "Sensitive",
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Sensitive Skin Products"
+                )}"]}`,
+              },
             ],
           },
         ],
       },
       {
         label: "Best Sellers",
-        href: "/product-tag/best-sellers?q=Best+Seller",
+        href: "/product-tag?tag=Bestsellers",
         image: {
           src: "/images/featured/hanyul.jpg",
           title: "HANYUL",
@@ -251,23 +225,7 @@ const LowerNavbar: FC = () => {
       {
         label: "Routines",
         href: "#",
-        images: [
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
-          {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
-            title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
-          },
-        ],
+
         subItems: [
           {
             label: "",
@@ -275,89 +233,90 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Pigmentation/Melasma/Dark Spots",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Pigmentation/Melasma/Dark Spots%22]}",
+                href: `/product-tag?tag=${urlEncode(
+                  "Pigmentation / Melasma / Dark Spots Routine"
+                )}`,
               },
               {
                 label: "Anti-Aging/Fine Lines/Sun Spots",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Anti-Aging/Fine Lines/Sun Spots%22]}",
+                href: `/product-tag?tag=${urlEncode(
+                  "Anti-Aging / Fine Lines / Sun Spots Routine"
+                )}`,
               },
               {
                 label: "Acne-Prone Skin / Severe Breakouts / Scars",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Acne-Prone Skin / Severe Breakouts / Scars%22]}",
+                href: `/product-tag?tag=${urlEncode(
+                  "Acne-Prone Skin / Severe Breakouts / Scars Routine"
+                )}`,
               },
               {
                 label: "Dry/Dull/Tired/Dehydrated Skin",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Dry/Dull/Tired/Dehydrated Skin%22]}",
+                href: `/product-tag?tag=${urlEncode(
+                  "Dry / Dull / Tired / Dehydrated Skin Routine"
+                )}`,
               },
               {
                 label: "Oily Skin/Blackheads/Clogged, Enlarged Pores",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Oily Skin/Blackheads/Clogged, Enlarged Pores%22]}",
+                href: `/product-tag?tag=${urlEncode(
+                  "Oily Skin / Blackheads / Clogged"
+                )}`,
               },
               {
                 label: "Combination Skin",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Combination Skin%22]}",
+                href: `/product-tag?tag=${urlEncode(
+                  "Combination Skin Routine"
+                )}`,
               },
               {
                 label: "Sensitive/Redness-Prone/Rosacea Skin",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Sensitive/Redness-Prone/Rosacea Skin%22]}",
+                href: `/product-tag?tag=${urlEncode(
+                  "Sensitive / Redness-Prone / Rosacea Skin Routine"
+                )}`,
               },
               {
                 label: "Beginner's Skincare",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Beginner's Skincare%22]}",
+                href: `/product-tag?tag=${urlEncode(
+                  "Beginner’s Skincare Routine"
+                )}`,
               },
               {
                 label: "Teen Skincare",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Teen Skincare%22]}",
+                href: `/product-tag?tag=${urlEncode("Teen Skincare Routine")}`,
               },
               {
                 label: "Men's Skincare",
-                href: "/search?q=&attributes={%22ROUTINE%22:[%22Men's Skincare%22]}",
+                href: `/product-tag?tag=${urlEncode("Men’s Skincare Routine")}`,
               },
             ],
           },
         ],
       },
-      { label: "Hot Deals", href: "/product-tag/hot-deals?q=Hot+Deals" },
       {
         label: "Brands",
         href: "/brands",
         subItems: [
           {
             label: "Featured Brands",
-            href: "/brands",
+            href: "/brands/featured",
             subItems: [
               { label: "By Wishtrend", href: "/brands/bywishtrend" },
-              { label: "COSRX", href: "/brands/cosrx" },
-              { label: "Klairs", href: "/brands/klairs" },
-              { label: "I'm From", href: "/brands/im-from" },
+              { label: "I'm from", href: "/brands/im-from" },
               { label: "Isntree", href: "/brands/isntree" },
-              {
-                label: "I'm sorry for my skin",
-                href: "/brands/im-sorry-for-my-skin",
-              },
+              { label: "Dear Klairs", href: "/brands/dear-klairs" },
+              { label: "Cosrx", href: "/brands/cosrx" },
+              { label: "AXIS-Y", href: "/brands/axis-y" },
+              { label: "VT Cosmetics", href: "/brands/vt-cosmetics" },
             ],
           },
           {
-            label: "More Brands",
-            href: "/brands",
+            label: "More",
+            href: "/brands/more",
             subItems: [
-              {
-                label: "Beauty of Joseon",
-                href: "/brands/beauty-of-joseon",
-              },
+              { label: "Beauty of Joseon", href: "/brands/beauty-of-joseon" },
               { label: "Benton", href: "/brands/benton" },
               { label: "Etude House", href: "/brands/etudehouse" },
-              { label: "Haruharu", href: "/brands/haruharu" },
-            ],
-          },
-          {
-            label: "\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B",
-            href: "#",
-            subItems: [
-              { label: "Heimish", href: "/brands/heimish" },
               { label: "Holika Holika", href: "/brands/holika-holika" },
-              { label: "JMsolution", href: "/brands/jmsolution" },
-              { label: "Jumiso", href: "/brands/jumiso" },
+              { label: "JMsolution", href: "/brands/jmsolution-brands" },
             ],
           },
           {
@@ -366,12 +325,35 @@ const LowerNavbar: FC = () => {
             subItems: [
               { label: "Laneige", href: "/brands/laneige" },
               { label: "Lilybyred", href: "/brands/lilybyred" },
-              { label: "Medi-Peel", href: "/brands/medi-peel" },
+              { label: "Medicube", href: "/brands/medicube" },
+              { label: "Muldream", href: "/brands/muldream" },
+              { label: "Priveda", href: "/brands/priveda" },
+            ],
+          },
+          {
+            label: "\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B\u200B",
+            href: "#",
+            subItems: [
+              { label: "SKIN1004", href: "/brands/skin1004-brands" },
               { label: "SOME BY MI", href: "/brands/somebymi" },
+              { label: "Spot Patch", href: "/brands/spot-patch" },
+            ],
+          },
+          {
+            label: "Exclusive",
+            href: "#",
+            subItems: [
+              { label: "Annalia Beauty", href: "/brands/annalia-beauty" },
+              { label: "ILIMI", href: "/brands/ilimi" },
             ],
           },
         ],
       },
+      {
+        label: "Hot Deals",
+        href: "/product-tag?tag=Hot+Deals",
+      },
+
       { label: "Blog", href: "https://blog.beautybarn.in" },
       { label: "Rewards", href: "/rewards" },
       { label: "Ask Us", href: "/consult-with-our-beauty-experts" },
@@ -387,19 +369,21 @@ const LowerNavbar: FC = () => {
     return (
       <div className='container mx-auto py-6 flex flex-col md:flex-row gap-8'>
         {/* Left Section (Text Items) */}
-        <div className='flex-1 grid grid-cols-2 md:grid-cols-3 gap-6'>
+        <div className='flex-1 grid grid-cols-2 md:grid-cols-4 gap-6'>
           {subItems.map((subItem) => (
             <div key={subItem.href} className='space-y-4'>
-              <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
-                {subItem.label}
-              </h3>
+              {subItem.label && (
+                <h3 className='text-xs font-bold tracking-wider text-gray-500 uppercase mb-3'>
+                  {subItem.label}
+                </h3>
+              )}
               {subItem.subItems && (
                 <ul className='space-y-2.5'>
                   {subItem.subItems.map((item) => (
                     <li key={item.href}>
                       <Anchor
                         underline='hover'
-                        className='text-sm text-gray-600 hover:text-gray-900'
+                        className='text-sm text-gray-600 hover:text-gray-900 whitespace-nowrap '
                         component={Link}
                         href={item.href}
                         target={
@@ -424,7 +408,7 @@ const LowerNavbar: FC = () => {
               <Link
                 key={index}
                 href={image.url}
-                className='w-[270px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
+                className='w-[150px] sm:w-[180px] md:w-[210px] lg:w-[210px] xl:w-[240px] aspect-[4/3] relative overflow-hidden rounded-lg group flex-shrink-0'
                 onClick={onClose}
               >
                 <Image
@@ -458,7 +442,10 @@ const LowerNavbar: FC = () => {
       >
         {({ onClose }) =>
           item.subItems && (
-            <div className='absolute left-0 right-0 bg-white shadow-lg border-t'>
+            <div
+              className='absolute left-0 right-0 bg-white shadow-lg border-t '
+              style={{ zIndex: "1000" }}
+            >
               {renderSubItems(item.subItems, item.images, onClose)}
             </div>
           )
@@ -469,16 +456,16 @@ const LowerNavbar: FC = () => {
 
   return (
     <>
-      <div className='bg-primary hidden md:block sticky top-0 z-30'>
+      <div className='bg-primary hidden md:block sticky top-16   z-30'>
         <div className='relative bg-[#D93C7F] text-white'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
-            <div className='flex items-center gap-8 text-sm'>
+            <div className='flex items-center gap-8 text-sm flex-nowrap hide-scrollbar touch-pan-x'>
               {renderTopLevelCategories()}
             </div>
 
             {/* Right: Social Icons */}
-            <div className='flex items-center gap-4 text-sm'>
+            <div className='hidden lg:flex items-center gap-4 text-sm'>
               <HeaderSocialBar />
             </div>
           </div>
@@ -493,9 +480,9 @@ const LowerNavbar: FC = () => {
           </div> */}
 
       {pathname === "/" && (
-        <div className='sticky top-0 z-30 md:hidden bg-primary'>
-          <ScrollArea h={40} className='w-full'>
-            <div className='flex container gap-2 py-2'>
+        <div className='sticky top-12 z-30 md:hidden bg-primary'>
+          <div className='hide-scrollbar touch-pan-x overflow-x-auto flex flex-nowrap items-center gap-2'>
+            <div className='flex container gap-2 py-2 pr-3'>
               {menuItems.map((item) => (
                 <Button
                   component={Link}
@@ -511,7 +498,7 @@ const LowerNavbar: FC = () => {
                 </Button>
               ))}
             </div>
-          </ScrollArea>
+          </div>
         </div>
       )}
     </>

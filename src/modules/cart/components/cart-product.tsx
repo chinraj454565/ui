@@ -6,7 +6,8 @@ import { useOutOfStockForCart } from "@/modules/product/lib/stock"
 import { ILineItem } from "@/modules/types/cart"
 import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Badge, Button, Indicator } from "@mantine/core"
+import { ActionIcon, Badge, Button, Indicator, Text } from "@mantine/core"
+import { modals } from "@mantine/modals"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import Link from "next/link"
 import type { FC } from "react"
@@ -71,7 +72,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
     <div className='grid md:grid-cols-[1fr_300px] pt-5 w-full grid-cols-1 p-3'>
       <div className='pr-4 space-y-3'>
         <div className='flex gap-2'>
-          <Indicator label={lineItem?.quantity} size={20}>
+          <Indicator label={lineItem?.quantity} size={20} className='z-10'>
             <div className='md:w-[190px] w-[74px] h-[74px] md:h-[190px]'>
               <ProductImage
                 thumbnail={lineItem?.product?.thumbnail!}
@@ -96,8 +97,6 @@ const CartProduct: FC<CartProductProps> = (props) => {
                 </strong>
               </Link>
 
-              {renderOptionValues(variant)}
-
               <p className='mt-3 '>
                 <strong>₹{variant?.currentPrice}</strong>
               </p>
@@ -109,7 +108,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
               )}
               {isOutOfStock && (
                 <Badge className='mt-3' color='red'>
-                  Out of Stock
+                  Sold out
                 </Badge>
               )}
             </div>
@@ -136,7 +135,22 @@ const CartProduct: FC<CartProductProps> = (props) => {
                   <ActionIcon
                     variant='outline'
                     onClick={(e) => {
-                      removeCartItem(lineItem?.id)
+                      modals.openConfirmModal({
+                        title: "Remove item from cart",
+                        children: (
+                          <Text>
+                            Are you sure you want to remove this item from your
+                            cart?
+                          </Text>
+                        ),
+                        labels: {
+                          confirm: "Remove",
+                          cancel: "Cancel",
+                        },
+                        onConfirm: () => {
+                          removeCartItem(lineItem?.id)
+                        },
+                      })
                     }}
                     color='gray'
                     size='sm'
@@ -189,8 +203,23 @@ const CartProduct: FC<CartProductProps> = (props) => {
                 )}
               </select>
               <ActionIcon
-                onClick={(e) => {
-                  removeCartItem(lineItem?.id)
+                onClick={() => {
+                  modals.openConfirmModal({
+                    title: "Remove item from cart",
+                    children: (
+                      <Text>
+                        Are you sure you want to remove this item from your
+                        cart?
+                      </Text>
+                    ),
+                    labels: {
+                      confirm: "Remove",
+                      cancel: "Cancel",
+                    },
+                    onConfirm: () => {
+                      removeCartItem(lineItem?.id)
+                    },
+                  })
                 }}
                 variant='outline'
                 color='gray'
@@ -224,98 +253,6 @@ const CartProduct: FC<CartProductProps> = (props) => {
           </div>
         )}
       </div>
-      {/* <Radio.Group defaultValue='get-shipped'>
-				<div className='p-4 md:flex flex-col hidden gap-2'>
-					<Radio
-						value='same-day'
-						classNames={{
-							labelWrapper: 'flex-1',
-						}}
-						label={
-							<>
-								<div className='flex w-full justify-between'>
-									<button className='flex-col flex group text-left'>
-										<p className='text-sm font-semibold group-hover:underline'>
-											Same-Day Delivery
-										</p>
-										<p className='text-xs inline group-hover:underline'>
-											Select to see availability for
-											<strong>your location</strong>
-											<IoChevronDown className='inline ml-1' />
-										</p>
-										<p className='text-blue-500 text-xs'>Change Location</p>
-									</button>
-									<IconStandardCart size={24} color='#000000' />
-								</div>
-							</>
-						}
-					/>
-					<Radio
-						value='get-shipped'
-						classNames={{
-							labelWrapper: 'flex-1',
-						}}
-						label={
-							<>
-								<div className='flex w-full justify-between'>
-									<button className='flex-col flex group text-left'>
-										<p className='text-sm font-semibold group-hover:underline'>
-											Get it shipped
-										</p>
-									</button>
-									<IconDelivery size={24} color='#000000' />
-								</div>
-							</>
-						}
-					/>
-					<Radio
-						disabled
-						value='online-pickup'
-						classNames={{
-							labelWrapper: 'flex-1',
-						}}
-						label={
-							<>
-								<div className='flex w-full justify-between'>
-									<button className='flex-col flex group text-left'>
-										<p className='text-sm font-semibold group-hover:underline'>
-											Buy Online and Pick Up
-										</p>
-										<p className='text-xs inline group-hover:underline'>
-											<strong className='text-red-500'>Out of Stock</strong> at
-											stores near you <IoChevronDown className='inline ml-1' />
-										</p>
-										<p className='text-blue-500 text-xs'>Change Location</p>
-									</button>
-									<IconStore size={24} color='#000000' />
-								</div>
-							</>
-						}
-					/>
-					<Radio
-						disabled
-						value='auto-replenish'
-						classNames={{
-							labelWrapper: 'flex-1',
-						}}
-						label={
-							<>
-								<div className='flex w-full justify-between'>
-									<button className='flex-col flex group text-left'>
-										<p className='text-sm font-semibold group-hover:underline'>
-											Auto-Replenish
-										</p>
-										<p className='text-xs inline group-hover:underline'>
-											Please enroll from the product page.
-										</p>
-									</button>
-									<IconReplenish size={24} color='#000000' />
-								</div>
-							</>
-						}
-					/>
-				</div>
-			</Radio.Group> */}
     </div>
   )
 }

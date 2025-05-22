@@ -1,10 +1,10 @@
 "use client"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import {
   Accordion,
   Anchor,
   Button,
   Checkbox,
-  Modal,
   NumberInput,
   Radio,
   Rating,
@@ -144,7 +144,12 @@ const FilterModal: FC<FilterModalProps> = ({
   }
 
   return (
-    <Modal opened={opened} onClose={onClose} title='Filters' size='lg'>
+    <ResponsiveModal
+      opened={opened}
+      onClose={onClose}
+      title='Filters'
+      size='lg'
+    >
       <Accordion multiple value={activeTabs} onChange={setActiveTabs}>
         <Accordion.Item value='sort'>
           <Accordion.Control>Sort By</Accordion.Control>
@@ -165,21 +170,6 @@ const FilterModal: FC<FilterModalProps> = ({
             </Radio.Group>
           </Accordion.Panel>
         </Accordion.Item>
-
-        {/* <Accordion.Item value='stock'>
-          <Accordion.Control>Stock</Accordion.Control>
-          <Accordion.Panel>
-            <Radio.Group
-              value={tempInStockQuery}
-              onChange={(value) => setTempInStockQuery(value)}
-            >
-              <div className='space-y-2'>
-                <Radio value='true' label='In Stock' />
-                <Radio value='false' label='Out of Stock' />
-              </div>
-            </Radio.Group>
-          </Accordion.Panel>
-        </Accordion.Item> */}
 
         <Accordion.Item value='rating'>
           <Accordion.Control>Rating</Accordion.Control>
@@ -366,72 +356,77 @@ const FilterModal: FC<FilterModalProps> = ({
       </Accordion>
 
       <div className='mt-3'>
-        <CurrentFilter
-          temporaryFilters={{
-            brands: tempBrandsQuery || "",
-            minRating: tempMinRatingQuery || "",
-            attributes: tempAttributesQuery || "",
-            minPrice: tempMinPriceQuery || "",
-            maxPrice: tempMaxPriceQuery || "",
-          }}
-          onRemove={(key, value) => {
-            switch (key) {
-              case "brands":
-                setTempBrandsQuery((prev) =>
-                  prev
-                    ? prev
-                        .split(",")
-                        .filter((b) => b !== value)
-                        .join(",") || null
-                    : null
-                )
-                break
-              case "minRating":
-                setTempMinRatingQuery(null)
-                break
-              case "attributes":
-                setTempAttributesQuery((prev) => {
-                  if (!prev) return null
-                  const currentAttributes = JSON.parse(prev)
-                  Object.keys(currentAttributes).forEach((attrKey) => {
-                    currentAttributes[attrKey] = currentAttributes[
-                      attrKey
-                    ].filter((v: string) => v !== value)
-                    if (currentAttributes[attrKey].length === 0) {
-                      delete currentAttributes[attrKey]
-                    }
+        <div className='overflow-hidden w-full'>
+          <CurrentFilter
+            temporaryFilters={{
+              brands: tempBrandsQuery || "",
+              minRating: tempMinRatingQuery || "",
+              attributes: tempAttributesQuery || "",
+              minPrice: tempMinPriceQuery || "",
+              maxPrice: tempMaxPriceQuery || "",
+            }}
+            onRemove={(key, value) => {
+              switch (key) {
+                case "brands":
+                  setTempBrandsQuery((prev) =>
+                    prev
+                      ? prev
+                          .split(",")
+                          .filter((b) => b !== value)
+                          .join(",") || null
+                      : null
+                  )
+                  break
+                case "minRating":
+                  setTempMinRatingQuery(null)
+                  break
+                case "attributes":
+                  setTempAttributesQuery((prev) => {
+                    if (!prev) return null
+                    const currentAttributes = JSON.parse(prev)
+                    Object.keys(currentAttributes).forEach((attrKey) => {
+                      currentAttributes[attrKey] = currentAttributes[
+                        attrKey
+                      ].filter((v: string) => v !== value)
+                      if (currentAttributes[attrKey].length === 0) {
+                        delete currentAttributes[attrKey]
+                      }
+                    })
+                    return Object.keys(currentAttributes).length > 0
+                      ? JSON.stringify(currentAttributes)
+                      : null
                   })
-                  return Object.keys(currentAttributes).length > 0
-                    ? JSON.stringify(currentAttributes)
-                    : null
-                })
-                break
-              case "minPrice":
-                setTempMinPriceQuery(null)
-                break
-              case "maxPrice":
-                setTempMaxPriceQuery(null)
-                break
-            }
-          }}
-        >
-          {({ removeFilter, removeAllFilters, filtered }) => (
-            <>
-              <div className='flex gap-2 justify-between items-center'>
-                {filtered.length > 0 && (
-                  <Anchor className='text-xs pl-2' onClick={removeAllFilters}>
-                    Clear All
-                  </Anchor>
-                )}
-                <Button variant='filled' onClick={applyFilters}>
-                  Show Results
-                </Button>
-              </div>
-            </>
-          )}
-        </CurrentFilter>
+                  break
+                case "minPrice":
+                  setTempMinPriceQuery(null)
+                  break
+                case "maxPrice":
+                  setTempMaxPriceQuery(null)
+                  break
+              }
+            }}
+          >
+            {({ removeFilter, removeAllFilters, filtered }) => (
+              <>
+                <div className='flex gap-2 justify-between items-center'>
+                  {filtered.length > 0 && (
+                    <Anchor
+                      className='text-xs pl-2 text-nowrap'
+                      onClick={removeAllFilters}
+                    >
+                      Clear All
+                    </Anchor>
+                  )}
+                </div>
+              </>
+            )}
+          </CurrentFilter>
+        </div>
+        <Button variant='filled' onClick={applyFilters} className='mt-2'>
+          Show Results
+        </Button>
       </div>
-    </Modal>
+    </ResponsiveModal>
   )
 }
 

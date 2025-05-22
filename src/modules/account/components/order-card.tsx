@@ -224,13 +224,6 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
           </div>
         </div>
       </Card.Section>
-      {/* <Card.Section className=''>
-        <div className='border-t px-2 py-1'>
-          <Button variant='subtle' size='compact-sm'>
-            Archive Order
-          </Button>
-        </div>
-      </Card.Section> */}
     </Card>
   )
 }

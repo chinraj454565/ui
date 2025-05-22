@@ -22,24 +22,42 @@ export const useCartMutations = (cartId?: string) => {
 
   const addItemMutation = useMutation({
     mutationFn: async (dto: AddItemToCartDto) => {
-      const response = await api.cart.addItem({
-        ...dto,
-        cartId: cartId!,
-      })
-
-      return response.data
+      try {
+        // If we have a cartId, use it
+        if (cartId && cartId !== "undefined") {
+          const response = await api.cart.addItem({
+            ...dto,
+            cartId: cartId,
+          })
+          return response.data
+        } else {
+          // If we don't have a cartId, let the API create a new cart
+          const response = await api.cart.addItem({
+            ...dto,
+            cartId: undefined, // Let the API handle creating a new cart
+          })
+          return response.data
+        }
+      } catch (error) {
+        console.error("Error adding item to cart:", error)
+        throw error
+      }
     },
     onSuccess: (response) => {
+      // Update the cart ID in localStorage for guest users
       if (response?.data?.id && !isAuthenticated) {
         setCartId(response.data.id)
       }
 
+      // Always invalidate the cart queries to ensure UI is updated
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
       toast.success("Item added to cart successfully")
     },
     onError: (error: IApiError) => {
       toast.error(error.response?.data?.message || "Failed to add item to cart")
+      // Even on error, try to invalidate the cart queries to ensure UI is in sync
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
     },
   })
 
@@ -177,9 +195,24 @@ export const useCartMutations = (cartId?: string) => {
   })
 
   const updatePaymentMethodMutation = useMutation({
-    mutationFn: (paymentMethod: PaymentMethod) =>
-      api.cart.updateCartById(cartId!, { paymentMethod }),
-    onSuccess: () => {
+    mutationFn: async (paymentMethod: PaymentMethod) => {
+      // Ensure we have a valid cart ID
+      if (!cartId || cartId === "undefined") {
+        console.error("Invalid cart ID when updating payment method:", cartId)
+        throw new Error("Invalid cart ID")
+      }
+
+      console.log(
+        "Updating payment method for cart:",
+        cartId,
+        "to",
+        paymentMethod
+      )
+      const response = await api.cart.updateCartById(cartId, { paymentMethod })
+      return response.data
+    },
+    onSuccess: (data) => {
+      console.log("Payment method updated successfully:", data)
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
     },

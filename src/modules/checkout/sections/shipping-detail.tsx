@@ -54,12 +54,28 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
   )
 
   const handleInitialSetup = useCallback(() => {
+    console.log("handleInitialSetup - Starting initial setup")
+    console.log("handleInitialSetup - Address list length:", addressList.length)
+    console.log(
+      "handleInitialSetup - Cart shipping address:",
+      cartShippingAddress?.id
+    )
+    console.log("handleInitialSetup - Default address:", defaultAddress?.id)
+    console.log("handleInitialSetup - Cart ID:", cart.id)
+
     if (!addressList.length) {
+      console.log(
+        "handleInitialSetup - No addresses found, showing add address form"
+      )
       setIsAddingOrEditing(true)
       return
     }
 
     if (cartShippingAddress) {
+      console.log(
+        "handleInitialSetup - Using cart's shipping address:",
+        cartShippingAddress.id
+      )
       setAddressSelected(cartShippingAddress.id)
       setSelectedAddress(cartShippingAddress)
       setAddressValid(true)
@@ -68,23 +84,50 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     }
 
     if (defaultAddress) {
+      console.log(
+        "handleInitialSetup - Using default address:",
+        defaultAddress.id
+      )
       setAddressSelected(defaultAddress.id)
+
+      if (!cart.id || cart.id === "undefined") {
+        console.error("handleInitialSetup - Invalid cart ID:", cart.id)
+        toast.error("Cannot set shipping address: cart information is missing")
+        setShowAddressList(true)
+        return
+      }
+
+      console.log("handleInitialSetup - Updating cart with default address")
       updateCartShippingAddress
         .mutateAsync({
           addressId: defaultAddress.id,
           cartId: cart.id,
         })
-        .then(() => {
+        .then((response) => {
+          console.log(
+            "handleInitialSetup - Default address set successfully:",
+            response
+          )
           setSelectedAddress(defaultAddress)
           setAddressValid(true)
           setEditingAddress(false)
           setShowAddressList(false)
           setCurrentStep("payment")
         })
-        .catch(() => toast.error("Failed to set default address"))
+        .catch((error) => {
+          console.error(
+            "handleInitialSetup - Failed to set default address:",
+            error
+          )
+          toast.error("Failed to set default address")
+          setShowAddressList(true)
+        })
       return
     }
 
+    console.log(
+      "handleInitialSetup - No default or cart address, showing address list"
+    )
     setShowAddressList(true)
     setAddressValid(false)
   }, [
@@ -110,25 +153,56 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 
   const handleLocalAddressSelection = useCallback(
     async (address: IAddress) => {
+      console.log("handleLocalAddressSelection - Selected address:", address.id)
+
       try {
+        if (!cart?.id) {
+          console.error("handleLocalAddressSelection - No cart ID available")
+          toast.error(
+            "Cannot update shipping address: cart information is missing"
+          )
+          return
+        }
+
+        console.log(
+          "handleLocalAddressSelection - Setting selected address and updating cart"
+        )
         setSelectedAddress(address)
+
+        console.log(
+          "handleLocalAddressSelection - Calling handleAddressSelection with cart ID:",
+          cart.id
+        )
         await handleAddressSelection(address)
+
         setEditingAddress(false)
         setAddressValid(true)
         setShowAddressList(false)
         setInternallyEditingAddress(false)
+
         if (cart?.paymentMethod) {
+          console.log(
+            "handleLocalAddressSelection - Payment method exists, moving to review step"
+          )
           setCurrentStep("review")
         } else {
+          console.log(
+            "handleLocalAddressSelection - No payment method, moving to payment step"
+          )
           setCurrentStep("payment")
         }
       } catch (error) {
+        console.error(
+          "handleLocalAddressSelection - Error updating address:",
+          error
+        )
         toast.error("Failed to update shipping address")
       }
     },
     [
-      setSelectedAddress,
+      cart?.id,
       cart?.paymentMethod,
+      setSelectedAddress,
       setAddressValid,
       setEditingAddress,
       handleAddressSelection,
