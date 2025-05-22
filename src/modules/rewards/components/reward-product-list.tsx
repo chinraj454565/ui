@@ -89,7 +89,7 @@ const RewardProductList: FC<RewardProductListProps> = ({
             {Array.from({ length: 8 }).map((_, index) => (
               <SwiperSlide
                 key={index}
-                className='h-auto py-3 max-h-[450px] lg:max-h-[400px] w-[180px] md:w-[199px]'
+                className='h-auto py-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px] '
               >
                 <SearchCardLoader />
               </SwiperSlide>
@@ -114,7 +114,7 @@ const RewardProductList: FC<RewardProductListProps> = ({
               return (
                 <SwiperSlide
                   key={product.id || index}
-                  className='h-auto py-3 max-h-[450px] lg:max-h-[400px] w-[180px] md:w-[199px]'
+                  className='h-auto py-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px] '
                 >
                   <div className='relative'>
                     <SearchCard product={product} />

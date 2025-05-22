@@ -68,9 +68,12 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
       }}
     >
       <div className='relative'>
-        <ModalsProvider>
+        <ModalsProvider
+          modalProps={{
+            zIndex: 5000,
+          }}
+        >
           <QueryClientProvider client={queryClient}>
-            <Toaster />
             <LoaderProvider />
             <Suspense>
               <CartProvider>
@@ -85,6 +88,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
 
                   <GoogleTagManagerScript />
                 </CheckoutProvider>
+                <Toaster />
               </CartProvider>
             </Suspense>
             <ReactQueryDevtools />

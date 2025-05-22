@@ -455,7 +455,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             value={Number(product?.averageRating || 0)}
             fractions={2}
           />
-          <p className='text-xs font-semibold'>
+          <p className='text-xs'>
             {product?.averageRating?.toFixed(1)}
             {product?.reviews?.length > 0 &&
               (product?.reviews?.length > 999

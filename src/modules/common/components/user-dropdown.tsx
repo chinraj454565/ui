@@ -1,4 +1,3 @@
-import { useState } from "react"
 import { useSignOut } from "@/modules/auth/mutations/use-sign-out"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { ICustomerWithReward } from "@/modules/types/customer"
@@ -6,6 +5,7 @@ import { Button, Menu } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import type { FC } from "react"
+import { useState } from "react"
 import { useCustomerRewardPoints } from "../hooks/use-customer-reward-points"
 import OImage from "./o-image"
 import UserDropdownItem from "./user-dropdown-item"
@@ -71,15 +71,15 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
               <div className='flex flex-col'>
                 <span className='text-xs font-bold text-left'>
                   Hi,{" "}
-                  {customer.firstName.length > 10
-                    ? customer.firstName.slice(0, 10) + "…"
-                    : customer.firstName}
+                  {customer.firstName?.length > 10
+                    ? customer?.firstName.slice(0, 10) + "…"
+                    : customer?.firstName}
                 </span>
                 <Link
                   href='/account/rewards'
                   className='text-xs group-hover:border-black border-b-2 border-transparent'
                 >
-                  Points {parseInt(rewardPoints.toString())}
+                  Points {parseInt(rewardPoints?.toString())}
                 </Link>
               </div>
             </button>
@@ -111,7 +111,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                 <OImage
                   className='rounded-full w-12 h-12'
                   notCld={customer?.avatarUrl?.includes("https")}
-                  src={customer.avatarUrl}
+                  src={customer?.avatarUrl}
                   alt='user'
                   width={50}
                   height={50}
@@ -124,11 +124,11 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
                   Happy{" "}
                   {new Date().toLocaleDateString("en-US", { weekday: "long" })},{" "}
                   Hi,{" "}
-                  {customer.firstName.length > 10
-                    ? customer.firstName.slice(0, 10) + "…"
-                    : customer.firstName}
+                  {customer?.firstName?.length > 10
+                    ? customer?.firstName.slice(0, 10) + "…"
+                    : customer?.firstName}
                 </p>
-                <p className='text-sm'>{customer.email}</p>
+                <p className='text-sm'>{customer?.email}</p>
               </div>
             </div>
           ) : (

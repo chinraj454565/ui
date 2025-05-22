@@ -125,7 +125,7 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
             </p>
           </div>
           {order.status !== OrderStatus.CANCELLED && (
-            <div className='flex flex-col justify-center gap-2 items-center'>
+            <div className='flex lg:flex-col lg:justify-center gap-2 items-center'>
               <Badge
                 variant='light'
                 color={
