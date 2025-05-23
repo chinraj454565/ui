@@ -16,6 +16,10 @@ export interface OImageProps extends ImageLoaderProps {
   onMouseMove?: (e: React.MouseEvent<HTMLImageElement>) => void
 }
 
+const isGif = (src: string) => {
+  return src.endsWith(".gif")
+}
+
 const OImage: FC<OImageProps> = ({
   src,
   ref,
