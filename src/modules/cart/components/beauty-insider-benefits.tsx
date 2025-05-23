@@ -60,9 +60,9 @@ const BeautyInsiderBenefits: FC<BeautyInsiderBenefitsProps> = () => {
             <IconCard size={32} />
           </div>
           <div className='flex flex-col gap-1'>
-            <p className='font-bold'>The BeautyBarn Credit Card Program</p>
+            <p className='font-bold'>The Beauty Barn Credit Card Program</p>
             <p className='text-xs'>
-              Save ₹18 on this order when you open and use either BeautyBarn
+              Save ₹18 on this order when you open and use either Beauty Barn
               Credit Card today*
             </p>
             <p className='text-xs text-gray-400'>

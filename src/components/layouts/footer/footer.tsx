@@ -85,7 +85,7 @@ const Footer: FC<FooterProps> = () => {
             <LiaRupeeSignSolid className='text-lg' />
             <div>
               <p className='font-medium text-xs group-hover:underline'>
-                BeautyBarn Rewards Program
+                Beauty Barn Rewards Program
               </p>
               <p className='text-xs'>
                 Get rewards on every purchase?{" "}
@@ -101,17 +101,17 @@ const Footer: FC<FooterProps> = () => {
           <FooterAccordion
             title='About Beauty Barn'
             links={[
-              { title: "About Beauty Barn", href: "/about" },
+              { title: "About Beauty Barn", href: "https://beautybarn.in/about-us/" },
               {
                 title: "Blog",
-                href: "https://blog.beautybarn.in",
+                href: "https://blog.beautybarn.in/",
                 target: "_blank",
               },
-              { title: "BeautyBarn Values", href: "/beautybarn-values" },
+              { title: "Beauty Barn Values", href: "https://beautybarn.in/conscious-beauty/" },
               { title: "Affiliates", href: "/affiliate" },
               {
-                title: "BeautyBarn Consultation",
-                href: "/beautybarn-consultation",
+                title: "Beauty Barn Consultation",
+                href: "https://beautybarn.in/consult-with-our-beauty-experts/",
               },
               { title: "Gift Cards", href: "/gift-cards" },
               {
@@ -123,8 +123,8 @@ const Footer: FC<FooterProps> = () => {
           <FooterAccordion
             title='My Beauty Barn'
             links={[
-              { title: "My BeautyBarn", href: "/account/info" },
-              { title: "BeautyBarn Rewards", href: "/reward-points" },
+              { title: "My Beauty Barn", href: "/account/info" },
+              { title: "Beauty Barn Rewards", href: "/reward-points" },
               { title: "Account Settings", href: "/account/info" },
               {
                 title: "Beauty Recommendations",
@@ -140,7 +140,7 @@ const Footer: FC<FooterProps> = () => {
               { title: "Customer Services", href: "/customer-service" },
               { title: "Returns & Exchange", href: "/return-and-exchange" },
               { title: "Shipping", href: "/shipping" },
-              { title: "BeautyBarn FAQ", href: "/faq" },
+              { title: "Beauty Barn FAQ", href: "/faq" },
               { title: "Accessibility", href: "/accessibility" },
             ]}
           />
@@ -225,8 +225,8 @@ const Footer: FC<FooterProps> = () => {
               </Link>
             </div>
             <div className='gap-3 flex text-xs text-gray-300'>
-              <p>+91 6009437477</p>
-              <p>+91 6909812516</p>
+            <a href='tel:+916009437477' className='hover:underline'>+91 6009437477</a>
+            <a href='tel:+916909812516' className='hover:underline'>+91 6909812516</a>
             </div>
           </div>
           <div className='hidden lg:block'>

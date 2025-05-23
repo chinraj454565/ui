@@ -232,13 +232,13 @@ const LowerNavbar: FC = () => {
             href: "",
             subItems: [
               {
-                label: "Pigmentation/Melasma/Dark Spots",
+                label: "Pigmentation / Melasma / Dark Spots",
                 href: `/product-tag?tag=${urlEncode(
                   "Pigmentation / Melasma / Dark Spots Routine"
                 )}`,
               },
               {
-                label: "Anti-Aging/Fine Lines/Sun Spots",
+                label: "Anti-Aging / Fine Lines / Sun Spots",
                 href: `/product-tag?tag=${urlEncode(
                   "Anti-Aging / Fine Lines / Sun Spots Routine"
                 )}`,
@@ -250,13 +250,13 @@ const LowerNavbar: FC = () => {
                 )}`,
               },
               {
-                label: "Dry/Dull/Tired/Dehydrated Skin",
+                label: "Dry / Dull / Tired / Dehydrated Skin",
                 href: `/product-tag?tag=${urlEncode(
                   "Dry / Dull / Tired / Dehydrated Skin Routine"
                 )}`,
               },
               {
-                label: "Oily Skin/Blackheads/Clogged, Enlarged Pores",
+                label: "Oily Skin / Blackheads / Clogged, Enlarged Pores",
                 href: `/product-tag?tag=${urlEncode(
                   "Oily Skin / Blackheads / Clogged"
                 )}`,
@@ -268,7 +268,7 @@ const LowerNavbar: FC = () => {
                 )}`,
               },
               {
-                label: "Sensitive/Redness-Prone/Rosacea Skin",
+                label: "Sensitive / Redness-Prone / Rosacea Skin",
                 href: `/product-tag?tag=${urlEncode(
                   "Sensitive / Redness-Prone / Rosacea Skin Routine"
                 )}`,

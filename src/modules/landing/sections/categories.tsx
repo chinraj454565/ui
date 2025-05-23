@@ -27,7 +27,7 @@ const categories = [
 		image: '/cat-5.png',
 	},
 	{
-		title: 'BeautyBarn Collection',
+		title: 'Beauty Barn Collection',
 		image: '/cat-6.jpg',
 	},
 	{

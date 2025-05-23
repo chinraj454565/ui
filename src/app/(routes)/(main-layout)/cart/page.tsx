@@ -1,5 +1,9 @@
 import CartTemplate from '@/modules/cart/template';
 import type { FC } from 'react';
+import { Metadata } from "next"
+export const metadata: Metadata = {
+  title: "Cart",
+}
 
 interface CartPageProps {}
 

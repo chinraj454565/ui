@@ -3,6 +3,7 @@ import ProductTemplate from "@/modules/product/templates"
 import { JsonLd } from "@/modules/seo/json-ld"
 import { createMetadata } from "@/modules/seo/metadata"
 import { IProduct } from "@/modules/types/product"
+import { handler } from "@tailwindcss/line-clamp"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import type { FC } from "react"
@@ -13,6 +14,8 @@ interface ProductPageProps {
     handler: string
   }
 }
+
+
 
 // export const generateStaticParams = async () => {
 //   const products = await kyApi.product.all()

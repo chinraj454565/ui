@@ -130,7 +130,7 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
               Order Total: {formatPrice(cart?.total || 0)}
             </p>
             <p className='text-xs'>
-              By placing your order, you agree to BeautyBarn{" "}
+              By placing your order, you agree to Beauty Barn{" "}
               <Anchor
                 component={Link}
                 href='/privacy-policy'

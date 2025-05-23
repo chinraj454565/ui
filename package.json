@@ -40,6 +40,7 @@
     "lodash.merge": "^4.6.2",
     "next": "14.2.5",
     "next-nprogress-bar": "^2.3.13",
+    "next-seo": "^6.8.0",
     "nuqs": "^1.19.3",
     "posthog-js": "^1.190.2",
     "react": "^18",

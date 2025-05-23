@@ -10,7 +10,7 @@ type MetadataGenerator = Omit<Metadata, "description" | "title"> & {
 const applicationName = "BeautyBarn"
 
 const publisher = "BeautyBarn"
-const twitterHandle = "@beautybarnindia"
+const twitterHandle = "@erindia"
 
 export const createMetadata = ({
   title,
