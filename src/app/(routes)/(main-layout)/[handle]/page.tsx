@@ -67,12 +67,18 @@ export default async function Page({ params }: { params: { handle: string } }) {
     <>
       {pageData?.template === "html" ? (
         <div className=''>
-          <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
+          <ShadowDOMComponent
+            htmlContent={pageData?.content ?? ""}
+            type='html'
+          />
         </div>
       ) : (
         <article className='max-w-7xl mx-auto py-10 px-4'>
           <div className='prose max-w-none'>
-            <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
+            <ShadowDOMComponent
+              htmlContent={pageData?.content ?? ""}
+              type='markdown'
+            />
           </div>
         </article>
       )}
