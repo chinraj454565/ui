@@ -6,7 +6,7 @@ const ShadowDOMComponent = ({
   type,
 }: {
   htmlContent: string
-  type: "html" | "markdown"
+  type?: "html" | "markdown"
 }) => {
   const hostRef = useRef<HTMLDivElement>(null)
 
