@@ -64,7 +64,7 @@ const SwiperProductCard: FC<SwiperProductCardProps> = ({
 
       <div className='md:p-4 p-2 flex flex-col gap-1 md:gap-2'>
         <p className='text-sm md:text-base font-bold'>{title}</p>
-        <p className='text-xs md:text-sm'>{description}</p>
+        <p className='text-xs md:text-sm h-[2lh]'>{description}</p>
 
         <Link
           href={link}
