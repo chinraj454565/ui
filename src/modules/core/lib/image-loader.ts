@@ -31,17 +31,18 @@ export function wsrvLoader({
   blur,
   output,
 }: ImageLoaderProps) {
-  const url = "//wsrv.nl"
-  const params = new URLSearchParams()
-  params.set("url", src)
-  params.set("width", width.toString())
-  params.set("quality", (quality || 75).toString())
+  // const url = "//wsrv.nl"
+  // const params = new URLSearchParams()
+  // params.set("url", src)
+  // params.set("width", width.toString())
+  // params.set("quality", (quality || 75).toString())
 
-  height && params.set("height", height.toString())
-  fit && params.set("fit", fit)
-  a && params.set("a", a)
-  blur && params.set("blur", blur.toString())
-  params.set("output", output || "webp")
+  // height && params.set("height", height.toString())
+  // fit && params.set("fit", fit)
+  // a && params.set("a", a)
+  // blur && params.set("blur", blur.toString())
+  // params.set("output", output || "webp")
 
-  return `${url}?${params.toString()}`
+  // return `${url}?${params.toString()}`
+  return src
 }

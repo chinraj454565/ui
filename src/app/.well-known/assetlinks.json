@@ -1,0 +1,17 @@
+[
+  {
+    "relation": [
+      "delegate_permission/common.handle_all_urls"
+    ],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "com.beautybarn.mobile",
+      "sha256_cert_fingerprints": [
+        "E2:5F:D2:C8:A2:0E:37:D5:AC:DE:1D:3B:1D:AD:BB:85:A1:05:4E:4E:AD:A9:D0:47:F2:D6:9C:D4:22:3F:22:4B",
+        "F0:83:11:44:A5:8D:4B:E2:9A:98:57:D0:EC:A4:93:E2:05:DF:DE:97:C9:7B:48:89:CD:2C:DD:27:19:02:B1:77",
+        "93:45:9B:18:F5:0F:2A:48:C2:BA:C4:F9:99:F0:EF:29:8E:83:E1:31:18:D6:83:FA:63:88:38:04:34:47:91:37",
+        "A0:E4:3A:54:7E:5A:63:A3:D8:47:3E:96:98:F9:15:19:AB:28:C7:40:A2:D3:CA:ED:E0:8F:9E:5A:27:5B:11:C9"
+      ]
+    }
+  }
+]

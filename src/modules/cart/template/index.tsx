@@ -1,6 +1,6 @@
 "use client"
 import { useAuthModalStore } from "@/modules/auth/store"
-import { Button, Card } from "@mantine/core"
+import { Button, Card, Loader } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import { type FC } from "react"
 import { PiInfoLight, PiPackageThin } from "react-icons/pi"
@@ -24,9 +24,15 @@ const CartTemplate: FC<CartTemplateProps> = () => {
     { close: closeFreeReturnsModal, open: openFreeReturnsModal },
   ] = useDisclosure(false)
 
-  const { cart } = useCart()
+  const { cart, isLoading } = useCart()
+
+  console.log("cart", cart)
 
   const items = cart?.lineItems
+
+  if (isLoading && !cart) {
+    return <Loader />
+  }
 
   return (
     <>

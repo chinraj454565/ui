@@ -1,4 +1,3 @@
-import { useAuthModalStore } from "@/modules/auth/store"
 import { ICart } from "@/modules/types/cart"
 import { Button, Card, Skeleton } from "@mantine/core"
 import Link from "next/link"
@@ -14,7 +13,6 @@ interface StandardCartProps {
 
 const StandardCart: FC<StandardCartProps> = (props) => {
   const { cart, isLoading } = useCart()
-  const { setCurrentView } = useAuthModalStore()
 
   return (
     <Card shadow='xl' className='shadow-card w-full'>

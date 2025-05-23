@@ -1,3 +1,4 @@
+import { cn } from "@/libs/cn"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
@@ -348,7 +349,14 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
 
-        <div className='absolute inset-0 bg-black/5 lg:opacity-0 group-hover:opacity-100 transition-opacity items-end justify-center pb-4 pointer-events-none hidden lg:flex'>
+        <div
+          className={cn(
+            "absolute inset-0 bg-black/5  transition-opacity items-end justify-center pb-4 pointer-events-none hidden lg:flex",
+            {
+              "lg:opacity-0 group-hover:opacity-100": !areAllVariantsOutOfStock,
+            }
+          )}
+        >
           {product.variants.length === 1 ? (
             <>
               {getVariantCartQuantity(product.variants[0]) > 0 ? (
@@ -416,10 +424,10 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             </>
           ) : areAllVariantsOutOfStock ? (
             <Button
-              color='gray'
-              variant='light'
+              // color='gray'
+              variant='filled'
               className='w-[90%] mx-auto pointer-events-auto'
-              disabled
+              // disabled
             >
               Sold out
             </Button>
