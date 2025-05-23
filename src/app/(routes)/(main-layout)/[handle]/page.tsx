@@ -64,15 +64,17 @@ export default async function Page({ params }: { params: { handle: string } }) {
   console.log(pageData)
 
   return (
-    <article className='max-w-7xl mx-auto py-10 px-4'>
+    <>
       {pageData?.template === "html" ? (
         <div className=''>
           <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
         </div>
       ) : (
-        <div className='prose max-w-none'>
-          <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
-        </div>
+        <article className='max-w-7xl mx-auto py-10 px-4'>
+          <div className='prose max-w-none'>
+            <ShadowDOMComponent htmlContent={pageData?.content ?? ""} />
+          </div>
+        </article>
       )}
 
       {pageData?.schema && pageData?.schema !== "{}" && (
@@ -81,6 +83,6 @@ export default async function Page({ params }: { params: { handle: string } }) {
           type='application/ld+json'
         />
       )}
-    </article>
+    </>
   )
 }
