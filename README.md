@@ -1,6 +1,6 @@
-# BeautyBarn UI
+# Beauty Barn UI
 
-UI for BeautyBarn built with Next.js.
+UI for Beauty Barn built with Next.js.
 
 ## Requirements
 

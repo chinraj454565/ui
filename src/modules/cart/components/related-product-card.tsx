@@ -19,7 +19,7 @@ const RelatedProductCard: FC<RelatedProductCardProps> = () => {
       <div className='flex-1 flex justify-between flex-col'>
         <div>
           <p className='uppercase text-sm font-semibold'>
-            BeautyBarn Collection
+            Beauty Barn Collection
           </p>
           <p className='text-sm'>Slant Tweezer</p>
         </div>

@@ -9,7 +9,7 @@ import SmallCard from "../components/small-card"
 const guidences = [
   {
     image: "/guide-1.jpg",
-    title: "BeautyBarn Certified",
+    title: "Beauty Barn Certified",
   },
   {
     image: "/guide-2.png",

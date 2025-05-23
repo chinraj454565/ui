@@ -22,7 +22,7 @@ const RewardTemplate: FC<RewardTemplateProps> = () => {
                   </p>
                   <p className='md:text-sm text-xs'>
                     Get rewards on each purchase & use across all products on
-                    BeautyBarn!
+                    Beauty Barn!
                   </p>
                 </div>
                 <ActionIcon

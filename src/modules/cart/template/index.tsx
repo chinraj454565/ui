@@ -43,7 +43,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
             <SignedOut>
               <div className='bg-secondary flex items-center justify-between py-3 px-4'>
                 <p className='text-sm'>
-                  Enjoy BeautyBarn rewards on all your purchases
+                  Enjoy Beauty Barn rewards on all your purchases
                 </p>
                 <Button
                   color='primary'

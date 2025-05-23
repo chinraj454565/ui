@@ -17,7 +17,7 @@ const ProductReviewSuccessTemplate: FC<ProductReviewSuccessTemplateProps> = ({
       <Divider className='border-gray-600' />
       <p className='text-center text-primary'>
         Reviews are typically posted within 72 hours of the time you submit
-        them, so stay tuned. Thank you for helping to make the BeautyBarn
+        them, so stay tuned. Thank you for helping to make the Beauty Barn
         community better!
       </p>
       <Button

@@ -5,6 +5,7 @@ import SearchBoilerplate from "@/modules/search/templates/search"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
 
+
 interface ProductTagTemplateProps {}
 
 const ProductTagTemplate: FC<ProductTagTemplateProps> = ({}) => {
