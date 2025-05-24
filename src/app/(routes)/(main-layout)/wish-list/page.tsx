@@ -1,9 +1,9 @@
 import WishlistTemplate from "@/modules/wish-list/templates"
 import type { FC } from "react"
-import { Metadata } from "next"
-export const metadata: Metadata = {
-  title: "Wish list",
-}
+// import { Metadata } from "next"
+// export const metadata: Metadata = {
+//   title: "Wish list",
+// }
 
 
 interface WishListPageProps {}

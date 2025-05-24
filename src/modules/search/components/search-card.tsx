@@ -192,8 +192,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       {discountPercentage && (
         <Badge
           className='absolute top-2 left-2 z-10'
-          color='#2de803'
-          // style={{color: "#e80078"}}
+          color='#ffffff'
+          style={{color: "#068743"}}
           variant='filled'
         >
           {discountPercentage}% OFF

@@ -28,7 +28,7 @@ const Amount: FC<AmountProps> = ({ variant }) => {
             <p className='line-through text-gray-400 font-semibold'>
               ₹ {originalPrice}
             </p>
-            <p className='font-semibold' style={{ color: '#2de803' }}>
+            <p className='font-semibold' style={{ color: '#068743' }}>
               {discountPercent}% OFF
             </p>
           </>

@@ -3,7 +3,7 @@ import CategoryBanner from "@/modules/categories/components/banner"
 import CategoryTemplate from "@/modules/categories/templates/single"
 import { BannerEntity } from "@/modules/types/banner"
 import type { FC } from "react"
-import { Metadata } from "next"
+// import { Metadata } from "next"
 
 
 interface PageProps {
@@ -12,12 +12,12 @@ interface PageProps {
   }
 }
 
-export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
-  const handler = params.handler || "Product Tag";
-  return {
-    title: handler,
-  };
-}
+// export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
+//   const handler = params.handler || "Product Tag";
+//   return {
+//     title: handler,
+//   };
+// }
 
 const Page: FC<PageProps> = async ({ params }) => {
   const { handler } = params

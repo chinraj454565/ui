@@ -2,9 +2,9 @@ import BrandsTemplate from '@/modules/brands/templates';
 import { useParams } from 'next/navigation';
 import type { FC } from 'react';
 import { Metadata } from "next"
-export const metadata: Metadata = {
-  title: "Brands",
-}
+// export const metadata: Metadata = {
+//   title: "Brands",
+// }
 
 
 interface BrandsPageProps {}
