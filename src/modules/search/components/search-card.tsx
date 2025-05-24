@@ -192,7 +192,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       {discountPercentage && (
         <Badge
           className='absolute top-2 left-2 z-10'
-          color='pink'
+          color='#2de803'
+          // style={{color: "#e80078"}}
           variant='filled'
         >
           {discountPercentage}% OFF
@@ -405,9 +406,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                 </Group>
               ) : (
                 <Button
-                  color="pink"
+                  color={isSingleVariantOutOfStock ? "gray" : "pink"}
                   variant={isSingleVariantOutOfStock ? "light" : "filled"}
-                  className={`w-[90%] mx-auto pointer-events-auto ${isSingleVariantOutOfStock ? 'bg-gray00 text-gray-500' : ''}`}
+                  className='w-[90%] mx-auto pointer-events-auto'
                   disabled={Boolean(isSingleVariantOutOfStock) || isLoading}
                   loading={isLoading}
                   onClick={(e) => {
@@ -557,9 +558,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
               </Group>
             ) : (
               <Button
-                color="pink"
+                color={isSingleVariantOutOfStock ? "gray" : "pink"}
                 variant={isSingleVariantOutOfStock ? "light" : "filled"}
-                className={`w-full ${isSingleVariantOutOfStock ? 'bg-gray00 text-gray-500' : ''}`}
+                className='w-full'
                 radius='md'
                 disabled={Boolean(isSingleVariantOutOfStock) || isLoading}
                 loading={isLoading}
