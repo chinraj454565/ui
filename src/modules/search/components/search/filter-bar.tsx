@@ -482,12 +482,20 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                             const temp = minPrice
                             minPrice = maxPrice
                             maxPrice = temp
-                            setLocalMinPrice(minPrice)
-                            setLocalMaxPrice(maxPrice)
+                            setLocalMinPrice(
+                              Math.abs(parseInt(minPrice)).toString()
+                            )
+                            setLocalMaxPrice(
+                              Math.abs(parseInt(maxPrice)).toString()
+                            )
                           }
 
-                          setMinPriceQuery(minPrice || null)
-                          setMaxPriceQuery(maxPrice || null)
+                          setMinPriceQuery(
+                            Math.abs(parseInt(minPrice)).toString() || null
+                          )
+                          setMaxPriceQuery(
+                            Math.abs(parseInt(maxPrice)).toString() || null
+                          )
                         }
                       }}
                     />
