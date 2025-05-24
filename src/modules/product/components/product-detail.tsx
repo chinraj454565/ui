@@ -18,7 +18,7 @@ import {
 import { useReward } from "@/modules/common/hooks/use-reward"
 import { useSocket } from "@/modules/common/hooks/use-socket"
 import useSetting from "@/modules/store-settings/queries/use-settings"
-import { useEffect, useState, type FC } from "react"
+import { useEffect, useMemo, useState, type FC } from "react"
 import { BsCash } from "react-icons/bs"
 import { IoChevronDown, IoHeart } from "react-icons/io5"
 import { LiaHandHoldingHeartSolid } from "react-icons/lia"
@@ -69,6 +69,13 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       setInventoryQuantity(currentVariant.inventoryQuantity)
     }
   }, [currentVariant])
+
+  const isItemMoreThan100InCart = useMemo(() => {
+    return (
+      (cart?.lineItems?.find((item) => item.variantId === currentVariant?.id)
+        ?.quantity ?? 0) >= 100
+    )
+  }, [cart, currentVariant])
 
   useEffect(() => {
     if (!currentVariant || !isConnected) return
@@ -404,7 +411,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   value={quantity}
                   onChange={(event) => setQuantity(event.currentTarget.value)}
                   data={quantityOptions}
-                  disabled={isOutOfStock}
+                  disabled={isOutOfStock || isItemMoreThan100InCart}
                 />
 
                 <Divider orientation='vertical' />
@@ -424,6 +431,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     size='lg'
                     className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
                     color='primary'
+                    disabled={isItemMoreThan100InCart}
                   >
                     Add to Basket
                   </Button>
@@ -488,7 +496,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   size='compact-lg'
                   onChange={(event) => setQuantity(event.currentTarget.value)}
                   data={quantityOptions}
-                  disabled={isOutOfStock}
+                  disabled={isOutOfStock || isItemMoreThan100InCart}
                 />
 
                 <Divider orientation='vertical' />
@@ -508,6 +516,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     size='compact-lg'
                     className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
                     color='primary'
+                    disabled={isItemMoreThan100InCart}
                   >
                     Add to Basket
                   </Button>

@@ -55,6 +55,9 @@ const OImage: FC<OImageProps> = ({
           loader={({ src, width, quality }) =>
             wsrvLoader({ src, width, quality, height, fit, a, blur, output })
           }
+          onError={(e) => {
+            console.log(e)
+          }}
           objectFit={fit}
           objectPosition={a}
           onMouseEnter={onMouseEnter}
