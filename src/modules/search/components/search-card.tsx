@@ -405,9 +405,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                 </Group>
               ) : (
                 <Button
-                  color={isSingleVariantOutOfStock ? "gray" : "pink"}
+                  color="pink"
                   variant={isSingleVariantOutOfStock ? "light" : "filled"}
-                  className='w-[90%] mx-auto pointer-events-auto'
+                  className={`w-[90%] mx-auto pointer-events-auto ${isSingleVariantOutOfStock ? 'bg-gray00 text-gray-500' : ''}`}
                   disabled={Boolean(isSingleVariantOutOfStock) || isLoading}
                   loading={isLoading}
                   onClick={(e) => {
@@ -557,9 +557,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
               </Group>
             ) : (
               <Button
-                color={isSingleVariantOutOfStock ? "gray" : "pink"}
+                color="pink"
                 variant={isSingleVariantOutOfStock ? "light" : "filled"}
-                className='w-full'
+                className={`w-full ${isSingleVariantOutOfStock ? 'bg-gray00 text-gray-500' : ''}`}
                 radius='md'
                 disabled={Boolean(isSingleVariantOutOfStock) || isLoading}
                 loading={isLoading}
