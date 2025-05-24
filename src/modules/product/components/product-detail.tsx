@@ -100,9 +100,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 
   const resolvedInventory = inventoryQuantity ?? 0
 
-  const isOutOfStock =
-    resolvedInventory <= 0 ||
-    (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
+  // const isOutOfStock = true
+    const isOutOfStock = resolvedInventory <= 0 ||  (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
 
   const maxQuantity =
     inventoryQuantity !== null
@@ -400,6 +399,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                       }`}
                     />
                   }
+                  rightSectionWidth={30}
                   variant='unstyled'
                   value={quantity}
                   onChange={(event) => setQuantity(event.currentTarget.value)}
@@ -483,6 +483,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                       }`}
                     />
                   }
+                  rightSectionWidth={30}
                   variant='unstyled'
                   value={quantity}
                   size='compact-lg'
@@ -491,7 +492,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   disabled={isOutOfStock}
                 />
 
-                <Divider orientation='vertical' />
+                
 
                 {isOutOfStock ? (
                   <Button
@@ -503,6 +504,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     Sold out
                   </Button>
                 ) : (
+                  <>
+                  <Divider orientation='vertical' />
                   <Button
                     onClick={handleAddToBasket}
                     size='compact-lg'
@@ -511,6 +514,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   >
                     Add to Basket
                   </Button>
+                  </>
                 )}
               </>
             )}

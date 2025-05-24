@@ -31,7 +31,7 @@ const RewardTemplate: FC<RewardTemplateProps> = () => {
                   variant='subtle'
                   color='black'
                 >
-                  <CiBarcode size='24' />
+                  {/* <CiBarcode size='24' /> */}
                 </ActionIcon>
               </div>
               <div className='flex flex-col lg:flex-row gap-4 lg:items-center'>

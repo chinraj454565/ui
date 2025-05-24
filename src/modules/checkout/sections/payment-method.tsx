@@ -181,7 +181,7 @@ const PaymentMethod: FC = () => {
                         label={
                           <div className='flex flex-col gap-2'>
                             <p className='font-bold'>
-                              Credit/Debit Card (CCAvenue)
+                              CCAvenue
                             </p>
                             {renderCardOptions}
                             <p className='text-xs'>
