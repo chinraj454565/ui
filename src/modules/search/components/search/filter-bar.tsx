@@ -2,12 +2,14 @@
 import { useProductAttributes } from "@/modules/product/queries/use-product-attributes"
 import {
   Accordion,
+  Button,
   Checkbox,
   NumberInput,
   Radio,
   Rating,
   TextInput,
 } from "@mantine/core"
+import { useMediaQuery } from "@mantine/hooks"
 import { usePathname } from "next/navigation"
 import { useQueryState } from "nuqs"
 import { forwardRef, useEffect, useState } from "react"
@@ -47,6 +49,13 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
     const [brandSearch, setBrandSearch] = useState("")
     const [filteredBrands, setFilteredBrands] = useState(brands)
     const [showAllBrandsModal, setShowAllBrandsModal] = useState(false)
+
+    // Mobile detection
+    const isMobile = useMediaQuery("(max-width: 768px)")
+
+    // Local state for price inputs (separate from query state)
+    const [localMinPrice, setLocalMinPrice] = useState<string>("")
+    const [localMaxPrice, setLocalMaxPrice] = useState<string>("")
 
     // useEffect(() => {
     //   if (brands.length > 0) {
@@ -104,11 +113,36 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
       })
     }
 
+    // Sync local price state with query state
+    useEffect(() => {
+      setLocalMinPrice(minPriceQuery || "")
+      setLocalMaxPrice(maxPriceQuery || "")
+    }, [minPriceQuery, maxPriceQuery])
+
     useEffect(() => {
       if (!brandsQuery) {
         setBrandSearch("")
       }
     }, [brandsQuery])
+
+    // Apply price filter function
+    const handleApplyPriceFilter = () => {
+      let minPrice = localMinPrice
+      let maxPrice = localMaxPrice
+
+      // Validation: swap values if min > max
+      if (minPrice && maxPrice && parseInt(minPrice) > parseInt(maxPrice)) {
+        const temp = minPrice
+        minPrice = maxPrice
+        maxPrice = temp
+        setLocalMinPrice(minPrice)
+        setLocalMaxPrice(maxPrice)
+      }
+
+      // Update query state
+      setMinPriceQuery(minPrice || null)
+      setMaxPriceQuery(maxPrice || null)
+    }
 
     return (
       <Accordion multiple defaultValue={["rating", "brand"]}>
@@ -395,19 +429,79 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
                       hideControls
                       min={0}
                       value={
-                        minPriceQuery ? parseInt(minPriceQuery) : undefined
+                        localMinPrice ? parseInt(localMinPrice) : undefined
                       }
-                      onChange={(value) => setMinPriceQuery(value.toString())}
+                      onChange={(value) => {
+                        const stringValue = value?.toString() || ""
+                        setLocalMinPrice(stringValue)
+                        // On mobile, apply immediately
+                        if (isMobile) {
+                          let minPrice = stringValue
+                          let maxPrice = localMaxPrice
+
+                          // Validation: swap values if min > max
+                          if (
+                            minPrice &&
+                            maxPrice &&
+                            parseInt(minPrice) > parseInt(maxPrice)
+                          ) {
+                            const temp = minPrice
+                            minPrice = maxPrice
+                            maxPrice = temp
+                            setLocalMinPrice(minPrice)
+                            setLocalMaxPrice(maxPrice)
+                          }
+
+                          setMinPriceQuery(minPrice || null)
+                          setMaxPriceQuery(maxPrice || null)
+                        }
+                      }}
                     />
                     <NumberInput
                       placeholder='₹ Max'
                       leftSection='₹'
                       hideControls
                       min={0}
-                      value={maxPriceQuery ? parseInt(maxPriceQuery) : ""}
-                      onChange={(value) => setMaxPriceQuery(value.toString())}
+                      value={
+                        localMaxPrice ? parseInt(localMaxPrice) : undefined
+                      }
+                      onChange={(value) => {
+                        const stringValue = value?.toString() || ""
+                        setLocalMaxPrice(stringValue)
+                        // On mobile, apply immediately
+                        if (isMobile) {
+                          let minPrice = localMinPrice
+                          let maxPrice = stringValue
+
+                          // Validation: swap values if min > max
+                          if (
+                            minPrice &&
+                            maxPrice &&
+                            parseInt(minPrice) > parseInt(maxPrice)
+                          ) {
+                            const temp = minPrice
+                            minPrice = maxPrice
+                            maxPrice = temp
+                            setLocalMinPrice(minPrice)
+                            setLocalMaxPrice(maxPrice)
+                          }
+
+                          setMinPriceQuery(minPrice || null)
+                          setMaxPriceQuery(maxPrice || null)
+                        }
+                      }}
                     />
                   </div>
+                  {!isMobile && (
+                    <Button
+                      variant='default'
+                      size='sm'
+                      onClick={handleApplyPriceFilter}
+                      className='flex-shrink-0'
+                    >
+                      Apply
+                    </Button>
+                  )}
                 </div>
               </div>
             </Radio.Group>

@@ -133,11 +133,24 @@ const FilterModal: FC<FilterModalProps> = ({
   }
 
   const applyFilters = () => {
+    let minPrice = tempMinPriceQuery
+    let maxPrice = tempMaxPriceQuery
+
+    // Validation: swap values if min > max
+    if (minPrice && maxPrice && parseInt(minPrice) > parseInt(maxPrice)) {
+      const temp = minPrice
+      minPrice = maxPrice
+      maxPrice = temp
+      // Update temporary state to reflect the swap
+      setTempMinPriceQuery(minPrice)
+      setTempMaxPriceQuery(maxPrice)
+    }
+
     setBrandsQuery(tempBrandsQuery)
     setMinRatingQuery(tempMinRatingQuery)
     setAttributesQuery(tempAttributesQuery)
-    setMinPriceQuery(tempMinPriceQuery)
-    setMaxPriceQuery(tempMaxPriceQuery)
+    setMinPriceQuery(minPrice)
+    setMaxPriceQuery(maxPrice)
     setSortBy(tempSortBy)
     setInStockQuery(tempInStockQuery)
     onClose()
