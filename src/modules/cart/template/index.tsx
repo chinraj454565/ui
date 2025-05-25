@@ -56,6 +56,7 @@ const CartTemplate: FC<CartTemplateProps> = () => {
                   onClick={() => setCurrentView("sign-in-email")}
                   radius='xl'
                   size='sm'
+                  className='w-[100px] text-sm'
                 >
                   Sign In
                 </Button>

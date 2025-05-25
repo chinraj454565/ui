@@ -30,7 +30,7 @@ import Amount from "./amount"
 import NotifyMeButton from "./NotifyMeButton"
 import ProductDetailWishlist from "./product-detail-wishlist"
 
-interface ProductDetailProps {}
+interface ProductDetailProps { }
 
 const ProductDetail: FC<ProductDetailProps> = () => {
   const { product } = useProduct()
@@ -108,7 +108,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const resolvedInventory = inventoryQuantity ?? 0
 
   // const isOutOfStock = true
-    const isOutOfStock = resolvedInventory <= 0 ||  (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
+  const isOutOfStock = resolvedInventory <= 0 || (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
 
   const maxQuantity =
     inventoryQuantity !== null
@@ -155,11 +155,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       customer?.id
         ? (currentVariant?.id as unknown as string)
         : {
-            selectedVariant: currentVariant as unknown as IProductVariant & {
-              price: number
-            },
-            product: product as IProduct,
+          selectedVariant: currentVariant as unknown as IProductVariant & {
+            price: number
           },
+          product: product as IProduct,
+        },
       product?.id ?? "",
       parseInt(quantity)
     )
@@ -308,8 +308,14 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </div>
       </div>
 
-      <p className='text-sm text-gray-500'>
-        Earn <strong className='font-bold'>{rewardPoint}</strong> Reward Points
+      <p className="text-sm text-gray-500">
+        {isLoading || rewardPoint === undefined || rewardPoint === null ? (
+          <Skeleton height={10} width={100} />
+        ) : (
+          <>
+            Earn <strong className="font-bold">{rewardPoint}</strong> Reward Points
+          </>
+        )}
       </p>
 
       <div className='flex max-w-md flex-col gap-2'>
@@ -393,17 +399,15 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                 <NativeSelect
                   classNames={{
                     wrapper: "h-full",
-                    input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed ${
-                      isOutOfStock
+                    input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed ${isOutOfStock
                         ? "bg-gray-100 text-gray-500"
                         : "bg-[#AE235B] hover:bg-[#77183E]"
-                    }`,
+                      }`,
                   }}
                   rightSection={
                     <IoChevronDown
-                      className={`w-5 h-5 ${
-                        isOutOfStock ? "text-gray-500" : "text-white"
-                      }`}
+                      className={`w-5 h-5 ${isOutOfStock ? "text-gray-500" : "text-white"
+                        }`}
                     />
                   }
                   rightSectionWidth={30}
@@ -478,17 +482,15 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   classNames={{
                     wrapper: "h-full",
                     input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
-            ${
-              isOutOfStock
-                ? "bg-gray-100 text-gray-500"
-                : "bg-[#AE235B] hover:bg-[#77183E] text-white"
-            }`,
+            ${isOutOfStock
+                        ? "bg-gray-100 text-gray-500"
+                        : "bg-[#AE235B] hover:bg-[#77183E] text-white"
+                      }`,
                   }}
                   rightSection={
                     <IoChevronDown
-                      className={`w-5 h-5 ${
-                        isOutOfStock ? "text-gray-500" : "text-white"
-                      }`}
+                      className={`w-5 h-5 ${isOutOfStock ? "text-gray-500" : "text-white"
+                        }`}
                     />
                   }
                   rightSectionWidth={30}
@@ -500,7 +502,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   disabled={isOutOfStock || isItemMoreThan100InCart}
                 />
 
-                
+
 
                 {isOutOfStock ? (
                   <Button
@@ -513,16 +515,16 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   </Button>
                 ) : (
                   <>
-                  <Divider orientation='vertical' />
-                  <Button
-                    onClick={handleAddToBasket}
-                    size='compact-lg'
-                    className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
-                    color='primary'
-                    disabled={isItemMoreThan100InCart}
-                  >
-                    Add to Basket
-                  </Button>
+                    <Divider orientation='vertical' />
+                    <Button
+                      onClick={handleAddToBasket}
+                      size='compact-lg'
+                      className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+                      color='primary'
+                      disabled={isItemMoreThan100InCart}
+                    >
+                      Add to Basket
+                    </Button>
                   </>
                 )}
               </>
