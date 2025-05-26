@@ -104,7 +104,7 @@ const Footer: FC<FooterProps> = () => {
               { title: "About Beauty Barn", href: "/about" },
               {
                 title: "Blog",
-                href: "/",
+                href: "https://blog.beautybarn.in/",
                 target: "_blank",
               },
               { title: "Beauty Barn Values", href: "/beautybarn-values" },
