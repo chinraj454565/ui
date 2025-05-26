@@ -101,17 +101,17 @@ const Footer: FC<FooterProps> = () => {
           <FooterAccordion
             title='About Beauty Barn'
             links={[
-              { title: "About Beauty Barn", href: "https://beautybarn.in/about-us/" },
+              { title: "About Beauty Barn", href: "/about" },
               {
                 title: "Blog",
-                href: "https://blog.beautybarn.in/",
+                href: "/",
                 target: "_blank",
               },
-              { title: "Beauty Barn Values", href: "https://beautybarn.in/conscious-beauty/" },
+              { title: "Beauty Barn Values", href: "/beautybarn-values" },
               { title: "Affiliates", href: "/affiliate" },
               {
                 title: "Beauty Barn Consultation",
-                href: "https://beautybarn.in/consult-with-our-beauty-experts/",
+                href: "/beautybarn-consultation",
               },
               { title: "Gift Cards", href: "/gift-cards" },
               {
