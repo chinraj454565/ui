@@ -142,45 +142,44 @@ const CheckoutTemplate: FC = () => {
   }
 
   return (
-    <div className='max-w-6xl mx-auto lg:px-4'>
+    <div className="max-w-6xl mx-auto lg:px-4">
       {cart && (
-        <div className='flex lg:flex-row flex-col lg:px-6'>
-          <div className='flex-1 p-6 space-y-6'>
-            <h1 className='text-3xl font-serif'>Checkout</h1>
+        <div className="flex lg:flex-row flex-col lg:px-6">
+          <div className="flex-1 p-6 space-y-6">
+            <h1 className="text-3xl font-serif">Checkout</h1>
             <ShippingDetail cart={cart} />
             <PaymentMethod />
-
             <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
           </div>
-          <div className='lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6'>
-            <div className='sticky top-4'>
+
+          <div className="lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6">
+            <div className="sticky top-4 space-y-4">
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
               </Card>
-              <div className='text-center mt-4'>
-                <span className='text-[14px] text-xs text-[rgb(0,199,82)] '>
-                  Earn{" "}
-                  {isRewartPointLoading ? 0 : Math.floor(rewardPoint) + " "}
+
+              {/* Reward Points Section */}
+              <div className="text-center">
+                <span className="text-[14px] text-xs text-[rgb(0,199,82)]">
+                  Earn {isRewartPointLoading ? 0 : Math.floor(rewardPoint) + " "}
                   reward points on this purchase (₹
                   {isRewartPointLoading ? 0 : Math.floor(rewardPoint / 10)})
+                </span>
+              </div>
+
+              {/* Please Note Section - Now directly below the reward points */}
+              <div className="bg-yellow-50 border border-yellow-100 rounded px-4 py-3 text-[13px] text-yellow-900">
+                <span className="font-semibold block mb-1">Please Note</span>
+                <span>
+                  Please note that our Sale Events might restrict the use of reward points. This is because while
+                  offering you some of our deepest discounts yet! However, this can vary depending on the terms and
+                  conditions of each specific sale or promotion.
                 </span>
               </div>
             </div>
           </div>
         </div>
       )}
-
-      <div className='mt-8 mb-4 px-10'>
-        <div className='bg-yellow-50 border border-yellow-100 rounded px-4 py-3 text-[13px] text-yellow-900'>
-          <span className='font-semibold block mb-1'>Please Note</span>
-          <span>
-            Please note that our Sale Events might restrict the use of reward
-            points. This is because while offering you some of our deepest
-            discounts yet! However, this can vary depending on the terms and
-            conditions of each specific sale or promotion.
-          </span>
-        </div>
-      </div>
     </div>
   )
 }

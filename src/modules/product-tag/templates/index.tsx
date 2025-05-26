@@ -6,9 +6,9 @@ import { useQueryState } from "nuqs"
 import type { FC } from "react"
 
 
-interface ProductTagTemplateProps {}
+interface ProductTagTemplateProps { }
 
-const ProductTagTemplate: FC<ProductTagTemplateProps> = ({}) => {
+const ProductTagTemplate: FC<ProductTagTemplateProps> = ({ }) => {
   const [brands] = useQueryState("brands")
   const [categories] = useQueryState("categories")
   const [collections] = useQueryState("collections")
@@ -21,7 +21,14 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({}) => {
   const [inStock] = useQueryState("inStock")
   const [sortBy] = useQueryState("sortBy")
   const [tag] = useQueryState("tag")
-  return (
+  return (<>
+    <div style={{ fontWeight: "bold", textAlign: "center", fontSize: 20, position: "relative", top: 15 }}>
+
+      {tag == "Bestsellers" ? "Best sellers" :
+        tag == "Travel+Kits+%26+Minis"? "Travel kits" :
+        tag}
+
+    </div>
     <SearchBoilerplate
       headerContent={<Banner attributes={attributes} tag={tag} />}
       brands={brands}
@@ -37,6 +44,7 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({}) => {
       inStock={inStock}
       tag={tag}
     />
+  </>
   )
 }
 export default ProductTagTemplate

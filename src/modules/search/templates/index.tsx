@@ -4,9 +4,9 @@ import type { FC } from "react"
 import Banner from "../components/banner"
 import SearchBoilerplate from "./search"
 
-interface SearchTemplateProps {}
+interface SearchTemplateProps { }
 
-const SearchTemplate: FC<SearchTemplateProps> = ({}) => {
+const SearchTemplate: FC<SearchTemplateProps> = ({ }) => {
   const [q] = useQueryState("q")
   const [brands] = useQueryState("brands")
   const [categories] = useQueryState("categories")
@@ -19,7 +19,13 @@ const SearchTemplate: FC<SearchTemplateProps> = ({}) => {
   const [minRating] = useQueryState("minRating")
   const [inStock] = useQueryState("inStock")
   const [sortBy] = useQueryState("sortBy")
-  return (
+  return (<>
+    <div style={{ fontWeight: "bold", textAlign: "center", fontSize: 20, position: "relative", top: 15 }}>
+      
+    {sortBy=="new"?"New products":
+    "Products"}
+
+    </div>
     <SearchBoilerplate
       q={q}
       headerContent={<Banner attributes={attributes} />}
@@ -35,6 +41,7 @@ const SearchTemplate: FC<SearchTemplateProps> = ({}) => {
       sortBy={sortBy}
       inStock={inStock}
     />
+  </>
   )
 }
 export default SearchTemplate

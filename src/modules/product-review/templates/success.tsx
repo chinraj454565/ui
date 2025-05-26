@@ -23,7 +23,7 @@ const ProductReviewSuccessTemplate: FC<ProductReviewSuccessTemplateProps> = ({
       <Button
         component={Link}
         className='uppercase'
-        href={`/product/${productHandle}`}
+        href={`/search`}
       >
         Continue Shopping
       </Button>
