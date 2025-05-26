@@ -42,8 +42,8 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
         onInit={() => setTimeout(() => setIsInitialized(true), 50)}
         className={`products-carousel ${!isInitialized ? "initializing" : ""}`}
         breakpoints={{
-          0: { slidesPerView: 1 },
-          640: { slidesPerView: 1.2 },
+          0: { slidesPerView: 1.2 },
+          640: { slidesPerView: 1.3 },
           768: { slidesPerView: 1.6 },
           1024: { slidesPerView: 1.6 },
           1280: { slidesPerView: 1.6 },
