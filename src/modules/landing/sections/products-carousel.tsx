@@ -29,7 +29,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
   }, [])
 
   return (
-    <div className='relative w-full my-2'>
+    <div className='relative w-full my-[6px]'>
       <Swiper
         modules={[Navigation]}
         navigation
@@ -53,7 +53,7 @@ const ProductsCarousel: FC<ProductsCarouselProps> = ({ sliders }) => {
           <SwiperSlide
             key={index}
             className={cn(
-              "w-full px-1",
+              "w-full px-[3px]",
               isInitialized ? "transition-all duration-300" : ""
             )}
           >
