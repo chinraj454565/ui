@@ -6,7 +6,7 @@ interface WistlistTemplateProps {}
 const WistlistTemplate: FC<WistlistTemplateProps> = () => {
   return (
     <div className='container'>
-      <div className='flex items-center border-b pb-3 justify-between'>
+      <div className='flex items-center justify-between'>
         {/* <ShareButton /> */}
         {/* <SortDropdown /> */}
       </div>
