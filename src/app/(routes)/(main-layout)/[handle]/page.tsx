@@ -61,7 +61,6 @@ export default async function Page({ params }: { params: { handle: string } }) {
     return notFound()
   }
   const pageData = page?.data
-  console.log(pageData)
 
   return (
     <>

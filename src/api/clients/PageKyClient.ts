@@ -18,12 +18,26 @@ export class PageClient extends KyCrudClient<IPage> {
   }
 
   async one(handle: string): Promise<IApiResponse<IPage>> {
-    return this.get<IPage>(`/${handle}`, {
-      cache: "default",
-      next: {
-        tags: [`page/${handle}`],
-        revalidate: 3600,
-      },
-    })
+    try {
+      return this.get<IPage>(`/${handle}`, {
+        cache: "default",
+        next: {
+          tags: [`page/${handle}`],
+          revalidate: 3600,
+        },
+      })
+    } catch (error) {
+      console.error(error)
+      return {
+        statusCode: 500,
+        data: null,
+        success: false,
+        errors: {
+          message: "Internal server error",
+        },
+        path: "",
+        message: "Internal server error",
+      }
+    }
   }
 }

@@ -44,6 +44,11 @@ interface BlogsProps {
 // ]
 
 const Blogs: FC<BlogsProps> = ({ posts }) => {
+  // Don't render the section if there are no posts
+  if (!posts || posts.length === 0) {
+    return null
+  }
+
   return (
     <div className='container'>
       <div>
@@ -80,7 +85,7 @@ const Blogs: FC<BlogsProps> = ({ posts }) => {
         modules={[Navigation]}
         navigation
       >
-        {posts?.map((post) => (
+        {posts.map((post) => (
           <SwiperSlide className='h-full' key={post.title.rendered}>
             <BlogCard post={post} />
           </SwiperSlide>

@@ -52,10 +52,14 @@ export default async function LandingTemplate({
       </div>
 
       <Guidance />
-      <div className='container my-8'>
-        <Divider />
-      </div>
-      <Blogs posts={posts} />
+      {posts && posts.length > 0 && (
+        <>
+          <div className='container my-8'>
+            <Divider />
+          </div>
+          <Blogs posts={posts} />
+        </>
+      )}
 
       {/* <TrendingPicks />
 
