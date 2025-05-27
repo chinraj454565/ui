@@ -101,17 +101,17 @@ const Footer: FC<FooterProps> = () => {
           <FooterAccordion
             title='About Beauty Barn'
             links={[
-              { title: "About Beauty Barn", href: "https://beta.beautybarn.in/aboutus" },
+              { title: "About Beauty Barn", href: "/aboutus" },
               {
                 title: "Blog",
                 href: "https://blog.beautybarn.in/",
                 target: "_blank",
               },
-              { title: "Beauty Barn Values", href: "https://beta.beautybarn.in/values" },
+              { title: "Beauty Barn Values", href: "/values" },
               { title: "Affiliates", href: "/affiliate" },
               {
                 title: "Beauty Barn Consultation",
-                href: "https://beta.beautybarn.in/consult",
+                href: "/consult",
               },
               { title: "Gift Cards", href: "/gift-cards" },
               {
@@ -124,7 +124,7 @@ const Footer: FC<FooterProps> = () => {
             title='My Beauty Barn'
             links={[
               { title: "My Beauty Barn", href: "/account/info" },
-              { title: "Beauty Barn Rewards", href: "https://beta.beautybarn.in/rewards-bazaar" },
+              { title: "Beauty Barn Rewards", href: "/rewards-bazaar" },
               { title: "Account Settings", href: "/account/info" },
               {
                 title: "Beauty Recommendations",
