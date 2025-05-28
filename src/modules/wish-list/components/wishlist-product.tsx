@@ -48,9 +48,9 @@ const WishlistProduct: FC<WishlistProductProps> = ({ product }) => {
 
             <div className='mt-2 group-hover:underline'>
               <p className='text-sm'>{product?.product?.subtitle}</p>
-              <p className='text-xs text-gray-400'>
+              {/* <p className='text-xs text-gray-400'>
                 {renderOptionValues(product?.variant)}
-              </p>
+              </p> */}
               <p className='text-sm font-bold pt-3 lg:pt-0'>
                 <Rupee value={product?.variant?.currentPrice} />
               </p>
