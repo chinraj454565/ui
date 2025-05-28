@@ -12,7 +12,7 @@ const HeaderSocialBar: FC = () => {
   return (
     <div className='w-full px-4 py-2 flex justify-between items-center text-sm  text-white'>
       {/* Left side - Social Icons */}
-      <div className='flex gap-4 items-center'>
+      <div className='flex gap-2 lg:gap-3 xl:gap-4 items-center'>
         <Link
           href='https://www.instagram.com/beautybarnindia/#'
           target='_blank'

@@ -460,7 +460,7 @@ const LowerNavbar: FC = () => {
         <div className='relative bg-[#D93C7F] text-white'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
-            <div className='flex items-center gap-8 text-sm flex-nowrap hide-scrollbar touch-pan-x'>
+            <div className='flex w-full justify-between lg:items-center gap-4 md:gap-2 lg:gap-5 xl:gap-8 text-sm flex-nowrap hide-scrollbar touch-pan-x'>
               {renderTopLevelCategories()}
             </div>
 

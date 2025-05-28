@@ -8,6 +8,7 @@ export interface IProductReview {
   rating: number
   title: string
   comment: string
+  isPurchased: boolean
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null

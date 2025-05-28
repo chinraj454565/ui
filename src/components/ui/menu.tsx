@@ -29,7 +29,7 @@ const Menu: FC<MenuProps> = ({
         onClick={onClose}
         onMouseOver={() => setOpen(true)}
         onMouseLeave={onClose}
-        className='flex items-center whitespace-nowrap text-white py-4 px-4 text-sm hover:cursor-pointer relative group'
+        className='flex items-center whitespace-nowrap text-white py-4 px-3 lg:px-4 text-sm hover:cursor-pointer relative group'
       >
         {render}
 
