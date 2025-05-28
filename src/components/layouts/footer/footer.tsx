@@ -101,7 +101,7 @@ const Footer: FC<FooterProps> = () => {
           <FooterAccordion
             title='About Beauty Barn'
             links={[
-              { title: "About Beauty Barn", href: "/aboutus" },
+              { title: "About Beauty Barn", href: "/about-us" },
               {
                 title: "Blog",
                 href: "https://blog.beautybarn.in/",
