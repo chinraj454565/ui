@@ -25,9 +25,11 @@ const ReviewCard: FC<ReviewCardProps> = ({ review }) => {
       <div className='lg:w-[200px] flex justify-between lg:flex-col space-y-3'>
         <div className='space-y-3 flex flex-col'>
           <Rating value={review?.rating} color='primary' readOnly />
-          <p className='text-xs text-emerald-600 font-light'>
-            Verified Purchase
-          </p>
+          {review.isPurchased && (
+            <p className='text-xs text-emerald-600 font-light'>
+              Verified Purchase
+            </p>
+          )}
         </div>
         <p className='text-gray-500 text-sm'>
           {new Date(review.createdAt).toLocaleDateString()}
