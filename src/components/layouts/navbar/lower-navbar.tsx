@@ -33,9 +33,9 @@ const LowerNavbar: FC = () => {
         href: "/search",
         images: [
           {
-            src: "https://beautybarn.in/wp-content/uploads/2021/06/conscious-beauty-header.jpg",
+            src: "/consciuosBeauty.png",
             title: "Conscious Beauty",
-            url: "https://beautybarn.in/conscious-beauty/",
+            url: "/conscious-beauty",
           },
         ],
         subItems: [
