@@ -1,5 +1,4 @@
 "use client"
-
 import { useSubscribeToStockNotification } from "@/modules/product/mutations/stockNotification"
 import { useCheckStockNotification } from "@/modules/product/queries/user-stock-notification"
 import { Button } from "@mantine/core"
@@ -8,11 +7,13 @@ import { useEffect, useState } from "react"
 interface NotifyMeButtonProps {
   email: string
   variantId: string
+  className?: string
 }
 
 const NotifyMeButton: React.FC<NotifyMeButtonProps> = ({
   email,
   variantId,
+  className,
 }) => {
   const { mutate, isPending } = useSubscribeToStockNotification()
   const {
@@ -50,18 +51,17 @@ const NotifyMeButton: React.FC<NotifyMeButtonProps> = ({
 
   return (
     <Button
-      size='lg'
-      fullWidth
-      className={`rounded-full  text-lg mt-2 ${
+      size="compact-lg"
+      className={`h-[40px] rounded-full text-sm md:text-base ${
         subscribed
           ? "bg-gray-300 text-gray-500 cursor-not-allowed"
           : "bg-[#AE235B] hover:bg-[#77183E] text-white"
-      }`}
+      } ${className || ""}`}
       onClick={handleSubscribe}
       loading={isPending}
       disabled={subscribed}
     >
-      {subscribed ? "Already Subscribed" : "Notify Me When Available"}
+      {subscribed ? "Subscribed" : "Notify Me"}
     </Button>
   )
 }
