@@ -1,0 +1,196 @@
+{
+  "overall_assessment": "Needs Attention",
+  "skin_type": "Dry",
+  "skin_tone": "Pink",
+  "perceived_age": 32,
+  "eye_age": 33,
+  "conditions": {
+    "acne": 13,
+    "redness": 47,
+    "eye_area": 80,
+    "uniformness": 56,
+    "pigmentation": 71,
+    "lines": 85,
+    "pores": 80
+  },
+  "quality_metrics": {
+    "overall": 79.6,
+    "sharpness": 69.1,
+    "brightness": 69.7,
+    "contrast": 100
+  },
+  "skin_metrics": {
+    "melanin_index": -18.782838762032593,
+    "erythema_index": 93.09424527355264,
+    "yellowness_index": 97.65468824698515,
+    "tewl_simulation": 23.67030657710571,
+    "sebum_content": 141.67286574354443,
+    "skin_ph": 5.632741184663549,
+    "hydration_level": 74.95508310764012,
+    "barrier_function_index": 67.95036123457521,
+    "color_uniformity": 60.62189055011148,
+    "brightness_mean": 142.90974388786617,
+    "brightness_std": 38.97342343564003,
+    "color_temperature": 1.7169749407469346,
+    "average_saturation": 0.4298458315999057,
+    "ita_value": 34.67467028745796,
+    "skin_tone_classification": "Medium",
+    "skin_type_details": {
+      "skin_type": "Dry",
+      "primary_type": "dry",
+      "secondary_type": "combination",
+      "confidence": 50.0,
+      "metrics": {
+        "oil_indicator": 81.48037447373862,
+        "texture_roughness": 38.97342343564003,
+        "uniformity": 0.0006399195155597128,
+        "redness_ratio": 0.7569822770898026,
+        "moisture_indicator": 0.09861744410778636
+      },
+      "scores": {
+        "oily": 0.0,
+        "normal": 25.0,
+        "combination": 30.0,
+        "dry": 50.0,
+        "sensitive": 15.0
+      }
+    }
+  },
+  "scientific_analysis": {
+    "ita_value": 34.67467028745796,
+    "melanin_index": -18.782838762032593,
+    "erythema_index": 93.09424527355264,
+    "yellowness_index": 97.65468824698515,
+    "tewl_simulation": 23.67030657710571,
+    "sebum_content": 141.67286574354443,
+    "skin_ph": 5.632741184663549,
+    "hydration_level": 74.95508310764012,
+    "barrier_function_index": 67.95036123457521
+  },
+  "analysis_metadata": {
+    "embedding_shape": [6144],
+    "model_version": "3.0.0",
+    "analysis_timestamp": 1748966791.1794949,
+    "features_detected": 8,
+    "facial_region_analysis": true,
+    "scientific_metrics_enabled": true,
+    "timestamp": "2025-06-03T21:51:33.131491",
+    "folder_path": "analysis_results/analysis_20250603_214916_975"
+  },
+  "background_removed_image": "data:image/jpeg;base64,/......smtS2veea4/Q7x2IBrorSQkA0Gb3P/Z",
+  "product_recommendations": {
+    "success": true,
+    "primary_concerns": ["acne", "redness", "uniformness"],
+    "skin_type": "Dry",
+    "overall_assessment": "Needs Attention",
+    "recommendations": [
+      {
+        "id": "ikgpec7ji85xu9knvtfqzg2x",
+        "title": "COSRX 2-Step Dry Skin Relief Duo",
+        "description": "Is dry, flaky skin holding you back? Our 2-Step Dry Skin Relief Duo features a moisturizing cleanser/face wash and sunscreen that doubles as a moisturizer. This set is the ultimate solution for men se...",
+        "brand": "",
+        "price": 1260.0,
+        "regular_price": 2100.0,
+        "special_price": 1260.0,
+        "has_special_price": true,
+        "price_display": "\u20b91260 (was \u20b92100)",
+        "image_url": "https://beautybarn-new.blr1.cdn.digitaloceanspaces.com/assets/2024/10/Artboard-3-copy.png",
+        "cart_url": "https://bb3.ashwinsrivastava.com/product/cosrx-2-step-dry-skin-relief-duo",
+        "handle": "cosrx-2-step-dry-skin-relief-duo",
+        "relevance_score": 36.0
+      },
+      {
+        "id": "wcij18oaxb8ubo7vdea93gyw",
+        "title": "COSRX Refresh AHA BHA Vitamin C Daily Cream 50ml",
+        "description": "COSRX AHA BHA Vitamin C Daily Cream: Nourish &amp; Brighten Your Skin Struggling with dry, uneven skin? The COSRX AHA BHA Vitamin C Daily Cream provides deep hydration and brightening effects with a b...",
+        "brand": "Cosrx",
+        "price": 1155.0,
+        "regular_price": 1650.0,
+        "special_price": 1155.0,
+        "has_special_price": true,
+        "price_display": "\u20b91155 (was \u20b91650)",
+        "image_url": "https://beautybarn-new.blr1.cdn.digitaloceanspaces.com/assets/2022/11/2-1.jpg",
+        "cart_url": "https://bb3.ashwinsrivastava.com/product/cosrx-refresh-aha-bha-vitamin-c-daily-cream-50ml",
+        "handle": "cosrx-refresh-aha-bha-vitamin-c-daily-cream-50ml",
+        "relevance_score": 33.0
+      },
+      {
+        "id": "lso2d6fws2vqnrcteno2s40o",
+        "title": "COSRX Refresh AHA BHA Vitamin C Booster Serum 30ml",
+        "description": "COSRX AHA BHA Vitamin C Booster Serum: Revitalize &amp; Rejuvenate Your Skin Are you looking for a solution to tired, uneven skin? The COSRX AHA BHA Vitamin C Booster Serum is your answer! This powerf...",
+        "brand": "Cosrx",
+        "price": 1225.0,
+        "regular_price": 1750.0,
+        "special_price": 1225.0,
+        "has_special_price": true,
+        "price_display": "\u20b91225 (was \u20b91750)",
+        "image_url": "https://beautybarn-new.blr1.cdn.digitaloceanspaces.com/assets/2022/11/2-2.jpg",
+        "cart_url": "https://bb3.ashwinsrivastava.com/product/cosrx-refresh-aha-bha-vitamin-c-booster-serum-30ml",
+        "handle": "cosrx-refresh-aha-bha-vitamin-c-booster-serum-30ml",
+        "relevance_score": 32.5
+      },
+      {
+        "id": "c13oolyccglr7jnn31l0bggb",
+        "title": "COSRX Intense Hydration Bundle",
+        "description": "Intense Hydration - Delivered This curated COSRX skincare set is handpicked for anyone with aging skin, rough skin texture, dryness, seeking to deeply hydrate and revitalize the skin, leaving it soft,...",
+        "brand": "",
+        "price": 5005.0,
+        "regular_price": 7150.0,
+        "special_price": 5005.0,
+        "has_special_price": true,
+        "price_display": "\u20b95005 (was \u20b97150)",
+        "image_url": "https://beautybarn-new.blr1.cdn.digitaloceanspaces.com/assets/2024/11/Artboard-12-4.jpg",
+        "cart_url": "https://bb3.ashwinsrivastava.com/product/cosrx-intense-hydration-bundle",
+        "handle": "cosrx-intense-hydration-bundle",
+        "relevance_score": 32.0
+      },
+      {
+        "id": "mye9txwony1ju1ad6bius7bj",
+        "title": "Isntree Chestnut LHA Jelly Cleansing Oil 150ml | CLEARANCE SALE",
+        "description": "If you\u2019ve been searching for a non-greasy, deep-cleansing oil that refines pores without irritation, the Chestnut LHA Jelly Cleansing Oil from Isntree is the one! This cleansing oil is a game-changer ...",
+        "brand": "Isntree",
+        "price": 699.0,
+        "regular_price": 1750.0,
+        "special_price": 699.0,
+        "has_special_price": true,
+        "price_display": "\u20b9699 (was \u20b91750)",
+        "image_url": "https://beautybarn-new.blr1.cdn.digitaloceanspaces.com/assets/2023/08/4-6.jpg",
+        "cart_url": "https://bb3.ashwinsrivastava.com/product/isntree-chestnut-lha-jelly-cleansing-oil-150ml",
+        "handle": "isntree-chestnut-lha-jelly-cleansing-oil-150ml",
+        "relevance_score": 32.0
+      },
+      {
+        "id": "gfjy8eegzpbutibni5co6jon",
+        "title": "COSRX AC Collection Calming Foam Cleanser 150ml",
+        "description": "Deep Cleanse + Acne Care + Skin Soothing \u2013 All in One! Say goodbye to breakouts and hello to calm, clear skin! The COSRX AC Collection Calming Foam Cleanser is a gentle yet powerful daily cleanser des...",
+        "brand": "Cosrx",
+        "price": 805.0,
+        "regular_price": 1150.0,
+        "special_price": 805.0,
+        "has_special_price": true,
+        "price_display": "\u20b9805 (was \u20b91150)",
+        "image_url": "https://beautybarn-new.blr1.cdn.digitaloceanspaces.com/assets/2019/10/ACCollectionCleanser_01_720x.webp",
+        "cart_url": "https://bb3.ashwinsrivastava.com/product/cosrx-ac-collection-calming-foam-cleanser-150ml",
+        "handle": "cosrx-ac-collection-calming-foam-cleanser-150ml",
+        "relevance_score": 30.5
+      }
+    ],
+    "total_products_analyzed": 325,
+    "recommendation_count": 6
+  },
+  "image_paths": {
+    "original_image": "/analysis_results/analysis_20250603_214916_975/original_image.jpg",
+    "processed_image": "/analysis_results/analysis_20250603_214916_975/processed_image.jpg",
+    "background_removed_image": "/analysis_results/analysis_20250603_214916_975/background_removed_image.jpg",
+    "annotated_images": {
+      "redness": "/analysis_results/analysis_20250603_214916_975/annotated_redness.jpg",
+      "acne": "/analysis_results/analysis_20250603_214916_975/annotated_acne.jpg",
+      "lines": "/analysis_results/analysis_20250603_214916_975/annotated_lines.jpg",
+      "pores": "/analysis_results/analysis_20250603_214916_975/annotated_pores.jpg",
+      "pigmentation": "/analysis_results/analysis_20250603_214916_975/annotated_pigmentation.jpg",
+      "eye_area": "/analysis_results/analysis_20250603_214916_975/annotated_eye_area.jpg",
+      "uniformness": "/analysis_results/analysis_20250603_214916_975/annotated_uniformness.jpg",
+      "combined": "/analysis_results/analysis_20250603_214916_975/annotated_combined.jpg"
+    }
+  }
+}
