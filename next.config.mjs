@@ -17,6 +17,9 @@ const nextConfig = {
 			{
 				hostname: 'beautybarn.in',
 			},
+			{
+				hostname: 'bbskinai.ashwinsrivastava.com',
+			},
 		],
 	},
 	rewrites: async () => {

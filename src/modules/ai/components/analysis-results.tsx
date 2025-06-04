@@ -1,20 +1,90 @@
 "use client"
 
 import { SkinAnalysisResponse } from "@/api/clients/SkinAnalyzerClient"
+import { useSession } from "@/modules/auth/queries/use-session"
+import { useAuthModalStore } from "@/modules/auth/store"
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import OImage from "@/modules/common/components/o-image"
-import { Button, Progress } from "@mantine/core"
+import { Badge, Button, Progress, Tabs } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
+import { useState } from "react"
+import { HiShoppingCart } from "react-icons/hi2"
+import { toast } from "react-toastify"
 
 interface AnalysisResultsProps {
   results: SkinAnalysisResponse
   onNewAnalysis: () => void
 }
 
+interface AIProduct {
+  brand: string
+  cart_url: string
+  description: string
+  handle: string
+  has_special_price: boolean
+  id: string
+  image_url: string
+  price: number
+  price_display: string
+  regular_price: number
+  relevance_score: number
+  special_price: number
+  title: string
+  variant_id: string
+}
+
 export default function AnalysisResults({
   results,
   onNewAnalysis,
 }: AnalysisResultsProps) {
+  const { isAuthenticated } = useSession()
+  const { setCurrentView } = useAuthModalStore()
+
+  const { addItemToCart, cart } = useCartManager()
+  const [activeTab, setActiveTab] = useState<string | null>("original")
+  const [loadingProducts, setLoadingProducts] = useState<Set<string>>(new Set())
+  const [addingAllProducts, setAddingAllProducts] = useState(false)
+
+  // Helper function to check if a product variant is out of stock
+  const isProductOutOfStock = (product: any): boolean => {
+    // Since we don't have variant info from the AI API, we'll assume products are in stock
+    // In a real implementation, you'd fetch stock info from your product API
+    return false
+  }
+
+  // Helper function to handle adding a single product to cart
+  const handleAddToCart = async (product: AIProduct) => {
+    if (isProductOutOfStock(product)) {
+      toast.error("This product is currently out of stock")
+      return
+    }
+
+    addItemToCart(product.variant_id, product.id, 1)
+  }
+
+  // Helper function to handle adding all products to cart
+  const handleAddAllToCart = async () => {
+    const availableProducts =
+      results.product_recommendations.recommendations.filter(
+        (product) => !isProductOutOfStock(product)
+      )
+
+    if (availableProducts.length === 0) {
+      toast.error("No products are currently available")
+      return
+    }
+
+    setAddingAllProducts(true)
+
+    availableProducts.forEach(async (product) => {
+      addItemToCart(product.variant_id, product.id, 1)
+      await new Promise((resolve) => setTimeout(resolve, 1000))
+    })
+
+    toast.success(`${availableProducts.length} products added to cart`)
+    setAddingAllProducts(false)
+  }
   const getAssessmentColor = (assessment: string) => {
     switch (assessment.toLowerCase()) {
       case "excellent":
@@ -125,62 +195,169 @@ export default function AnalysisResults({
             </div>
           </div>
 
-          {/* Visual Analysis Results */}
-          <div className='grid grid-cols-1 lg:grid-cols-2 gap-8'>
-            {/* Image Display */}
-            <div className='bg-white rounded-2xl shadow-lg p-6'>
-              <h3 className='text-xl font-semibold text-gray-700 mb-4'>
-                Visual Analysis Results
-              </h3>
-              {results.background_removed_image && (
-                <div className='relative aspect-square rounded-lg overflow-hidden'>
-                  <Image
-                    src={results.background_removed_image}
-                    alt='Analyzed skin'
-                    fill
-                    className='object-cover'
-                  />
-                </div>
-              )}
-            </div>
+          {/* Enhanced Visual Analysis Results */}
+          <div className='bg-white rounded-2xl shadow-lg p-6'>
+            <h3 className='text-xl font-semibold text-gray-700 mb-6'>
+              Visual Analysis Results
+            </h3>
 
-            {/* Detailed Conditions Analysis */}
-            <div className='bg-white rounded-2xl shadow-lg p-6'>
-              <h3 className='text-xl font-semibold text-gray-700 mb-4'>
-                Detailed Conditions Analysis
-              </h3>
-              <div className='space-y-4'>
-                {Object.entries(results.conditions).map(
-                  ([condition, value]) => (
-                    <div key={condition} className='space-y-2'>
-                      <div className='flex justify-between items-center'>
-                        <span className='capitalize text-gray-700 font-medium'>
-                          {condition.replace("_", " ")}
-                        </span>
-                        <span className='text-sm font-semibold'>{value}%</span>
+            <Tabs value={activeTab} onChange={setActiveTab} className='w-full'>
+              <Tabs.List className='grid grid-cols-3 lg:grid-cols-9 gap-1 mb-6'>
+                <Tabs.Tab value='original' className='text-xs'>
+                  Original
+                </Tabs.Tab>
+                <Tabs.Tab value='redness' className='text-xs'>
+                  Redness
+                </Tabs.Tab>
+                <Tabs.Tab value='acne' className='text-xs'>
+                  Acne
+                </Tabs.Tab>
+                <Tabs.Tab value='lines' className='text-xs'>
+                  Lines
+                </Tabs.Tab>
+                <Tabs.Tab value='pores' className='text-xs'>
+                  Pores
+                </Tabs.Tab>
+                <Tabs.Tab value='pigmentation' className='text-xs'>
+                  Pigmentation
+                </Tabs.Tab>
+                <Tabs.Tab value='eye_area' className='text-xs'>
+                  Eye Area
+                </Tabs.Tab>
+                <Tabs.Tab value='uniformness' className='text-xs'>
+                  Uniformness
+                </Tabs.Tab>
+                <Tabs.Tab value='combined' className='text-xs'>
+                  Combined
+                </Tabs.Tab>
+              </Tabs.List>
+
+              <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
+                {/* Image Display */}
+                <div className='space-y-4'>
+                  <Tabs.Panel value='original'>
+                    {results.image_paths.background_removed_image && (
+                      <div className='relative aspect-square rounded-lg overflow-hidden bg-gray-100'>
+                        <Image
+                          src={`${process.env.NEXT_PUBLIC_AI_SKIN_API_URL}${results.image_paths.background_removed_image}`}
+                          alt='Original processed image'
+                          fill
+                          className='object-cover'
+                          unoptimized={true}
+                        />
                       </div>
-                      <Progress
-                        value={value}
-                        color={getConditionColor(value)}
-                        size='md'
-                        radius='xl'
-                      />
-                    </div>
-                  )
-                )}
+                    )}
+                    <p className='text-sm text-gray-600 text-center'>
+                      Original processed image showing the analyzed skin area
+                    </p>
+                  </Tabs.Panel>
+
+                  {Object.entries(
+                    results.image_paths?.annotated_images || {}
+                  ).map(([key, imagePath]) => (
+                    <Tabs.Panel key={key} value={key}>
+                      <div className='relative aspect-square rounded-lg overflow-hidden bg-gray-100'>
+                        <Image
+                          src={`${process.env.NEXT_PUBLIC_AI_SKIN_API_URL}${imagePath}`}
+                          alt={`${key.replace("_", " ")} analysis`}
+                          fill
+                          className='object-cover'
+                          unoptimized={true}
+                        />
+                      </div>
+                      <p className='text-sm text-gray-600 text-center mt-2'>
+                        {key.replace("_", " ").charAt(0).toUpperCase() +
+                          key.replace("_", " ").slice(1)}{" "}
+                        analysis highlighting detected areas
+                      </p>
+                    </Tabs.Panel>
+                  ))}
+                </div>
+
+                {/* Detailed Conditions Analysis */}
+                <div className='space-y-4'>
+                  <h4 className='text-lg font-semibold text-gray-700 border-b pb-2'>
+                    Detailed Conditions Analysis
+                  </h4>
+                  <div className='space-y-4'>
+                    {Object.entries(results.conditions).map(
+                      ([condition, value]) => (
+                        <div key={condition} className='space-y-2'>
+                          <div className='flex justify-between items-center'>
+                            <span className='capitalize text-gray-700 font-medium'>
+                              {condition.replace("_", " ")}
+                            </span>
+                            <span className='text-sm font-semibold'>
+                              {value}%
+                            </span>
+                          </div>
+                          <Progress
+                            value={value}
+                            color={getConditionColor(value)}
+                            size='md'
+                            radius='xl'
+                          />
+                        </div>
+                      )
+                    )}
+                  </div>
+                </div>
               </div>
-            </div>
+            </Tabs>
           </div>
 
-          {/* Product Recommendations */}
+          {/* Enhanced Product Recommendations */}
           {results.product_recommendations?.recommendations && (
             <div className='bg-white rounded-2xl shadow-lg p-6'>
-              <h3 className='text-xl font-semibold text-gray-700 mb-6'>
-                Recommended Skincare Products
-              </h3>
+              <div className='flex items-center justify-between mb-6'>
+                <h3 className='text-xl font-semibold text-gray-700'>
+                  Recommended Skincare Products
+                </h3>
+                <Button
+                  variant='filled'
+                  color='primary'
+                  leftSection={<HiShoppingCart />}
+                  loading={addingAllProducts}
+                  onClick={handleAddAllToCart}
+                  disabled={
+                    results.product_recommendations.recommendations.length === 0
+                  }
+                >
+                  Add All to Cart
+                </Button>
+              </div>
+
+              {/* Primary Concerns Display */}
+              {results.product_recommendations.primary_concerns && (
+                <div className='mb-6 p-4 bg-primary/5 rounded-lg border border-primary/20'>
+                  <h4 className='text-sm font-semibold text-gray-700 mb-2'>
+                    Primary Skin Concerns Addressed:
+                  </h4>
+                  <div className='flex flex-wrap gap-2'>
+                    {results.product_recommendations.primary_concerns.map(
+                      (concern) => (
+                        <Badge
+                          key={concern}
+                          variant='light'
+                          color='primary'
+                          size='sm'
+                          className='capitalize'
+                        >
+                          {concern.replace("_", " ")}
+                        </Badge>
+                      )
+                    )}
+                  </div>
+                </div>
+              )}
+
               <p className='text-gray-600 mb-6'>
                 Based on your skin analysis, we recommend these products to
-                address your specific concerns.
+                address your specific concerns. Each product has been carefully
+                selected based on your skin type (
+                {results.product_recommendations.skin_type}) and overall
+                assessment ({results.product_recommendations.overall_assessment}
+                ).
               </p>
 
               <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
@@ -193,8 +370,8 @@ export default function AnalysisResults({
                     >
                       <div className='relative aspect-square mb-4 rounded-lg overflow-hidden'>
                         <OImage
-                          height={100}
-                          width={100}
+                          height={500}
+                          width={500}
                           src={product.image_url}
                           alt={product.title}
                           className='object-cover'
@@ -221,17 +398,37 @@ export default function AnalysisResults({
                           {product.relevance_score}% match
                         </div>
                       </div>
-                      <Link href={product.cart_url} target='_blank'>
+
+                      {/* Enhanced Cart Actions */}
+                      <div className='flex gap-2'>
                         <Button
                           variant='filled'
                           color='primary'
                           radius='xl'
                           size='sm'
                           fullWidth
+                          leftSection={<HiShoppingCart size={16} />}
+                          loading={loadingProducts.has(product.id)}
+                          onClick={() => handleAddToCart(product)}
+                          disabled={isProductOutOfStock(product)}
                         >
-                          View Product
+                          {isProductOutOfStock(product)
+                            ? "Out of Stock"
+                            : "Add to Cart"}
                         </Button>
-                      </Link>
+
+                        <Link href={product.cart_url} target='_blank'>
+                          <Button
+                            variant='outline'
+                            color='primary'
+                            radius='xl'
+                            size='sm'
+                            fullWidth
+                          >
+                            View Product Details
+                          </Button>
+                        </Link>
+                      </div>
                     </div>
                   ))}
               </div>

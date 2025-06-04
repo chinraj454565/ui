@@ -76,7 +76,10 @@ export default function ImageUpload({
 
             <div className='flex flex-col sm:flex-row gap-3 justify-center items-center'>
               <button
-                onClick={onAnalyze}
+                onClick={(e) => {
+                  e.stopPropagation() // Prevent dropzone click
+                  onAnalyze()
+                }}
                 disabled={isLoading}
                 className='flex items-center gap-2 bg-pink-500 hover:bg-pink-600 disabled:bg-pink-300 text-white px-6 py-3 rounded-full font-medium transition-colors min-w-[160px] justify-center'
               >
@@ -85,7 +88,8 @@ export default function ImageUpload({
               </button>
 
               <button
-                onClick={() => {
+                onClick={(e) => {
+                  e.stopPropagation() // Prevent dropzone click
                   setPreview(null)
                   onImageClear?.()
                   // Reset file input

@@ -87,6 +87,7 @@ export interface SkinAnalysisResponse {
     overall_assessment: string
     recommendations: Array<{
       id: string
+      variant_id: string
       title: string
       description: string
       brand: string
