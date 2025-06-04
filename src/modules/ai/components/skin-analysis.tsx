@@ -6,6 +6,7 @@ import {
 } from "@/api/clients/SkinAnalyzerClient"
 import { useState } from "react"
 import { toast } from "react-toastify"
+import AnalysisLoader from "./analysis-loader"
 import AnalysisResults from "./analysis-results"
 import ImageUpload from "./image-upload"
 
@@ -74,17 +75,6 @@ export default function SkinAnalysis() {
             onImageClear={handleImageClear}
             isLoading={isLoading}
           />
-
-          {isLoading && (
-            <div className='mt-8 text-center'>
-              <div className='inline-flex items-center space-x-2 text-primary'>
-                <div className='animate-spin rounded-full h-6 w-6 border-b-2 border-primary'></div>
-                <span className='text-lg font-medium'>
-                  Analyzing your skin... This may take a few moments.
-                </span>
-              </div>
-            </div>
-          )}
         </div>
 
         <div className='mt-12 text-center text-sm text-gray-500'>
@@ -94,6 +84,9 @@ export default function SkinAnalysis() {
           </p>
         </div>
       </div>
+
+      {/* Analysis Loader Overlay */}
+      <AnalysisLoader isVisible={isLoading} />
     </div>
   )
 }
