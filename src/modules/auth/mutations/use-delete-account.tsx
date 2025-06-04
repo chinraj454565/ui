@@ -52,7 +52,7 @@ export const useConfirmDeleteAccount = () => {
 
       // Return the response data for further processing
       // (we'll show a modal instead of redirecting)
-      return response.data?.data
+      return response.data?.data as any
     },
     onError: (error: IApiError) => {
       toast.error(
