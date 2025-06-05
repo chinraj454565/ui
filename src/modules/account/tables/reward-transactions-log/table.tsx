@@ -23,6 +23,7 @@ const CustomerRewardTransactionsTable: FC<
     { accessor: "expiresAt", title: "Expires At" },
     { accessor: "reason", title: "Reason" },
     { accessor: "date", title: "Date" },
+    { accessor: "expiresAt", title: "Expiry Date" },
   ]
 
   return (
@@ -64,6 +65,19 @@ const CustomerRewardTransactionsTable: FC<
                     year: "numeric",
                   })}
                 </Table.Td>
+                <Table.Td>
+                  {transaction.expiresAt
+                    ? new Date(transaction.expiresAt).toLocaleDateString(
+                        "en-US",
+                        {
+                          month: "2-digit",
+                          day: "2-digit",
+                          year: "numeric",
+                        }
+                      )
+                    : "-"}
+                </Table.Td>
+                s
               </Table.Tr>
             ))}
           </Table.Tbody>
