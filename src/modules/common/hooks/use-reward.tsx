@@ -11,7 +11,7 @@ export const useReward = ({ amount }: { amount: number }) => {
   const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
   const rewardPoint = useMemo(() => {
     if (!amount) return 0
-    return Math.floor((amount / 100) * rewardPercent)
+    return Math.ceil((amount / 100) * rewardPercent)
   }, [amount, rewardPercent])
 
   return {

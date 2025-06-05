@@ -40,11 +40,11 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   const rewardPoints = useMemo(() => {
     if (!amount || !rewardPercentage?.data?.data?.value) return 0
     const percent = Number(rewardPercentage.data.data.value) || 0
-    return Math.floor((amount / 100) * percent)
+    return Math.ceil((amount / 100) * percent)
   }, [amount, rewardPercentage])
 
   const inRupee = useMemo(() => {
-    return `₹${Math.floor(rewardPoints / 10)}`
+    return `₹${Math.ceil(rewardPoints / 10)}`
   }, [rewardPoints])
 
   const isModuleActive = moduleEnabled?.data?.data?.value === "true"

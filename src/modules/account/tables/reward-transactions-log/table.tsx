@@ -43,7 +43,7 @@ const CustomerRewardTransactionsTable: FC<
           <Table.Tbody>
             {data?.data?.data?.map((transaction) => (
               <Table.Tr key={transaction.id}>
-                <Table.Td>{parseInt(transaction.points.toString())}</Table.Td>
+                <Table.Td>{Math.ceil(transaction.points)}</Table.Td>
                 <Table.Td>{transaction.type}</Table.Td>
                 <Table.Td>
                   {transaction.expiresAt
@@ -77,7 +77,6 @@ const CustomerRewardTransactionsTable: FC<
                       )
                     : "-"}
                 </Table.Td>
-                s
               </Table.Tr>
             ))}
           </Table.Tbody>
@@ -104,7 +103,7 @@ const CustomerRewardTransactionsTable: FC<
                         "text-red-500": transaction.type === "REMOVE",
                       })}
                     >
-                      {transaction.points}
+                      {Math.ceil(transaction.points)}
                     </span>
                   </div>
                   <p className='text-sm'>{transaction.reason}</p>
