@@ -23,6 +23,7 @@ const CustomerRewardTransactionsTable: FC<
     { accessor: "expiresAt", title: "Expires At" },
     { accessor: "reason", title: "Reason" },
     { accessor: "date", title: "Date" },
+    { accessor: "expiresAt", title: "Expiry Date" },
   ]
 
   return (
@@ -42,7 +43,7 @@ const CustomerRewardTransactionsTable: FC<
           <Table.Tbody>
             {data?.data?.data?.map((transaction) => (
               <Table.Tr key={transaction.id}>
-                <Table.Td>{parseInt(transaction.points.toString())}</Table.Td>
+                <Table.Td>{Math.ceil(transaction.points)}</Table.Td>
                 <Table.Td>{transaction.type}</Table.Td>
                 <Table.Td>
                   {transaction.expiresAt
@@ -63,6 +64,18 @@ const CustomerRewardTransactionsTable: FC<
                     day: "2-digit",
                     year: "numeric",
                   })}
+                </Table.Td>
+                <Table.Td>
+                  {transaction.expiresAt
+                    ? new Date(transaction.expiresAt).toLocaleDateString(
+                        "en-US",
+                        {
+                          month: "2-digit",
+                          day: "2-digit",
+                          year: "numeric",
+                        }
+                      )
+                    : "-"}
                 </Table.Td>
               </Table.Tr>
             ))}
@@ -90,7 +103,7 @@ const CustomerRewardTransactionsTable: FC<
                         "text-red-500": transaction.type === "REMOVE",
                       })}
                     >
-                      {transaction.points}
+                      {Math.ceil(transaction.points)}
                     </span>
                   </div>
                   <p className='text-sm'>{transaction.reason}</p>

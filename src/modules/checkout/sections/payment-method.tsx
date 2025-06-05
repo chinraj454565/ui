@@ -109,10 +109,10 @@ const PaymentMethod: FC = () => {
     }
   }, [cart?.paymentMethod, setCurrentStep, setSelectedPaymentMethod])
 
-  const rewardPoints = useCustomerRewardPoints()
+  const customerRewardPoints = useCustomerRewardPoints()
 
   const availableBalance =
-    parseInt(rewardPoints.toString()) - (cart?.rewardPointsApplied || 0)
+    customerRewardPoints - (cart?.rewardPointsApplied || 0)
 
   return (
     <div className='py-4'>
@@ -155,11 +155,8 @@ const PaymentMethod: FC = () => {
                   Your available balance
                 </h2>
                 <p className='text-sm'>
-                  {parseInt(availableBalance.toString())} (₹
-                  {parseInt(
-                    (parseInt(availableBalance.toString()) / 10).toString()
-                  ).toString()}
-                  )
+                  {Math.max(0, availableBalance)} (₹
+                  {Math.max(0, Math.floor(availableBalance / 10))})
                 </p>
               </div>
               <Divider className='my-3' />
@@ -180,9 +177,7 @@ const PaymentMethod: FC = () => {
                         value='ccavenue'
                         label={
                           <div className='flex flex-col gap-2'>
-                            <p className='font-bold'>
-                              CCAvenue
-                            </p>
+                            <p className='font-bold'>CCAvenue</p>
                             {renderCardOptions}
                             <p className='text-xs'>
                               Secure payments via CCAvenue. All major cards

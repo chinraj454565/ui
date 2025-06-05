@@ -2,6 +2,8 @@
 import { api } from "@/api"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import { useIsRewardModuleEnabled } from "@/modules/checkout/hooks/use-reward-module-settings"
+import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
@@ -15,6 +17,13 @@ const RewardPointForm = () => {
   const { cart } = useCartManager()
   const { customer } = useSession()
   const queryClient = useQueryClient()
+
+  // Get customer reward points from the hook
+  const customerRewardPoints = useCustomerRewardPoints()
+
+  // Check if reward module is enabled
+  const { isEnabled: isRewardModuleEnabled, isLoading: isRewardModuleLoading } =
+    useIsRewardModuleEnabled()
 
   const {
     register,
@@ -63,10 +72,40 @@ const RewardPointForm = () => {
   })
 
   const onSubmit = async (data: RewardPointFormData) => {
-    if (data.rewardPoints > (customer?.rewardAccount?.points || 0)) {
-      toast.error("Not enough reward points available")
+    // Check if reward module is enabled
+    if (isRewardModuleLoading) {
+      toast.error("Loading reward module settings...")
       return
     }
+
+    if (!isRewardModuleEnabled) {
+      toast.error("Reward point redemption is currently disabled")
+      return
+    }
+
+    // Use the consistent reward points value
+    const availablePoints = customerRewardPoints
+
+    console.log("Reward Points Form Debug:", {
+      enteredPoints: data.rewardPoints,
+      customerData: customer,
+      availablePoints,
+      customerRewardAccountPoints: customer?.rewardAccount?.points,
+      hasRewardAccount: !!customer?.rewardAccount,
+    })
+
+    if (data.rewardPoints > availablePoints) {
+      toast.error(
+        `Not enough reward points available. You have ${availablePoints} points.`
+      )
+      return
+    }
+
+    if (data.rewardPoints <= 0) {
+      toast.error("Please enter a valid number of points")
+      return
+    }
+
     await applyRewardPointsMutation.mutateAsync(data.rewardPoints, {
       onSuccess: () => {
         reset()
@@ -74,8 +113,38 @@ const RewardPointForm = () => {
     })
   }
 
+  // Don't show the form if reward module is disabled or loading
+  if (isRewardModuleLoading) {
+    return (
+      <div className='space-y-4'>
+        <div className='flex items-center gap-2 animate-pulse'>
+          <div className='h-4 w-32 bg-gray-200 rounded'></div>
+        </div>
+      </div>
+    )
+  }
+
+  if (!isRewardModuleEnabled) {
+    return (
+      <div className='space-y-4'>
+        <p className='text-sm text-gray-500'>
+          Reward point redemption is currently disabled.
+        </p>
+      </div>
+    )
+  }
+
   return (
     <div className='space-y-4'>
+      {/* Debug info - remove in production */}
+      {/* {process.env.NODE_ENV === "development" && (
+        <div className='text-xs text-gray-500 p-2 bg-gray-50 rounded'>
+          Debug: Available Points: {customerRewardPoints} | Session Points:{" "}
+          {customer?.rewardAccount?.points} | Applied:{" "}
+          {cart?.rewardPointsApplied || 0}
+        </div>
+      )} */}
+
       <form
         onSubmit={handleSubmit(onSubmit)}
         className='flex gap-2 items-center mb-3'
@@ -84,16 +153,19 @@ const RewardPointForm = () => {
         <NumberInput
           control={control}
           name='rewardPoints'
-          placeholder='Enter Reward Points'
+          placeholder={`Enter Reward Points (Available: ${customerRewardPoints})`}
           error={errors.rewardPoints?.message}
           className='flex-1'
+          max={customerRewardPoints}
         />
         <Button
           variant='default'
           radius='md'
           type='submit'
           loading={applyRewardPointsMutation.isPending}
-          disabled={applyRewardPointsMutation.isPending}
+          disabled={
+            applyRewardPointsMutation.isPending || customerRewardPoints <= 0
+          }
         >
           Apply
         </Button>
