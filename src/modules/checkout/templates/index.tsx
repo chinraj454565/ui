@@ -2,6 +2,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import RewardPointsDisplay from "@/modules/common/components/reward-points-display"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"

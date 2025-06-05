@@ -1,6 +1,7 @@
 import { cn } from "@/libs/cn"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
+import RewardPointsDisplay from "@/modules/common/components/reward-points-display"
 import { ICart } from "@/modules/types/cart"
 import { Button, Card, Divider } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
