@@ -1,7 +1,6 @@
 import { cn } from "@/libs/cn"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
-import { useReward } from "@/modules/common/hooks/use-reward"
 import { ICart } from "@/modules/types/cart"
 import { Button, Card, Divider } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
@@ -38,10 +37,6 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   const { setCurrentView } = useAuthModalStore()
 
   const { subtotal, shippingTotal, discountTotal, total } = cart ?? {}
-
-  const { rewardPoint, isRewartPointLoading } = useReward({
-    amount: cart?.subtotal ?? 0,
-  })
 
   const router = useRouter()
 
@@ -125,16 +120,16 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
           {stockStatusLoading
             ? "Checking stock..."
             : stockStatus?.data?.data?.status?.status === false
-              ? "Sold out"
-              : "Checkout"}
+            ? "Sold out"
+            : "Checkout"}
         </Button>
         {cart?.lineItems.length > 0 && (
           <div className='text-center mt-4'>
-            <span className='text-md text-[rgb(0,199,82)] '>
-              Earn {isRewartPointLoading ? 0 : Math.floor(rewardPoint)} reward
-              points on this purchase (₹
-              {isRewartPointLoading ? 0 : Math.floor(rewardPoint / 10)})
-            </span>
+            <RewardPointsDisplay
+              amount={cart?.subtotal ?? 0}
+              className='text-md text-green-600'
+              labelText='Earn'
+            />
           </div>
         )}
 
@@ -196,8 +191,8 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             {stockStatusLoading
               ? "Checking stock..."
               : stockStatus?.data?.data?.status?.status === false
-                ? "Sold out"
-                : "Checkout"}
+              ? "Sold out"
+              : "Checkout"}
           </Button>
         </div>
       </Card>

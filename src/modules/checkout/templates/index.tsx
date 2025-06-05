@@ -2,7 +2,6 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import { useReward } from "@/modules/common/hooks/use-reward"
 import { Card } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
@@ -29,10 +28,6 @@ const CheckoutTemplate: FC = () => {
     orderNote,
     reset,
   } = useCheckoutStore()
-
-  const { rewardPoint, isRewartPointLoading } = useReward({
-    amount: cart?.subtotal ?? 0,
-  })
 
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) =>
@@ -68,7 +63,6 @@ const CheckoutTemplate: FC = () => {
         type: "all",
         refetchType: "all",
       })
-
     },
     onError: (error) => {
       console.error("Error completing cart:", error)
@@ -155,12 +149,11 @@ const CheckoutTemplate: FC = () => {
 
               {/* Reward Points Section */}
               <div className='text-center'>
-                <span className='text-[14px] text-xs text-[rgb(0,199,82)]'>
-                  Earn{" "}
-                  {isRewartPointLoading ? 0 : Math.floor(rewardPoint) + " "}
-                  reward points on this purchase (₹
-                  {isRewartPointLoading ? 0 : Math.floor(rewardPoint / 10)})
-                </span>
+                <RewardPointsDisplay
+                  amount={cart?.subtotal ?? 0}
+                  className='text-[14px] text-xs text-green-600'
+                  labelText='Earn'
+                />
               </div>
 
               {/* Please Note Section - Now directly below the reward points */}
