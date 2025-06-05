@@ -152,8 +152,11 @@ const CheckoutTemplate: FC = () => {
               <div className='text-center'>
                 <RewardPointsDisplay
                   amount={cart?.subtotal ?? 0}
-                  className='text-[14px] text-xs text-green-600'
+                  className='text-xs  text-center mt-4 text-[rgb(0,199,82)]'
                   labelText='Earn'
+                  afterLabelText={(inRupee) =>
+                    ` reward points on this purchase (${inRupee})`
+                  }
                 />
               </div>
 

@@ -280,6 +280,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         amount={currentVariant?.currentPrice ?? 0}
         className='text-sm'
         labelText='Earn'
+        afterLabelText='Reward Points'
+        classNames={{
+          label: "text-gray-500",
+          amount: "font-bold text-gray-500",
+          afterLabel: "text-gray-500",
+        }}
       />
 
       <div className='flex max-w-md flex-col gap-2'>

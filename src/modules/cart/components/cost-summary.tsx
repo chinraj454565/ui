@@ -125,13 +125,14 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             : "Checkout"}
         </Button>
         {cart?.lineItems.length > 0 && (
-          <div className='text-center mt-4'>
-            <RewardPointsDisplay
-              amount={cart?.subtotal ?? 0}
-              className='text-md text-green-600'
-              labelText='Earn'
-            />
-          </div>
+          <RewardPointsDisplay
+            amount={cart?.subtotal ?? 0}
+            className='text-md  text-center mt-4 text-[rgb(0,199,82)]'
+            labelText='Earn'
+            afterLabelText={(inRupee) =>
+              ` reward points on this purchase (${inRupee})`
+            }
+          />
         )}
 
         <Divider className='mt-4 mb-3' />
