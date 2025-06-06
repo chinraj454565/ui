@@ -48,12 +48,17 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
     key: "reward_product_purchase_reward_amount",
   })
 
+  const { data: moduleEnabled } = useSetting({
+    key: "rewarding_module_enable",
+  })
+
   const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+  const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true"
 
   const rewardPoint = useMemo(() => {
-    if (!data?.data?.data?.subTotal) return 0
+    if (!data?.data?.data?.subTotal || !isRewardModuleEnabled) return 0
     return Math.floor((data?.data?.data?.subTotal / 100) * rewardPercent)
-  }, [data?.data?.data?.subTotal, rewardPercent])
+  }, [data?.data?.data?.subTotal, rewardPercent, isRewardModuleEnabled])
 
   if (isLoading) {
     return (
@@ -110,89 +115,90 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
           </Badge>
         </div>
 
-        {(order.status === OrderStatus.COMPLETED ||
-          order.status === OrderStatus.DELIVERED ||
-          order.status === OrderStatus.PROCESSING) && (
-          <Card
-            withBorder
-            mb='md'
-            className={
-              order.status === OrderStatus.COMPLETED ||
-              order.status === OrderStatus.DELIVERED
-                ? "bg-green-50 border-green-200"
-                : "bg-blue-50 border-blue-200"
-            }
-          >
-            <div className='flex items-center gap-3'>
-              <div
-                className={`w-12 h-12 rounded-full ${
-                  order.status === OrderStatus.COMPLETED ||
-                  order.status === OrderStatus.DELIVERED
-                    ? "bg-green-100"
-                    : "bg-blue-100"
-                } flex items-center justify-center`}
-              >
-                <svg
-                  className={`w-6 h-6 ${
+        {isRewardModuleEnabled &&
+          (order.status === OrderStatus.COMPLETED ||
+            order.status === OrderStatus.DELIVERED ||
+            order.status === OrderStatus.PROCESSING) && (
+            <Card
+              withBorder
+              mb='md'
+              className={
+                order.status === OrderStatus.COMPLETED ||
+                order.status === OrderStatus.DELIVERED
+                  ? "bg-green-50 border-green-200"
+                  : "bg-blue-50 border-blue-200"
+              }
+            >
+              <div className='flex items-center gap-3'>
+                <div
+                  className={`w-12 h-12 rounded-full ${
                     order.status === OrderStatus.COMPLETED ||
                     order.status === OrderStatus.DELIVERED
-                      ? "text-green-600"
-                      : "text-blue-600"
-                  }`}
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
+                      ? "bg-green-100"
+                      : "bg-blue-100"
+                  } flex items-center justify-center`}
                 >
-                  <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
-                    strokeWidth={2}
-                    d={
+                  <svg
+                    className={`w-6 h-6 ${
                       order.status === OrderStatus.COMPLETED ||
                       order.status === OrderStatus.DELIVERED
-                        ? "M5 13l4 4L19 7"
-                        : "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
-                    }
-                  />
-                </svg>
-              </div>
-              <div>
-                <h3
-                  className={`font-medium ${
-                    order.status === OrderStatus.COMPLETED ||
+                        ? "text-green-600"
+                        : "text-blue-600"
+                    }`}
+                    fill='none'
+                    stroke='currentColor'
+                    viewBox='0 0 24 24'
+                  >
+                    <path
+                      strokeLinecap='round'
+                      strokeLinejoin='round'
+                      strokeWidth={2}
+                      d={
+                        order.status === OrderStatus.COMPLETED ||
+                        order.status === OrderStatus.DELIVERED
+                          ? "M5 13l4 4L19 7"
+                          : "M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
+                      }
+                    />
+                  </svg>
+                </div>
+                <div>
+                  <h3
+                    className={`font-medium ${
+                      order.status === OrderStatus.COMPLETED ||
+                      order.status === OrderStatus.DELIVERED
+                        ? "text-green-800"
+                        : "text-blue-800"
+                    }`}
+                  >
+                    {order.status === OrderStatus.COMPLETED ||
                     order.status === OrderStatus.DELIVERED
-                      ? "text-green-800"
-                      : "text-blue-800"
-                  }`}
-                >
-                  {order.status === OrderStatus.COMPLETED ||
-                  order.status === OrderStatus.DELIVERED
-                    ? "Reward Points Credited"
-                    : "Reward Points Coming Soon"}
-                </h3>
-                <p
-                  className={`text-sm ${
-                    order.status === OrderStatus.COMPLETED ||
+                      ? "Reward Points Credited"
+                      : "Reward Points Coming Soon"}
+                  </h3>
+                  <p
+                    className={`text-sm ${
+                      order.status === OrderStatus.COMPLETED ||
+                      order.status === OrderStatus.DELIVERED
+                        ? "text-green-600"
+                        : "text-blue-600"
+                    }`}
+                  >
+                    {order.status === OrderStatus.COMPLETED ||
                     order.status === OrderStatus.DELIVERED
-                      ? "text-green-600"
-                      : "text-blue-600"
-                  }`}
-                >
-                  {order.status === OrderStatus.COMPLETED ||
-                  order.status === OrderStatus.DELIVERED
-                    ? `${
-                        order?.rewardTransactions?.[0]?.points
-                      } reward points (₹${Math.floor(
-                        order?.rewardTransactions?.[0]?.points / 10
-                      )}) have been credited to your account.`
-                    : `You'll be credited ${rewardPoint} reward points (₹${Math.floor(
-                        rewardPoint / 10
-                      )}) to your account, after the order is completed.`}
-                </p>
+                      ? `${
+                          order?.rewardTransactions?.[0]?.points
+                        } reward points (₹${Math.floor(
+                          order?.rewardTransactions?.[0]?.points / 10
+                        )}) have been credited to your account.`
+                      : `You'll be credited ${rewardPoint} reward points (₹${Math.floor(
+                          rewardPoint / 10
+                        )}) to your account, after the order is completed.`}
+                  </p>
+                </div>
               </div>
-            </div>
-          </Card>
-        )}
+            </Card>
+          )}
 
         <Card withBorder mb='md'>
           <div className='grid grid-cols-1 gap-4 md:grid-cols-[1fr_350px]'>

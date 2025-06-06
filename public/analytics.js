@@ -23,6 +23,12 @@ class Analytics {
       this.firstVisit = new Date();
       this.lastVisit = new Date();
       this.startTime = Date.now();
+
+      // Store initial referral for the session
+      if (document.referrer && !sessionStorage.getItem('initialReferral')) {
+        sessionStorage.setItem('initialReferral', document.referrer);
+      }
+
       this.saveSession();
     }
   }

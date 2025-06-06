@@ -132,6 +132,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             afterLabelText={(inRupee) =>
               ` reward points on this purchase (${inRupee})`
             }
+            checkMinCartTotal={true}
           />
         )}
 

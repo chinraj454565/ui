@@ -286,6 +286,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           amount: "font-bold text-gray-500",
           afterLabel: "text-gray-500",
         }}
+        checkMinCartTotal={true}
       />
 
       <div className='flex max-w-md flex-col gap-2'>
