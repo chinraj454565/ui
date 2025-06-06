@@ -1,6 +1,7 @@
 "use client"
 
 import { cn } from "@/libs/cn"
+import { useCart } from "@/modules/cart/providers/CartProvider"
 import useSetting from "@/modules/store-settings/queries/use-settings"
 import { useMemo, type FC } from "react"
 
@@ -14,8 +15,10 @@ interface RewardPointsDisplayProps {
     label?: string
     amount?: string
     afterLabel?: string
+    additional?: string
   }
   checkMinCartTotal?: boolean
+  showAdditionalForReward?: boolean
 }
 
 const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
@@ -26,10 +29,13 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   afterLabelText = "Reward Points",
   classNames = {},
   checkMinCartTotal = false,
+  showAdditionalForReward = false,
 }) => {
   const { data: moduleEnabled, isLoading: isModuleLoading } = useSetting({
     key: "rewarding_module_enable",
   })
+
+  const { cart } = useCart()
 
   const { data: rewardPercentage, isLoading: isPercentageLoading } = useSetting(
     {
@@ -99,6 +105,14 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
             : afterLabelText(inRupee)}
         </span>
       )}
+      {showAdditionalForReward &&
+        cart?.subtotal &&
+        cart?.subtotal < minCartTotal && (
+          <span className={cn("", classNames.additional)}>
+            Add more products worth {minCartTotal - (cart?.subtotal || 0)} to
+            earn reward points
+          </span>
+        )}
     </p>
   )
 }
