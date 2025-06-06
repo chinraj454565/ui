@@ -85,7 +85,16 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   }
 
   if (!isModuleActive || rewardPoints <= 0 || !meetsMinCartTotal) {
-    return null
+    if (showAdditionalForReward) {
+      return (
+        <p className={cn("", className, classNames.additional)}>
+          Add more items worth ₹{minCartTotal - (cart?.subtotal || 0)} & get
+          rewards
+        </p>
+      )
+    } else {
+      return null
+    }
   }
 
   return (
@@ -105,14 +114,6 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
             : afterLabelText(inRupee)}
         </span>
       )}
-      {showAdditionalForReward &&
-        cart?.subtotal &&
-        cart?.subtotal < minCartTotal && (
-          <span className={cn("", classNames.additional)}>
-            Add more products worth {minCartTotal - (cart?.subtotal || 0)} to
-            earn reward points
-          </span>
-        )}
     </p>
   )
 }
