@@ -23,6 +23,7 @@ import { LiaHandHoldingHeartSolid } from "react-icons/lia"
 import { LuCheck, LuX } from "react-icons/lu"
 import { TfiSupport } from "react-icons/tfi"
 import { useCartManager } from "../../cart/queries/use-cart-manager"
+import { useOutOfStock } from "../lib/stock"
 import { useProduct } from "../provider/product-provider"
 import Amount from "./amount"
 import NotifyMeButton from "./NotifyMeButton"
@@ -90,16 +91,14 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const currentVariantInCart = cart?.lineItems?.find(
     (item) => item.variantId === currentVariant?.id
   )
-  const resolvedInventory = inventoryQuantity ?? 0
-  // const isOutOfStock = true
-  // const isOutOfStock = resolvedInventory <= 0 || (currentVariantInCart?.quantity ?? 0) >= resolvedInventory
-  // const maxQuantity =
-  //   inventoryQuantity !== null
-  //     ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
-  //     : 10
+  // Use the utility hook to determine stock status
+  const isOutOfStock = useOutOfStock(currentVariant || undefined)
 
-  const isOutOfStock = true // For consistency with provided code
-  const maxQuantity = 0 // For consistency with provided code
+  // Calculate maximum quantity available for purchase
+  const maxQuantity =
+    inventoryQuantity !== null
+      ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
+      : 10
 
   useEffect(() => {
     if (currentVariant) {
@@ -286,6 +285,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           amount: "font-bold text-gray-500",
           afterLabel: "text-gray-500",
         }}
+        checkMinCartTotal={true}
       />
 
       <div className='flex max-w-md flex-col gap-2'>

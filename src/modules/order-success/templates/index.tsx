@@ -32,11 +32,17 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
     key: "reward_product_purchase_reward_amount",
   })
 
+  const { data: moduleEnabled } = useSetting({
+    key: "rewarding_module_enable",
+  })
+
   const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
+  const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true"
+
   const rewardPoint = useMemo(() => {
-    if (!orderRes?.data?.data?.subTotal) return 0
+    if (!orderRes?.data?.data?.subTotal || !isRewardModuleEnabled) return 0
     return Math.floor((orderRes?.data?.data?.subTotal / 100) * rewardPercent)
-  }, [orderRes?.data?.data?.subTotal, rewardPercent])
+  }, [orderRes?.data?.data?.subTotal, rewardPercent, isRewardModuleEnabled])
 
   if (isLoading)
     return (

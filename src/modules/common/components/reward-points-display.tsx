@@ -15,6 +15,7 @@ interface RewardPointsDisplayProps {
     amount?: string
     afterLabel?: string
   }
+  checkMinCartTotal?: boolean
 }
 
 const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
@@ -24,6 +25,7 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   labelText = "Earn",
   afterLabelText = "Reward Points",
   classNames = {},
+  checkMinCartTotal = false,
 }) => {
   const { data: moduleEnabled, isLoading: isModuleLoading } = useSetting({
     key: "rewarding_module_enable",
@@ -35,7 +37,15 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
     }
   )
 
-  const isLoading = isModuleLoading || isPercentageLoading
+  const { data: minCartTotalSetting, isLoading: isMinCartTotalLoading } =
+    useSetting({
+      key: "rewarding_module_min_cart_total",
+    })
+
+  const isLoading =
+    isModuleLoading ||
+    isPercentageLoading ||
+    (checkMinCartTotal && isMinCartTotalLoading)
 
   const rewardPoints = useMemo(() => {
     if (!amount || !rewardPercentage?.data?.data?.value) return 0
@@ -49,6 +59,16 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
 
   const isModuleActive = moduleEnabled?.data?.data?.value === "true"
 
+  const minCartTotal = useMemo(() => {
+    if (!checkMinCartTotal || !minCartTotalSetting?.data?.data?.value) return 0
+    return Number(minCartTotalSetting.data.data.value) || 0
+  }, [checkMinCartTotal, minCartTotalSetting])
+
+  const meetsMinCartTotal = useMemo(() => {
+    if (!checkMinCartTotal) return true
+    return minCartTotal === 0 || amount >= minCartTotal
+  }, [checkMinCartTotal, minCartTotal, amount])
+
   if (isLoading) {
     return (
       <div className={cn("flex items-center gap-2 animate-pulse", className)}>
@@ -58,7 +78,7 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
     )
   }
 
-  if (!isModuleActive || rewardPoints <= 0) {
+  if (!isModuleActive || rewardPoints <= 0 || !meetsMinCartTotal) {
     return null
   }
 

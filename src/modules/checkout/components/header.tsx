@@ -12,6 +12,7 @@ const CheckoutHeader: FC<CheckoutHeaderProps> = () => {
           src='/logo.png'
           alt='logo'
           width={250}
+          quality={100}
           className='object-contain h-[30px] md:h-[40px] lg:h-[60px]'
           height={100}
         />

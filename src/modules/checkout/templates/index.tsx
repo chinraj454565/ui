@@ -1,6 +1,7 @@
 "use client"
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
+import { getInitialReferral } from "@/libs/referral-parser"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import RewardPointsDisplay from "@/modules/common/components/reward-points-display"
 import { Card } from "@mantine/core"
@@ -34,6 +35,8 @@ const CheckoutTemplate: FC = () => {
     mutationFn: (cartId: string) =>
       api.cart.completeCart(cartId, {
         orderNote,
+        referral: getInitialReferral() || document.referrer || undefined,
+        userAgent: navigator.userAgent || undefined,
       }),
     onSuccess: (response) => {
       toast.success("Order placed successfully")
@@ -157,6 +160,7 @@ const CheckoutTemplate: FC = () => {
                   afterLabelText={(inRupee) =>
                     ` reward points on this purchase (${inRupee})`
                   }
+                  checkMinCartTotal={true}
                 />
               </div>
 
