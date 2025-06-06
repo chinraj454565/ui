@@ -11,6 +11,7 @@ import {
   Button,
   Card,
   Divider,
+  NativeSelect,
   Rating,
   Skeleton,
   Text,
@@ -18,7 +19,7 @@ import {
 } from "@mantine/core"
 import { useEffect, useMemo, useState, type FC } from "react"
 import { BsCash } from "react-icons/bs"
-import { IoHeart } from "react-icons/io5"
+import { IoChevronDown, IoHeart } from "react-icons/io5"
 import { LiaHandHoldingHeartSolid } from "react-icons/lia"
 import { LuCheck, LuX } from "react-icons/lu"
 import { TfiSupport } from "react-icons/tfi"
@@ -28,6 +29,8 @@ import { useProduct } from "../provider/product-provider"
 import Amount from "./amount"
 import NotifyMeButton from "./NotifyMeButton"
 import ProductDetailWishlist from "./product-detail-wishlist"
+
+const quantityOptions = Array.from({ length: 10 }, (_, i) => i + 1)
 
 interface ProductDetailProps {}
 
@@ -285,7 +288,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           amount: "font-bold text-gray-500",
           afterLabel: "text-gray-500",
         }}
-        checkMinCartTotal={true}
+        checkMinCartTotal={false}
       />
 
       <div className='flex max-w-md flex-col gap-2'>
@@ -358,39 +361,80 @@ const ProductDetail: FC<ProductDetailProps> = () => {
 
       {/* Desktop View Cart Button */}
       <div className='hidden md:flex items-center justify-between'>
-        <div className='flex flex-col flex-1 max-w-md gap-2'>
+        <div className='flex flex-1 max-w-md'>
           {isInventoryLoading ? (
-            <Skeleton height={40} width='100%' className='rounded-full' />
-          ) : isOutOfStock ? (
+            <div className='flex w-full'>
+              <Skeleton height={40} width={65} className='rounded-l-full' />
+              <Skeleton height={40} width='100%' className='rounded-r-full' />
+            </div>
+          ) : (
             <>
-              <Button
-                disabled
-                variant='light'
-                size='lg'
-                className='w-full h-[48px] rounded-full bg-gray-300 text-gray-700 border-none cursor-not-allowed text-sm md:text-base'
-              >
-                Sold Out
-              </Button>
-              {customer?.email && currentVariant?.id && (
-                <NotifyMeButton
-                  email={customer.email}
-                  variantId={currentVariant.id}
-                  className='w-full h-[48px] rounded-full text-sm md:text-base'
-                />
+              <NativeSelect
+                classNames={{
+                  wrapper: "h-full",
+                  input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
+            ${
+              isOutOfStock
+                ? "bg-gray-100 text-gray-500"
+                : "bg-[#AE235B] hover:bg-[#77183E] text-white"
+            }`,
+                }}
+                rightSection={
+                  <IoChevronDown
+                    className={`w-5 h-5 ${
+                      isOutOfStock ? "text-gray-500" : "text-white"
+                    }`}
+                  />
+                }
+                rightSectionWidth={30}
+                variant='unstyled'
+                value={quantity}
+                size='compact-lg'
+                onChange={(event) => setQuantity(event.currentTarget.value)}
+                data={quantityOptions.map((option) => ({
+                  value: option.toString(),
+                  label: option.toString(),
+                }))}
+                disabled={isOutOfStock || isItemMoreThan100InCart}
+              />
+
+              {isOutOfStock ? (
+                <Button
+                  disabled
+                  variant='light'
+                  size='compact-lg'
+                  className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+                >
+                  Sold out
+                </Button>
+              ) : (
+                <>
+                  <Divider orientation='vertical' />
+                  <Button
+                    onClick={handleAddToBasket}
+                    size='compact-lg'
+                    className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+                    color='primary'
+                    disabled={isItemMoreThan100InCart}
+                  >
+                    Add to Basket
+                  </Button>
+                </>
               )}
             </>
-          ) : (
-            <Button
-              onClick={handleAddToBasket}
-              size='lg'
-              className='w-full h-[48px] rounded-full text-left uppercase tracking-wide font-normal text-sm md:text-base'
-              color='primary'
-              disabled={isItemMoreThan100InCart}
-            >
-              Add to Basket
-            </Button>
           )}
         </div>
+
+        {!isInventoryLoading &&
+          isOutOfStock &&
+          customer?.email &&
+          currentVariant?.id && (
+            <NotifyMeButton
+              email={customer.email}
+              variantId={currentVariant.id}
+            />
+          )}
+
         {isPriceLoading ? (
           <Skeleton height={40} width={40} radius='xl' />
         ) : (
