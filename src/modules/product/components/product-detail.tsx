@@ -30,7 +30,12 @@ import Amount from "./amount"
 import NotifyMeButton from "./NotifyMeButton"
 import ProductDetailWishlist from "./product-detail-wishlist"
 
-const quantityOptions = Array.from({ length: 10 }, (_, i) => i + 1)
+const quantityOptions = Array.from({ length: 10 }, (_, i) => i + 1).map(
+  (option) => ({
+    value: option.toString(),
+    label: option.toString(),
+  })
+)
 
 interface ProductDetailProps {}
 
@@ -277,7 +282,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           )}
         </div>
       </div>
-
       <RewardPointsDisplay
         amount={currentVariant?.currentPrice ?? 0}
         className='text-sm'
@@ -290,7 +294,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         }}
         checkMinCartTotal={false}
       />
-
       <div className='flex max-w-md flex-col gap-2'>
         {isPriceLoading ? (
           <div className='flex flex-col gap-1'>
@@ -305,7 +308,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           <Amount variant={currentVariant} />
         )}
       </div>
-
       <Box
         style={{
           display: "flex",
@@ -339,7 +341,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           </>
         )}
       </Box>
-
       {isInventoryLoading ? (
         <div className='flex items-center gap-2'>
           <Skeleton height={16} width={16} radius='xl' />
@@ -358,82 +359,77 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           Sold out
         </div>
       )}
-
       {/* Desktop View Cart Button */}
-      <div className='hidden md:flex items-center justify-between'>
-        <div className='flex flex-1 max-w-md'>
-          {isInventoryLoading ? (
-            <div className='flex w-full'>
-              <Skeleton height={40} width={65} className='rounded-l-full' />
-              <Skeleton height={40} width='100%' className='rounded-r-full' />
-            </div>
-          ) : (
-            <>
-              <NativeSelect
-                classNames={{
-                  wrapper: "h-full",
-                  input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
-            ${
-              isOutOfStock
-                ? "bg-gray-100 text-gray-500"
-                : "bg-[#AE235B] hover:bg-[#77183E] text-white"
-            }`,
-                }}
-                rightSection={
-                  <IoChevronDown
-                    className={`w-5 h-5 ${
-                      isOutOfStock ? "text-gray-500" : "text-white"
-                    }`}
-                  />
-                }
-                rightSectionWidth={30}
-                variant='unstyled'
-                value={quantity}
-                size='compact-lg'
-                onChange={(event) => setQuantity(event.currentTarget.value)}
-                data={quantityOptions.map((option) => ({
-                  value: option.toString(),
-                  label: option.toString(),
-                }))}
-                disabled={isOutOfStock || isItemMoreThan100InCart}
-              />
+      <div className='md:flex items-center justify-between hidden'>
+        <div className='flex flex-col flex-1 max-w-md gap-2'>
+          <div className='flex w-full'>
+            {isInventoryLoading ? (
+              <div className='flex w-full'>
+                <Skeleton height={40} width={65} className='rounded-l-full' />
+                <Skeleton height={40} width='100%' className='rounded-r-full' />
+              </div>
+            ) : (
+              <>
+                <NativeSelect
+                  classNames={{
+                    wrapper: "h-full",
+                    input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed ${
+                      isOutOfStock
+                        ? "bg-gray-100 text-gray-500"
+                        : "bg-[#AE235B] hover:bg-[#77183E]"
+                    }`,
+                  }}
+                  rightSection={
+                    <IoChevronDown
+                      className={`w-5 h-5 ${
+                        isOutOfStock ? "text-gray-500" : "text-white"
+                      }`}
+                    />
+                  }
+                  rightSectionWidth={30}
+                  variant='unstyled'
+                  value={quantity}
+                  onChange={(event) => setQuantity(event.currentTarget.value)}
+                  data={quantityOptions}
+                  disabled={isOutOfStock || isItemMoreThan100InCart}
+                />
 
-              {isOutOfStock ? (
-                <Button
-                  disabled
-                  variant='light'
-                  size='compact-lg'
-                  className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
-                >
-                  Sold out
-                </Button>
-              ) : (
-                <>
-                  <Divider orientation='vertical' />
+                <Divider orientation='vertical' />
+
+                {isOutOfStock ? (
+                  <Button
+                    disabled
+                    variant='light'
+                    size='lg'
+                    className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+                  >
+                    Sold out
+                  </Button>
+                ) : (
                   <Button
                     onClick={handleAddToBasket}
-                    size='compact-lg'
+                    size='lg'
                     className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
                     color='primary'
                     disabled={isItemMoreThan100InCart}
                   >
                     Add to Basket
                   </Button>
-                </>
-              )}
-            </>
-          )}
-        </div>
+                )}
+              </>
+            )}
+          </div>
 
-        {!isInventoryLoading &&
-          isOutOfStock &&
-          customer?.email &&
-          currentVariant?.id && (
-            <NotifyMeButton
-              email={customer.email}
-              variantId={currentVariant.id}
-            />
-          )}
+          {!isInventoryLoading &&
+            isOutOfStock &&
+            customer?.email &&
+            currentVariant?.id && (
+              <NotifyMeButton
+                email={customer.email}
+                variantId={currentVariant.id}
+              />
+            )}
+        </div>
 
         {isPriceLoading ? (
           <Skeleton height={40} width={40} radius='xl' />
@@ -445,40 +441,81 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           />
         )}
       </div>
-
       {/* Mobile View Cart Button */}
-      <div className='fixed bottom-[64px] left-0 w-full px-4 md:px-10 flex gap-2 items-center bg-white shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] z-[10] py-2 md:hidden'>
-        <div className='flex flex-1 gap-2'>
-          {isInventoryLoading ? (
-            <Skeleton height={40} width='100%' className='rounded-full' />
-          ) : isOutOfStock && customer?.email && currentVariant?.id ? (
-            <div className='flex flex-1 gap-2'>
-              <Button
-                disabled
-                variant='light'
-                size='compact-lg'
-                className='flex-1 h-[40px] rounded-full bg-gray-300 text-gray-700 border-none cursor-not-allowed text-sm'
-              >
-                Sold Out
-              </Button>
+      <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
+        <div className='flex flex-col flex-1 gap-2'>
+          <div className='flex w-full'>
+            {isInventoryLoading ? (
+              <div className='flex w-full'>
+                <Skeleton height={32} width={68} className='rounded-l-full' />
+                <Skeleton height={32} width='100%' className='rounded-r-full' />
+              </div>
+            ) : (
+              <>
+                <NativeSelect
+                  classNames={{
+                    wrapper: "h-full",
+                    input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
+            ${
+              isOutOfStock
+                ? "bg-gray-100 text-gray-500"
+                : "bg-[#AE235B] hover:bg-[#77183E] text-white"
+            }`,
+                  }}
+                  rightSection={
+                    <IoChevronDown
+                      className={`w-5 h-5 ${
+                        isOutOfStock ? "text-gray-500" : "text-white"
+                      }`}
+                    />
+                  }
+                  rightSectionWidth={30}
+                  variant='unstyled'
+                  value={quantity}
+                  size='compact-lg'
+                  onChange={(event) => setQuantity(event.currentTarget.value)}
+                  data={quantityOptions}
+                  disabled={isOutOfStock || isItemMoreThan100InCart}
+                />
+
+                {isOutOfStock ? (
+                  <Button
+                    disabled
+                    variant='light'
+                    size='compact-lg'
+                    className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+                  >
+                    Sold out
+                  </Button>
+                ) : (
+                  <>
+                    <Divider orientation='vertical' />
+                    <Button
+                      onClick={handleAddToBasket}
+                      size='compact-lg'
+                      className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+                      color='primary'
+                      disabled={isItemMoreThan100InCart}
+                    >
+                      Add to Basket
+                    </Button>
+                  </>
+                )}
+              </>
+            )}
+          </div>
+
+          {!isInventoryLoading &&
+            isOutOfStock &&
+            customer?.email &&
+            currentVariant?.id && (
               <NotifyMeButton
                 email={customer.email}
                 variantId={currentVariant.id}
-                className='flex-1 h-[40px] rounded-full text-sm'
               />
-            </div>
-          ) : (
-            <Button
-              onClick={handleAddToBasket}
-              size='compact-lg'
-              className='w-full h-[40px] rounded-full text-left uppercase tracking-wide font-normal text-sm'
-              color='primary'
-              disabled={isItemMoreThan100InCart}
-            >
-              Add to Basket
-            </Button>
-          )}
+            )}
         </div>
+
         {isPriceLoading ? (
           <Skeleton height={40} width={40} radius='xl' />
         ) : (

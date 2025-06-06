@@ -161,6 +161,7 @@ const CheckoutTemplate: FC = () => {
                     ` reward points on this purchase (${inRupee})`
                   }
                   checkMinCartTotal={true}
+                  showAdditionalForReward={true}
                 />
               </div>
 
