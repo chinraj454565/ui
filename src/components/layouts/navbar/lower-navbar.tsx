@@ -355,7 +355,6 @@ const LowerNavbar: FC = () => {
       },
 
       { label: "Blog", href: "https://blog.beautybarn.in" },
-      { label: "AI Skin Analysis", href: "/ai-skin-analysis" },
       { label: "Rewards", href: "/rewards" },
       { label: "Ask Us", href: "/consult-with-our-beauty-experts" },
     ],
