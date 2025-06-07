@@ -28,6 +28,8 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   const { product, isLoading } = useProduct(handler)
   const { customer } = useSession()
   const router = useRouter()
+  const { isEnabled: isReviewModuleEnabled, isLoading: isLoadingReviewModule } =
+    useIsReviewModuleEnabled()
 
   const form = useForm<ReviewFormValues>({
     defaultValues: {
@@ -82,6 +84,37 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   }
 
   const { TurnstileComponent, isVerified } = useTurnstile()
+
+  // Show loading state while checking if review module is enabled
+  if (isLoadingReviewModule) {
+    return (
+      <div className='max-w-6xl mx-auto w-full p-4'>
+        <h2 className='text-lg uppercase font-semibold mb-4'>Rate & Review</h2>
+        <div className='text-center py-8'>
+          <p>Loading...</p>
+        </div>
+      </div>
+    )
+  }
+
+  // Show disabled message if review module is not enabled
+  if (!isReviewModuleEnabled) {
+    return (
+      <div className='max-w-6xl mx-auto w-full p-4'>
+        <h2 className='text-lg uppercase font-semibold mb-4'>Rate & Review</h2>
+        <div className='text-center py-8'>
+          <div className='bg-gray-100 rounded-lg p-6'>
+            <h3 className='text-xl font-medium text-gray-700 mb-2'>
+              Writing Review Not Available
+            </h3>
+            <p className='text-gray-600'>
+              Product reviews are currently disabled. Please check back later.
+            </p>
+          </div>
+        </div>
+      </div>
+    )
+  }
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
