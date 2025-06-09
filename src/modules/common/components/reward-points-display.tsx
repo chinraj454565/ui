@@ -85,7 +85,7 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   }
 
   if (!isModuleActive || rewardPoints <= 0 || !meetsMinCartTotal) {
-    if (showAdditionalForReward) {
+    if (isModuleActive && minCartTotal > 0 && showAdditionalForReward) {
       return (
         <p className={cn("", className, classNames.additional)}>
           Add more items worth ₹{minCartTotal - (cart?.subtotal || 0)} & get

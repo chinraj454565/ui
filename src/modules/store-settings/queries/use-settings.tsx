@@ -9,6 +9,7 @@ const useSetting = ({ key }: UseSettingProps) => {
     queryFn: async () => {
       return await api.storeSetting.one(key)
     },
+    retry: false,
   })
 }
 
