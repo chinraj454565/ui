@@ -10,6 +10,7 @@ import { FaStar } from "react-icons/fa"
 import ReviewProgress from "../components/progress"
 import ReviewCard from "../components/review-card"
 import { useProduct } from "../provider/product-provider"
+import { useIsReviewModuleEnabled } from "@/modules/core/queries/use-is-review-enabled"
 
 interface ReviewsProps {
   handler: string

@@ -17,6 +17,7 @@ import { Rating, Textarea, TextInput } from "react-hook-form-mantine"
 import { toast } from "react-toastify"
 import { useProduct } from "../../product/queries/use-product"
 import { ReviewFormValues, reviewSchema } from "../schema"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 
 interface ProductReviewTemplateProps {
   handler: string
@@ -28,8 +29,10 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   const { product, isLoading } = useProduct(handler)
   const { customer } = useSession()
   const router = useRouter()
-  const { isEnabled: isReviewModuleEnabled, isLoading: isLoadingReviewModule } =
-    useIsReviewModuleEnabled()
+  const { data: isReviewModuleEnabled, isLoading: isLoadingReviewModule } =
+    useSetting({
+      key: "product_review_module_enable",
+    })
 
   const form = useForm<ReviewFormValues>({
     defaultValues: {
