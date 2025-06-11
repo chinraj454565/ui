@@ -39,9 +39,9 @@ const RelatedContent: FC<RelatedContentProps> = () => {
                 key={`tags--${index}`}
                 component={Link}
                 className='text-sm'
-                href={`/product-tag?tag=${urlEncode(tag)}`}
+                href={`/product-tag/${tag.tag.slug}`}
               >
-                {tag}
+                {tag.tag.title}
                 {index < product.tags.length - 1 && ","}
               </Anchor>
             ))}

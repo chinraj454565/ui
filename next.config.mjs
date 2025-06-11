@@ -40,10 +40,6 @@ const nextConfig = {
 				source: "/ingest/decide",
 				destination: "https://us.i.posthog.com/decide",
 			  },
-				{
-					source: "/product-tag/:handle",
-					destination: `${process.env.NEXT_PUBLIC_BASE_URL}/search?q=${encodeURIComponent(":handle").split("-").map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(" ")}`,
-				},
 
 		];
 	},
