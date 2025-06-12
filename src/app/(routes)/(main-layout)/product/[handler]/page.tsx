@@ -15,8 +15,6 @@ interface ProductPageProps {
   }
 }
 
-
-
 // export const generateStaticParams = async () => {
 //   const products = await kyApi.product.all()
 //   return products?.data?.map((product) => ({ handler: product.handle })) || []
@@ -42,8 +40,6 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
   if (!product?.data) {
     return notFound()
   }
-
-  console.log(product?.data)
 
   const productJsonLd: WithContext<Product> = {
     "@context": "https://schema.org",

@@ -10,6 +10,7 @@ import { FaStar } from "react-icons/fa"
 import ReviewProgress from "../components/progress"
 import ReviewCard from "../components/review-card"
 import { useProduct } from "../provider/product-provider"
+import { useIsReviewModuleEnabled } from "@/modules/core/queries/use-is-review-enabled"
 
 interface ReviewsProps {
   handler: string
@@ -18,6 +19,7 @@ interface ReviewsProps {
 const Reviews: FC<ReviewsProps> = ({ handler }) => {
   const { product } = useProduct()
   const { customer } = useSession()
+  const { isEnabled: isReviewModuleEnabled } = useIsReviewModuleEnabled()
   const { data: hasReviewed } = useCheckReview(
     product?.id as string,
     customer?.id as string
@@ -45,7 +47,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
     <>
       <div className='space-y-2 ' id='ratings'>
         <h2 className='text-xl font-bold'>Ratings & Reviews</h2>
-        {!hasReviewed ? (
+        {!hasReviewed && isReviewModuleEnabled ? (
           <ProtectedLink
             href={`/product/${product?.handle}/review`}
             className='text-blue-500 text-sm'

@@ -37,8 +37,6 @@ export interface IProduct {
   productCategory: IProductCategory | null
   productCollections: IProductCollection[]
 
-  tags: string[]
-
   productValuesForAttribute: {
     productAttribute: IProductAttribute
     productAttributeValue: IProductAttributeValue
@@ -59,9 +57,23 @@ export interface IProduct {
   metaTitle: string | null
   metaDescription: string | null
 
+  tags: {
+    id: string
+    tag: ITag
+    productId: string
+    tagId: string
+  }[]
+
   _count: {
     lists: number
   }
+}
+
+interface ITag {
+  id: string
+  title: string
+  slug: string
+  description: string | null
 }
 
 interface IProductTab {

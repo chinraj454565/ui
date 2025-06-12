@@ -18,13 +18,6 @@ const ProductImage: FC<ProductImageProps> = ({
   alt,
   ...props
 }) => {
-  console.log("ProductImage", {
-    thumbnail,
-    currentVariant,
-    currentVariantImages: currentVariant?.images,
-    product,
-    productImages: product?.images,
-  })
   return (
     <OImage
       {...props}

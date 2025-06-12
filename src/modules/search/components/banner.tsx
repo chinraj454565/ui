@@ -80,6 +80,8 @@ const Banner: FC<BannerProps> = ({ attributes, brands, categories }) => {
       if (matchingCategoryBanner) return matchingCategoryBanner
     }
 
+    // Check tags
+
     // Default to first banner if no matches
     return null
   }, [attributes, brands, categories])

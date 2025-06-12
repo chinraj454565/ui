@@ -5,6 +5,7 @@ export enum BannerEntity {
   BRAND = "BRAND",
   ATTRIBUTE = "ATTRIBUTE",
   PATH = "PATH",
+  TAG = "TAG",
 }
 
 export interface IBanner {
