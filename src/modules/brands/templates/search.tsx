@@ -31,7 +31,7 @@ const BrandsSearchTemplate: FC<BrandsSearchProps> = ({
     <>
       <SearchBoilerplate
         headerContent={
-          banner && brand && <BrandBanner brand={brand} banner={banner} />
+          brand && <BrandBanner brand={brand} banner={banner ?? undefined} />
         }
         categories={categories}
         collections={collections}
