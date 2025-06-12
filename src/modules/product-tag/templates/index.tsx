@@ -14,11 +14,7 @@ export interface ITag {
   title: string
   slug: string
   description?: string
-  banners?: {
-    id: string
-    image: string
-    link?: string
-  }[]
+  banners?: IBanner[]
   productCount?: number
 }
 

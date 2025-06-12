@@ -1,18 +1,6 @@
+import { ITag } from "@/modules/product-tag/templates"
 import { IApiResponse } from "../types"
 import { KyCrudClient } from "./templates/KyCrudClient"
-
-interface ITag {
-  id: string
-  title: string
-  slug: string
-  description?: string
-  banners?: {
-    id: string
-    image: string
-    link?: string
-  }[]
-  productCount?: number
-}
 
 export class TagKyClient extends KyCrudClient<ITag> {
   constructor() {
