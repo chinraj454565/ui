@@ -198,6 +198,7 @@ export default function ResponsiveModal({
           timingFunction: "ease-out",
           exitDuration: 300,
         }}
+        zIndex={6000} // High z-index for dropdowns
         {...props}
       >
         {children}
@@ -209,7 +210,7 @@ export default function ResponsiveModal({
   return createPortal(
     <div
       className={cn(
-        "fixed inset-0 z-[5000] flex items-end justify-center transition-opacity duration-300",
+        "fixed inset-0 z-[6000] flex items-end justify-center transition-opacity duration-300",
         !opened && "pointer-events-none opacity-0",
         opened && "opacity-100",
         classNames?.root
@@ -235,7 +236,7 @@ export default function ResponsiveModal({
       <div
         ref={contentRef}
         className={cn(
-          "w-full bg-white rounded-t-xl shadow-lg transform transition-transform duration-300 ease-out",
+          "w-full bg-white rounded-t-xl shadow-lg transform transition-transform duration-300 ease-out relative z-[6001]",
           opened ? "translate-y-0" : "translate-y-full",
           classNames?.content
         )}

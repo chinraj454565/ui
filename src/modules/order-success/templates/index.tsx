@@ -110,8 +110,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
     <div className='container'>
       <div className='bg-secondary p-4 rounded-md'>
         {(order?.payments?.status === PaymentStatus.PAID ||
-          (order?.total === 0 &&
-            order?.payments?.method === "REWARD_POINTS")) && (
+          order?.total === 0) && (
           <div className='mb-4'>
             <div className='flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-md'>
               <div className='w-12 h-12 rounded-full bg-green-100 flex items-center justify-center'>

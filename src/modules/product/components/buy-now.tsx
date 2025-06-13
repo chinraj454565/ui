@@ -1,12 +1,11 @@
 import { OrderClient } from "@/api/clients/OrderClient"
-import { FC } from "react"
+import { FC, useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { Button } from "@mantine/core"
-import SignInRequiredAction from "@/modules/auth/components/signin-required-action"
-import { useRouter } from "next/navigation"
 import { toast } from "react-toastify"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
+import BuyNowModal from "./buy-now-modal"
 
 interface BuyNowProps {
   handler: string
@@ -15,16 +14,19 @@ interface BuyNowProps {
 }
 
 const BuyNow: FC<BuyNowProps> = ({ handler, size = "lg", className }) => {
-  const router = useRouter()
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
+  const [modalOpened, setModalOpened] = useState(false)
+  const [cartId, setCartId] = useState<string | null>(null)
+
   const { mutate: buyNow, isPending } = useMutation({
     mutationFn: () => new OrderClient().buyNow(handler),
     onSuccess: (data) => {
       // The response structure is: axios.data.data (where data.data is the cart object)
       const cartId = data?.data?.data?.id
       if (cartId) {
-        router.push(`/checkout/${cartId}`)
+        setCartId(cartId)
+        setModalOpened(true)
       } else {
         console.error("No cart ID in response:", data)
         toast.error("Failed to checkout. Please try again.")
@@ -44,19 +46,34 @@ const BuyNow: FC<BuyNowProps> = ({ handler, size = "lg", className }) => {
     }
   }
 
+  const handleModalClose = () => {
+    setModalOpened(false)
+    setCartId(null)
+  }
+
   return (
-    <Button
-      classNames={{
-        root: `h-full w-full rounded-full ${className || ""}`,
-      }}
-      onClick={handleClick}
-      loading={isPending}
-      variant='filled'
-      color='primary'
-      size={size}
-    >
-      Buy Now
-    </Button>
+    <>
+      <Button
+        classNames={{
+          root: `h-full w-full rounded-full ${className || ""}`,
+        }}
+        onClick={handleClick}
+        loading={isPending}
+        variant='filled'
+        color='primary'
+        size={size}
+      >
+        Buy Now
+      </Button>
+
+      {cartId && (
+        <BuyNowModal
+          opened={modalOpened}
+          onClose={handleModalClose}
+          cartId={cartId}
+        />
+      )}
+    </>
   )
 }
 
