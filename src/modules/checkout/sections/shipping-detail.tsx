@@ -26,7 +26,6 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
     selectedAddress: storeSelectedAddress,
     setCurrentStep,
     setEditingAddress,
-    isCreatingAddress,
     setIsCreatingAddress,
     showAddressList,
     setShowAddressList,
@@ -83,6 +82,49 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
       return
     }
 
+    // Auto-select if there's only one address
+    if (addressList.length === 1) {
+      const singleAddress = addressList[0]
+      console.log(
+        "handleInitialSetup - Only one address available, auto-selecting:",
+        singleAddress.id
+      )
+      setAddressSelected(singleAddress.id)
+
+      if (!cart.id || cart.id === "undefined") {
+        console.error("handleInitialSetup - Invalid cart ID:", cart.id)
+        setShowAddressList(true)
+        return
+      }
+
+      console.log("handleInitialSetup - Updating cart with single address")
+      updateCartShippingAddress
+        .mutateAsync({
+          addressId: singleAddress.id,
+          cartId: cart.id,
+        })
+        .then((response) => {
+          console.log(
+            "handleInitialSetup - Single address set successfully:",
+            response
+          )
+          setSelectedAddress(singleAddress)
+          setAddressValid(true)
+          setEditingAddress(false)
+          setShowAddressList(false)
+          setCurrentStep("payment")
+        })
+        .catch((error) => {
+          console.error(
+            "handleInitialSetup - Failed to set single address:",
+            error
+          )
+          // Silent failure - just show address list
+          setShowAddressList(true)
+        })
+      return
+    }
+
     if (defaultAddress) {
       console.log(
         "handleInitialSetup - Using default address:",
@@ -92,7 +134,6 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 
       if (!cart.id || cart.id === "undefined") {
         console.error("handleInitialSetup - Invalid cart ID:", cart.id)
-        toast.error("Cannot set shipping address: cart information is missing")
         setShowAddressList(true)
         return
       }
@@ -119,14 +160,13 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
             "handleInitialSetup - Failed to set default address:",
             error
           )
-          toast.error("Failed to set default address")
           setShowAddressList(true)
         })
       return
     }
 
     console.log(
-      "handleInitialSetup - No default or cart address, showing address list"
+      "handleInitialSetup - Multiple addresses available, showing address list"
     )
     setShowAddressList(true)
     setAddressValid(false)

@@ -2,6 +2,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { getInitialReferral } from "@/libs/referral-parser"
+import DiscountForm from "@/modules/cart/forms/discount-form"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import RewardPointsDisplay from "@/modules/common/components/reward-points-display"
 import { Card } from "@mantine/core"
@@ -16,7 +17,7 @@ import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
 
 const CheckoutTemplate: FC = () => {
-  const { cart } = useCartManager()
+  const { cart, isLoading } = useCartManager()
   const router = useRouter()
   const queryClient = useQueryClient()
   const [redirecting, setRedirecting] = useState(false)
@@ -28,7 +29,6 @@ const CheckoutTemplate: FC = () => {
     selectedAddress,
     selectedPaymentMethod,
     orderNote,
-    reset,
   } = useCheckoutStore()
 
   const completeCartMutation = useMutation({
@@ -114,7 +114,7 @@ const CheckoutTemplate: FC = () => {
     }
   }, [cart, router])
 
-  if (!cart) {
+  if (!cart || !cart.id || isLoading) {
     return <div>Loading...</div>
   }
 
@@ -149,6 +149,12 @@ const CheckoutTemplate: FC = () => {
             <div className='sticky top-4 space-y-4'>
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
+              </Card>
+
+              {/* Coupon Code Section */}
+              <Card withBorder className='space-y-2'>
+                <p className='text-sm'>Have a promo code?</p>
+                <DiscountForm />
               </Card>
 
               {/* Reward Points Section */}

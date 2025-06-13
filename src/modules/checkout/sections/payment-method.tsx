@@ -7,12 +7,15 @@ import { getPaymentMethod } from "@/modules/core/lib/payment"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Button, Card, Divider, Radio } from "@mantine/core"
 import Image from "next/image"
-import { FC, useCallback, useEffect, useMemo } from "react"
+import { FC, useCallback, useEffect, useMemo, useRef } from "react"
 import { CiLock } from "react-icons/ci"
 import { toast } from "react-toastify"
 import RewardPointForm from "../forms/reward-points/form"
 import { useCheckout } from "../providers/checkout-provider"
-import { useCheckoutStore } from "../store/use-checkout-store"
+import {
+  useCheckoutStore,
+  type PaymentMethod,
+} from "../store/use-checkout-store"
 
 type PaymentMethodType = ICart["paymentMethod"]
 
@@ -23,11 +26,37 @@ const cards = [
   { name: "Discover", icon: "/payments/discover.svg" },
 ]
 
+// Define available payment methods (excluding null)
+const AVAILABLE_PAYMENT_METHODS: {
+  value: Exclude<PaymentMethod, null>
+  label: string
+  description: string
+}[] = [
+  {
+    value: "ccavenue",
+    label: "Credit/Debit Card (CCAvenue)",
+    description: "Secure payments via CCAvenue. All major cards accepted.",
+  },
+  // Add other payment methods when they become available
+  // {
+  //   value: "phonepe",
+  //   label: "UPI (PhonePe)",
+  //   description: "Pay using UPI via PhonePe"
+  // },
+  // {
+  //   value: "cashOnDelivery",
+  //   label: "Cash on Delivery",
+  //   description: "Pay when your order is delivered"
+  // }
+]
+
 const PaymentMethod: FC = () => {
   const { cart } = useCartManager()
-  const { paymentMethodSelected, setPaymentMethodSelected } = useCheckout()
+  const { setPaymentMethodSelected } = useCheckout()
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id)
+
   const {
+    currentStep,
     setCurrentStep,
     editingPaymentMethod,
     setEditingPaymentMethod,
@@ -102,12 +131,67 @@ const PaymentMethod: FC = () => {
     []
   )
 
+  // Memoize payment methods to prevent unnecessary re-renders
+  const paymentMethods = useMemo(() => AVAILABLE_PAYMENT_METHODS, [])
+
+  // Track if we've already attempted auto-selection for this cart
+  const autoSelectionAttempted = useRef<string | null>(null)
+
+  // Initialize payment method selection
   useEffect(() => {
-    if (cart?.paymentMethod) {
+    if (!cart) return
+
+    // If cart already has a payment method, sync it with local state
+    if (cart.paymentMethod && selectedPaymentMethod !== cart.paymentMethod) {
       setSelectedPaymentMethod(cart.paymentMethod)
+    }
+
+    // If no payment method is selected locally, select the first available one
+    if (!selectedPaymentMethod && paymentMethods.length > 0) {
+      setSelectedPaymentMethod(paymentMethods[0].value)
+    }
+  }, [cart, paymentMethods, selectedPaymentMethod, setSelectedPaymentMethod])
+
+  // Auto-select single payment method
+  useEffect(() => {
+    if (
+      !cart?.id ||
+      cart.paymentMethod || // Already has payment method
+      paymentMethods.length !== 1 || // Not exactly one payment method
+      updatePaymentMethodMutation.isPending || // Already processing
+      autoSelectionAttempted.current === cart.id // Already attempted for this cart
+    ) {
+      return
+    }
+
+    const defaultMethod = paymentMethods[0].value
+    autoSelectionAttempted.current = cart.id
+
+    // Automatically update the cart with the only available payment method
+    updatePaymentMethodMutation
+      .mutateAsync(defaultMethod)
+      .then(() => {
+        setPaymentMethodSelected(defaultMethod)
+        // No toast message - silent auto-selection
+      })
+      .catch((error) => {
+        console.error("Error auto-selecting payment method:", error)
+        autoSelectionAttempted.current = null
+      })
+  }, [
+    cart?.id,
+    cart?.paymentMethod,
+    paymentMethods,
+    updatePaymentMethodMutation,
+    setPaymentMethodSelected,
+  ])
+
+  // Handle step progression
+  useEffect(() => {
+    if (cart?.paymentMethod && currentStep !== "review") {
       setCurrentStep("review")
     }
-  }, [cart?.paymentMethod, setCurrentStep, setSelectedPaymentMethod])
+  }, [cart?.paymentMethod, currentStep, setCurrentStep])
 
   const customerRewardPoints = useCustomerRewardPoints()
 
@@ -173,19 +257,19 @@ const PaymentMethod: FC = () => {
                     className='mt-6'
                   >
                     <div className='space-y-5 border-b pb-5'>
-                      <Radio
-                        value='ccavenue'
-                        label={
-                          <div className='flex flex-col gap-2'>
-                            <p className='font-bold'>CCAvenue</p>
-                            {renderCardOptions}
-                            <p className='text-xs'>
-                              Secure payments via CCAvenue. All major cards
-                              accepted.
-                            </p>
-                          </div>
-                        }
-                      />
+                      {paymentMethods.map((method) => (
+                        <Radio
+                          key={method.value}
+                          value={method.value}
+                          label={
+                            <div className='flex flex-col gap-2'>
+                              <p className='font-bold'>{method.label}</p>
+                              {method.value === "ccavenue" && renderCardOptions}
+                              <p className='text-xs'>{method.description}</p>
+                            </div>
+                          }
+                        />
+                      ))}
                     </div>
                   </Radio.Group>
 
@@ -201,7 +285,11 @@ const PaymentMethod: FC = () => {
                         loading={updatePaymentMethodMutation.isPending}
                         fullWidth
                       >
-                        Use this payment method
+                        {paymentMethods.length === 1 && !cart?.paymentMethod
+                          ? "Continue to Review"
+                          : cart?.paymentMethod && editingPaymentMethod
+                          ? "Update Payment Method"
+                          : "Use this payment method"}
                       </Button>
                     </Card.Section>
                   )}

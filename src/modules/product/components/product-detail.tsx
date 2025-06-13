@@ -27,6 +27,7 @@ import { useCartManager } from "../../cart/queries/use-cart-manager"
 import { useOutOfStock } from "../lib/stock"
 import { useProduct } from "../provider/product-provider"
 import Amount from "./amount"
+import BuyNow from "./buy-now"
 import NotifyMeButton from "./NotifyMeButton"
 import ProductDetailWishlist from "./product-detail-wishlist"
 
@@ -362,60 +363,79 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       {/* Desktop View Cart Button */}
       <div className='md:flex items-center justify-between hidden'>
         <div className='flex flex-col flex-1 max-w-md gap-2'>
-          <div className='flex w-full'>
+          <div className='flex w-full gap-2'>
             {isInventoryLoading ? (
-              <div className='flex w-full'>
-                <Skeleton height={40} width={65} className='rounded-l-full' />
-                <Skeleton height={40} width='100%' className='rounded-r-full' />
+              <div className='flex w-full gap-2'>
+                <div className='flex flex-1'>
+                  <Skeleton height={40} width={65} className='rounded-l-full' />
+                  <Skeleton
+                    height={40}
+                    width='100%'
+                    className='rounded-r-full'
+                  />
+                </div>
+                <Skeleton height={40} width={120} className='rounded-full' />
               </div>
             ) : (
               <>
-                <NativeSelect
-                  classNames={{
-                    wrapper: "h-full",
-                    input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed ${
-                      isOutOfStock
-                        ? "bg-gray-100 text-gray-500"
-                        : "bg-[#AE235B] hover:bg-[#77183E]"
-                    }`,
-                  }}
-                  rightSection={
-                    <IoChevronDown
-                      className={`w-5 h-5 ${
-                        isOutOfStock ? "text-gray-500" : "text-white"
-                      }`}
+                {!isOutOfStock && product?.handle && (
+                  <div className='w-[120px]'>
+                    <BuyNow
+                      handler={product.handle}
+                      size='lg'
+                      className='text-center uppercase tracking-wide font-normal text-sm'
                     />
-                  }
-                  rightSectionWidth={30}
-                  variant='unstyled'
-                  value={quantity}
-                  onChange={(event) => setQuantity(event.currentTarget.value)}
-                  data={quantityOptions}
-                  disabled={isOutOfStock || isItemMoreThan100InCart}
-                />
-
-                <Divider orientation='vertical' />
-
-                {isOutOfStock ? (
-                  <Button
-                    disabled
-                    variant='light'
-                    size='lg'
-                    className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
-                  >
-                    Sold out
-                  </Button>
-                ) : (
-                  <Button
-                    onClick={handleAddToBasket}
-                    size='lg'
-                    className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
-                    color='primary'
-                    disabled={isItemMoreThan100InCart}
-                  >
-                    Add to Basket
-                  </Button>
+                  </div>
                 )}
+
+                <div className='flex flex-1'>
+                  <NativeSelect
+                    classNames={{
+                      wrapper: "h-full",
+                      input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed ${
+                        isOutOfStock
+                          ? "bg-gray-100 text-gray-500"
+                          : "bg-[#AE235B] hover:bg-[#77183E]"
+                      }`,
+                    }}
+                    rightSection={
+                      <IoChevronDown
+                        className={`w-5 h-5 ${
+                          isOutOfStock ? "text-gray-500" : "text-white"
+                        }`}
+                      />
+                    }
+                    rightSectionWidth={30}
+                    variant='unstyled'
+                    value={quantity}
+                    onChange={(event) => setQuantity(event.currentTarget.value)}
+                    data={quantityOptions}
+                    disabled={isOutOfStock || isItemMoreThan100InCart}
+                  />
+
+                  <Divider orientation='vertical' />
+
+                  {isOutOfStock ? (
+                    <Button
+                      disabled
+                      variant='light'
+                      size='lg'
+                      className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+                    >
+                      Sold out
+                    </Button>
+                  ) : (
+                    <Button
+                      onClick={handleAddToBasket}
+                      size='lg'
+                      className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+                      color='primary'
+                      disabled={isItemMoreThan100InCart}
+                    >
+                      Add to Basket
+                    </Button>
+                  )}
+                </div>
               </>
             )}
           </div>
@@ -444,63 +464,82 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       {/* Mobile View Cart Button */}
       <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
         <div className='flex flex-col flex-1 gap-2'>
-          <div className='flex w-full'>
+          <div className='flex w-full gap-2'>
             {isInventoryLoading ? (
-              <div className='flex w-full'>
-                <Skeleton height={32} width={68} className='rounded-l-full' />
-                <Skeleton height={32} width='100%' className='rounded-r-full' />
+              <div className='flex w-full gap-2'>
+                <div className='flex flex-1'>
+                  <Skeleton height={32} width={68} className='rounded-l-full' />
+                  <Skeleton
+                    height={32}
+                    width='100%'
+                    className='rounded-r-full'
+                  />
+                </div>
+                <Skeleton height={32} width={80} className='rounded-full' />
               </div>
             ) : (
               <>
-                <NativeSelect
-                  classNames={{
-                    wrapper: "h-full",
-                    input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
-            ${
-              isOutOfStock
-                ? "bg-gray-100 text-gray-500"
-                : "bg-[#AE235B] hover:bg-[#77183E] text-white"
-            }`,
-                  }}
-                  rightSection={
-                    <IoChevronDown
-                      className={`w-5 h-5 ${
-                        isOutOfStock ? "text-gray-500" : "text-white"
-                      }`}
-                    />
-                  }
-                  rightSectionWidth={30}
-                  variant='unstyled'
-                  value={quantity}
-                  size='compact-lg'
-                  onChange={(event) => setQuantity(event.currentTarget.value)}
-                  data={quantityOptions}
-                  disabled={isOutOfStock || isItemMoreThan100InCart}
-                />
-
-                {isOutOfStock ? (
-                  <Button
-                    disabled
-                    variant='light'
-                    size='compact-lg'
-                    className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
-                  >
-                    Sold out
-                  </Button>
-                ) : (
-                  <>
-                    <Divider orientation='vertical' />
-                    <Button
-                      onClick={handleAddToBasket}
+                {!isOutOfStock && product?.handle && (
+                  <div className='w-[80px]'>
+                    <BuyNow
+                      handler={product.handle}
                       size='compact-lg'
-                      className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
-                      color='primary'
-                      disabled={isItemMoreThan100InCart}
-                    >
-                      Add to Basket
-                    </Button>
-                  </>
+                      className='text-center uppercase tracking-wide font-normal text-sm'
+                    />
+                  </div>
                 )}
+
+                <div className='flex flex-1'>
+                  <NativeSelect
+                    classNames={{
+                      wrapper: "h-full",
+                      input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
+              ${
+                isOutOfStock
+                  ? "bg-gray-100 text-gray-500"
+                  : "bg-[#AE235B] hover:bg-[#77183E] text-white"
+              }`,
+                    }}
+                    rightSection={
+                      <IoChevronDown
+                        className={`w-5 h-5 ${
+                          isOutOfStock ? "text-gray-500" : "text-white"
+                        }`}
+                      />
+                    }
+                    rightSectionWidth={30}
+                    variant='unstyled'
+                    value={quantity}
+                    size='compact-lg'
+                    onChange={(event) => setQuantity(event.currentTarget.value)}
+                    data={quantityOptions}
+                    disabled={isOutOfStock || isItemMoreThan100InCart}
+                  />
+
+                  {isOutOfStock ? (
+                    <Button
+                      disabled
+                      variant='light'
+                      size='compact-lg'
+                      className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
+                    >
+                      Sold out
+                    </Button>
+                  ) : (
+                    <>
+                      <Divider orientation='vertical' />
+                      <Button
+                        onClick={handleAddToBasket}
+                        size='compact-lg'
+                        className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+                        color='primary'
+                        disabled={isItemMoreThan100InCart}
+                      >
+                        Add to Basket
+                      </Button>
+                    </>
+                  )}
+                </div>
               </>
             )}
           </div>
