@@ -41,16 +41,28 @@ const CheckoutTemplate: FC = () => {
     onSuccess: (response) => {
       toast.success("Order placed successfully")
 
+      // Handle payment URL redirection for non-zero total orders
       if (response?.data?.data?.paymentUrl) {
         setRedirecting(true)
         router.push(response?.data?.data?.paymentUrl)
         setTimeout(() => {
           setRedirecting(false)
         }, 5000)
-
         return
       }
 
+      // Handle zero total orders - redirect to order success page
+      const responseData = response?.data?.data as any
+      if (responseData?.orderId && responseData?.isZeroTotal) {
+        setRedirecting(true)
+        router.push(`/order/success/${responseData.orderId}`)
+        setTimeout(() => {
+          setRedirecting(false)
+        }, 3000)
+        return
+      }
+
+      // Invalidate queries for UI updates
       queryClient.invalidateQueries({
         queryKey: ["cart"],
         type: "all",
@@ -61,7 +73,6 @@ const CheckoutTemplate: FC = () => {
         type: "all",
         refetchType: "all",
       })
-
       queryClient.invalidateQueries({
         queryKey: ["rewardTransactions"],
         type: "all",
@@ -93,7 +104,7 @@ const CheckoutTemplate: FC = () => {
     } else if (
       currentStep === "payment" &&
       isPaymentValid &&
-      selectedPaymentMethod
+      (selectedPaymentMethod || (cart?.total ?? 0) === 0)
     ) {
       setCurrentStep("review")
     } else if (currentStep === "review") {

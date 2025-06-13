@@ -9,8 +9,9 @@ export const useCartEligibility = () => {
     // Check if cart has items
     if (!cart.lineItems || cart.lineItems.length === 0) return false
 
-    // Check if total is valid
-    if (cart.total <= 0) return false
+    // Allow checkout even when total is 0 (covered by reward points/coupons)
+    // Only prevent checkout if total is negative
+    if (cart.total < 0) return false
 
     return true
   }

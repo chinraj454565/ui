@@ -7,7 +7,7 @@ import { getPaymentMethod } from "@/modules/core/lib/payment"
 import { ICart } from "@/modules/types/cart"
 import { Anchor, Button, Card, Divider, Radio } from "@mantine/core"
 import Image from "next/image"
-import { FC, useCallback, useEffect, useMemo, useRef } from "react"
+import { FC, useCallback, useEffect, useMemo } from "react"
 import { CiLock } from "react-icons/ci"
 import { toast } from "react-toastify"
 import RewardPointForm from "../forms/reward-points/form"
@@ -134,64 +134,25 @@ const PaymentMethod: FC = () => {
   // Memoize payment methods to prevent unnecessary re-renders
   const paymentMethods = useMemo(() => AVAILABLE_PAYMENT_METHODS, [])
 
-  // Track if we've already attempted auto-selection for this cart
-  const autoSelectionAttempted = useRef<string | null>(null)
-
   // Initialize payment method selection
   useEffect(() => {
     if (!cart) return
 
-    // If cart already has a payment method, sync it with local state
+    // Only sync with cart's payment method if it exists
     if (cart.paymentMethod && selectedPaymentMethod !== cart.paymentMethod) {
       setSelectedPaymentMethod(cart.paymentMethod)
     }
+  }, [cart, selectedPaymentMethod, setSelectedPaymentMethod])
 
-    // If no payment method is selected locally, select the first available one
-    if (!selectedPaymentMethod && paymentMethods.length > 0) {
-      setSelectedPaymentMethod(paymentMethods[0].value)
-    }
-  }, [cart, paymentMethods, selectedPaymentMethod, setSelectedPaymentMethod])
-
-  // Auto-select single payment method
+  // Handle step progression - allow proceeding when payment method is selected OR total is 0
   useEffect(() => {
     if (
-      !cart?.id ||
-      cart.paymentMethod || // Already has payment method
-      paymentMethods.length !== 1 || // Not exactly one payment method
-      updatePaymentMethodMutation.isPending || // Already processing
-      autoSelectionAttempted.current === cart.id // Already attempted for this cart
+      (cart?.paymentMethod || (cart?.total ?? 0) === 0) &&
+      currentStep !== "review"
     ) {
-      return
-    }
-
-    const defaultMethod = paymentMethods[0].value
-    autoSelectionAttempted.current = cart.id
-
-    // Automatically update the cart with the only available payment method
-    updatePaymentMethodMutation
-      .mutateAsync(defaultMethod)
-      .then(() => {
-        setPaymentMethodSelected(defaultMethod)
-        // No toast message - silent auto-selection
-      })
-      .catch((error) => {
-        console.error("Error auto-selecting payment method:", error)
-        autoSelectionAttempted.current = null
-      })
-  }, [
-    cart?.id,
-    cart?.paymentMethod,
-    paymentMethods,
-    updatePaymentMethodMutation,
-    setPaymentMethodSelected,
-  ])
-
-  // Handle step progression
-  useEffect(() => {
-    if (cart?.paymentMethod && currentStep !== "review") {
       setCurrentStep("review")
     }
-  }, [cart?.paymentMethod, currentStep, setCurrentStep])
+  }, [cart?.paymentMethod, cart?.total, currentStep, setCurrentStep])
 
   const customerRewardPoints = useCustomerRewardPoints()
 
@@ -250,6 +211,22 @@ const PaymentMethod: FC = () => {
               <div>
                 <h2 className='text-lg font-semibold'>Payment Method</h2>
                 <Divider className='my-3' />
+
+                {(cart?.total ?? 0) === 0 && (
+                  <div className='bg-green-50 border border-green-200 rounded-lg p-4 mb-4'>
+                    <div className='flex items-center gap-2'>
+                      <div className='w-2 h-2 bg-green-500 rounded-full'></div>
+                      <p className='text-green-700 font-medium'>
+                        No payment required
+                      </p>
+                    </div>
+                    <p className='text-green-600 text-sm mt-1'>
+                      Your order total is ₹0 after applying reward points and
+                      discounts.
+                    </p>
+                  </div>
+                )}
+
                 <div>
                   <Radio.Group
                     value={selectedPaymentMethod || undefined}
@@ -268,34 +245,37 @@ const PaymentMethod: FC = () => {
                               <p className='text-xs'>{method.description}</p>
                             </div>
                           }
+                          disabled={(cart?.total ?? 0) === 0}
                         />
                       ))}
                     </div>
                   </Radio.Group>
-
-                  {selectedPaymentMethod && (
-                    <Card.Section className='pb-3 bg-secondary px-3'>
-                      <Button
-                        onClick={handleUsePaymentMethod}
-                        px='xl'
-                        mt='lg'
-                        radius='xl'
-                        color='primary'
-                        disabled={!selectedPaymentMethod}
-                        loading={updatePaymentMethodMutation.isPending}
-                        fullWidth
-                      >
-                        {paymentMethods.length === 1 && !cart?.paymentMethod
-                          ? "Continue to Review"
-                          : cart?.paymentMethod && editingPaymentMethod
-                          ? "Update Payment Method"
-                          : "Use this payment method"}
-                      </Button>
-                    </Card.Section>
-                  )}
                 </div>
               </div>
             </div>
+
+            {(selectedPaymentMethod || cart?.total === 0) && (
+              <Card.Section className='pb-3 bg-secondary px-3'>
+                <Button
+                  onClick={handleUsePaymentMethod}
+                  px='xl'
+                  mt='lg'
+                  radius='xl'
+                  color='primary'
+                  disabled={(cart?.total ?? 0) > 0 && !selectedPaymentMethod}
+                  loading={updatePaymentMethodMutation.isPending}
+                  fullWidth
+                >
+                  {cart?.total === 0
+                    ? "Continue to Review"
+                    : paymentMethods.length === 1 && !cart?.paymentMethod
+                    ? "Continue to Review"
+                    : cart?.paymentMethod && editingPaymentMethod
+                    ? "Update Payment Method"
+                    : "Use this payment method"}
+                </Button>
+              </Card.Section>
+            )}
           </Card>
         </>
       )}
