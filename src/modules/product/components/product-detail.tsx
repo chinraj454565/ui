@@ -31,13 +31,6 @@ import BuyNow from "./buy-now"
 import NotifyMeButton from "./NotifyMeButton"
 import ProductDetailWishlist from "./product-detail-wishlist"
 
-const quantityOptions = Array.from({ length: 10 }, (_, i) => i + 1).map(
-  (option) => ({
-    value: option.toString(),
-    label: option.toString(),
-  })
-)
-
 interface ProductDetailProps {}
 
 const ProductDetail: FC<ProductDetailProps> = () => {
@@ -45,9 +38,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const { customer } = useSession()
   const [quantity, setQuantity] = useState("1")
   const { addItemToCart, cart } = useCartManager()
-  const [selectedOptions, setSelectedOptions] = useState<
-    Record<string, string>
-  >({})
+
   const [wishlistCount, setWishlistCount] = useState<number>(
     product?._count?.lists || 0
   )
@@ -109,20 +100,28 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
       : 10
 
-  useEffect(() => {
-    if (currentVariant) {
-      const newSelectedOptions: Record<string, string> = {}
-      product?.options.forEach((option) => {
-        const value = option.values.find(
-          (v) => v.variantId === currentVariant.id
-        )
-        if (value) {
-          newSelectedOptions[option.title] = value.value
-        }
-      })
-      setSelectedOptions(newSelectedOptions)
-    }
-  }, [currentVariant, product?.options])
+  // Debug logging
+  console.log("Debug quantity calculation:", {
+    inventoryQuantity,
+    currentVariantInCart: currentVariantInCart?.quantity,
+    maxQuantity,
+    currentVariant: currentVariant?.id,
+  })
+
+  // Generate quantity options based on available stock
+  const quantityOptions = Array.from(
+    { length: Math.min(Math.max(maxQuantity, 1), 10) },
+    (_, i) => i + 1
+  ).map((option) => ({
+    value: option.toString(),
+    label: option.toString(),
+  }))
+
+  console.log("Generated quantity options:", quantityOptions)
+
+  // Ensure quantity options always has at least one option for UI consistency
+  const safeQuantityOptions =
+    quantityOptions.length > 0 ? quantityOptions : [{ value: "1", label: "1" }]
 
   useEffect(() => {
     if (!currentVariant && product?.variants?.length) {
@@ -131,8 +130,9 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   }, [currentVariant, product, setCurrentVariant])
 
   useEffect(() => {
-    if (maxQuantity < parseInt(quantity)) {
-      setQuantity("1")
+    const currentQuantity = parseInt(quantity)
+    if (maxQuantity < currentQuantity || currentQuantity <= 0) {
+      setQuantity(maxQuantity > 0 ? "1" : "0")
     }
   }, [maxQuantity, quantity])
 
@@ -379,7 +379,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             ) : (
               <>
                 {!isOutOfStock && product?.handle && (
-                  <div className='w-[120px]'>
+                  <div className='w-[130px]'>
                     <BuyNow
                       handler={product.handle}
                       size='lg'
@@ -409,7 +409,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     variant='unstyled'
                     value={quantity}
                     onChange={(event) => setQuantity(event.currentTarget.value)}
-                    data={quantityOptions}
+                    data={safeQuantityOptions}
                     disabled={isOutOfStock || isItemMoreThan100InCart}
                   />
 
@@ -462,9 +462,9 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         )}
       </div>
       {/* Mobile View Cart Button */}
-      <div className='bottom-[64px] flex gap-2 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-10'>
-        <div className='flex flex-col flex-1 gap-2'>
-          <div className='flex w-full gap-2'>
+      <div className='bottom-[64px] flex gap-0.5 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-2'>
+        <div className='flex flex-col flex-1 gap-0.5'>
+          <div className='flex w-full gap-0.5'>
             {isInventoryLoading ? (
               <div className='flex w-full gap-2'>
                 <div className='flex flex-1'>
@@ -480,7 +480,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             ) : (
               <>
                 {!isOutOfStock && product?.handle && (
-                  <div className='w-[80px]'>
+                  <div className='w-[100px]'>
                     <BuyNow
                       handler={product.handle}
                       size='compact-lg'
@@ -493,7 +493,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                   <NativeSelect
                     classNames={{
                       wrapper: "h-full",
-                      input: `h-full rounded-none rounded-l-full w-[68px] pl-[15px] disabled:cursor-not-allowed
+                      input: `h-full rounded-none rounded-l-full w-[50px] pl-[15px] disabled:cursor-not-allowed
               ${
                 isOutOfStock
                   ? "bg-gray-100 text-gray-500"
@@ -502,17 +502,17 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     }}
                     rightSection={
                       <IoChevronDown
-                        className={`w-5 h-5 ${
+                        className={`w-3 h-3 ${
                           isOutOfStock ? "text-gray-500" : "text-white"
                         }`}
                       />
                     }
-                    rightSectionWidth={30}
+                    rightSectionWidth={20}
                     variant='unstyled'
                     value={quantity}
                     size='compact-lg'
                     onChange={(event) => setQuantity(event.currentTarget.value)}
-                    data={quantityOptions}
+                    data={safeQuantityOptions}
                     disabled={isOutOfStock || isItemMoreThan100InCart}
                   />
 

@@ -55,11 +55,12 @@ const BuyNow: FC<BuyNowProps> = ({ handler, size = "lg", className }) => {
     <>
       <Button
         classNames={{
-          root: `h-full w-full rounded-full ${className || ""}`,
+          root: `h-full rounded-full  ${className || ""}`,
+          label: "overflow-auto",
         }}
         onClick={handleClick}
         loading={isPending}
-        variant='filled'
+        variant='light'
         color='primary'
         size={size}
       >

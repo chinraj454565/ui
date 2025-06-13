@@ -64,29 +64,35 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
   // Render card options
   const renderCardOptions = useMemo(
     () => (
-      <div className='grid grid-cols-4 gap-2 mt-2'>
+      <div className='grid grid-cols-4 gap-3 mt-3 max-w-[280px]'>
         {cards.map((method) => (
-          <Image
-            src={method.icon}
-            alt={method.name}
-            className='w-full border rounded h-full object-contain'
-            width={50}
-            height={50}
+          <div
             key={method.name}
-          />
+            className='border border-gray-200 rounded-lg p-2 bg-white hover:border-gray-300 transition-colors'
+          >
+            <Image
+              src={method.icon}
+              alt={method.name}
+              className='w-full h-8 md:h-10 object-contain'
+              width={60}
+              height={40}
+            />
+          </div>
         ))}
       </div>
     ),
     []
   )
 
-  const handlePaymentMethodChange = useCallback((value: string | null) => {
-    // Convert empty string to null for proper PaymentMethod type
-    setSelectedPaymentMethod(value === "" ? null : (value as PaymentMethod))
+  const handlePaymentMethodChange = useCallback((value: string) => {
+    setSelectedPaymentMethod(value as PaymentMethod)
   }, [])
 
   const handleUsePaymentMethod = useCallback(async () => {
-    if (selectedPaymentMethod && cart?.id) {
+    if ((cart?.total ?? 0) === 0) {
+      // No payment method needed for zero total
+      onPaymentComplete()
+    } else if (selectedPaymentMethod && cart?.id) {
       try {
         console.log(
           "Updating payment method for cart:",
@@ -101,9 +107,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
         console.error("Error updating payment method:", error)
         toast.error("Failed to update payment method")
       }
-    } else if ((cart?.total ?? 0) === 0) {
-      // No payment method needed for zero total
-      onPaymentComplete()
     } else {
       toast.error("Please select a payment method")
     }
@@ -134,12 +137,18 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
         <Card className='shadow-card'>
           <div>
             {/* Available Balance */}
-            <div className='flex items-center justify-between'>
-              <h2 className='text-lg font-semibold'>Your available balance</h2>
-              <p className='text-sm'>
-                {Math.max(0, availableBalance)} (₹
-                {Math.max(0, Math.floor(availableBalance / 10))})
-              </p>
+            <div className='flex items-center justify-between mb-1'>
+              <h2 className='text-lg md:text-xl font-semibold text-gray-900'>
+                Your available balance
+              </h2>
+              <div className='text-right'>
+                <p className='text-sm md:text-base font-medium text-gray-700'>
+                  {Math.max(0, availableBalance)} points
+                </p>
+                <p className='text-xs md:text-sm text-gray-500'>
+                  ₹{Math.max(0, Math.floor(availableBalance / 10))}
+                </p>
+              </div>
             </div>
             <Divider className='my-3' />
 
@@ -148,7 +157,7 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
 
             {/* Coupon Code Section */}
             <div className='mt-6'>
-              <p className='text-sm font-semibold mb-3'>
+              <p className='text-sm md:text-base font-semibold mb-3 text-gray-900'>
                 Gift cards, Vouchers & Promotional codes
               </p>
               <DiscountForm />
@@ -178,26 +187,11 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
               {/* Payment Method Radio Group */}
               <div>
                 <Radio.Group
-                  value={selectedPaymentMethod || ""}
+                  value={selectedPaymentMethod || undefined}
                   onChange={handlePaymentMethodChange}
                   className='mt-6'
                 >
                   <div className='space-y-5 border-b pb-5'>
-                    {/* None option for deselection */}
-                    {(cart?.total ?? 0) > 0 && (
-                      <Radio
-                        value=''
-                        label={
-                          <div className='flex flex-col gap-1'>
-                            <p className='font-bold text-gray-600'>None</p>
-                            <p className='text-xs text-gray-500'>
-                              No payment method selected
-                            </p>
-                          </div>
-                        }
-                      />
-                    )}
-
                     {AVAILABLE_PAYMENT_METHODS.map((method) => (
                       <Radio
                         key={method.value}
@@ -274,10 +268,10 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
                 fullWidth
               >
                 {cart?.total === 0
-                  ? "Continue to Review"
+                  ? "Continue"
                   : selectedPaymentMethod
                   ? "Use this payment method"
-                  : "Continue to Review"}
+                  : "Continue"}
               </Button>
             </Card.Section>
           )}
