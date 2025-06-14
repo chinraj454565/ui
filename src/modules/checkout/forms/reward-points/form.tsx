@@ -25,8 +25,25 @@ const RewardPointForm = () => {
   const { isEnabled: isRewardModuleEnabled, isLoading: isRewardModuleLoading } =
     useIsRewardModuleEnabled()
 
+  // Calculate maximum points that can be applied based on cart total
+  const calculateMaxApplicablePoints = () => {
+    if (!cart?.subtotal || !cart?.discountTotal) return customerRewardPoints
+
+    // Calculate remaining cart total after coupon discounts (excluding reward points)
+    const couponDiscountTotal =
+      cart.discountTotal - (cart.rewardPointValue || 0)
+    const remainingCartTotal = Math.max(0, cart.subtotal - couponDiscountTotal)
+
+    // Convert remaining cart total to points (10 points = 1 INR)
+    const maxPointsFromCartTotal = Math.floor(remainingCartTotal * 10)
+
+    // Return the minimum of available points and max points from cart total
+    return Math.min(customerRewardPoints, maxPointsFromCartTotal)
+  }
+
+  const maxApplicablePoints = calculateMaxApplicablePoints()
+
   const {
-    register,
     handleSubmit,
     reset,
     control,
@@ -44,9 +61,7 @@ const RewardPointForm = () => {
       return api.cart.applyRewardPoints(cart.id, points)
     },
     onSuccess: () => {
-      toast.success("Reward points applied successfully")
       queryClient.invalidateQueries({ queryKey: ["cart"] })
-      reset()
     },
     onError: (error: any) => {
       toast.error(
@@ -107,8 +122,21 @@ const RewardPointForm = () => {
     }
 
     await applyRewardPointsMutation.mutateAsync(data.rewardPoints, {
-      onSuccess: () => {
+      onSuccess: (updatedCart) => {
         reset()
+        // Check if points were capped and show appropriate message
+        const appliedPoints = updatedCart?.data?.data?.rewardPointsApplied || 0
+        const appliedValue = updatedCart?.data?.data?.rewardPointValue || 0
+
+        if (appliedPoints < data.rewardPoints) {
+          toast.success(
+            `Applied ${appliedPoints} points (₹${appliedValue}). Points were capped to cart total.`
+          )
+        } else {
+          toast.success(
+            `Applied ${data.rewardPoints} points (₹${appliedValue}) successfully!`
+          )
+        }
       },
     })
   }
@@ -153,10 +181,10 @@ const RewardPointForm = () => {
         <NumberInput
           control={control}
           name='rewardPoints'
-          placeholder={`Enter Reward Points (Available: ${customerRewardPoints})`}
+          placeholder={`Enter Reward Points (Max: ${maxApplicablePoints})`}
           error={errors.rewardPoints?.message}
           className='flex-1'
-          max={customerRewardPoints}
+          max={maxApplicablePoints}
         />
         <Button
           variant='default'
@@ -170,6 +198,13 @@ const RewardPointForm = () => {
           Apply
         </Button>
       </form>
+
+      {maxApplicablePoints < customerRewardPoints && (
+        <p className='text-xs text-gray-500 mb-2'>
+          Maximum {maxApplicablePoints} points can be applied (limited by cart
+          total)
+        </p>
+      )}
 
       {cart?.rewardPointsApplied ? (
         <div className='flex items-center justify-between bg-gray-50 p-2 rounded'>

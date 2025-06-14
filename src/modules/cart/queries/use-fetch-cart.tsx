@@ -3,7 +3,7 @@ import { useSession } from "@/modules/auth/queries/use-session"
 import { useLocalStorage } from "@mantine/hooks"
 import { useQuery } from "@tanstack/react-query"
 
-export const useFetchCart = () => {
+export const useFetchCart = (cartId?: string) => {
   const { isAuthenticated } = useSession()
   const [localStorageCartId, setLocalStorageCartId] = useLocalStorage<string>({
     key: "cart-id",
@@ -11,9 +11,10 @@ export const useFetchCart = () => {
 
   console.log("useFetchCart - Current localStorageCartId:", localStorageCartId)
   console.log("useFetchCart - isAuthenticated:", isAuthenticated)
+  console.log("useFetchCart - cartId:", cartId)
 
   const query = useQuery({
-    queryKey: ["cart", isAuthenticated, localStorageCartId],
+    queryKey: ["cart", isAuthenticated, localStorageCartId, cartId],
     refetchOnMount: true,
     refetchOnWindowFocus: true,
     refetchOnReconnect: true,
@@ -21,6 +22,17 @@ export const useFetchCart = () => {
     refetchIntervalInBackground: true,
     queryFn: async () => {
       try {
+        // If cartId is provided, use it first
+        if (cartId) {
+          console.log("Using provided cartId:", cartId)
+          const response = await api.cart.one(cartId)
+          console.log(
+            "Cart fetched successfully with provided ID:",
+            response.data?.data?.id
+          )
+          return response.data
+        }
+
         if (!isAuthenticated) {
           console.log(
             "Guest user flow - using localStorageCartId:",

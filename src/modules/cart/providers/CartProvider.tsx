@@ -37,7 +37,13 @@ export const CartContext = createContext<CartContextType>({
   removeRewardPoints: async () => {},
 })
 
-export const CartProvider = ({ children }: { children: React.ReactNode }) => {
+export const CartProvider = ({
+  children,
+  cartId,
+}: {
+  children: React.ReactNode
+  cartId?: string
+}) => {
   const { isAuthenticated, isLoading: isLoadingSession } = useSession()
   const {
     data: cart,
@@ -45,7 +51,7 @@ export const CartProvider = ({ children }: { children: React.ReactNode }) => {
     localStorageCartId,
     setLocalStorageCartId,
     refetch: refetchCart,
-  } = useFetchCart()
+  } = useFetchCart(cartId)
 
   const {
     addItemMutation,
@@ -257,5 +263,5 @@ export const useCart = () => {
   if (!context) {
     throw new Error("useCart must be used within CartProvider")
   }
-  return context
+  return { ...context }
 }

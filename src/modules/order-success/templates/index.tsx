@@ -109,7 +109,8 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
   return (
     <div className='container'>
       <div className='bg-secondary p-4 rounded-md'>
-        {order?.payments?.status === PaymentStatus.PAID && (
+        {(order?.payments?.status === PaymentStatus.PAID ||
+          order?.total === 0) && (
           <div className='mb-4'>
             <div className='flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-md'>
               <div className='w-12 h-12 rounded-full bg-green-100 flex items-center justify-center'>
@@ -129,11 +130,16 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
               </div>
               <div>
                 <h3 className='font-medium text-green-800'>
-                  Payment Successful
+                  {order?.total === 0
+                    ? "Order Completed Successfully"
+                    : "Payment Successful"}
                 </h3>
                 <p className='text-sm text-green-600'>
-                  Your payment of {formatPrice(order?.payments?.amount)} has
-                  been successfully processed
+                  {order?.total === 0
+                    ? "Your order was completed using reward points and discounts"
+                    : `Your payment of ${formatPrice(
+                        order?.payments?.amount || 0
+                      )} has been successfully processed`}
                 </p>
               </div>
             </div>
@@ -224,7 +230,18 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                     Payment Information
                   </h3>
                   <div className='text-xs space-y-1'>
-                    <p>Method: {getPaymentMethod(order?.payments?.method)}</p>
+                    <p>
+                      Method:{" "}
+                      {order?.total === 0
+                        ? "Reward Points & Discounts"
+                        : getPaymentMethod(order?.payments?.method)}
+                    </p>
+                    {order?.total === 0 && (
+                      <p className='text-green-600'>
+                        No payment required - covered by reward points and
+                        discounts
+                      </p>
+                    )}
                   </div>
                 </Card>
 

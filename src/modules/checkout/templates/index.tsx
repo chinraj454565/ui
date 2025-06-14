@@ -2,6 +2,7 @@
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { getInitialReferral } from "@/libs/referral-parser"
+import DiscountForm from "@/modules/cart/forms/discount-form"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import RewardPointsDisplay from "@/modules/common/components/reward-points-display"
 import { Card } from "@mantine/core"
@@ -16,7 +17,7 @@ import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
 
 const CheckoutTemplate: FC = () => {
-  const { cart } = useCartManager()
+  const { cart, isLoading } = useCartManager()
   const router = useRouter()
   const queryClient = useQueryClient()
   const [redirecting, setRedirecting] = useState(false)
@@ -28,7 +29,6 @@ const CheckoutTemplate: FC = () => {
     selectedAddress,
     selectedPaymentMethod,
     orderNote,
-    reset,
   } = useCheckoutStore()
 
   const completeCartMutation = useMutation({
@@ -41,16 +41,28 @@ const CheckoutTemplate: FC = () => {
     onSuccess: (response) => {
       toast.success("Order placed successfully")
 
+      // Handle payment URL redirection for non-zero total orders
       if (response?.data?.data?.paymentUrl) {
         setRedirecting(true)
         router.push(response?.data?.data?.paymentUrl)
         setTimeout(() => {
           setRedirecting(false)
         }, 5000)
-
         return
       }
 
+      // Handle zero total orders - redirect to order success page
+      const responseData = response?.data?.data as any
+      if (responseData?.orderId && responseData?.isZeroTotal) {
+        setRedirecting(true)
+        router.push(`/order/success/${responseData.orderId}`)
+        setTimeout(() => {
+          setRedirecting(false)
+        }, 3000)
+        return
+      }
+
+      // Invalidate queries for UI updates
       queryClient.invalidateQueries({
         queryKey: ["cart"],
         type: "all",
@@ -61,7 +73,6 @@ const CheckoutTemplate: FC = () => {
         type: "all",
         refetchType: "all",
       })
-
       queryClient.invalidateQueries({
         queryKey: ["rewardTransactions"],
         type: "all",
@@ -93,7 +104,7 @@ const CheckoutTemplate: FC = () => {
     } else if (
       currentStep === "payment" &&
       isPaymentValid &&
-      selectedPaymentMethod
+      (selectedPaymentMethod || (cart?.total ?? 0) === 0)
     ) {
       setCurrentStep("review")
     } else if (currentStep === "review") {
@@ -114,7 +125,7 @@ const CheckoutTemplate: FC = () => {
     }
   }, [cart, router])
 
-  if (!cart) {
+  if (!cart || !cart.id || isLoading) {
     return <div>Loading...</div>
   }
 
@@ -149,6 +160,12 @@ const CheckoutTemplate: FC = () => {
             <div className='sticky top-4 space-y-4'>
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
+              </Card>
+
+              {/* Coupon Code Section */}
+              <Card withBorder className='space-y-2'>
+                <p className='text-sm'>Have a promo code?</p>
+                <DiscountForm />
               </Card>
 
               {/* Reward Points Section */}

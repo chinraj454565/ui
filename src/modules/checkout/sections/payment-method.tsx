@@ -12,7 +12,10 @@ import { CiLock } from "react-icons/ci"
 import { toast } from "react-toastify"
 import RewardPointForm from "../forms/reward-points/form"
 import { useCheckout } from "../providers/checkout-provider"
-import { useCheckoutStore } from "../store/use-checkout-store"
+import {
+  useCheckoutStore,
+  type PaymentMethod,
+} from "../store/use-checkout-store"
 
 type PaymentMethodType = ICart["paymentMethod"]
 
@@ -23,11 +26,37 @@ const cards = [
   { name: "Discover", icon: "/payments/discover.svg" },
 ]
 
+// Define available payment methods (excluding null)
+const AVAILABLE_PAYMENT_METHODS: {
+  value: Exclude<PaymentMethod, null>
+  label: string
+  description: string
+}[] = [
+  {
+    value: "ccavenue",
+    label: "Credit/Debit Card (CCAvenue)",
+    description: "Secure payments via CCAvenue. All major cards accepted.",
+  },
+  // Add other payment methods when they become available
+  // {
+  //   value: "phonepe",
+  //   label: "UPI (PhonePe)",
+  //   description: "Pay using UPI via PhonePe"
+  // },
+  // {
+  //   value: "cashOnDelivery",
+  //   label: "Cash on Delivery",
+  //   description: "Pay when your order is delivered"
+  // }
+]
+
 const PaymentMethod: FC = () => {
   const { cart } = useCartManager()
-  const { paymentMethodSelected, setPaymentMethodSelected } = useCheckout()
+  const { setPaymentMethodSelected } = useCheckout()
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id)
+
   const {
+    currentStep,
     setCurrentStep,
     editingPaymentMethod,
     setEditingPaymentMethod,
@@ -102,12 +131,28 @@ const PaymentMethod: FC = () => {
     []
   )
 
+  // Memoize payment methods to prevent unnecessary re-renders
+  const paymentMethods = useMemo(() => AVAILABLE_PAYMENT_METHODS, [])
+
+  // Initialize payment method selection
   useEffect(() => {
-    if (cart?.paymentMethod) {
+    if (!cart) return
+
+    // Only sync with cart's payment method if it exists
+    if (cart.paymentMethod && selectedPaymentMethod !== cart.paymentMethod) {
       setSelectedPaymentMethod(cart.paymentMethod)
+    }
+  }, [cart, selectedPaymentMethod, setSelectedPaymentMethod])
+
+  // Handle step progression - allow proceeding when payment method is selected OR total is 0
+  useEffect(() => {
+    if (
+      (cart?.paymentMethod || (cart?.total ?? 0) === 0) &&
+      currentStep !== "review"
+    ) {
       setCurrentStep("review")
     }
-  }, [cart?.paymentMethod, setCurrentStep, setSelectedPaymentMethod])
+  }, [cart?.paymentMethod, cart?.total, currentStep, setCurrentStep])
 
   const customerRewardPoints = useCustomerRewardPoints()
 
@@ -166,6 +211,22 @@ const PaymentMethod: FC = () => {
               <div>
                 <h2 className='text-lg font-semibold'>Payment Method</h2>
                 <Divider className='my-3' />
+
+                {(cart?.total ?? 0) === 0 && (
+                  <div className='bg-green-50 border border-green-200 rounded-lg p-4 mb-4'>
+                    <div className='flex items-center gap-2'>
+                      <div className='w-2 h-2 bg-green-500 rounded-full'></div>
+                      <p className='text-green-700 font-medium'>
+                        No payment required
+                      </p>
+                    </div>
+                    <p className='text-green-600 text-sm mt-1'>
+                      Your order total is ₹0 after applying reward points and
+                      discounts.
+                    </p>
+                  </div>
+                )}
+
                 <div>
                   <Radio.Group
                     value={selectedPaymentMethod || undefined}
@@ -173,41 +234,48 @@ const PaymentMethod: FC = () => {
                     className='mt-6'
                   >
                     <div className='space-y-5 border-b pb-5'>
-                      <Radio
-                        value='ccavenue'
-                        label={
-                          <div className='flex flex-col gap-2'>
-                            <p className='font-bold'>CCAvenue</p>
-                            {renderCardOptions}
-                            <p className='text-xs'>
-                              Secure payments via CCAvenue. All major cards
-                              accepted.
-                            </p>
-                          </div>
-                        }
-                      />
+                      {paymentMethods.map((method) => (
+                        <Radio
+                          key={method.value}
+                          value={method.value}
+                          label={
+                            <div className='flex flex-col gap-2'>
+                              <p className='font-bold'>{method.label}</p>
+                              {method.value === "ccavenue" && renderCardOptions}
+                              <p className='text-xs'>{method.description}</p>
+                            </div>
+                          }
+                          disabled={(cart?.total ?? 0) === 0}
+                        />
+                      ))}
                     </div>
                   </Radio.Group>
-
-                  {selectedPaymentMethod && (
-                    <Card.Section className='pb-3 bg-secondary px-3'>
-                      <Button
-                        onClick={handleUsePaymentMethod}
-                        px='xl'
-                        mt='lg'
-                        radius='xl'
-                        color='primary'
-                        disabled={!selectedPaymentMethod}
-                        loading={updatePaymentMethodMutation.isPending}
-                        fullWidth
-                      >
-                        Use this payment method
-                      </Button>
-                    </Card.Section>
-                  )}
                 </div>
               </div>
             </div>
+
+            {(selectedPaymentMethod || cart?.total === 0) && (
+              <Card.Section className='pb-3 bg-secondary px-3'>
+                <Button
+                  onClick={handleUsePaymentMethod}
+                  px='xl'
+                  mt='lg'
+                  radius='xl'
+                  color='primary'
+                  disabled={(cart?.total ?? 0) > 0 && !selectedPaymentMethod}
+                  loading={updatePaymentMethodMutation.isPending}
+                  fullWidth
+                >
+                  {cart?.total === 0
+                    ? "Continue to Review"
+                    : paymentMethods.length === 1 && !cart?.paymentMethod
+                    ? "Continue to Review"
+                    : cart?.paymentMethod && editingPaymentMethod
+                    ? "Update Payment Method"
+                    : "Use this payment method"}
+                </Button>
+              </Card.Section>
+            )}
           </Card>
         </>
       )}

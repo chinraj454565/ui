@@ -28,8 +28,6 @@ export const CheckoutContext = createContext<CheckoutContextProps>({
   setPaymentMethodSelected: () => {},
 })
 
-interface CheckoutProviderReturn {}
-
 interface CheckoutProviderProps {
   children: ReactNode
 }
@@ -52,11 +50,16 @@ export const CheckoutProvider: FC<CheckoutProviderProps> = ({ children }) => {
   }, [cart?.shippingAddress])
 
   const isPaymentMethodValid = useMemo(() => {
+    // If cart total is 0, payment method is not required
+    if ((cart?.total ?? 0) === 0) {
+      return true
+    }
+    // Otherwise, payment method is required
     if (cart?.paymentMethod !== null) {
       return true
     }
     return false
-  }, [cart?.paymentMethod])
+  }, [cart?.paymentMethod, cart?.total])
 
   return (
     <CheckoutContext.Provider

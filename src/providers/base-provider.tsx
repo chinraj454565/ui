@@ -73,23 +73,17 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
             zIndex: 5000,
           }}
         >
+          <ProgressBar color='#D9407D' />
           <QueryClientProvider client={queryClient}>
             <LoaderProvider />
             <Suspense>
-              <CartProvider>
-                <CheckoutProvider>
-                  <SignedIn loader={<></>}>
-                    <VerificationHeader />
-                  </SignedIn>
-                  {children}
-                  <AuthModal />
-
-                  <ProgressBar color='#D9407D' />
-
-                  <GoogleTagManagerScript />
-                </CheckoutProvider>
-                <Toaster />
-              </CartProvider>
+              <SignedIn loader={<></>}>
+                <VerificationHeader />
+              </SignedIn>
+              {children}
+              <AuthModal />
+              <Toaster />
+              <GoogleTagManagerScript />
             </Suspense>
             <ReactQueryDevtools />
           </QueryClientProvider>
