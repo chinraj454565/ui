@@ -4,16 +4,25 @@ import { useSession } from "@/modules/auth/queries/use-session"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { useIsRewardModuleEnabled } from "@/modules/checkout/hooks/use-reward-module-settings"
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
+import useSetting from "@/modules/store-settings/queries/use-settings"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useEffect, useRef } from "react"
 import { useForm } from "react-hook-form"
-import { NumberInput } from "react-hook-form-mantine"
-import { HiPlus } from "react-icons/hi2"
+import { TextInput } from "react-hook-form-mantine"
 import { toast } from "react-toastify"
 import { rewardPointFormSchema, type RewardPointFormData } from "./schema"
 
-const RewardPointForm = () => {
+const RewardPointForm = ({
+  autoApplyPoints = false,
+  onLoading,
+  onLoaded,
+}: {
+  autoApplyPoints?: boolean
+  onLoading?: (loading: boolean) => void
+  onLoaded?: (loaded: boolean) => void
+}) => {
   const { cart } = useCartManager()
   const { customer } = useSession()
   const queryClient = useQueryClient()
@@ -25,9 +34,31 @@ const RewardPointForm = () => {
   const { isEnabled: isRewardModuleEnabled, isLoading: isRewardModuleLoading } =
     useIsRewardModuleEnabled()
 
-  // Calculate maximum points that can be applied based on cart total
+  // Get reward module settings
+  const { data: maxRedeemablePointsSetting } = useSetting({
+    key: "rewarding_module_max_redeemable_points",
+  })
+
+  const { data: minCartTotalSetting } = useSetting({
+    key: "rewarding_module_min_cart_total",
+  })
+
+  const maxRedeemablePoints = Number(
+    maxRedeemablePointsSetting?.data?.data?.value || 0
+  )
+  const minCartTotal = Number(minCartTotalSetting?.data?.data?.value || 0)
+
+  // Track if auto-apply has been attempted
+  const autoApplyAttempted = useRef(false)
+
+  // Calculate maximum points that can be applied based on cart total and all constraints
   const calculateMaxApplicablePoints = () => {
-    if (!cart?.subtotal || !cart?.discountTotal) return customerRewardPoints
+    if (!cart?.subtotal) return 0
+
+    // Check minimum cart total requirement
+    if (minCartTotal > 0 && cart.subtotal < minCartTotal) {
+      return 0
+    }
 
     // Calculate remaining cart total after coupon discounts (excluding reward points)
     const couponDiscountTotal =
@@ -37,8 +68,15 @@ const RewardPointForm = () => {
     // Convert remaining cart total to points (10 points = 1 INR)
     const maxPointsFromCartTotal = Math.floor(remainingCartTotal * 10)
 
-    // Return the minimum of available points and max points from cart total
-    return Math.min(customerRewardPoints, maxPointsFromCartTotal)
+    // Apply all constraints: available points, cart total, and max redeemable points
+    let maxPoints = Math.min(customerRewardPoints, maxPointsFromCartTotal)
+
+    // Apply max redeemable points constraint if set
+    if (maxRedeemablePoints > 0) {
+      maxPoints = Math.min(maxPoints, maxRedeemablePoints)
+    }
+
+    return maxPoints
   }
 
   const maxApplicablePoints = calculateMaxApplicablePoints()
@@ -46,6 +84,7 @@ const RewardPointForm = () => {
   const {
     handleSubmit,
     reset,
+    setError,
     control,
     formState: { errors },
   } = useForm<RewardPointFormData>({
@@ -64,9 +103,10 @@ const RewardPointForm = () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
     },
     onError: (error: any) => {
-      toast.error(
-        error.response?.data?.message || "Failed to apply reward points"
-      )
+      setError("rewardPoints", {
+        message:
+          error.response?.data?.message || "Failed to apply reward points",
+      })
     },
   })
 
@@ -80,11 +120,53 @@ const RewardPointForm = () => {
       queryClient.invalidateQueries({ queryKey: ["cart"] })
     },
     onError: (error: any) => {
-      toast.error(
-        error.response?.data?.message || "Failed to remove reward points"
-      )
+      setError("rewardPoints", {
+        message:
+          error.response?.data?.message || "Failed to remove reward points",
+      })
     },
   })
+
+  // Auto-apply points when autoApplyPoints is true and conditions are met
+  useEffect(() => {
+    if (
+      autoApplyPoints &&
+      !autoApplyAttempted.current &&
+      isRewardModuleEnabled &&
+      !isRewardModuleLoading &&
+      cart?.id &&
+      customerRewardPoints > 0 &&
+      maxApplicablePoints > 0 &&
+      !cart.rewardPointsApplied // Don't auto-apply if points are already applied
+    ) {
+      autoApplyAttempted.current = true
+      onLoading?.(true)
+
+      // Apply the maximum possible points
+      applyRewardPointsMutation.mutateAsync(maxApplicablePoints, {
+        onSuccess: (updatedCart) => {},
+        onError: () => {
+          // Reset the flag if auto-apply fails so user can try manually
+          autoApplyAttempted.current = false
+        },
+        onSettled: () => {
+          onLoaded?.(true)
+        },
+      })
+    }
+  }, [
+    autoApplyPoints,
+    isRewardModuleEnabled,
+    isRewardModuleLoading,
+    cart?.id,
+    cart?.rewardPointsApplied,
+    customerRewardPoints,
+    maxApplicablePoints,
+    applyRewardPointsMutation,
+    onLoading,
+    onLoaded,
+    setError,
+  ])
 
   const onSubmit = async (data: RewardPointFormData) => {
     // Check if reward module is enabled
@@ -110,14 +192,16 @@ const RewardPointForm = () => {
     })
 
     if (data.rewardPoints > availablePoints) {
-      toast.error(
-        `Not enough reward points available. You have ${availablePoints} points.`
-      )
+      setError("rewardPoints", {
+        message: `Not enough reward points available. You have ${availablePoints} points.`,
+      })
       return
     }
 
     if (data.rewardPoints <= 0) {
-      toast.error("Please enter a valid number of points")
+      setError("rewardPoints", {
+        message: "Please enter a valid number of points",
+      })
       return
     }
 
@@ -177,14 +261,14 @@ const RewardPointForm = () => {
         onSubmit={handleSubmit(onSubmit)}
         className='flex gap-2 items-center mb-3'
       >
-        <HiPlus size={20} />
-        <NumberInput
+        <TextInput
+          type='number'
+          min={0}
           control={control}
           name='rewardPoints'
           placeholder={`Enter Reward Points (Max: ${maxApplicablePoints})`}
           error={errors.rewardPoints?.message}
           className='flex-1'
-          max={maxApplicablePoints}
         />
         <Button
           variant='default'

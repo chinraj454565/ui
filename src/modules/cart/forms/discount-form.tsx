@@ -22,6 +22,7 @@ const DiscountForm = () => {
     register,
     handleSubmit,
     reset,
+    setError,
     formState: { errors },
   } = useForm<DiscountFormData>({
     resolver: zodResolver(discountFormSchema),
@@ -41,7 +42,9 @@ const DiscountForm = () => {
       reset() // Clear the form
     },
     onError: (error: any) => {
-      toast.error(error.response?.data?.message || "Failed to apply coupon")
+      setError("code", {
+        message: error.response?.data?.message || "Failed to apply coupon",
+      })
     },
   })
 

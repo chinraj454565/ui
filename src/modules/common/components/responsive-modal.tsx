@@ -3,8 +3,8 @@
 import { cn } from "@/libs/cn"
 import { CloseButton, Modal, ModalProps } from "@mantine/core"
 import { useMediaQuery } from "@mantine/hooks"
-import { useEffect, useRef, useState } from "react"
-import { createPortal } from "react-dom"
+import { useEffect, useState } from "react"
+import { Drawer as VaulDrawer } from "vaul"
 
 export interface ResponsiveModalProps extends Omit<ModalProps, "fullScreen"> {
   /**
@@ -83,94 +83,12 @@ export default function ResponsiveModal({
 }: ResponsiveModalProps) {
   const isMobile = useMediaQuery("(max-width: 768px)")
   const [isMounted, setIsMounted] = useState(false)
-  const [touchStart, setTouchStart] = useState<number | null>(null)
-  const [touchEnd, setTouchEnd] = useState<number | null>(null)
-  const contentRef = useRef<HTMLDivElement>(null)
-  const previouslyFocused = useRef<HTMLElement | null>(null)
 
   // Handle mounting for SSR
   useEffect(() => {
     setIsMounted(true)
     return () => setIsMounted(false)
   }, [])
-
-  // Focus management
-  useEffect(() => {
-    if (opened && trapFocus) {
-      previouslyFocused.current = document.activeElement as HTMLElement
-
-      // Focus the first focusable element in the modal
-      setTimeout(() => {
-        if (contentRef.current) {
-          const focusableElements = contentRef.current.querySelectorAll(
-            'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-          )
-          if (focusableElements.length > 0) {
-            ;(focusableElements[0] as HTMLElement).focus()
-          }
-        }
-      }, 100)
-    }
-
-    return () => {
-      if (returnFocus && previouslyFocused.current) {
-        previouslyFocused.current.focus()
-      }
-    }
-  }, [opened, trapFocus, returnFocus])
-
-  // Handle touch events for swipe-to-dismiss
-  const handleTouchStart = (e: React.TouchEvent) => {
-    setTouchStart(e.targetTouches[0].clientY)
-  }
-
-  const handleTouchMove = (e: React.TouchEvent) => {
-    setTouchEnd(e.targetTouches[0].clientY)
-  }
-
-  const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return
-
-    const distance = touchEnd - touchStart
-    const isSwipeDown = distance > 100 // Minimum distance to be considered a swipe
-
-    if (isSwipeDown) {
-      onClose()
-    }
-
-    // Reset values
-    setTouchStart(null)
-    setTouchEnd(null)
-  }
-
-  // Handle keyboard events
-  const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Escape") {
-      onClose()
-    }
-
-    // Trap focus within modal when Tab is pressed
-    if (e.key === "Tab" && contentRef.current && trapFocus) {
-      const focusableElements = contentRef.current.querySelectorAll(
-        'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-      )
-
-      if (focusableElements.length === 0) return
-
-      const firstElement = focusableElements[0] as HTMLElement
-      const lastElement = focusableElements[
-        focusableElements.length - 1
-      ] as HTMLElement
-
-      if (e.shiftKey && document.activeElement === firstElement) {
-        e.preventDefault()
-        lastElement.focus()
-      } else if (!e.shiftKey && document.activeElement === lastElement) {
-        e.preventDefault()
-        firstElement.focus()
-      }
-    }
-  }
 
   // If not mounted yet (SSR), return null
   if (!isMounted) return null
@@ -206,97 +124,75 @@ export default function ResponsiveModal({
     )
   }
 
-  // For mobile view, create a custom modal that slides up from the bottom
-  return createPortal(
-    <div
-      className={cn(
-        "fixed inset-0 z-[6000] flex items-end justify-center transition-opacity duration-300",
-        !opened && "pointer-events-none opacity-0",
-        opened && "opacity-100",
-        classNames?.root
-      )}
-      aria-modal='true'
-      role='dialog'
-      aria-labelledby={title ? "responsive-modal-title" : undefined}
-      onKeyDown={handleKeyDown}
-    >
-      {/* Backdrop/overlay */}
-      <div
-        className={cn(
-          "fixed inset-0 bg-black transition-opacity duration-300",
-          opened ? "opacity-50" : "opacity-0",
-          classNames?.overlay
-        )}
-        onClick={onClose}
-        aria-hidden='true'
-        tabIndex={-1}
-      />
+  // For mobile view, use Vaul drawer
+  return (
+    <VaulDrawer.Root open={opened} onOpenChange={(open) => !open && onClose()}>
+      <VaulDrawer.Portal>
+        <VaulDrawer.Overlay
+          className={cn(
+            "fixed inset-0 bg-black/40 z-[6000]",
+            classNames?.overlay
+          )}
+        />
+        <VaulDrawer.Content
+          className={cn(
+            "bg-white flex flex-col rounded-t-[10px] h-fit fixed bottom-0 left-0 right-0 z-[6001] outline-none",
+            classNames?.content
+          )}
+          style={{ maxHeight: `${mobileMaxHeight}vh` }}
+        >
+          {/* Handle/bar for dragging */}
+          {showMobileHandle && (
+            <div className='flex justify-center pt-2 pb-1' aria-hidden='true'>
+              <VaulDrawer.Handle
+                className={cn(
+                  "w-10 h-1 bg-gray-300 rounded-full",
+                  classNames?.mobileHandle
+                )}
+              />
+            </div>
+          )}
 
-      {/* Modal content */}
-      <div
-        ref={contentRef}
-        className={cn(
-          "w-full bg-white rounded-t-xl shadow-lg transform transition-transform duration-300 ease-out relative z-[6001]",
-          opened ? "translate-y-0" : "translate-y-full",
-          classNames?.content
-        )}
-        style={{ maxHeight: `${mobileMaxHeight}vh` }}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
-        {/* Handle/bar for dragging */}
-        {showMobileHandle && (
-          <div className='flex justify-center pt-2 pb-1' aria-hidden='true'>
+          {/* Header */}
+          {title && (
             <div
               className={cn(
-                "w-10 h-1 bg-gray-300 rounded-full",
-                classNames?.mobileHandle
+                "flex items-center justify-between p-4 border-b",
+                classNames?.header
               )}
-              role='presentation'
-            />
-          </div>
-        )}
+            >
+              <VaulDrawer.Title
+                className={cn("text-lg font-medium", classNames?.title)}
+              >
+                {title}
+              </VaulDrawer.Title>
+              <VaulDrawer.Close asChild>
+                <CloseButton />
+              </VaulDrawer.Close>
+            </div>
+          )}
 
-        {/* Header */}
-        {title && (
+          {/* Body with scrollable content */}
           <div
             className={cn(
-              "flex items-center justify-between p-4 border-b",
-              classNames?.header
+              "overflow-y-auto p-4 overscroll-contain flex-1",
+              classNames?.body
             )}
+            style={{
+              maxHeight: title
+                ? `calc(${mobileMaxHeight}vh - ${
+                    showMobileHandle ? "3rem" : "2rem"
+                  } - 3.5rem)`
+                : `calc(${mobileMaxHeight}vh - ${
+                    showMobileHandle ? "3rem" : "2rem"
+                  })`,
+              WebkitOverflowScrolling: "touch", // For smoother scrolling on iOS
+            }}
           >
-            <h2
-              id='responsive-modal-title'
-              className={cn("text-lg font-medium", classNames?.title)}
-            >
-              {title}
-            </h2>
-            <CloseButton onClick={onClose} />
+            {children}
           </div>
-        )}
-
-        {/* Body with scrollable content */}
-        <div
-          className={cn(
-            "overflow-y-auto p-4 overscroll-contain",
-            classNames?.body
-          )}
-          style={{
-            maxHeight: title
-              ? `calc(${mobileMaxHeight}vh - ${
-                  showMobileHandle ? "3rem" : "2rem"
-                } - 3.5rem)`
-              : `calc(${mobileMaxHeight}vh - ${
-                  showMobileHandle ? "3rem" : "2rem"
-                })`,
-            WebkitOverflowScrolling: "touch", // For smoother scrolling on iOS
-          }}
-        >
-          {children}
-        </div>
-      </div>
-    </div>,
-    document.body
+        </VaulDrawer.Content>
+      </VaulDrawer.Portal>
+    </VaulDrawer.Root>
   )
 }
