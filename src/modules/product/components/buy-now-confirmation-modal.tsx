@@ -8,7 +8,7 @@ import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import { Button, Card, Text } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
-import { FC, useEffect, useState } from "react"
+import { FC, useCallback, useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import BuyNowAddressModal from "./buy-now-address-modal"
 
@@ -30,6 +30,23 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
   const router = useRouter()
   const queryClient = useQueryClient()
 
+  const handleAddressSelection = useCallback(
+    async (address: any) => {
+      try {
+        if (cart?.id) {
+          await api.cart.updateCartById(cart.id, {
+            shippingAddressId: address.id,
+          })
+          queryClient.invalidateQueries({ queryKey: ["cart"] })
+        }
+      } catch (error) {
+        console.error("Failed to update address:", error)
+        toast.error("Failed to update address")
+      }
+    },
+    [cart?.id, queryClient]
+  )
+
   useEffect(() => {
     if (addresses?.data?.data && !cart?.shippingAddress) {
       const addressList = addresses.data.data
@@ -44,21 +61,7 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
         handleAddressSelection(addressList[0])
       }
     }
-  }, [addresses, cart?.shippingAddress])
-
-  const handleAddressSelection = async (address: any) => {
-    try {
-      if (cart?.id) {
-        await api.cart.updateCartById(cart.id, {
-          shippingAddressId: address.id,
-        })
-        queryClient.invalidateQueries({ queryKey: ["cart"] })
-      }
-    } catch (error) {
-      console.error("Failed to update address:", error)
-      toast.error("Failed to update address")
-    }
-  }
+  }, [addresses, cart?.shippingAddress, handleAddressSelection])
 
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) =>
@@ -116,17 +119,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
     }).format(amount)
-  }
-
-  const formatDeliveryDate = () => {
-    const date = new Date()
-    date.setDate(date.getDate() + 7)
-    return date.toLocaleDateString("en-GB", {
-      weekday: "short",
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    })
   }
 
   const hasValidAddress = cart?.shippingAddress
