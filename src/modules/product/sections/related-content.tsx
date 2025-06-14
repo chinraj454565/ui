@@ -18,7 +18,7 @@ const RelatedContent: FC<RelatedContentProps> = () => {
               <p className='text-sm font-semibold'>Categories:</p>
               {product?.productValuesForAttribute?.map((item, index) => (
                 <Anchor
-                  key={item.productAttribute.id}
+                  key={`attr-${item.productAttribute.id}-${index}`}
                   component={Link}
                   className='text-sm'
                   href={`/search?attributes={"${

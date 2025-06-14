@@ -1,16 +1,17 @@
 "use client"
-import { FC, useState, useEffect } from "react"
-import { Button, Text, Divider, Card } from "@mantine/core"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useRouter } from "next/navigation"
-import { toast } from "react-toastify"
-import ResponsiveModal from "@/modules/common/components/responsive-modal"
-import BuyNowAddressModal from "./buy-now-address-modal"
-import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import useAddresses from "@/modules/account/queries/use-addresses"
 import { api } from "@/api"
 import { IApiError } from "@/api/types"
 import { getInitialReferral } from "@/libs/referral-parser"
+import useAddresses from "@/modules/account/queries/use-addresses"
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
+import { Button, Card, Text } from "@mantine/core"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { useRouter } from "next/navigation"
+import { FC, useCallback, useEffect, useState } from "react"
+import { toast } from "react-toastify"
+import BuyNowAddressModal from "./buy-now-address-modal"
+import BuyNowConfirmationSkeleton from "./buy-now-confirmation-skeleton"
 
 interface BuyNowConfirmationModalProps {
   opened: boolean
@@ -23,46 +24,45 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
   onClose,
   onBack,
 }) => {
-  const { cart } = useCartManager()
-  const { data: addresses } = useAddresses()
+  const { cart, isLoading: isCartLoading } = useCartManager()
+  const { data: addresses, isLoading: isAddressesLoading } = useAddresses()
   const [addressModalOpened, setAddressModalOpened] = useState(false)
   const [redirecting, setRedirecting] = useState(false)
   const router = useRouter()
   const queryClient = useQueryClient()
 
-  // Auto-select address logic
+  const handleAddressSelection = useCallback(
+    async (address: any) => {
+      try {
+        if (cart?.id) {
+          await api.cart.updateCartById(cart.id, {
+            shippingAddressId: address.id,
+          })
+          queryClient.invalidateQueries({ queryKey: ["cart"] })
+        }
+      } catch (error) {
+        console.error("Failed to update address:", error)
+        toast.error("Failed to update address")
+      }
+    },
+    [cart?.id, queryClient]
+  )
+
   useEffect(() => {
     if (addresses?.data?.data && !cart?.shippingAddress) {
       const addressList = addresses.data.data
 
-      // Find default address first
       const defaultAddress = addressList.find((addr) => addr.isDefault)
       if (defaultAddress) {
-        // Auto-select default address
         handleAddressSelection(defaultAddress)
         return
       }
 
-      // If only one address, auto-select it
       if (addressList.length === 1) {
         handleAddressSelection(addressList[0])
       }
     }
-  }, [addresses, cart?.shippingAddress])
-
-  const handleAddressSelection = async (address: any) => {
-    try {
-      if (cart?.id) {
-        await api.cart.updateCartById(cart.id, {
-          shippingAddressId: address.id,
-        })
-        queryClient.invalidateQueries({ queryKey: ["cart"] })
-      }
-    } catch (error) {
-      console.error("Failed to update address:", error)
-      toast.error("Failed to update address")
-    }
-  }
+  }, [addresses, cart?.shippingAddress, handleAddressSelection])
 
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) =>
@@ -75,7 +75,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
       toast.success("Order placed successfully")
       onClose()
 
-      // Handle payment URL redirection for non-zero total orders
       if (response?.data?.data?.paymentUrl) {
         setRedirecting(true)
         router.push(response?.data?.data?.paymentUrl)
@@ -85,7 +84,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
         return
       }
 
-      // Handle zero total orders - redirect to order success page with orderId
       const responseData = response?.data?.data as any
       if (responseData?.orderId && responseData?.isZeroTotal) {
         setRedirecting(true)
@@ -124,19 +122,13 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
     }).format(amount)
   }
 
-  const formatDeliveryDate = () => {
-    const date = new Date()
-    date.setDate(date.getDate() + 7) // Add 7 days for estimated delivery
-    return date.toLocaleDateString("en-GB", {
-      weekday: "short",
-      day: "2-digit",
-      month: "short",
-      year: "numeric",
-    })
-  }
-
   const hasValidAddress = cart?.shippingAddress
   const canPlaceOrder = hasValidAddress
+
+  // Show loading skeleton only when we're actually loading data
+  // and don't have the essential cart information yet
+  const isLoading =
+    (isCartLoading && !cart?.id) || (isAddressesLoading && !addresses)
 
   if (redirecting) {
     return (
@@ -150,6 +142,25 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
             Please wait while we process your request...
           </Text>
         </div>
+      </ResponsiveModal>
+    )
+  }
+
+  // Show skeleton while loading cart or addresses
+  if (isLoading) {
+    return (
+      <ResponsiveModal
+        opened={opened}
+        onClose={onClose}
+        title='Review Order'
+        mobileMaxHeight={90}
+        classNames={{
+          title: "text-lg font-semibold",
+          header: "border-b pb-4",
+          body: "p-4",
+        }}
+      >
+        <BuyNowConfirmationSkeleton />
       </ResponsiveModal>
     )
   }
@@ -168,9 +179,7 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
         }}
       >
         <div className='space-y-6'>
-          {/* Order Details */}
           <div className='space-y-4'>
-            {/* Delivery Address */}
             <div className='space-y-3'>
               <Text size='sm' fw={600} c='gray.8'>
                 Delivery to
@@ -219,7 +228,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
               )}
             </div>
 
-            {/* Payment Method */}
             <div className='space-y-3'>
               <Text size='sm' fw={600} c='gray.8'>
                 Pay with
@@ -243,7 +251,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
               </Card>
             </div>
 
-            {/* Order Total */}
             <Card withBorder className='p-4'>
               <div className='flex justify-between items-center'>
                 <Text fw={600} size='lg'>
@@ -259,7 +266,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
             </Card>
           </div>
 
-          {/* Place Order Button */}
           <div className='pt-4 border-t'>
             <Button
               onClick={handlePlaceOrder}
@@ -282,7 +288,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
         </div>
       </ResponsiveModal>
 
-      {/* Address Selection Modal */}
       <BuyNowAddressModal
         opened={addressModalOpened}
         onClose={() => setAddressModalOpened(false)}

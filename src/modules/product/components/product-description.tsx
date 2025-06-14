@@ -9,7 +9,7 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
 
   return (
     <div className='mt-10'>
-      <Accordion defaultValue='details'>
+      <Accordion multiple defaultValue={["details"]}>
         <Accordion.Item value='details'>
           <Accordion.Control
             classNames={{
