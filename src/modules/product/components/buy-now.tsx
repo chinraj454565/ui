@@ -22,7 +22,6 @@ const BuyNow: FC<BuyNowProps> = ({ handler, size = "lg", className }) => {
   const { mutate: buyNow, isPending } = useMutation({
     mutationFn: () => new OrderClient().buyNow(handler),
     onSuccess: (data) => {
-      // The response structure is: axios.data.data (where data.data is the cart object)
       const cartId = data?.data?.data?.id
       if (cartId) {
         setCartId(cartId)

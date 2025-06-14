@@ -1,17 +1,17 @@
 "use client"
-import { FC, useState, useEffect } from "react"
-import { Button, Text, Radio, Card, Anchor } from "@mantine/core"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { toast } from "react-toastify"
-import { useMediaQuery } from "@mantine/hooks"
-import { createPortal } from "react-dom"
+import { api } from "@/api"
 import { cn } from "@/libs/cn"
-import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import useAddresses from "@/modules/account/queries/use-addresses"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import { api } from "@/api"
-import { IAddress } from "@/modules/types/address"
 import ShippingAddressForm from "@/modules/checkout/forms/address/form"
+import ResponsiveModal from "@/modules/common/components/responsive-modal"
+import { IAddress } from "@/modules/types/address"
+import { Anchor, Button, Card, Radio, Text } from "@mantine/core"
+import { useMediaQuery } from "@mantine/hooks"
+import { useMutation, useQueryClient } from "@tanstack/react-query"
+import { FC, useEffect, useState } from "react"
+import { createPortal } from "react-dom"
+import { toast } from "react-toastify"
 
 interface BuyNowAddressModalProps {
   opened: boolean
@@ -84,11 +84,9 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
 
   const handleAddressFormClose = () => {
     setShowAddForm(false)
-    // Refresh addresses after adding new one
     queryClient.invalidateQueries({ queryKey: ["addresses"] })
   }
 
-  // Render address selection content
   const renderAddressSelection = () => (
     <>
       {isLoading ? (
@@ -182,7 +180,6 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
     </>
   )
 
-  // Render add address form content
   const renderAddressForm = () => (
     <>
       <Button
@@ -200,7 +197,6 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
         cartId={cart?.id || ""}
         onClose={handleAddressFormClose}
         onSuccess={(address) => {
-          // Automatically select the newly created address
           setSelectedAddressId(address.id)
           setShowAddForm(false)
           queryClient.invalidateQueries({ queryKey: ["addresses"] })
@@ -211,10 +207,8 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
 
   const isMobile = useMediaQuery("(max-width: 768px)")
 
-  // Don't render until mounted (SSR)
   if (!isMounted) return null
 
-  // Custom mobile modal with proper animations
   if (isMobile) {
     return createPortal(
       <div
@@ -226,7 +220,6 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
         aria-modal='true'
         role='dialog'
       >
-        {/* Backdrop */}
         <div
           className={cn(
             "fixed inset-0 bg-black transition-opacity duration-300",
@@ -235,7 +228,6 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
           onClick={onClose}
         />
 
-        {/* Modal content */}
         <div
           className={cn(
             "w-full bg-white rounded-t-xl shadow-lg transform transition-transform duration-300 ease-out relative z-[10000]",
@@ -243,12 +235,10 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
           )}
           style={{ maxHeight: "90vh" }}
         >
-          {/* Handle */}
           <div className='flex justify-center pt-2 pb-1'>
             <div className='w-10 h-1 bg-gray-300 rounded-full' />
           </div>
 
-          {/* Header */}
           <div className='flex items-center justify-between p-4 border-b'>
             <h2 className='text-lg font-semibold'>
               {showAddForm ? "Add New Address" : "Select Delivery Address"}
@@ -261,7 +251,6 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
             </button>
           </div>
 
-          {/* Body */}
           <div
             className='overflow-y-auto p-4'
             style={{
@@ -278,7 +267,6 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
     )
   }
 
-  // Desktop modal
   return (
     <ResponsiveModal
       opened={opened}

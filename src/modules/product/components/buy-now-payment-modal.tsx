@@ -18,7 +18,6 @@ interface BuyNowPaymentModalProps {
   onPaymentComplete: () => void
 }
 
-// Define available payment methods (matching checkout module)
 const AVAILABLE_PAYMENT_METHODS: {
   value: Exclude<PaymentMethod, null>
   label: string
@@ -61,7 +60,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
     }).format(amount)
   }
 
-  // Render card options
   const renderCardOptions = useMemo(
     () => (
       <div className='grid grid-cols-4 gap-3 mt-3 max-w-[280px]'>
@@ -90,7 +88,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
 
   const handleUsePaymentMethod = useCallback(async () => {
     if ((cart?.total ?? 0) === 0) {
-      // No payment method needed for zero total
       onPaymentComplete()
     } else if (selectedPaymentMethod && cart?.id) {
       try {
@@ -133,10 +130,8 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
       }}
     >
       <div className='space-y-6'>
-        {/* Payment Content */}
         <Card className='shadow-card'>
           <div>
-            {/* Available Balance */}
             <div className='flex items-center justify-between mb-1'>
               <h2 className='text-lg md:text-xl font-semibold text-gray-900'>
                 Your available balance
@@ -163,12 +158,10 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
               <DiscountForm />
             </div>
 
-            {/* Payment Method Section */}
             <div className='mt-6'>
               <h2 className='text-lg font-semibold'>Payment Method</h2>
               <Divider className='my-3' />
 
-              {/* Zero Total Message */}
               {(cart?.total ?? 0) === 0 && (
                 <div className='bg-green-50 border border-green-200 rounded-lg p-4 mb-4'>
                   <div className='flex items-center gap-2'>
@@ -184,7 +177,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
                 </div>
               )}
 
-              {/* Payment Method Radio Group */}
               <div>
                 <Radio.Group
                   value={selectedPaymentMethod || undefined}
@@ -214,7 +206,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
             </div>
           </div>
 
-          {/* Order Summary */}
           {cart && (
             <div className='mt-6'>
               <Divider className='mb-4' />
@@ -254,7 +245,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
             </div>
           )}
 
-          {/* Continue Button */}
           {canContinue && (
             <Card.Section className='pb-3 bg-secondary px-3'>
               <Button

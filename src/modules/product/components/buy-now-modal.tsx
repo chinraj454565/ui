@@ -1,9 +1,8 @@
 "use client"
-import { FC, useState, useEffect } from "react"
-import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import CartBaseProvider from "@/providers/cart-base-provider"
-import BuyNowPaymentModal from "./buy-now-payment-modal"
+import { FC, useEffect, useState } from "react"
 import BuyNowConfirmationModal from "./buy-now-confirmation-modal"
+import BuyNowPaymentModal from "./buy-now-payment-modal"
 
 interface BuyNowModalProps {
   opened: boolean
@@ -16,7 +15,6 @@ type BuyNowStep = "payment" | "confirmation"
 const BuyNowModal: FC<BuyNowModalProps> = ({ opened, onClose, cartId }) => {
   const [currentStep, setCurrentStep] = useState<BuyNowStep>("payment")
 
-  // Reset to payment step when modal opens
   useEffect(() => {
     if (opened) {
       setCurrentStep("payment")
