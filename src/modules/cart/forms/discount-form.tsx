@@ -9,7 +9,7 @@ import { toast } from "react-toastify"
 import { z } from "zod"
 
 const discountFormSchema = z.object({
-  code: z.string().min(1, "Coupon code is required"),
+  code: z.string(),
 })
 
 type DiscountFormData = z.infer<typeof discountFormSchema>

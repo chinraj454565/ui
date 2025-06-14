@@ -11,6 +11,7 @@ import { useRouter } from "next/navigation"
 import { FC, useCallback, useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import BuyNowAddressModal from "./buy-now-address-modal"
+import BuyNowConfirmationSkeleton from "./buy-now-confirmation-skeleton"
 
 interface BuyNowConfirmationModalProps {
   opened: boolean
@@ -23,8 +24,8 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
   onClose,
   onBack,
 }) => {
-  const { cart } = useCartManager()
-  const { data: addresses } = useAddresses()
+  const { cart, isLoading: isCartLoading } = useCartManager()
+  const { data: addresses, isLoading: isAddressesLoading } = useAddresses()
   const [addressModalOpened, setAddressModalOpened] = useState(false)
   const [redirecting, setRedirecting] = useState(false)
   const router = useRouter()
@@ -124,6 +125,11 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
   const hasValidAddress = cart?.shippingAddress
   const canPlaceOrder = hasValidAddress
 
+  // Show loading skeleton only when we're actually loading data
+  // and don't have the essential cart information yet
+  const isLoading =
+    (isCartLoading && !cart?.id) || (isAddressesLoading && !addresses)
+
   if (redirecting) {
     return (
       <ResponsiveModal opened={opened} onClose={onClose} title=''>
@@ -136,6 +142,25 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
             Please wait while we process your request...
           </Text>
         </div>
+      </ResponsiveModal>
+    )
+  }
+
+  // Show skeleton while loading cart or addresses
+  if (isLoading) {
+    return (
+      <ResponsiveModal
+        opened={opened}
+        onClose={onClose}
+        title='Review Order'
+        mobileMaxHeight={90}
+        classNames={{
+          title: "text-lg font-semibold",
+          header: "border-b pb-4",
+          body: "p-4",
+        }}
+      >
+        <BuyNowConfirmationSkeleton />
       </ResponsiveModal>
     )
   }
