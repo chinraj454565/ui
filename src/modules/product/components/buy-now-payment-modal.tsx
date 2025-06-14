@@ -356,21 +356,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
                 <h2 className='text-lg font-semibold'>Payment Method</h2>
                 <Divider className='my-3' />
 
-                {cart && !isLoading && (cart?.total ?? 0) === 0 && (
-                  <div className='bg-green-50 border border-green-200 rounded-lg p-4 mb-4'>
-                    <div className='flex items-center gap-2'>
-                      <div className='w-2 h-2 bg-green-500 rounded-full'></div>
-                      <p className='text-green-700 font-medium'>
-                        No payment required
-                      </p>
-                    </div>
-                    <p className='text-green-600 text-sm mt-1'>
-                      Your order total is ₹0 after applying reward points and
-                      discounts.
-                    </p>
-                  </div>
-                )}
-
                 <div>
                   <Radio.Group
                     value={selectedPaymentMethod || undefined}
@@ -396,6 +381,21 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
                     </div>
                   </Radio.Group>
                 </div>
+
+                {cart && !isLoading && (cart?.total ?? 0) === 0 && (
+                  <div className='bg-green-50 border border-green-200 rounded-lg p-4 mt-4'>
+                    <div className='flex items-center gap-2'>
+                      <div className='w-2 h-2 bg-green-500 rounded-full'></div>
+                      <p className='text-green-700 font-medium'>
+                        No payment required
+                      </p>
+                    </div>
+                    <p className='text-green-600 text-sm mt-1'>
+                      Your order total is ₹0 after applying reward points and
+                      discounts.
+                    </p>
+                  </div>
+                )}
               </div>
             </div>
 
