@@ -173,7 +173,7 @@ export default function ResponsiveModal({
             classNames?.content
           )}
           style={{
-            maxHeight: `calc(100vh - 100px)`,
+            maxHeight: `calc(100vh - 200px)`,
             zIndex: contentZIndex,
           }}
         >
