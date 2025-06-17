@@ -159,6 +159,8 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
   const customerRewardPoints = useCustomerRewardPoints()
   const queryClient = useQueryClient()
 
+  const [isAutoApplyPoints, setIsAutoApplyPoints] = useState(false)
+
   // Reward module settings
   const { isEnabled: isRewardModuleEnabled, isLoading: isRewardModuleLoading } =
     useIsRewardModuleEnabled()
@@ -264,6 +266,7 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
       applyRewardPointsMutation.mutateAsync(maxApplicablePoints, {
         onSettled: () => {
           setLoadingState(false)
+          setIsAutoApplyPoints(true)
         },
       })
     }
@@ -276,6 +279,7 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
     customerRewardPoints,
     maxApplicablePoints,
     applyRewardPointsMutation,
+    cart?.paymentMethod,
   ])
 
   const handlePaymentMethodChange = useCallback((value: string) => {
@@ -324,7 +328,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
       opened={opened}
       onClose={onClose}
       title='Pay with'
-      mobileMaxHeight={90}
       classNames={{
         title: "text-lg font-semibold",
         header: "border-b pb-4",
@@ -359,7 +362,7 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
               </div>
               <Divider className='my-3' />
 
-              <RewardPointForm />
+              <RewardPointForm isAutoApplyPoints={isAutoApplyPoints} />
 
               {/* Coupon Code Section */}
               <div className='mt-6'>

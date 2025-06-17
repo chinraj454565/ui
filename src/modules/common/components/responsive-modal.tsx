@@ -28,16 +28,23 @@ export interface ResponsiveModalProps extends Omit<ModalProps, "fullScreen"> {
   children: React.ReactNode
 
   /**
-   * Maximum height for mobile view as percentage of viewport height (e.g., 80 = 80%)
-   * @default 80
-   */
-  mobileMaxHeight?: number
-
-  /**
    * Whether to show the handle/bar at the top of mobile modal
    * @default true
    */
   showMobileHandle?: boolean
+
+  /**
+   * Whether this modal is nested inside another modal/drawer
+   * This affects z-index and portal behavior
+   * @default false
+   */
+  nested?: boolean
+
+  /**
+   * Custom z-index for the modal (useful for nested scenarios)
+   * If not provided, will use default values based on nested prop
+   */
+  zIndex?: number
 
   /**
    * Custom class names for different parts of the component
@@ -68,14 +75,33 @@ export interface ResponsiveModalProps extends Omit<ModalProps, "fullScreen"> {
 /**
  * ResponsiveModal component that behaves like a standard modal on desktop
  * and slides up from the bottom on mobile devices.
+ *
+ * Features:
+ * - Responsive design (modal on desktop, drawer on mobile)
+ * - Nested drawer support with proper z-index management
+ * - SSR-safe with proper hydration handling
+ * - Customizable styling and behavior
+ *
+ * @example
+ * // Basic usage
+ * <ResponsiveModal opened={isOpen} onClose={() => setIsOpen(false)} title="My Modal">
+ *   <p>Modal content</p>
+ * </ResponsiveModal>
+ *
+ * @example
+ * // Nested modal (higher z-index)
+ * <ResponsiveModal opened={isOpen} onClose={() => setIsOpen(false)} nested title="Nested Modal">
+ *   <p>This modal will appear above other modals</p>
+ * </ResponsiveModal>
  */
 export default function ResponsiveModal({
   opened,
   onClose,
   title,
   children,
-  mobileMaxHeight = 70,
   showMobileHandle = true,
+  nested = false,
+  zIndex,
   classNames,
   trapFocus = true,
   returnFocus = true,
@@ -83,6 +109,11 @@ export default function ResponsiveModal({
 }: ResponsiveModalProps) {
   const isMobile = useMediaQuery("(max-width: 768px)")
   const [isMounted, setIsMounted] = useState(false)
+
+  // Calculate z-index values based on nested prop and custom zIndex
+  const baseZIndex = zIndex || (nested ? 7000 : 6000)
+  const overlayZIndex = baseZIndex
+  const contentZIndex = baseZIndex + 1
 
   // Handle mounting for SSR
   useEffect(() => {
@@ -116,7 +147,7 @@ export default function ResponsiveModal({
           timingFunction: "ease-out",
           exitDuration: 300,
         }}
-        zIndex={6000} // High z-index for dropdowns
+        zIndex={baseZIndex} // Dynamic z-index based on nested prop
         {...props}
       >
         {children}
@@ -126,20 +157,25 @@ export default function ResponsiveModal({
 
   // For mobile view, use Vaul drawer
   return (
-    <VaulDrawer.Root open={opened} onOpenChange={(open) => !open && onClose()}>
+    <VaulDrawer.Root
+      open={opened}
+      onOpenChange={(open) => !open && onClose()}
+      nested={nested}
+    >
       <VaulDrawer.Portal>
         <VaulDrawer.Overlay
-          className={cn(
-            "fixed inset-0 bg-black/40 z-[6000]",
-            classNames?.overlay
-          )}
+          className={cn("fixed inset-0 bg-black/40", classNames?.overlay)}
+          style={{ zIndex: overlayZIndex }}
         />
         <VaulDrawer.Content
           className={cn(
-            "bg-white flex flex-col rounded-t-[10px] fixed bottom-0 left-0 right-0 z-[6001] outline-none",
+            "bg-white flex flex-col rounded-t-[10px] fixed bottom-0 left-0 right-0 outline-none",
             classNames?.content
           )}
-          style={{ maxHeight: `calc(100vh - 100px)` }}
+          style={{
+            maxHeight: `calc(100vh - 100px)`,
+            zIndex: contentZIndex,
+          }}
         >
           {/* Handle/bar for dragging */}
           {showMobileHandle && (
@@ -180,12 +216,8 @@ export default function ResponsiveModal({
             )}
             style={{
               maxHeight: title
-                ? `calc(${mobileMaxHeight}vh - ${
-                    showMobileHandle ? "3rem" : "2rem"
-                  } - 3.5rem)`
-                : `calc(${mobileMaxHeight}vh - ${
-                    showMobileHandle ? "3rem" : "2rem"
-                  })`,
+                ? `calc(90vh - ${showMobileHandle ? "3rem" : "2rem"} - 3.5rem)`
+                : `calc(90vh - ${showMobileHandle ? "3rem" : "2rem"})`,
               WebkitOverflowScrolling: "touch", // For smoother scrolling on iOS
             }}
           >

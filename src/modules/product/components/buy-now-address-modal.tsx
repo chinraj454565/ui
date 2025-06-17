@@ -1,16 +1,13 @@
 "use client"
 import { api } from "@/api"
-import { cn } from "@/libs/cn"
 import useAddresses from "@/modules/account/queries/use-addresses"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import ShippingAddressForm from "@/modules/checkout/forms/address/form"
 import ResponsiveModal from "@/modules/common/components/responsive-modal"
 import { IAddress } from "@/modules/types/address"
 import { Anchor, Button, Card, Radio, Text } from "@mantine/core"
-import { useMediaQuery } from "@mantine/hooks"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { FC, useEffect, useState } from "react"
-import { createPortal } from "react-dom"
 import { toast } from "react-toastify"
 
 interface BuyNowAddressModalProps {
@@ -95,7 +92,7 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
             <div key={i} className='h-16 bg-gray-100 rounded-lg'></div>
           ))}
         </div>
-      ) : addresses?.data?.data?.length ? (
+      ) : addresses?.data?.data && addresses.data.data.length > 0 ? (
         <>
           <Radio.Group
             value={selectedAddressId}
@@ -205,74 +202,16 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
     </>
   )
 
-  const isMobile = useMediaQuery("(max-width: 768px)")
-
   if (!isMounted) return null
 
-  if (isMobile) {
-    return createPortal(
-      <div
-        className={cn(
-          "fixed inset-0 z-[9999] flex items-end justify-center transition-opacity duration-300",
-          !opened && "pointer-events-none opacity-0",
-          opened && "opacity-100"
-        )}
-        aria-modal='true'
-        role='dialog'
-      >
-        <div
-          className={cn(
-            "fixed inset-0 bg-black transition-opacity duration-300",
-            opened ? "opacity-50" : "opacity-0"
-          )}
-          onClick={onClose}
-        />
-
-        <div
-          className={cn(
-            "w-full bg-white rounded-t-xl shadow-lg transform transition-transform duration-300 ease-out relative z-[10000]",
-            opened ? "translate-y-0" : "translate-y-full"
-          )}
-          style={{ maxHeight: "90vh" }}
-        >
-          <div className='flex justify-center pt-2 pb-1'>
-            <div className='w-10 h-1 bg-gray-300 rounded-full' />
-          </div>
-
-          <div className='flex items-center justify-between p-4 border-b'>
-            <h2 className='text-lg font-semibold'>
-              {showAddForm ? "Add New Address" : "Select Delivery Address"}
-            </h2>
-            <button
-              onClick={onClose}
-              className='p-1 rounded-full hover:bg-gray-100'
-            >
-              ✕
-            </button>
-          </div>
-
-          <div
-            className='overflow-y-auto p-4'
-            style={{
-              maxHeight: "calc(90vh - 6rem)",
-            }}
-          >
-            <div className='space-y-4'>
-              {showAddForm ? renderAddressForm() : renderAddressSelection()}
-            </div>
-          </div>
-        </div>
-      </div>,
-      document.body
-    )
-  }
+  // Use ResponsiveModal for both mobile and desktop with nested support
 
   return (
     <ResponsiveModal
       opened={opened}
       onClose={onClose}
+      nested={true}
       title={showAddForm ? "Add New Address" : "Select Delivery Address"}
-      mobileMaxHeight={90}
       classNames={{
         title: "text-lg font-semibold",
         header: "border-b pb-4",

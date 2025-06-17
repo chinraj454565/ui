@@ -156,7 +156,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
         opened={opened}
         onClose={onClose}
         title='Review Order'
-        mobileMaxHeight={90}
         classNames={{
           title: "text-lg font-semibold",
           header: "border-b pb-4",
@@ -174,7 +173,6 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
         opened={opened}
         onClose={onClose}
         title='Review Order'
-        mobileMaxHeight={90}
         classNames={{
           title: "text-lg font-semibold",
           header: "border-b pb-4",
