@@ -15,13 +15,9 @@ import { toast } from "react-toastify"
 import { rewardPointFormSchema, type RewardPointFormData } from "./schema"
 
 const RewardPointForm = ({
-  autoApplyPoints = false,
-  onLoading,
-  onLoaded,
+  isAutoApplyPoints = false,
 }: {
-  autoApplyPoints?: boolean
-  onLoading?: (loading: boolean) => void
-  onLoaded?: (loaded: boolean) => void
+  isAutoApplyPoints?: boolean
 }) => {
   const { cart } = useCartManager()
   const { customer } = useSession()
@@ -127,47 +123,6 @@ const RewardPointForm = ({
     },
   })
 
-  // Auto-apply points when autoApplyPoints is true and conditions are met
-  useEffect(() => {
-    if (
-      autoApplyPoints &&
-      !autoApplyAttempted.current &&
-      isRewardModuleEnabled &&
-      !isRewardModuleLoading &&
-      cart?.id &&
-      customerRewardPoints > 0 &&
-      maxApplicablePoints > 0 &&
-      !cart.rewardPointsApplied // Don't auto-apply if points are already applied
-    ) {
-      autoApplyAttempted.current = true
-      onLoading?.(true)
-
-      // Apply the maximum possible points
-      applyRewardPointsMutation.mutateAsync(maxApplicablePoints, {
-        onSuccess: (updatedCart) => {},
-        onError: () => {
-          // Reset the flag if auto-apply fails so user can try manually
-          autoApplyAttempted.current = false
-        },
-        onSettled: () => {
-          onLoaded?.(true)
-        },
-      })
-    }
-  }, [
-    autoApplyPoints,
-    isRewardModuleEnabled,
-    isRewardModuleLoading,
-    cart?.id,
-    cart?.rewardPointsApplied,
-    customerRewardPoints,
-    maxApplicablePoints,
-    applyRewardPointsMutation,
-    onLoading,
-    onLoaded,
-    setError,
-  ])
-
   const onSubmit = async (data: RewardPointFormData) => {
     // Check if reward module is enabled
     if (isRewardModuleLoading) {
@@ -248,15 +203,6 @@ const RewardPointForm = ({
 
   return (
     <div className='space-y-4'>
-      {/* Debug info - remove in production */}
-      {/* {process.env.NODE_ENV === "development" && (
-        <div className='text-xs text-gray-500 p-2 bg-gray-50 rounded'>
-          Debug: Available Points: {customerRewardPoints} | Session Points:{" "}
-          {customer?.rewardAccount?.points} | Applied:{" "}
-          {cart?.rewardPointsApplied || 0}
-        </div>
-      )} */}
-
       <form
         onSubmit={handleSubmit(onSubmit)}
         className='flex gap-2 items-center mb-3'
@@ -293,8 +239,14 @@ const RewardPointForm = ({
       {cart?.rewardPointsApplied ? (
         <div className='flex items-center justify-between bg-gray-50 p-2 rounded'>
           <div>
-            <p className='text-sm font-medium'>
-              Applied Points: {cart.rewardPointsApplied}
+            <p
+              className={`text-sm font-medium ${
+                isAutoApplyPoints ? "text-green-600" : ""
+              }`}
+            >
+              {isAutoApplyPoints
+                ? "Rewards Applied (Auto): " + cart.rewardPointsApplied
+                : "Rewards Applied: " + cart.rewardPointsApplied}
             </p>
             <p className='text-xs text-gray-500'>
               Value: ₹{cart.rewardPointValue}

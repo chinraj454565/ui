@@ -16,6 +16,7 @@ import { PaymentMethod } from "@/modules/checkout/store/use-checkout-store"
 import { api } from "@/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import RewardPointForm from "@/modules/checkout/forms/reward-points/form"
+import { cn } from "@/libs/cn"
 
 interface BuyNowPaymentModalProps {
   opened: boolean
@@ -25,13 +26,20 @@ interface BuyNowPaymentModalProps {
 
 const AVAILABLE_PAYMENT_METHODS: {
   value: Exclude<PaymentMethod, null>
-  label: string
+  label: React.ReactNode
   description: string
 }[] = [
   {
     value: "ccavenue",
-    label: "Credit/Debit Card (CCAvenue)",
-    description: "Secure payments via CCAvenue. All major cards accepted.",
+    label: (
+      <Image
+        src='/payments/ccavenue.png'
+        alt='CCAvenue'
+        width={100}
+        height={20}
+      />
+    ),
+    description: "All payment methods UPI, Cards, Net Banking & more.",
   },
 ]
 
@@ -151,6 +159,8 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
   const customerRewardPoints = useCustomerRewardPoints()
   const queryClient = useQueryClient()
 
+  const [isAutoApplyPoints, setIsAutoApplyPoints] = useState(false)
+
   // Reward module settings
   const { isEnabled: isRewardModuleEnabled, isLoading: isRewardModuleLoading } =
     useIsRewardModuleEnabled()
@@ -232,6 +242,10 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
     },
   })
 
+  useEffect(() => {
+    setSelectedPaymentMethod("ccavenue")
+  }, [])
+
   // Auto-apply points when conditions are met
   useEffect(() => {
     if (
@@ -242,7 +256,8 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
       cart?.id &&
       customerRewardPoints > 0 &&
       maxApplicablePoints > 0 &&
-      !cart.rewardPointsApplied // Don't auto-apply if points are already applied
+      !cart.rewardPointsApplied &&
+      !cart.paymentMethod // Don't auto-apply if points are already applied
     ) {
       autoApplyAttempted.current = true
       setLoadingState(true)
@@ -251,6 +266,7 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
       applyRewardPointsMutation.mutateAsync(maxApplicablePoints, {
         onSettled: () => {
           setLoadingState(false)
+          setIsAutoApplyPoints(true)
         },
       })
     }
@@ -263,6 +279,7 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
     customerRewardPoints,
     maxApplicablePoints,
     applyRewardPointsMutation,
+    cart?.paymentMethod,
   ])
 
   const handlePaymentMethodChange = useCallback((value: string) => {
@@ -311,7 +328,6 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
       opened={opened}
       onClose={onClose}
       title='Pay with'
-      mobileMaxHeight={90}
       classNames={{
         title: "text-lg font-semibold",
         header: "border-b pb-4",
@@ -322,7 +338,11 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
         <BuyNowPaymentModalSkeleton />
       ) : (
         <div className='space-y-6'>
-          <Card className='shadow-card'>
+          <Card
+            className={cn("shadow-card relative md:static", {
+              "pb-[100px] md:pb-0": canContinue,
+            })}
+          >
             <div>
               <div className='flex items-end justify-between mb-1'>
                 <h2 className='text-lg md:text-xl font-semibold text-gray-900'>
@@ -342,7 +362,7 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
               </div>
               <Divider className='my-3' />
 
-              <RewardPointForm />
+              <RewardPointForm isAutoApplyPoints={isAutoApplyPoints} />
 
               {/* Coupon Code Section */}
               <div className='mt-6'>
@@ -439,7 +459,7 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
             )}
 
             {canContinue && (
-              <Card.Section className='pb-3  bg-secondary px-3'>
+              <Card.Section className=' md:static fixed md:pb-5 mb-0 bottom-0 py-5 left-0 right-0 px-[30px] bg-secondary'>
                 <Button
                   onClick={handleUsePaymentMethod}
                   px='xl'
