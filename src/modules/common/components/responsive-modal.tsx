@@ -136,7 +136,7 @@ export default function ResponsiveModal({
         />
         <VaulDrawer.Content
           className={cn(
-            "bg-white flex flex-col rounded-t-[10px] h-fit max-h-[77vh] fixed bottom-0 left-0 right-0 z-[6001] outline-none",
+            "bg-white flex flex-col rounded-t-[10px] h-full max-h-[77vh] fixed bottom-0 left-0 right-0 z-[6001] outline-none",
             classNames?.content
           )}
           style={{ maxHeight: `${mobileMaxHeight}vh` }}
