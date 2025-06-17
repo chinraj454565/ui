@@ -14,7 +14,11 @@ const discountFormSchema = z.object({
 
 type DiscountFormData = z.infer<typeof discountFormSchema>
 
-const DiscountForm = () => {
+const DiscountForm = ({
+  hideTotalSaving = false,
+}: {
+  hideTotalSaving?: boolean
+}) => {
   const { cart } = useCartManager()
   const queryClient = useQueryClient()
 
@@ -128,7 +132,7 @@ const DiscountForm = () => {
       )}
 
       {/* Show any active discounts */}
-      {cart?.discountTotal ? (
+      {cart?.discountTotal && !hideTotalSaving ? (
         <div className='text-sm text-green-600'>
           Total Savings: ₹{cart.discountTotal}
         </div>

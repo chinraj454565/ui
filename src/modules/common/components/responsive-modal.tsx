@@ -74,7 +74,7 @@ export default function ResponsiveModal({
   onClose,
   title,
   children,
-  mobileMaxHeight = 80,
+  mobileMaxHeight = 70,
   showMobileHandle = true,
   classNames,
   trapFocus = true,
@@ -136,10 +136,10 @@ export default function ResponsiveModal({
         />
         <VaulDrawer.Content
           className={cn(
-            "bg-white flex flex-col rounded-t-[10px] h-full max-h-[77vh] fixed bottom-0 left-0 right-0 z-[6001] outline-none",
+            "bg-white flex flex-col rounded-t-[10px] fixed bottom-0 left-0 right-0 z-[6001] outline-none",
             classNames?.content
           )}
-          style={{ maxHeight: `${mobileMaxHeight}vh` }}
+          style={{ maxHeight: `calc(100vh - 100px)` }}
         >
           {/* Handle/bar for dragging */}
           {showMobileHandle && (

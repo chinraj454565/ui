@@ -12,6 +12,7 @@ import { FC, useCallback, useEffect, useState } from "react"
 import { toast } from "react-toastify"
 import BuyNowAddressModal from "./buy-now-address-modal"
 import BuyNowConfirmationSkeleton from "./buy-now-confirmation-skeleton"
+import { TbChevronRight } from "react-icons/tb"
 
 interface BuyNowConfirmationModalProps {
   opened: boolean
@@ -130,6 +131,8 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
   const isLoading =
     (isCartLoading && !cart?.id) || (isAddressesLoading && !addresses)
 
+  const discountedAmount = cart?.discountTotal || 0
+
   if (redirecting) {
     return (
       <ResponsiveModal opened={opened} onClose={onClose} title=''>
@@ -237,7 +240,7 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
                   <Text size='sm' fw={500}>
                     {(cart?.total ?? 0) === 0
                       ? "Paid with rewards/coupons"
-                      : "Credit/Debit Card"}
+                      : "CCAvenue"}
                   </Text>
                   <Button
                     variant='subtle'
@@ -250,6 +253,14 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
                 </div>
               </Card>
             </div>
+
+            {discountedAmount > 0 && (
+              <div className='flex text-sm font-semibold justify-between items-center'>
+                <p className='text-green-600'>
+                  You saved {formatPrice(discountedAmount)} on this order
+                </p>
+              </div>
+            )}
 
             <Card withBorder className='p-4'>
               <div className='flex justify-between items-center'>
@@ -272,11 +283,25 @@ const BuyNowConfirmationModal: FC<BuyNowConfirmationModalProps> = ({
               size='lg'
               fullWidth
               color='primary'
-              radius='md'
+              radius='sm'
               disabled={!canPlaceOrder}
               loading={completeCartMutation.isPending}
+              classNames={{
+                root: "h-[60px] px-3 w-full",
+                inner: "block",
+              }}
             >
-              {(cart?.total ?? 0) === 0 ? "PLACE ORDER" : "PLACE ORDER"}
+              <div className='flex items-center justify-between w-full'>
+                <div className='flex flex-col items-start'>
+                  <span className='text-base font-semibold'>
+                    {formatPrice(cart?.total || 0)}
+                  </span>
+                  <span className='text-sm font-normal'>TOTAL</span>
+                </div>
+                <span className='text-base flex items-center gap-2 font-semibold'>
+                  Place Order <TbChevronRight />
+                </span>
+              </div>
             </Button>
 
             {!hasValidAddress && (
