@@ -157,11 +157,7 @@ export default function ResponsiveModal({
 
   // For mobile view, use Vaul drawer
   return (
-    <VaulDrawer.Root
-      open={opened}
-      onOpenChange={(open) => !open && onClose()}
-      nested={nested}
-    >
+    <VaulDrawer.Root open={opened} onOpenChange={(open) => !open && onClose()}>
       <VaulDrawer.Portal>
         <VaulDrawer.Overlay
           className={cn("fixed inset-0 bg-black/40", classNames?.overlay)}

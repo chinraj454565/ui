@@ -331,153 +331,161 @@ const BuyNowPaymentModal: FC<BuyNowPaymentModalProps> = ({
       classNames={{
         title: "text-lg font-semibold",
         header: "border-b pb-4",
-        body: "p-0",
+        body: "p-0 h-full`",
       }}
     >
       {isLoading ? (
         <BuyNowPaymentModalSkeleton />
       ) : (
-        <div className='space-y-6'>
+        <div className='relative'>
           <Card
             className={cn("shadow-card relative md:static", {
-              "pb-[100px] md:pb-0": canContinue,
+              "mb-[50px] md:mb-0": canContinue,
             })}
           >
-            <div>
-              <div className='flex items-end justify-between mb-1'>
-                <h2 className='text-lg md:text-xl font-semibold text-gray-900'>
-                  Your available balance
-                </h2>
-                <div className='text-right'>
-                  <p className='text-sm md:text-base font-medium text-gray-700'>
-                    {parseInt(Math.max(0, availableBalance).toString())} points
-                  </p>
-                  <p className='text-xs md:text-sm text-gray-500'>
-                    ₹
-                    {parseInt(
-                      Math.max(0, Math.floor(availableBalance / 10)).toString()
-                    )}
-                  </p>
-                </div>
-              </div>
-              <Divider className='my-3' />
-
-              <RewardPointForm isAutoApplyPoints={isAutoApplyPoints} />
-
-              {/* Coupon Code Section */}
-              <div className='mt-6'>
-                <p className='text-sm md:text-base font-semibold mb-3 text-gray-900'>
-                  Gift cards, Vouchers & Promotional codes
-                </p>
-                <DiscountForm />
-              </div>
-
-              <div className='mt-6'>
-                <h2 className='text-lg font-semibold'>Payment Method</h2>
-                <Divider className='my-3' />
-
+            <div className='flex flex-col gap-4'>
+              <div className='flex-1 overflow-y-auto'>
                 <div>
-                  <Radio.Group
-                    value={selectedPaymentMethod || undefined}
-                    onChange={handlePaymentMethodChange}
-                    className='mt-6'
-                  >
-                    <div className='space-y-5 pb-1'>
-                      {AVAILABLE_PAYMENT_METHODS.map((method) => (
-                        <Radio
-                          key={method.value}
-                          value={method.value}
-                          label={
-                            <div className='flex flex-col gap-2'>
-                              <p className='font-bold'>{method.label}</p>
-                              <p className='text-xs text-gray-500'>
-                                {method.description}
-                              </p>
-                            </div>
-                          }
-                          disabled={(cart?.total ?? 0) === 0}
-                        />
-                      ))}
-                    </div>
-                  </Radio.Group>
-                </div>
-
-                {cart && !isLoading && (cart?.total ?? 0) === 0 && (
-                  <div className='bg-green-50 border border-green-200 rounded-lg p-4 mt-4'>
-                    <div className='flex items-center gap-2'>
-                      <div className='w-2 h-2 bg-green-500 rounded-full'></div>
-                      <p className='text-green-700 font-medium'>
-                        No payment required
+                  <div className='flex items-end justify-between mb-1'>
+                    <h2 className='text-lg md:text-xl font-semibold text-gray-900'>
+                      Your available balance
+                    </h2>
+                    <div className='text-right'>
+                      <p className='text-sm md:text-base font-medium text-gray-700'>
+                        {parseInt(Math.max(0, availableBalance).toString())}{" "}
+                        points
+                      </p>
+                      <p className='text-xs md:text-sm text-gray-500'>
+                        ₹
+                        {parseInt(
+                          Math.max(
+                            0,
+                            Math.floor(availableBalance / 10)
+                          ).toString()
+                        )}
                       </p>
                     </div>
-                    <p className='text-green-600 text-sm mt-1'>
-                      Your order total is ₹0 after applying reward points and
-                      discounts.
+                  </div>
+                  <Divider className='my-3' />
+
+                  <RewardPointForm isAutoApplyPoints={isAutoApplyPoints} />
+
+                  {/* Coupon Code Section */}
+                  <div className='mt-6'>
+                    <p className='text-sm md:text-base font-semibold mb-3 text-gray-900'>
+                      Gift cards, Vouchers & Promotional codes
                     </p>
+                    <DiscountForm />
+                  </div>
+
+                  <div className='mt-6'>
+                    <h2 className='text-lg font-semibold'>Payment Method</h2>
+                    <Divider className='my-3' />
+
+                    <div>
+                      <Radio.Group
+                        value={selectedPaymentMethod || undefined}
+                        onChange={handlePaymentMethodChange}
+                        className='mt-6'
+                      >
+                        <div className='space-y-5 pb-1'>
+                          {AVAILABLE_PAYMENT_METHODS.map((method) => (
+                            <Radio
+                              key={method.value}
+                              value={method.value}
+                              label={
+                                <div className='flex flex-col gap-2'>
+                                  <p className='font-bold'>{method.label}</p>
+                                  <p className='text-xs text-gray-500'>
+                                    {method.description}
+                                  </p>
+                                </div>
+                              }
+                              disabled={(cart?.total ?? 0) === 0}
+                            />
+                          ))}
+                        </div>
+                      </Radio.Group>
+                    </div>
+
+                    {cart && !isLoading && (cart?.total ?? 0) === 0 && (
+                      <div className='bg-green-50 border border-green-200 rounded-lg p-4 mt-4'>
+                        <div className='flex items-center gap-2'>
+                          <div className='w-2 h-2 bg-green-500 rounded-full'></div>
+                          <p className='text-green-700 font-medium'>
+                            No payment required
+                          </p>
+                        </div>
+                        <p className='text-green-600 text-sm mt-1'>
+                          Your order total is ₹0 after applying reward points
+                          and discounts.
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                </div>
+
+                {cart && (
+                  <div className='mt-6'>
+                    <Divider className='mb-4' />
+                    <div className='space-y-3'>
+                      <div className='flex justify-between items-center'>
+                        <Text size='sm'>Subtotal</Text>
+                        <Text size='sm'>{formatPrice(cart.subtotal || 0)}</Text>
+                      </div>
+
+                      {cart.discountTotal > 0 && (
+                        <div className='flex justify-between items-center'>
+                          <Text size='sm' c='green.6'>
+                            Discount
+                          </Text>
+                          <Text size='sm' c='green.6'>
+                            -{formatPrice(cart.discountTotal)}
+                          </Text>
+                        </div>
+                      )}
+
+                      {cart.shippingTotal > 0 && (
+                        <div className='flex justify-between items-center'>
+                          <Text size='sm'>Shipping</Text>
+                          <Text size='sm'>
+                            {formatPrice(cart.shippingTotal)}
+                          </Text>
+                        </div>
+                      )}
+
+                      <Divider />
+
+                      <div className='flex justify-between items-center'>
+                        <Text fw={600}>Total Amount</Text>
+                        <Text fw={600} size='lg'>
+                          {formatPrice(cart.total || 0)}
+                        </Text>
+                      </div>
+                    </div>
                   </div>
                 )}
               </div>
-            </div>
 
-            {cart && (
-              <div className='mt-6'>
-                <Divider className='mb-4' />
-                <div className='space-y-3'>
-                  <div className='flex justify-between items-center'>
-                    <Text size='sm'>Subtotal</Text>
-                    <Text size='sm'>{formatPrice(cart.subtotal || 0)}</Text>
-                  </div>
-
-                  {cart.discountTotal > 0 && (
-                    <div className='flex justify-between items-center'>
-                      <Text size='sm' c='green.6'>
-                        Discount
-                      </Text>
-                      <Text size='sm' c='green.6'>
-                        -{formatPrice(cart.discountTotal)}
-                      </Text>
-                    </div>
-                  )}
-
-                  {cart.shippingTotal > 0 && (
-                    <div className='flex justify-between items-center'>
-                      <Text size='sm'>Shipping</Text>
-                      <Text size='sm'>{formatPrice(cart.shippingTotal)}</Text>
-                    </div>
-                  )}
-
-                  <Divider />
-
-                  <div className='flex justify-between items-center'>
-                    <Text fw={600}>Total Amount</Text>
-                    <Text fw={600} size='lg'>
-                      {formatPrice(cart.total || 0)}
-                    </Text>
-                  </div>
+              {canContinue && (
+                <div className='fixed bottom-0 left-0 right-0 py-2 px-4 bg-secondary z-10'>
+                  <Button
+                    onClick={handleUsePaymentMethod}
+                    radius='xl'
+                    color='primary'
+                    disabled={!canContinue}
+                    loading={updatePaymentMethodMutation.isPending}
+                    fullWidth
+                  >
+                    {cart?.total === 0
+                      ? "Continue"
+                      : selectedPaymentMethod
+                      ? "Use this payment method"
+                      : "Continue"}
+                  </Button>
                 </div>
-              </div>
-            )}
-
-            {canContinue && (
-              <Card.Section className=' md:static fixed md:pb-5 mb-0 bottom-0 py-5 left-0 right-0 px-[30px] bg-secondary'>
-                <Button
-                  onClick={handleUsePaymentMethod}
-                  px='xl'
-                  mt='lg'
-                  radius='xl'
-                  color='primary'
-                  disabled={!canContinue}
-                  loading={updatePaymentMethodMutation.isPending}
-                  fullWidth
-                >
-                  {cart?.total === 0
-                    ? "Continue"
-                    : selectedPaymentMethod
-                    ? "Use this payment method"
-                    : "Continue"}
-                </Button>
-              </Card.Section>
-            )}
+              )}
+            </div>
           </Card>
         </div>
       )}

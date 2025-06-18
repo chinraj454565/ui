@@ -210,7 +210,6 @@ const BuyNowAddressModal: FC<BuyNowAddressModalProps> = ({
     <ResponsiveModal
       opened={opened}
       onClose={onClose}
-      nested={true}
       title={showAddForm ? "Add New Address" : "Select Delivery Address"}
       classNames={{
         title: "text-lg font-semibold",

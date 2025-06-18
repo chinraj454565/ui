@@ -131,6 +131,9 @@ const ShippingAddressForm: FC<ShippingAddressFormProps> = ({
               zIndex: "99999 !important",
             },
           }}
+          comboboxProps={{
+            withinPortal: false,
+          }}
           searchable
           placeholder='State'
           data={states.map((state) => ({
