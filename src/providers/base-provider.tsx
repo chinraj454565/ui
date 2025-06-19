@@ -3,7 +3,7 @@ import SignedIn from "@/modules/auth/components/signed-in"
 import AuthModal from "@/modules/auth/modal/auth-modal"
 import { CartProvider } from "@/modules/cart/providers/CartProvider"
 import { CheckoutProvider } from "@/modules/checkout/providers/checkout-provider"
-import GoogleTagManagerScript from "@/modules/common/components/google-tag-manager-script"
+import GoogleTagManagerScript from "@/modules/common/components/global-script-manager"
 import VerificationHeader from "@/modules/common/components/verification-header"
 import Toaster from "@/modules/core/components/toaster"
 import { MantineProvider } from "@mantine/core"
@@ -13,6 +13,7 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar"
 import { Suspense, type FC, type ReactNode } from "react"
 import LoaderProvider from "./loader-provider"
+import GlobalScriptManager from "@/modules/common/components/global-script-manager"
 
 interface BaseProviderProps {
   children: ReactNode
@@ -83,7 +84,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
               {children}
               <AuthModal />
               <Toaster />
-              <GoogleTagManagerScript />
+              <GlobalScriptManager />
             </Suspense>
             {/* <ReactQueryDevtools /> */}
           </QueryClientProvider>
