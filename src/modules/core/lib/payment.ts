@@ -5,7 +5,7 @@ export const getPaymentMethod = (method?: string | null) => {
     case "phonepe":
       return "UPI (PhonePe)"
     case "ccavenue":
-      return "Credit/Debit Card (CCAvenue)"
+      return "CCAvenue"
     case "card":
       return "Credit/Debit Card"
     default:
