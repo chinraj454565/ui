@@ -70,31 +70,28 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
         primaryColor: "primary",
       }}
     >
-      <GlobalLoaderProvider>
-        <div className='relative'>
-          <ModalsProvider
-            modalProps={{
-              zIndex: 5000,
-            }}
-          >
-            <ProgressBar color='#D9407D' />
-            <QueryClientProvider client={queryClient}>
-              <LoaderProvider />
-              <Suspense>
-                <SignedIn loader={<></>}>
-                  <VerificationHeader />
-                </SignedIn>
-                {children}
-                <AuthModal />
-                <Toaster />
-                <GlobalScriptManager />
-              </Suspense>
-              {/* <ReactQueryDevtools /> */}
-            </QueryClientProvider>
-          </ModalsProvider>
-          <GlobalLoader />
-        </div>
-      </GlobalLoaderProvider>
+      <div className='relative'>
+        <ModalsProvider
+          modalProps={{
+            zIndex: 5000,
+          }}
+        >
+          <ProgressBar color='#D9407D' />
+          <QueryClientProvider client={queryClient}>
+            <LoaderProvider />
+            <Suspense>
+              <SignedIn loader={<></>}>
+                <VerificationHeader />
+              </SignedIn>
+              {children}
+              <AuthModal />
+              <Toaster />
+              <GlobalScriptManager />
+            </Suspense>
+            {/* <ReactQueryDevtools /> */}
+          </QueryClientProvider>
+        </ModalsProvider>
+      </div>
 
       {/* <Script
         src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onloadTurnstileCallback'
