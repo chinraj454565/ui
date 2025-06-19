@@ -1,4 +1,5 @@
 import axios, { AxiosResponse } from "axios"
+import { IApiResponse } from "../types"
 
 export interface SkinAnalysisResponse {
   overall_assessment: string
@@ -121,6 +122,12 @@ export interface SkinAnalysisResponse {
   }
 }
 
+export interface IUploadedImage {
+  url: string
+  filename: string
+  size: number
+}
+
 export class SkinAnalyzerClient {
   private readonly baseURL: string
 
@@ -141,7 +148,36 @@ export class SkinAnalyzerClient {
         headers: {
           "Content-Type": "multipart/form-data",
         },
-        timeout: 120000, // 2 minutes timeout for AI processing
+        timeout: 120000,
+      }
+    )
+
+    return response
+  }
+}
+
+export class ManualSkinAnalyzerClient {
+  private readonly baseURL: string
+
+  constructor() {
+    this.baseURL =
+      process.env.NEXT_PUBLIC_API_URL || "https://bb3-api.ashwinsrivastava.com"
+  }
+
+  async analyze(
+    imageFile: File
+  ): Promise<AxiosResponse<IApiResponse<IUploadedImage>>> {
+    const formData = new FormData()
+    formData.append("file", imageFile)
+
+    const response = await axios.post<IApiResponse<IUploadedImage>>(
+      `${this.baseURL}/store/image/upload`,
+      formData,
+      {
+        headers: {
+          "Content-Type": "multipart/form-data",
+        },
+        timeout: 120000,
       }
     )
 
@@ -150,3 +186,4 @@ export class SkinAnalyzerClient {
 }
 
 export const skinAnalyzerClient = new SkinAnalyzerClient()
+export const manualSkinAnalyzerClient = new ManualSkinAnalyzerClient()
