@@ -1,5 +1,5 @@
 import useSetting from "@/modules/store-settings/queries/use-settings"
-import { GoogleTagManager } from "@next/third-parties/google"
+
 import type { FC } from "react"
 
 interface GlobalScriptManagerProps {}
