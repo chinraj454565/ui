@@ -48,8 +48,9 @@ export default function SkinAnalysis() {
         )
       }
       const imageUrl =
-        process.env.NEXT_PUBLIC_ASSETS_URL + (response.data?.data?.url ?? "")
-
+        process.env.NEXT_PUBLIC_ASSETS_URL +
+        "/" +
+        (response.data?.data?.url ?? "")
 
       if (imageUrl) {
         createSkinAnalysis.mutate({ imageUrl })
