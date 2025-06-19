@@ -1,20 +1,25 @@
-import CartTemplate from '@/modules/cart/template';
-import type { FC } from 'react';
-import { Metadata } from "next"
+import CartTemplate from "@/modules/cart/template"
+import type { FC } from "react"
 // export const metadata: Metadata = {
 //   title: "Cart",
 // }
 
-interface CartPageProps {}
+interface CartPageProps {
+  searchParams: Promise<{
+    payment_failed?: string
+  }>
+}
 
-const CartPage: FC<CartPageProps> = () => {
-	return (
-		<>
-			<div className='container'>
-				<CartTemplate />
-			</div>
-		</>
-	);
-};
+const CartPage: FC<CartPageProps> = async ({ searchParams }) => {
+  const { payment_failed } = await searchParams
 
-export default CartPage;
+  return (
+    <>
+      <div className='container'>
+        <CartTemplate paymentFailed={payment_failed} />
+      </div>
+    </>
+  )
+}
+
+export default CartPage

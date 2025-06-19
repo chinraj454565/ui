@@ -1,9 +1,10 @@
 "use client"
 import { useAuthModalStore } from "@/modules/auth/store"
-import { Button, Card, Loader } from "@mantine/core"
+import { Alert, Button, Card, Loader } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import { type FC } from "react"
-import { PiInfoLight, PiPackageThin } from "react-icons/pi"
+import { PiInfoLight, PiPackageThin, PiX } from "react-icons/pi"
+import Link from "next/link"
 
 import SignedOut from "@/modules/auth/components/signed-out"
 import { useSession } from "@/modules/auth/queries/use-session"
@@ -14,19 +15,18 @@ import DiscountForm from "../forms/discount-form"
 import FreeReturnsModal from "../models/free-returns-modal"
 import { useCart } from "../providers/CartProvider"
 
-interface CartTemplateProps {}
+interface CartTemplateProps {
+  paymentFailed?: string
+}
 
-const CartTemplate: FC<CartTemplateProps> = () => {
+const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
   const { setCurrentView } = useAuthModalStore()
-  const { isAuthenticated } = useSession()
   const [
     freeReturnsModalOpened,
     { close: closeFreeReturnsModal, open: openFreeReturnsModal },
   ] = useDisclosure(false)
 
   const { cart, isLoading } = useCart()
-
-  console.log("cart", cart)
 
   const items = cart?.lineItems
 
@@ -40,6 +40,19 @@ const CartTemplate: FC<CartTemplateProps> = () => {
         opened={freeReturnsModalOpened}
         onClose={closeFreeReturnsModal}
       />
+      {paymentFailed && (
+        <div className='bg-red-100 border mb-5 border-red-500 text-red-500 p-3 pr-10 rounded-md relative'>
+          <Link
+            href='/cart'
+            className='absolute top-3 right-3 hover:bg-red-200 rounded-full p-1.5 transition-all duration-200 hover:scale-110 flex items-center justify-center'
+            title='Close'
+          >
+            <PiX className='w-4 h-4' />
+          </Link>
+          There was an error processing your payment. The failed items are added
+          to the cart.
+        </div>
+      )}
       <div className='grid xl:grid-cols-[1fr_400px] gap-10'>
         <div className='flex flex-col  gap-6 mb-5'>
           <h1 className='md:text-2xl text-xl font-bold'>

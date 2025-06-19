@@ -29,13 +29,20 @@ const cards = [
 // Define available payment methods (excluding null)
 const AVAILABLE_PAYMENT_METHODS: {
   value: Exclude<PaymentMethod, null>
-  label: string
+  label: React.ReactNode
   description: string
 }[] = [
   {
     value: "ccavenue",
-    label: "Credit/Debit Card (CCAvenue)",
-    description: "Secure payments via CCAvenue. All major cards accepted.",
+    label: (
+      <Image
+        src='/payments/ccavenue.png'
+        alt='CCAvenue'
+        width={100}
+        height={20}
+      />
+    ),
+    description: "All payment methods UPI, Cards, Net Banking & more.",
   },
   // Add other payment methods when they become available
   // {
@@ -113,23 +120,23 @@ const PaymentMethod: FC = () => {
     setPaymentMethodSelected,
   ])
 
-  const renderCardOptions = useMemo(
-    () => (
-      <div className='grid grid-cols-4 gap-1 max-w-[200px]'>
-        {cards.map((method) => (
-          <Image
-            src={method.icon}
-            alt={method.name}
-            className='w-full border rounded h-full object-contain'
-            width={50}
-            height={50}
-            key={method.name}
-          />
-        ))}
-      </div>
-    ),
-    []
-  )
+  // const renderCardOptions = useMemo(
+  //   () => (
+  //     <div className='grid grid-cols-4 gap-1 max-w-[200px]'>
+  //       {cards.map((method) => (
+  //         <Image
+  //           src={method.icon}
+  //           alt={method.name}
+  //           className='w-full border rounded h-full object-contain'
+  //           width={50}
+  //           height={50}
+  //           key={method.name}
+  //         />
+  //       ))}
+  //     </div>
+  //   ),
+  //   []
+  // )
 
   // Memoize payment methods to prevent unnecessary re-renders
   const paymentMethods = useMemo(() => AVAILABLE_PAYMENT_METHODS, [])
@@ -241,7 +248,7 @@ const PaymentMethod: FC = () => {
                           label={
                             <div className='flex flex-col gap-2'>
                               <p className='font-bold'>{method.label}</p>
-                              {method.value === "ccavenue" && renderCardOptions}
+                              {/* {method.value === "ccavenue" && renderCardOptions} */}
                               <p className='text-xs'>{method.description}</p>
                             </div>
                           }
