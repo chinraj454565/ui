@@ -1,12 +1,11 @@
 "use client"
-import Banner from "@/modules/search/components/banner"
 import SearchBoilerplate from "@/modules/search/templates/search"
-import { Container, Breadcrumbs, Anchor } from "@mantine/core"
+import { Anchor, Container } from "@mantine/core"
 import Link from "next/link"
 
+import { IBanner } from "@/modules/types/banner"
 import { useQueryState } from "nuqs"
 import type { FC } from "react"
-import { IBanner } from "@/modules/types/banner"
 import TagBanner from "../components/tag-banner"
 
 export interface ITag {
