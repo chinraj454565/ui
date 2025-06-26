@@ -1,64 +1,66 @@
-import bundleAnalyzer from '@next/bundle-analyzer';
+import bundleAnalyzer from "@next/bundle-analyzer"
 
 const withBundleAnalyzer = bundleAnalyzer({
-	enabled: process.env.ANALYZE === 'true',
-});
+  enabled: process.env.ANALYZE === "true",
+})
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-	images: {
-		remotePatterns: [
-			{
-				hostname: 'medusa-public-images.s3.eu-west-1.amazonaws.com',
-			},
-			{
-				hostname: 'localhost',
-			},
-			{
-				hostname: 'www.sephora.com',
-			},
-			{
-				hostname: 'bb2-admin.ashwinsrivastava.com',
-			},
-			{
-				hostname: 'beautybarn.in',
-			},
-			{
-				hostname: 'bbskinai.ashwinsrivastava.com',
-			},
-		],
-	},
-	rewrites: async () => {
-		return [
-			{
-				source: '/api/v1/:path*',
-				destination: `${process.env.NEXT_PUBLIC_API_URL}/:path*`,
-			},
-			{
-				source: "/ingest/static/:path*",
-				destination: "https://us-assets.i.posthog.com/static/:path*",
-			  },
-			  {
-				source: "/ingest/:path*",
-				destination: "https://us.i.posthog.com/:path*",
-			  },
-			  {
-				source: "/ingest/decide",
-				destination: "https://us.i.posthog.com/decide",
-			  },
+  images: {
+    remotePatterns: [
+      {
+        hostname: "medusa-public-images.s3.eu-west-1.amazonaws.com",
+      },
+      {
+        hostname: "localhost",
+      },
+      {
+        hostname: "www.sephora.com",
+      },
+      {
+        hostname: "bb2-admin.ashwinsrivastava.com",
+      },
+      {
+        hostname: "beautybarn.in",
+      },
+      {
+        hostname: "bbskinai.ashwinsrivastava.com",
+      },
+      {
+        hostname: "beautybarn-new.blr1.cdn.digitaloceanspaces.com",
+      },
+    ],
+  },
+  rewrites: async () => {
+    return [
+      {
+        source: "/api/v1/:path*",
+        destination: `${process.env.NEXT_PUBLIC_API_URL}/:path*`,
+      },
+      {
+        source: "/ingest/static/:path*",
+        destination: "https://us-assets.i.posthog.com/static/:path*",
+      },
+      {
+        source: "/ingest/:path*",
+        destination: "https://us.i.posthog.com/:path*",
+      },
+      {
+        source: "/ingest/decide",
+        destination: "https://us.i.posthog.com/decide",
+      },
+    ]
+  },
+  experimental: {
+    optimizePackageImports: ["@mantine/core", "@mantine/hooks"],
+    instrumentationHook: true,
+    serverActions: {
+      allowedOrigins: [
+        process.env.NEXT_PUBLIC_BASE_URL || "",
+        "mercury-uat.phonepe.com",
+      ],
+    },
+  },
+}
 
-		];
-	},
-	experimental: {
-		optimizePackageImports: ['@mantine/core', '@mantine/hooks'],
-		instrumentationHook: true,
-		serverActions: {
-			allowedOrigins: [
-				process.env.NEXT_PUBLIC_BASE_URL || '',
-				'mercury-uat.phonepe.com'
-			],
-		},
-	},
-};
-
-export default withBundleAnalyzer(nextConfig);
+export default withBundleAnalyzer(nextConfig)
