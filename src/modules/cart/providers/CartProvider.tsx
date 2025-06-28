@@ -11,6 +11,7 @@ type CartContextType = {
   cart: ICart | null
   isLoading: boolean
   addItemToCart: (dto: AddItemToCartDto) => Promise<void>
+  addAllItemToCart: (dto: AddItemToCartDto) => Promise<void>
   applyCoupon: (dto: { cartId: string; code: string }) => Promise<void>
   removeCoupon: () => Promise<void>
   removeItem: (dto: { cartId: string; itemId: string }) => Promise<void>
@@ -28,6 +29,7 @@ export const CartContext = createContext<CartContextType>({
   cart: null,
   isLoading: false,
   addItemToCart: async () => {},
+  addAllItemToCart: async () => {},
   applyCoupon: async () => {},
   removeCoupon: async () => {},
   removeItem: async () => {},
@@ -55,6 +57,7 @@ export const CartProvider = ({
 
   const {
     addItemMutation,
+    addAllItemMutation,
     applyCouponMutation,
     removeCouponMutation,
     removeItemMutation,
@@ -121,6 +124,28 @@ export const CartProvider = ({
       }
     },
     [addItemMutation, isAuthenticated, setLocalStorageCartId, refetchCart]
+  )
+
+  const addAllItemToCart = useCallback(
+    async (dto: AddItemToCartDto) => {
+      try {
+        const result = await addAllItemMutation.mutateAsync(dto)
+
+        // Store cart ID in localStorage for guest users
+        if (result?.data?.cartId && !isAuthenticated) {
+          setLocalStorageCartId(result.data.cartId)
+        }
+
+        // Always refetch the cart after adding an item to ensure UI is updated
+        refetchCart()
+      } catch (error) {
+        console.error("Error adding item to cart:", error)
+        // If there was an error, try to refetch the cart to ensure UI is in sync
+        refetchCart()
+        throw error
+      }
+    },
+    [addAllItemMutation, isAuthenticated, setLocalStorageCartId, refetchCart]
   )
 
   const applyCoupon = useCallback(
@@ -244,6 +269,7 @@ export const CartProvider = ({
         },
         isLoading,
         addItemToCart,
+        addAllItemToCart,
         applyCoupon,
         removeCoupon,
         removeItem,

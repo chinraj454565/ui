@@ -2,16 +2,17 @@
 
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
-import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import OImage from "@/modules/common/components/o-image"
 import { ISkinAnalysisInfo } from "@/modules/types/skinAnalysis"
-import { Badge, Button, Progress, Tabs } from "@mantine/core"
+import { Badge, Button, Progress, Tabs, Skeleton } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { HiShoppingCart } from "react-icons/hi2"
 import { toast } from "react-toastify"
+import RecommandedProductCart from "./recommanded-poduct-card"
+import { useCartManager } from "../queries/use-cart-manager"
 
 interface AnalysisResultsProps {
   results: ISkinAnalysisInfo
@@ -25,7 +26,7 @@ export default function AnalysisResults({
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
 
-  const { addItemToCart, cart } = useCartManager()
+  const { addItemToCart, addAllItemToCart, cart } = useCartManager()
   const [activeTab, setActiveTab] = useState<string | null>("original")
   const [loadingProducts, setLoadingProducts] = useState<Set<string>>(new Set())
   const [addingAllProducts, setAddingAllProducts] = useState(false)
@@ -34,56 +35,45 @@ export default function AnalysisResults({
     return false
   }
 
-  const handleAddToCart = async (product: any) => {
-    if (isProductOutOfStock(product)) {
-      toast.error("This product is currently out of stock")
-      return
-    }
-    addItemToCart(product.variant.id, product.product.id, 1)
-  }
-
   const handleAddAllToCart = async () => {
-    const availableProducts = results.recommendations.filter(
-      (product) => !isProductOutOfStock(product)
-    )
+    const uniqueMap = new Map()
 
-    if (availableProducts.length === 0) {
-      toast.error("No products are currently available")
-      return
-    }
+    results.recommendations.forEach((item) => {
+      if (!isProductOutOfStock(item) && !uniqueMap.has(item.variant.id)) {
+        uniqueMap.set(item.variant.id, item)
+      }
+    })
+
+    const uniqueProducts = Array.from(uniqueMap.values())
 
     setAddingAllProducts(true)
 
-    availableProducts.forEach(async (product) => {
-      addItemToCart(product.variant.id, product.product.id, 1)
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-    })
+    let successCount = 0
+    let failureCount = 0
 
-    toast.success(`${availableProducts.length} products added to cart`)
-    setAddingAllProducts(false)
-  }
+    for (const product of uniqueProducts) {
+      try {
+        await addAllItemToCart(product.variant.id, product.product.id, 1)
+        successCount++
+      } catch (error) {
+        failureCount++
+        console.error(`Failed to add ${product.product.title}`, error)
+      }
 
-  const getAssessmentColor = (assessment: string) => {
-    switch (assessment.toLowerCase()) {
-      case "excellent":
-        return "text-green-600"
-      case "good":
-        return "text-blue-600"
-      case "fair":
-        return "text-yellow-600"
-      case "needs attention":
-        return "text-orange-600"
-      case "poor":
-        return "text-red-600"
-      default:
-        return "text-gray-600"
+      await new Promise((resolve) => setTimeout(resolve, 500))
     }
+
+    setAddingAllProducts(false)
+    successCount > 0 && toast.success(`${successCount} products added to cart.`)
   }
 
-  const getConditionColor = (value: number) => {
-    if (value <= 30) return "green"
-    if (value <= 60) return "yellow"
-    return "red"
+  const getConditionColor = (
+    value: number
+  ): "gray" | "red" | "yellow" | "green" => {
+    if (value === 0) return "gray"
+    if (value <= 35) return "red"
+    if (value <= 70) return "yellow"
+    return "green"
   }
 
   const router = useRouter()
@@ -162,8 +152,10 @@ export default function AnalysisResults({
                   Overall Assessment
                 </h3>
                 <div className='text-center'>
-                  <div className={`text-3xl font-bold text-gray-600`}>
-                    {results.status}
+                  <div
+                    className={`text-3xl font-bold text-gray-600 capitalize`}
+                  >
+                    {results.overallAssessment}
                   </div>
                 </div>
               </div>
@@ -186,13 +178,12 @@ export default function AnalysisResults({
                     value={prop.propertyType.toLowerCase()}
                     className='text-xs capitalize'
                   >
-                    {prop.propertyType.toLowerCase()}
+                    {prop.propertyType.toLowerCase().replaceAll("_", " ")}
                   </Tabs.Tab>
                 ))}
               </Tabs.List>
 
               <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-                {/* Image Display */}
                 <div className='space-y-4'>
                   <Tabs.Panel value='original'>
                     {results.imageUrl && (
@@ -206,7 +197,7 @@ export default function AnalysisResults({
                         />
                       </div>
                     )}
-                    <p className='text-sm text-gray-600 text-center'>
+                    <p className='text-sm text-gray-600 text-center mt-2'>
                       Original processed image showing the analyzed skin area
                     </p>
                   </Tabs.Panel>
@@ -226,15 +217,16 @@ export default function AnalysisResults({
                         />
                       </div>
                       <p className='text-sm text-gray-600 text-center mt-2'>
-                        {prop.propertyType.charAt(0).toUpperCase() +
-                          prop.propertyType.slice(1).toLowerCase()}{" "}
-                        analysis result
+                        {prop.propertyType
+                          .toLowerCase()
+                          .replaceAll("_", " ")
+                          .replace(/(^\w|\s\w)/g, (m) => m.toUpperCase())}{" "}
+                        Analysis Result
                       </p>
                     </Tabs.Panel>
                   ))}
                 </div>
 
-                {/* Detailed Conditions Analysis */}
                 <div className='space-y-4'>
                   <h4 className='text-lg font-semibold text-gray-700 border-b pb-2'>
                     Detailed Conditions Analysis
@@ -244,15 +236,17 @@ export default function AnalysisResults({
                       <div key={prop.id} className='space-y-2'>
                         <div className='flex justify-between items-center'>
                           <span className='capitalize text-gray-700 font-medium'>
-                            {prop.propertyType.toLowerCase().replace("_", " ")}
+                            {prop.propertyType
+                              .toLowerCase()
+                              .replaceAll("_", " ")}
                           </span>
                           <span className='text-sm font-semibold'>
-                            {prop.severity * 25}%
+                            {prop.severity}%
                           </span>
                         </div>
                         <Progress
-                          value={prop.severity * 25}
-                          color={getConditionColor(prop.severity * 25)}
+                          value={prop.severity}
+                          color={getConditionColor(prop.severity)}
                           size='md'
                           radius='xl'
                         />
@@ -264,89 +258,68 @@ export default function AnalysisResults({
             </Tabs>
           </div>
 
-          {results.recommendations && (
-            <div className='bg-white rounded-2xl shadow-lg p-6'>
-              <div className='flex items-center justify-between mb-6'>
-                <h3 className='text-xl font-semibold text-gray-700'>
-                  Recommended Skincare Products
-                </h3>
-                <Button
-                  variant='filled'
-                  color='primary'
-                  leftSection={<HiShoppingCart />}
-                  loading={addingAllProducts}
-                  onClick={handleAddAllToCart}
-                  disabled={results.recommendations.length === 0}
-                >
-                  Add All to Cart
-                </Button>
-              </div>
-              <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-                {results.recommendations.slice(0, 6).map((recommendation) => (
-                  <div
-                    key={recommendation.id}
-                    className='border rounded-lg p-4 hover:shadow-md transition-shadow'
+          {results.recommendations ? (
+            results.recommendations.length > 0 && (
+              <div className='bg-white rounded-2xl shadow-lg p-6 space-y-10'>
+                <div className='flex items-center justify-between mb-6'>
+                  <h3 className='text-xl font-semibold text-gray-700'>
+                    Recommendations for you
+                  </h3>
+                  <Button
+                    variant='filled'
+                    color='primary'
+                    leftSection={<HiShoppingCart />}
+                    loading={addingAllProducts}
+                    onClick={handleAddAllToCart}
+                    disabled={results.recommendations.length === 0}
                   >
-                    <div className='relative aspect-square mb-4 rounded-lg overflow-hidden'>
-                      <OImage
-                        height={500}
-                        width={500}
-                        src={recommendation.product.thumbnail}
-                        alt={recommendation.product.title}
-                        className='object-cover'
-                      />
-                    </div>
-                    <h4 className='font-semibold text-gray-800 mb-2 line-clamp-2'>
-                      {recommendation.product.title}
-                    </h4>
-                    <p className='text-sm text-gray-600 mb-3 line-clamp-3'>
-                      {/* {recommendation.product.description} */}
-                      {recommendation.product.title}
-                    </p>
-                    <div className='flex items-center justify-between mb-3'>
-                      <div className='space-y-1'>
-                        <div className='text-lg font-bold text-primary'>
-                          ₹{recommendation.variant.price}
-                        </div>
+                    Add All to Cart
+                  </Button>
+                </div>
+
+                {results.properties.map((prop) => {
+                  const related = results.recommendations.filter(
+                    (rec) => rec.problemType === prop.propertyType
+                  )
+
+                  if (related.length === 0) return null
+
+                  return (
+                    <div key={prop.id}>
+                      <h4 className='text-lg font-semibold text-gray-800 mb-4'>
+                        {prop.propertyType
+                          .toLowerCase()
+                          .replaceAll("_", " ")
+                          .replace(/(^\w|\s\w)/g, (m) => m.toUpperCase())}
+                      </h4>
+
+                      <div className='flex flex-wrap gap-6'>
+                        {related.map((recommendation) => (
+                          <div
+                            key={recommendation.id}
+                            className='w-[199px] min-w-[199px] max-w-[199px] py-3 h-auto max-h-[500px] lg:max-h-[450px] flex-shrink-0 '
+                          >
+                            <RecommandedProductCart
+                              product={recommendation.product}
+                              variant={recommendation.variant}
+                              remarks={recommendation.remarks}
+                            />
+                          </div>
+                        ))}
                       </div>
-                      <div className='text-xs bg-primary/10 text-primary px-2 py-1 rounded-full'>
-                        Step {recommendation.priority}
-                      </div>
                     </div>
-                    <div className='flex gap-2'>
-                      <Button
-                        variant='filled'
-                        color='primary'
-                        radius='xl'
-                        size='sm'
-                        fullWidth
-                        leftSection={<HiShoppingCart size={16} />}
-                        loading={loadingProducts.has(recommendation.id)}
-                        onClick={() => handleAddToCart(recommendation)}
-                        disabled={isProductOutOfStock(recommendation)}
-                      >
-                        {isProductOutOfStock(recommendation)
-                          ? "Out of Stock"
-                          : "Add to Cart"}
-                      </Button>
-                      <Link
-                        href={`/product/${recommendation.product.handle}`}
-                        target='_blank'
-                      >
-                        <Button
-                          variant='outline'
-                          color='primary'
-                          radius='xl'
-                          size='sm'
-                          fullWidth
-                        >
-                          View Product Details
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                ))}
+                  )
+                })}
               </div>
+            )
+          ) : (
+            <div className='bg-white rounded-2xl shadow-lg p-6'>
+              <h3 className='text-xl font-semibold text-gray-700 mb-6'>
+                Recommendations for you
+              </h3>
+              <p className='text-sm text-gray-600 text-center mt-2 mb-6'>
+                No recommendations found for you
+              </p>
             </div>
           )}
         </div>
