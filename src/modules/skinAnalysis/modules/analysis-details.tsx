@@ -2,10 +2,9 @@
 
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
-import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import OImage from "@/modules/common/components/o-image"
 import { ISkinAnalysisInfo } from "@/modules/types/skinAnalysis"
-import { Badge, Button, Progress, Tabs } from "@mantine/core"
+import { Badge, Button, Progress, Tabs, Skeleton } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
@@ -13,6 +12,7 @@ import { useState } from "react"
 import { HiShoppingCart } from "react-icons/hi2"
 import { toast } from "react-toastify"
 import RecommandedProductCart from "./recommanded-poduct-card"
+import { useCartManager } from "../queries/use-cart-manager"
 
 interface AnalysisResultsProps {
   results: ISkinAnalysisInfo
@@ -26,25 +26,13 @@ export default function AnalysisResults({
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
 
-  const { addItemToCart, cart } = useCartManager()
+  const { addItemToCart, addAllItemToCart, cart } = useCartManager()
   const [activeTab, setActiveTab] = useState<string | null>("original")
   const [loadingProducts, setLoadingProducts] = useState<Set<string>>(new Set())
   const [addingAllProducts, setAddingAllProducts] = useState(false)
 
   const isProductOutOfStock = (product: any): boolean => {
     return false
-  }
-
-  const handleAddToCart = async (product: any): Promise<boolean> => {
-    if (isProductOutOfStock(product)) return false
-
-    try {
-      await addItemToCart(product.variant.id, product.product.id, 1)
-      return true
-    } catch (error) {
-      console.error("Add to cart failed:", error)
-      return false
-    }
   }
 
   const handleAddAllToCart = async () => {
@@ -65,7 +53,7 @@ export default function AnalysisResults({
 
     for (const product of uniqueProducts) {
       try {
-        await addItemToCart(product.variant.id, product.product.id, 1)
+        await addAllItemToCart(product.variant.id, product.product.id, 1)
         successCount++
       } catch (error) {
         failureCount++
@@ -76,15 +64,16 @@ export default function AnalysisResults({
     }
 
     setAddingAllProducts(false)
+    successCount > 0 && toast.success(`${successCount} products added to cart.`)
   }
 
-  const getConditionColor = (value: number) => {
-    console.log("value====================", value)
-
-    if (value === 0) return "bg-gray-300" // Neutral / No data
-    if (value <= 35) return "bg-red-500" // Poor condition
-    if (value <= 70) return "bg-yellow-500" // Average condition
-    return "bg-green-500" // Good condition
+  const getConditionColor = (
+    value: number
+  ): "gray" | "red" | "yellow" | "green" => {
+    if (value === 0) return "gray"
+    if (value <= 35) return "red"
+    if (value <= 70) return "yellow"
+    return "green"
   }
 
   const router = useRouter()
@@ -195,7 +184,6 @@ export default function AnalysisResults({
               </Tabs.List>
 
               <div className='grid grid-cols-1 lg:grid-cols-2 gap-6'>
-                {/* Image Display */}
                 <div className='space-y-4'>
                   <Tabs.Panel value='original'>
                     {results.imageUrl && (
@@ -239,7 +227,6 @@ export default function AnalysisResults({
                   ))}
                 </div>
 
-                {/* Detailed Conditions Analysis */}
                 <div className='space-y-4'>
                   <h4 className='text-lg font-semibold text-gray-700 border-b pb-2'>
                     Detailed Conditions Analysis
@@ -270,57 +257,69 @@ export default function AnalysisResults({
               </div>
             </Tabs>
           </div>
-          {results.recommendations && results.recommendations.length > 0 && (
-            <div className='bg-white rounded-2xl shadow-lg p-6 space-y-10 '>
-              <div className='flex items-center justify-between mb-6'>
-                <h3 className='text-xl font-semibold text-gray-700'>
-                  Recommendations for you
-                </h3>
-                <Button
-                  variant='filled'
-                  color='primary'
-                  leftSection={<HiShoppingCart />}
-                  loading={addingAllProducts}
-                  onClick={handleAddAllToCart}
-                  disabled={results.recommendations.length === 0}
-                >
-                  Add All to Cart
-                </Button>
-              </div>
 
-              {results.properties.map((prop) => {
-                const related = results.recommendations.filter(
-                  (rec) => rec.problemType === prop.propertyType
-                )
+          {results.recommendations ? (
+            results.recommendations.length > 0 && (
+              <div className='bg-white rounded-2xl shadow-lg p-6 space-y-10'>
+                <div className='flex items-center justify-between mb-6'>
+                  <h3 className='text-xl font-semibold text-gray-700'>
+                    Recommendations for you
+                  </h3>
+                  <Button
+                    variant='filled'
+                    color='primary'
+                    leftSection={<HiShoppingCart />}
+                    loading={addingAllProducts}
+                    onClick={handleAddAllToCart}
+                    disabled={results.recommendations.length === 0}
+                  >
+                    Add All to Cart
+                  </Button>
+                </div>
 
-                if (related.length === 0) return null
+                {results.properties.map((prop) => {
+                  const related = results.recommendations.filter(
+                    (rec) => rec.problemType === prop.propertyType
+                  )
 
-                return (
-                  <div key={prop.id}>
-                    <h4 className='text-lg font-semibold text-gray-800 mb-4'>
-                      {prop.propertyType
-                        .toLowerCase()
-                        .replaceAll("_", " ")
-                        .replace(/(^\w|\s\w)/g, (m) => m.toUpperCase())}
-                    </h4>
+                  if (related.length === 0) return null
 
-                    <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-                      {related.map((recommendation) => (
-                        <div
-                          className='h-auto p-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px]'
-                          key={recommendation.id}
-                        >
-                          <RecommandedProductCart
-                            product={recommendation.product}
-                            variant={recommendation.variant}
+                  return (
+                    <div key={prop.id}>
+                      <h4 className='text-lg font-semibold text-gray-800 mb-4'>
+                        {prop.propertyType
+                          .toLowerCase()
+                          .replaceAll("_", " ")
+                          .replace(/(^\w|\s\w)/g, (m) => m.toUpperCase())}
+                      </h4>
+
+                      <div className='flex flex-wrap gap-6'>
+                        {related.map((recommendation) => (
+                          <div
                             key={recommendation.id}
-                          />
-                        </div>
-                      ))}
+                            className='w-[199px] min-w-[199px] max-w-[199px] py-3 h-auto max-h-[500px] lg:max-h-[450px] flex-shrink-0 '
+                          >
+                            <RecommandedProductCart
+                              product={recommendation.product}
+                              variant={recommendation.variant}
+                              remarks={recommendation.remarks}
+                            />
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                  </div>
-                )
-              })}
+                  )
+                })}
+              </div>
+            )
+          ) : (
+            <div className='bg-white rounded-2xl shadow-lg p-6'>
+              <h3 className='text-xl font-semibold text-gray-700 mb-6'>
+                Recommendations for you
+              </h3>
+              <p className='text-sm text-gray-600 text-center mt-2 mb-6'>
+                No recommendations found for you
+              </p>
             </div>
           )}
         </div>

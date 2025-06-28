@@ -27,6 +27,7 @@ export const useCartManager = () => {
     cart,
     isLoading,
     addItemToCart,
+    addAllItemToCart,
     applyCoupon,
     removeCoupon,
     removeItem,
@@ -80,6 +81,49 @@ export const useCartManager = () => {
       setIsLoading(false)
     },
     [addItemToCart, cart?.id, log, setIsLoading]
+  )
+  const handleAllAddToCart = useCallback(
+    async (
+      variant: string | VariantWithProduct,
+      productId: string,
+      quantity: number
+    ) => {
+      setIsLoading(true)
+      const variantId =
+        typeof variant === "string" ? variant : variant?.selectedVariant?.id
+
+      if (typeof variant === "string") {
+        await addAllItemToCart({
+          variantId,
+          quantity,
+          productId,
+          type: "PRODUCT",
+          cartId: cart?.id,
+        })
+      } else {
+        await addAllItemToCart({
+          variantId: variant.selectedVariant.id,
+          productId: variant.product.id,
+          quantity,
+          type: "PRODUCT",
+          cartId: cart?.id,
+          price: variant.selectedVariant.price,
+          title: variant.product.title,
+        })
+
+        log({
+          activity: CustomerActivityEnum.ADD_TO_CART,
+          data: {
+            product: variant.product?.id,
+            quantity,
+            productTitle: variant.product?.title,
+            variantTitle: variant.selectedVariant?.title,
+          },
+        })
+      }
+      setIsLoading(false)
+    },
+    [addAllItemToCart, cart?.id, log, setIsLoading]
   )
 
   const handleUpdateQuantity = useCallback(
@@ -249,6 +293,7 @@ export const useCartManager = () => {
     cart,
     isLoading,
     addItemToCart: handleAddToCart,
+    addAllItemToCart: handleAllAddToCart,
     updateCartItemQuantity: handleUpdateQuantity,
     removeCartItem: handleRemoveItem,
     applyCoupon: handleApplyCoupon,

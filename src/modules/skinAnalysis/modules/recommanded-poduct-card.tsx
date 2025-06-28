@@ -5,7 +5,16 @@ import { IProduct, IProductVariant } from "@/modules/types/skinAnalysis"
 import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
 import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Badge, Button, Group, Rating } from "@mantine/core"
+import {
+  ActionIcon,
+  Badge,
+  Button,
+  Group,
+  Rating,
+  Space,
+  Text,
+  Tooltip,
+} from "@mantine/core"
 import Link from "next/link"
 import type { FC } from "react"
 import { useCallback, useEffect, useMemo, useState } from "react"
@@ -25,10 +34,12 @@ const calculateDiscount = (
 interface RecommandedProductCartProps {
   product: IProduct
   variant: IProductVariant
+  remarks?: string
 }
 const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
   product,
   variant,
+  remarks,
 }) => {
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
@@ -49,15 +60,6 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
     () => calculateDiscount(variant?.currentPrice, variant?.actualPrice),
     [variant?.currentPrice, variant?.actualPrice]
   )
-
-  useEffect(() => {
-    if (isAdded) {
-      const timer = setTimeout(() => {
-        setIsAdded(false)
-      }, 1000)
-      return () => clearTimeout(timer)
-    }
-  }, [isAdded])
 
   const getVariantCartItem = useCallback(
     (variant: IProductVariant) => {
@@ -154,6 +156,29 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
 
   return (
     <div className='group relative'>
+      <div className='remarks-section mb-2'>
+        <div className='remarks-section mb-2'>
+          {remarks ? (
+            <>
+              <Tooltip label={remarks} withArrow>
+                <div className='flex items-center cursor-pointer'>
+                  <span role='img' aria-label='remark' className='text-md mr-2'>
+                    Note:
+                  </span>
+                  <Text
+                    className='text-sm text-gray-600 font-semibold line-clamp-2 overflow-hidden transition-all duration-300 hover:text-pink-500 hover:bg-gray-100 p-1 rounded-md'
+                    style={{ maxWidth: "100%" }}
+                  >
+                    {remarks}
+                  </Text>
+                </div>
+              </Tooltip>
+            </>
+          ) : (
+            <Space h='xl' />
+          )}
+        </div>
+      </div>
       {discountPercentage && (
         <Badge
           className='absolute top-2 left-2 z-10'
@@ -165,10 +190,10 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
         </Badge>
       )}
 
-      <div className='relative h-[316.66px] shadow-lg'>
+      <div className='relative h-[316.66px] shadow-lg rounded-md'>
         <Link href={`/product/${product?.handle}`} target='_blank'>
           <ProductImage
-            className='w-full h-full'
+            className='w-full h-full object-cover'
             product={product}
             alt={product?.title as string}
             width={476}
@@ -181,7 +206,7 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
           radius='xl'
           loading={isAddingToWishList || isRemovingFromWishList}
           onClick={handleHeartClick}
-          className='absolute top-2 right-2 z-10 lg:block hidden'
+          className='absolute top-2 right-2 z-10'
         >
           {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
