@@ -12,6 +12,7 @@ import { useRouter } from "next/navigation"
 import { useState } from "react"
 import { HiShoppingCart } from "react-icons/hi2"
 import { toast } from "react-toastify"
+import RecommandedProductCart from "./recommanded-poduct-card"
 
 interface AnalysisResultsProps {
   results: ISkinAnalysisInfo
@@ -34,56 +35,56 @@ export default function AnalysisResults({
     return false
   }
 
-  const handleAddToCart = async (product: any) => {
-    if (isProductOutOfStock(product)) {
-      toast.error("This product is currently out of stock")
-      return
+  const handleAddToCart = async (product: any): Promise<boolean> => {
+    if (isProductOutOfStock(product)) return false
+
+    try {
+      await addItemToCart(product.variant.id, product.product.id, 1)
+      return true
+    } catch (error) {
+      console.error("Add to cart failed:", error)
+      return false
     }
-    addItemToCart(product.variant.id, product.product.id, 1)
   }
 
   const handleAddAllToCart = async () => {
-    const availableProducts = results.recommendations.filter(
-      (product) => !isProductOutOfStock(product)
-    )
+    const uniqueMap = new Map()
 
-    if (availableProducts.length === 0) {
-      toast.error("No products are currently available")
-      return
-    }
+    results.recommendations.forEach((item) => {
+      if (!isProductOutOfStock(item) && !uniqueMap.has(item.variant.id)) {
+        uniqueMap.set(item.variant.id, item)
+      }
+    })
+
+    const uniqueProducts = Array.from(uniqueMap.values())
 
     setAddingAllProducts(true)
 
-    availableProducts.forEach(async (product) => {
-      addItemToCart(product.variant.id, product.product.id, 1)
-      await new Promise((resolve) => setTimeout(resolve, 1000))
-    })
+    let successCount = 0
+    let failureCount = 0
 
-    toast.success(`${availableProducts.length} products added to cart`)
+    for (const product of uniqueProducts) {
+      try {
+        await addItemToCart(product.variant.id, product.product.id, 1)
+        successCount++
+      } catch (error) {
+        failureCount++
+        console.error(`Failed to add ${product.product.title}`, error)
+      }
+
+      await new Promise((resolve) => setTimeout(resolve, 500))
+    }
+
     setAddingAllProducts(false)
   }
 
-  const getAssessmentColor = (assessment: string) => {
-    switch (assessment.toLowerCase()) {
-      case "excellent":
-        return "text-green-600"
-      case "good":
-        return "text-blue-600"
-      case "fair":
-        return "text-yellow-600"
-      case "needs attention":
-        return "text-orange-600"
-      case "poor":
-        return "text-red-600"
-      default:
-        return "text-gray-600"
-    }
-  }
-
   const getConditionColor = (value: number) => {
-    if (value <= 30) return "green"
-    if (value <= 60) return "yellow"
-    return "red"
+    console.log("value====================", value)
+
+    if (value === 0) return "bg-gray-300" // Neutral / No data
+    if (value <= 35) return "bg-red-500" // Poor condition
+    if (value <= 70) return "bg-yellow-500" // Average condition
+    return "bg-green-500" // Good condition
   }
 
   const router = useRouter()
@@ -162,8 +163,10 @@ export default function AnalysisResults({
                   Overall Assessment
                 </h3>
                 <div className='text-center'>
-                  <div className={`text-3xl font-bold text-gray-600`}>
-                    {results.status}
+                  <div
+                    className={`text-3xl font-bold text-gray-600 capitalize`}
+                  >
+                    {results.overallAssessment}
                   </div>
                 </div>
               </div>
@@ -186,7 +189,7 @@ export default function AnalysisResults({
                     value={prop.propertyType.toLowerCase()}
                     className='text-xs capitalize'
                   >
-                    {prop.propertyType.toLowerCase()}
+                    {prop.propertyType.toLowerCase().replaceAll("_", " ")}
                   </Tabs.Tab>
                 ))}
               </Tabs.List>
@@ -206,7 +209,7 @@ export default function AnalysisResults({
                         />
                       </div>
                     )}
-                    <p className='text-sm text-gray-600 text-center'>
+                    <p className='text-sm text-gray-600 text-center mt-2'>
                       Original processed image showing the analyzed skin area
                     </p>
                   </Tabs.Panel>
@@ -226,9 +229,11 @@ export default function AnalysisResults({
                         />
                       </div>
                       <p className='text-sm text-gray-600 text-center mt-2'>
-                        {prop.propertyType.charAt(0).toUpperCase() +
-                          prop.propertyType.slice(1).toLowerCase()}{" "}
-                        analysis result
+                        {prop.propertyType
+                          .toLowerCase()
+                          .replaceAll("_", " ")
+                          .replace(/(^\w|\s\w)/g, (m) => m.toUpperCase())}{" "}
+                        Analysis Result
                       </p>
                     </Tabs.Panel>
                   ))}
@@ -244,15 +249,17 @@ export default function AnalysisResults({
                       <div key={prop.id} className='space-y-2'>
                         <div className='flex justify-between items-center'>
                           <span className='capitalize text-gray-700 font-medium'>
-                            {prop.propertyType.toLowerCase().replace("_", " ")}
+                            {prop.propertyType
+                              .toLowerCase()
+                              .replaceAll("_", " ")}
                           </span>
                           <span className='text-sm font-semibold'>
-                            {prop.severity * 25}%
+                            {prop.severity}%
                           </span>
                         </div>
                         <Progress
-                          value={prop.severity * 25}
-                          color={getConditionColor(prop.severity * 25)}
+                          value={prop.severity}
+                          color={getConditionColor(prop.severity)}
                           size='md'
                           radius='xl'
                         />
@@ -263,12 +270,11 @@ export default function AnalysisResults({
               </div>
             </Tabs>
           </div>
-
-          {results.recommendations && (
-            <div className='bg-white rounded-2xl shadow-lg p-6'>
+          {results.recommendations && results.recommendations.length > 0 && (
+            <div className='bg-white rounded-2xl shadow-lg p-6 space-y-10 '>
               <div className='flex items-center justify-between mb-6'>
                 <h3 className='text-xl font-semibold text-gray-700'>
-                  Recommended Skincare Products
+                  Recommendations for you
                 </h3>
                 <Button
                   variant='filled'
@@ -281,72 +287,40 @@ export default function AnalysisResults({
                   Add All to Cart
                 </Button>
               </div>
-              <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
-                {results.recommendations.slice(0, 6).map((recommendation) => (
-                  <div
-                    key={recommendation.id}
-                    className='border rounded-lg p-4 hover:shadow-md transition-shadow'
-                  >
-                    <div className='relative aspect-square mb-4 rounded-lg overflow-hidden'>
-                      <OImage
-                        height={500}
-                        width={500}
-                        src={recommendation.product.thumbnail}
-                        alt={recommendation.product.title}
-                        className='object-cover'
-                      />
-                    </div>
-                    <h4 className='font-semibold text-gray-800 mb-2 line-clamp-2'>
-                      {recommendation.product.title}
+
+              {results.properties.map((prop) => {
+                const related = results.recommendations.filter(
+                  (rec) => rec.problemType === prop.propertyType
+                )
+
+                if (related.length === 0) return null
+
+                return (
+                  <div key={prop.id}>
+                    <h4 className='text-lg font-semibold text-gray-800 mb-4'>
+                      {prop.propertyType
+                        .toLowerCase()
+                        .replaceAll("_", " ")
+                        .replace(/(^\w|\s\w)/g, (m) => m.toUpperCase())}
                     </h4>
-                    <p className='text-sm text-gray-600 mb-3 line-clamp-3'>
-                      {/* {recommendation.product.description} */}
-                      {recommendation.product.title}
-                    </p>
-                    <div className='flex items-center justify-between mb-3'>
-                      <div className='space-y-1'>
-                        <div className='text-lg font-bold text-primary'>
-                          ₹{recommendation.variant.price}
-                        </div>
-                      </div>
-                      <div className='text-xs bg-primary/10 text-primary px-2 py-1 rounded-full'>
-                        Step {recommendation.priority}
-                      </div>
-                    </div>
-                    <div className='flex gap-2'>
-                      <Button
-                        variant='filled'
-                        color='primary'
-                        radius='xl'
-                        size='sm'
-                        fullWidth
-                        leftSection={<HiShoppingCart size={16} />}
-                        loading={loadingProducts.has(recommendation.id)}
-                        onClick={() => handleAddToCart(recommendation)}
-                        disabled={isProductOutOfStock(recommendation)}
-                      >
-                        {isProductOutOfStock(recommendation)
-                          ? "Out of Stock"
-                          : "Add to Cart"}
-                      </Button>
-                      <Link
-                        href={`/product/${recommendation.product.handle}`}
-                        target='_blank'
-                      >
-                        <Button
-                          variant='outline'
-                          color='primary'
-                          radius='xl'
-                          size='sm'
-                          fullWidth
+
+                    <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'>
+                      {related.map((recommendation) => (
+                        <div
+                          className='h-auto p-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px]'
+                          key={recommendation.id}
                         >
-                          View Product Details
-                        </Button>
-                      </Link>
+                          <RecommandedProductCart
+                            product={recommendation.product}
+                            variant={recommendation.variant}
+                            key={recommendation.id}
+                          />
+                        </div>
+                      ))}
                     </div>
                   </div>
-                ))}
-              </div>
+                )
+              })}
             </div>
           )}
         </div>

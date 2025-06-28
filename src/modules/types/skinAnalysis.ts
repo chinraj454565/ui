@@ -32,6 +32,29 @@ export enum SkinAnalysisPropertyType {
   COMBINED = "COMBINED",
 }
 
+export interface IProduct {
+  id: string
+  title: string
+  thumbnail: string
+  handle: string
+  averageRating: number | null
+  reviewsCount: number
+}
+
+export interface IProductVariant {
+  id: string
+  title: string
+  price: number
+  thumbnail: string
+  specialPrice: number | null
+  specialPriceStartDate: string | null
+  specialPriceEndDate: string | null
+  inventoryQuantity: number
+  prices: any[]
+  currentPrice: number
+  actualPrice: number
+}
+
 export interface ISkinAnalysisRecommendation {
   id: string
   analysisId: string
@@ -41,7 +64,7 @@ export interface ISkinAnalysisRecommendation {
   remarks: string
   priority: number
   product: IProduct
-  variant: IVariant
+  variant: IProductVariant
   createdAt: Date
   updatedAt: Date
 }
@@ -75,11 +98,4 @@ export interface ICustomer {
   firstName: string
   lastName: string
   email: string
-}
-
-export interface IProduct {
-  id: string
-  title: string
-  thumbnail: string
-  handle: string
 }

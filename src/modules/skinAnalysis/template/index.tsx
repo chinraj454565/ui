@@ -9,15 +9,16 @@ interface Props {
 
 export default function SkinAnalysisResultPageTemplate({ id }: Props) {
   // Uncomment this when connecting with actual API
-  // const { data, isLoading } = useSkinAnalysisDetail(id)
+  const { data, isLoading } = useSkinAnalysisDetail(id)
 
-  const data = mockData
+  // const data = mockData
 
-  if (!data) return <div className='container py-12'>No data available</div>
+  if (!data?.data)
+    return <div className='container py-12'>No data available</div>
 
   return (
     <div className='container py-12'>
-      <SkinAnalysisResult results={data} onNewAnalysis={() => {}} />
+      <SkinAnalysisResult results={data?.data} onNewAnalysis={() => {}} />
     </div>
   )
 }
