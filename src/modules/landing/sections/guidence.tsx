@@ -6,44 +6,47 @@ import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import SmallCard from "../components/small-card"
 
-const guidences = [
-  {
-    image: "/guide-1.jpg",
-    title: "Beauty Barn Certified",
-  },
-  {
-    image: "/guide-2.png",
-    title: "Exclusive Brands",
-  },
-  {
-    image: "/guide-3.png",
-    title: "Value Size Beauty",
-  },
-  {
-    image: "/guide-4.jpg",
-    title: "No Makeup Makeup",
-  },
-  {
-    title: "Best Affordable SkinCare",
-    image: "/guide-5.JPG",
-  },
-  {
-    title: "Shiny Hair Guide",
-    image: "/guide-6.png",
-  },
-  {
-    title: "Fragrance Hub",
-    image: "/guide-7.JPG",
-  },
-  {
-    title: "Gifts",
-    image: "/guide-8.JPG",
-  },
-]
+import { useStoreSetting } from "@/providers/store-setting-provider"
 
 interface GuidenceProps {}
 
 const Guidence: FC<GuidenceProps> = () => {
+  const { title } = useStoreSetting()
+
+  const guidences = [
+    {
+      image: "/guide-1.jpg",
+      title: `${title} Certified`,
+    },
+    {
+      image: "/guide-2.png",
+      title: "Exclusive Brands",
+    },
+    {
+      image: "/guide-3.png",
+      title: "Value Size Beauty",
+    },
+    {
+      image: "/guide-4.jpg",
+      title: "No Makeup Makeup",
+    },
+    {
+      title: "Best Affordable SkinCare",
+      image: "/guide-5.JPG",
+    },
+    {
+      title: "Shiny Hair Guide",
+      image: "/guide-6.png",
+    },
+    {
+      title: "Fragrance Hub",
+      image: "/guide-7.JPG",
+    },
+    {
+      title: "Gifts",
+      image: "/guide-8.JPG",
+    },
+  ]
   return (
     <div className='container flex flex-col lg:flex-row justify-between'>
       <div>

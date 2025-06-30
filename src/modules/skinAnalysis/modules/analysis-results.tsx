@@ -5,6 +5,8 @@ import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import OImage from "@/modules/common/components/o-image"
+
+import { useStoreSetting } from "@/providers/store-setting-provider"
 import { Badge, Button, Progress, Tabs } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
@@ -45,6 +47,8 @@ export default function AnalysisResults({
   const [activeTab, setActiveTab] = useState<string | null>("original")
   const [loadingProducts, setLoadingProducts] = useState<Set<string>>(new Set())
   const [addingAllProducts, setAddingAllProducts] = useState(false)
+const { title } = useStoreSetting()
+
 
   // Helper function to check if a product variant is out of stock
   const isProductOutOfStock = (product: any): boolean => {
@@ -115,7 +119,7 @@ export default function AnalysisResults({
           {/* Header */}
           <div className='text-center space-y-2'>
             <h1 className='text-3xl font-bold text-gray-800'>
-              🔬 BeautyBarn Skin Analysis AI
+              🔬 {title} Skin Analysis AI
             </h1>
             <p className='text-gray-600'>
               Advanced dermatological assessment powered by SuperLabs

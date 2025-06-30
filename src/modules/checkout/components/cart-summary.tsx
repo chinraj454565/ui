@@ -10,6 +10,8 @@ import { FC } from "react"
 import { useCheckout } from "../providers/checkout-provider"
 import { useCheckoutStore } from "../store/use-checkout-store"
 import OrderButton from "./order-button"
+import { useStoreSetting } from "@/providers/store-setting-provider"
+
 
 interface CartSummaryProps {
   cart: ICart
@@ -20,6 +22,8 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
   const { isEligibleForCheckout } = useCartEligibility()
   const { handleAddressSelection } = useCartManager()
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id)
+const { title } = useStoreSetting()
+
   const { setPaymentMethodSelected } = useCheckout()
   const {
     currentStep,
@@ -51,7 +55,7 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
         <div className='lg:flex flex-col gap-2 hidden'>
           <OrderButton cart={cart} onPlaceOrder={onPlaceOrder} />
           <p className='text-xs'>
-            By placing your order, you agree to Beauty Barn{" "}
+            By placing your order, you agree to {title}
             <Anchor
               component={Link}
               href='/privacy-policy'

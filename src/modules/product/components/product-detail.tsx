@@ -30,6 +30,8 @@ import Amount from "./amount"
 import BuyNow from "./buy-now"
 import NotifyMeButton from "./NotifyMeButton"
 import ProductDetailWishlist from "./product-detail-wishlist"
+import { useStoreSetting } from "@/providers/store-setting-provider"
+
 
 interface ProductDetailProps {}
 
@@ -38,6 +40,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const { customer } = useSession()
   const [quantity, setQuantity] = useState("1")
   const { addItemToCart, cart } = useCartManager()
+
+ const { title } = useStoreSetting()
 
   const [wishlistCount, setWishlistCount] = useState<number>(
     product?._count?.lists || 0
@@ -328,11 +332,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         ) : (
           <>
             <InfoBox
-              description='Earn points with Beauty Barn Rewards'
+              description={`Earn points with ${title} Rewards`}
               icon={<BsCash />}
             />
             <InfoBox
-              description='The Beauty Barn Guarantee'
+              description={`The ${title} Guarantee`}
               icon={<LiaHandHoldingHeartSolid />}
             />
             <InfoBox
