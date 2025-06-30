@@ -179,16 +179,6 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
           )}
         </div>
       </div>
-      {discountPercentage && (
-        <Badge
-          className='absolute top-2 left-2 z-10'
-          color='#ffffff'
-          style={{ color: "#068743" }}
-          variant='filled'
-        >
-          {discountPercentage}% OFF
-        </Badge>
-      )}
 
       <div className='relative h-[316.66px] shadow-lg rounded-md'>
         <Link href={`/product/${product?.handle}`} target='_blank'>
@@ -200,6 +190,16 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
             height={636}
           />
         </Link>
+        {discountPercentage && (
+          <Badge
+            className='absolute top-2 left-2 z-10'
+            color='#ffffff'
+            style={{ color: "#068743" }}
+            variant='filled'
+          >
+            {discountPercentage}% OFF
+          </Badge>
+        )}
 
         <ActionIcon
           variant='subtle'
