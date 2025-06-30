@@ -12,23 +12,39 @@ import "swiper/css"
 import "swiper/css/navigation"
 import "./globals.css"
 import { StoreSettingProvider } from "@/providers/store-setting-provider"
+import { getAsset } from "@/libs/util"
 
 const inter = Inter({ subsets: ["latin"] })
 
-export const generateMetadata = async () => {
+export const generateMetadata = async (): Promise<Metadata> => {
   const storeSettings = await kyApi.storeSetting.storeSettings()
-  const title = storeSettings.data?.find(
-    (setting) => setting.key === "title"
-  )?.value
-  const description = storeSettings.data?.find(
-    (setting) => setting.key === "description"
-  )?.value
+  const title =
+    storeSettings.data?.find((setting) => setting.key === "metaTitle")?.value ||
+    storeSettings.data?.find((setting) => setting.key === "title")?.value ||
+    ""
+  const description =
+    storeSettings.data?.find((setting) => setting.key === "metaDescription")
+      ?.value ||
+    storeSettings.data?.find((setting) => setting.key === "description")
+      ?.value ||
+    ""
+  const ogImage =
+    storeSettings.data?.find((setting) => setting.key === "ogImage")?.value ||
+    ""
+
   return {
     title: {
       template: "%s | " + title,
-      default: title,
+      default: title as string,
     },
-    description: description,
+    description: description as string,
+    openGraph: {
+      url: process.env.NEXT_PUBLIC_APP_URL,
+      title: title as string,
+      description: description as string,
+      type: "website",
+      images: [getAsset(ogImage as string)],
+    },
   }
 }
 
@@ -54,10 +70,6 @@ export default async function RootLayout({
   )
 
   const storeSettings = await kyApi.storeSetting.storeSettings()
-
-  console.log("headScripts", headScripts)
-  console.log("bodyStartScripts", bodyStartScripts)
-  console.log("bodyEndScripts", bodyEndScripts)
 
   return (
     <html lang='en'>

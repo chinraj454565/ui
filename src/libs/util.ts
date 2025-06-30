@@ -7,3 +7,7 @@ export const formatPrice = (amount: number) => {
     maximumFractionDigits: 0,
   }).format(amount)
 }
+
+export const getAsset = (url: string) => {
+  return process.env.NEXT_PUBLIC_ASSETS_URL + "/" + url
+}
