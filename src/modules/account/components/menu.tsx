@@ -15,6 +15,7 @@ const menuItems = [
   // { href: "/account/affiliates", label: "Affiliates" },
   { href: "/account/addresses", label: "Addresses" },
   { href: "/ai-skin-analysis", label: "AI Skin Analysis" },
+  { href: "/account/skin-analysis", label: "Skin Analysis" },
   // { href: "/account/payments", label: "Payments & Credits" },
   // { href: "/account/email", label: "Email & Mail Preferences" },
 ]

@@ -61,6 +61,42 @@ export const useCartMutations = (cartId?: string) => {
     },
   })
 
+  const addAllItemMutation = useMutation({
+    mutationFn: async (dto: AddItemToCartDto) => {
+      try {
+        // If we have a cartId, use it
+        if (cartId && cartId !== "undefined") {
+          const response = await api.cart.addItem({
+            ...dto,
+            cartId: cartId,
+          })
+          return response.data
+        } else {
+          // If we don't have a cartId, let the API create a new cart
+          const response = await api.cart.addItem({
+            ...dto,
+            cartId: undefined, // Let the API handle creating a new cart
+          })
+          return response.data
+        }
+      } catch (error) {
+        console.error("Error adding item to cart:", error)
+        throw error
+      }
+    },
+    onSuccess: (response) => {
+      if (response?.data?.id && !isAuthenticated) {
+        setCartId(response.data.id)
+      }
+
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
+      queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] })
+    },
+    onError: (error: IApiError) => {
+      queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" })
+    },
+  })
+
   const removeItemMutation = useMutation({
     mutationFn: async (dto: RemoveItemFromCartDto) => {
       const response = await api.cart.removeItem(cartId!, dto.itemId)
@@ -224,6 +260,7 @@ export const useCartMutations = (cartId?: string) => {
 
   return {
     addItemMutation,
+    addAllItemMutation,
     removeItemMutation,
     updateItemQuantityMutation,
     clearCartMutation,
