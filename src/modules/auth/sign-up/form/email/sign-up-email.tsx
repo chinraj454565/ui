@@ -16,9 +16,11 @@ import { PasswordInput, TextInput } from "react-hook-form-mantine"
 import { toast } from "react-toastify"
 import { signUpEmailFormSchema, SignUpEmailFormSchema } from "./schema"
 
-interface SignUpEmailFormProps {}
+interface SignUpEmailFormProps {
+  storeTitle: string
+}
 
-const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
+const SignUpEmailForm: FC<SignUpEmailFormProps> = ({ storeTitle }) => {
   const router = useRouter()
   const queryClient = useQueryClient()
   const { setCurrentView } = useAuthModalStore()
@@ -117,7 +119,7 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = () => {
         >
           TERMS OF USE
         </Link>
-        , and (2) have read Beauty Barn{" "}
+        , and (2) have read {storeTitle}
         <Link
           className='text-primary uppercase font-semibold underline'
           href='/privacy-policy'

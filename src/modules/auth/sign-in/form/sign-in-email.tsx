@@ -25,9 +25,11 @@ import {
   signinEmailFormSchema,
 } from "./schema/sign-in-email"
 
-interface SignInEmailFormProps {}
+interface SignInEmailFormProps {
+  storeTitle?: string
+}
 
-const SignInEmailForm: FC<SignInEmailFormProps> = () => {
+const SignInEmailForm: FC<SignInEmailFormProps> = ({ storeTitle }) => {
   const { setCurrentView } = useAuthModalStore()
   const { TurnstileComponent, isVerified: isTurnstileVerified } = useTurnstile()
 
@@ -155,7 +157,7 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
         >
           TERMS OF USE
         </Link>
-        , and (2) have read Beauty Barn{" "}
+        , and (2) have read {storeTitle}
         <Link
           className='text-primary uppercase font-semibold underline'
           href='/privacy-policy'
@@ -179,7 +181,9 @@ const SignInEmailForm: FC<SignInEmailFormProps> = () => {
       </div>
 
       <Divider />
-      <p className='text-sm font-bold'>New to Beauty Barn? </p>
+      <p className='text-sm font-bold'>
+        New to {storeTitle}
+      </p>
       <div>
         <Button
           variant='outline'

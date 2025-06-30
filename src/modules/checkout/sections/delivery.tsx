@@ -8,6 +8,8 @@ import Link from "next/link"
 import type { FC } from "react"
 import OrderButton from "../components/order-button"
 import { OrderNote } from "./order-note"
+import { useStoreSetting } from "@/providers/store-setting-provider"
+
 
 interface DeliveryProps {
   cart: ICart
@@ -15,6 +17,7 @@ interface DeliveryProps {
 }
 
 const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
+const { title } = useStoreSetting()
   const formatPrice = (amount: number) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -81,32 +84,8 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
                 <p>{item?.product?.title}</p>
                 {/* <p>Size: {item?.productVariant?.title}</p> */}
                 <p>₹{item?.productVariant?.currentPrice}</p>
-                {/* <Select
-                  size='xs'
-                  data={["1", "2", "3", "4", "5"]}
-                  placeholder='Quantity'
-                  value={item?.quantity.toString()}
-                /> */}
               </div>
             </div>
-            {/* <div>
-              <p className='text-sm font-bold'>Delivery Options</p>
-              <Radio.Group className='mt-2'>
-                <div className=' pb-5'>
-                  <Radio
-                    value='free'
-                    label={
-                      <div className='flex flex-col text-sm'>
-                        <p className='font-bold text-xs'>FREE - Standard</p>
-                        <p className='text-emerald-600 font-bold text-xs'>
-                          Delivery by Mon, Aug 12
-                        </p>
-                      </div>
-                    }
-                  />
-                </div>
-              </Radio.Group>
-            </div> */}
           </div>
         </Card>
       ))}
@@ -130,7 +109,7 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
               Order Total: {formatPrice(cart?.total || 0)}
             </p>
             <p className='text-xs'>
-              By placing your order, you agree to Beauty Barn{" "}
+              By placing your order, you agree to {title}
               <Anchor
                 component={Link}
                 href='/privacy-policy'

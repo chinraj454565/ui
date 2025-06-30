@@ -14,6 +14,8 @@ import { toast } from "react-toastify"
 import RecommandedProductCart from "./recommanded-poduct-card"
 import { useCartManager } from "../queries/use-cart-manager"
 
+import { useStoreSetting } from "@/providers/store-setting-provider"
+
 interface AnalysisResultsProps {
   results: ISkinAnalysisInfo
   onNewAnalysis: () => void
@@ -30,6 +32,7 @@ export default function AnalysisResults({
   const [activeTab, setActiveTab] = useState<string | null>("original")
   const [loadingProducts, setLoadingProducts] = useState<Set<string>>(new Set())
   const [addingAllProducts, setAddingAllProducts] = useState(false)
+ const { title } = useStoreSetting()
 
   const isProductOutOfStock = (product: any): boolean => {
     return false
@@ -88,7 +91,7 @@ export default function AnalysisResults({
         <div className='w-full max-w-6xl mx-auto space-y-8'>
           <div className='text-center space-y-2'>
             <h1 className='text-3xl font-bold text-gray-800'>
-              🔬 BeautyBarn Skin Analysis
+              🔬 {title} Skin Analysis
             </h1>
             <p className='text-gray-600'>
               Advanced dermatological assessment powered by SuperLabs
