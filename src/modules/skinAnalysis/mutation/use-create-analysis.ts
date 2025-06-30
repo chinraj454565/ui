@@ -11,7 +11,7 @@ export function useCreateSkinAnalysis(onSuccess?: () => void) {
     mutationFn: (body: { imageUrl: string }) => api.skinAnalysis.create(body),
 
     onSuccess: (response) => {
-      toast.success("Skin analysis created successfully,will be reviewed!")
+      toast.success("Skin analysis Submitted successfully,will be reviewed soon!")
       // queryClient.invalidateQueries({ queryKey: ["skinAnalysis"] })
       router.push("/")
       onSuccess?.()
