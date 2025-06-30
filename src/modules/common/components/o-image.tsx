@@ -1,3 +1,4 @@
+"use client"
 import { cn } from "@/modules/core/lib/cn"
 import { ImageLoaderProps, wsrvLoader } from "@/modules/core/lib/image-loader"
 import { Box, Image, Loader } from "@mantine/core"

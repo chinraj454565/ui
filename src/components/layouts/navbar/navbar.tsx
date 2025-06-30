@@ -14,6 +14,8 @@ import { type FC, useEffect, useState } from "react"
 import { LuSearch } from "react-icons/lu"
 import CartDropdown from "./cart-dropdown/cart-dropdown"
 import WishlistDropdown from "./wishlist-dropdown/wishlist-dropdown"
+import { useStoreSetting } from "@/providers/store-setting-provider"
+import OImage from "@/modules/common/components/o-image"
 
 interface NavbarProps {}
 
@@ -28,6 +30,8 @@ const Navbar: FC<NavbarProps> = () => {
   const { setCurrentView } = useAuthModalStore()
   const router = useRouter()
 
+  const { title, logo } = useStoreSetting()
+
   useEffect(() => {
     setSearch(debouncedValue)
   }, [debouncedValue, setSearch])
@@ -40,11 +44,18 @@ const Navbar: FC<NavbarProps> = () => {
             href='/'
             className='text-base sm:text-lg  md:text-2xl tracking-[5px] font-medium'
           >
-            <Image
-              unoptimized
-              src='/logo.png'
-              alt='logo'
-              className='max-w-[120px] md:max-w-[200px]'
+            {/* <Image
+            //   unoptimized
+            //   src='/logo.png'
+            //   alt='logo'
+            //   className='max-w-[120px] md:max-w-[200px]'
+            //   width={200}
+            //   height={100}
+            // /> */}
+            <OImage
+              src={logo || "/logo.png"}
+              alt={title}
+              className='max-w-[120px] md:max-w-[200px] object-contain max-h-[50px]'
               width={200}
               height={100}
             />

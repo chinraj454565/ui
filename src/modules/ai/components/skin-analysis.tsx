@@ -10,10 +10,13 @@ import AnalysisLoader from "./analysis-loader"
 import AnalysisResults from "./analysis-results"
 import ImageUpload from "./image-upload"
 
+import { useStoreSetting } from "@/providers/store-setting-provider"
+
 export default function SkinAnalysis() {
   const [isLoading, setIsLoading] = useState(false)
   const [results, setResults] = useState<SkinAnalysisResponse | null>(null)
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
+  const { title } = useStoreSetting()
 
   const handleImageSelect = (file: File) => {
     setSelectedFile(file)
@@ -61,7 +64,7 @@ export default function SkinAnalysis() {
       <div className='container py-12'>
         <div className='text-center space-y-6 mb-12'>
           <h1 className='text-4xl md:text-5xl font-bold text-gray-800'>
-            🔬 BeautyBarn Skin Analysis AI
+            🔬 {title} Skin Analysis AI
           </h1>
           <p className='text-lg text-gray-600 max-w-2xl mx-auto'>
             Advanced dermatological assessment powered by SuperLabs
@@ -79,7 +82,7 @@ export default function SkinAnalysis() {
 
         <div className='mt-12 text-center text-sm text-gray-500'>
           <p>
-            © 2024 BeautyBarn Skin Analysis AI • by{" "}
+            © 2024 {title} Skin Analysis AI • by{" "}
             <span className='font-semibold'>SuperLabs</span>
           </p>
         </div>

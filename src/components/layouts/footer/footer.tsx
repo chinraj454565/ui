@@ -3,16 +3,25 @@ import { whatsappUrl } from "@/libs/wa"
 import { Divider } from "@mantine/core"
 import Image from "next/image"
 import Link from "next/link"
-import type { FC } from "react"
+import { type FC } from "react"
 import { LiaRupeeSignSolid } from "react-icons/lia"
 import FooterAccordion from "../../common/footer-accordion"
 import IconChat from "../../icons/icon-chat"
 import FooterForm from "./footer-form"
 import SocialLinks from "./social-links"
+import { kyApi } from "@/api/ky-api"
 
 interface FooterProps {}
 
-const Footer: FC<FooterProps> = () => {
+const Footer: FC<FooterProps> = async () => {
+
+  const storeSettings = await kyApi.storeSetting.storeSettings()
+  const storeTitle: string =
+    typeof storeSettings.data?.find((s) => s.key === "title")?.value ===
+    "string"
+      ? (storeSettings.data.find((s) => s.key === "title")!.value as string)
+      : ""
+
   return (
     <div className='bg-gray-900 p-4 pb-14 md:pb-4 text-white'>
       <div className='container'>
@@ -47,45 +56,12 @@ const Footer: FC<FooterProps> = () => {
               <p className='text-xs'>Whatsapp</p>
             </div>
           </Link>
-          {/* <Link href='/' className='hidden lg:flex items-center group gap-2'>
-            <Image
-              src='https://www.sephora.com/img/ufe/icons/app.svg'
-              alt='find-store'
-              width={25}
-              height={25}
-            />
-            <div>
-              <p className='font-medium text-xs group-hover:underline'>
-                Get the App
-              </p>
-              <p className='text-xs'>Download Now</p>
-            </div>
-          </Link> */}
-          {/* <Link href='/' className='flex items-center group gap-2'>
-            <Image
-              src='/icons/sms-ko.svg'
-              alt='find-store'
-              width={25}
-              height={25}
-            />
-            <div>
-              <p className='font-medium text-xs group-hover:underline'>
-                Get Beauty Barn Text Alerts
-              </p>
-              <p className='text-xs'>Sign Up Now</p>
-            </div>
-          </Link> */}
+
           <Link href='/reward-points' className='flex items-center group gap-2'>
-            {/* <Image
-              src='/icons/cc-outline-ko.svg'
-              alt='find-store'
-              width={25}
-              height={25}
-            /> */}
             <LiaRupeeSignSolid className='text-lg' />
             <div>
               <p className='font-medium text-xs group-hover:underline'>
-                Beauty Barn Rewards Program
+                {storeTitle} Rewards Program
               </p>
               <p className='text-xs'>
                 Get rewards on every purchase?{" "}
@@ -99,18 +75,19 @@ const Footer: FC<FooterProps> = () => {
         <Divider className='border-gray-400' />
         <div className='grid lg:grid-cols-4'>
           <FooterAccordion
-            title='About Beauty Barn'
+            title={`About `}
             links={[
-              { title: "About Beauty Barn", href: "/about-us" },
+              { title: `About ${storeTitle}`, href: "/about-us" },
+
               {
                 title: "Blog",
                 href: "https://blog.beautybarn.in/",
                 target: "_blank",
               },
-              { title: "Beauty Barn Values", href: "/values" },
+              { title: `${storeTitle} Values`, href: "/values" },
               { title: "Affiliates", href: "/affiliate" },
               {
-                title: "Beauty Barn Consultation",
+                title: `${storeTitle} Consultation`,
                 href: "/consult",
               },
               { title: "Gift Cards", href: "/gift-cards" },
@@ -121,36 +98,41 @@ const Footer: FC<FooterProps> = () => {
             ]}
           />
           <FooterAccordion
-            title='My Beauty Barn'
+            title={`My ${storeTitle}`}
             links={[
-              { title: "My Beauty Barn", href: "/account/info" },
-              { title: "Beauty Barn Rewards", href: "/rewards-bazaar" },
+              { title: `My ${storeTitle}`, href: "/account/info" },
+              {
+                title: `${storeTitle} Rewards`,
+                href: "/rewards-bazaar",
+              },
               { title: "Account Settings", href: "/account/info" },
               {
-                title: "Beauty Recommendations",
+                title: `${storeTitle} Recommendations`,
                 href: "/beauty-recommendation",
               },
               { title: "Rewards Bazaar", href: "/rewards" },
               { title: "Loves", href: "/loves" },
             ]}
           />
+
           <FooterAccordion
             title='Help'
             links={[
               { title: "Customer Services", href: "/customer-service" },
               { title: "Returns & Exchange", href: "/return-and-exchange" },
               { title: "Shipping", href: "/shipping" },
-              { title: "Beauty Barn FAQ", href: "/faq" },
+              { title: `${storeTitle} FAQ`, href: "/faq" },
               { title: "Accessibility", href: "/accessibility" },
             ]}
           />
+
           <FooterForm />
         </div>
 
         <div className='border-b lg:hidden border-gray-400 pb-6'>
           <div className={cn("flex justify-between pt-7 pb-3", {})}>
             <h3 className='text-sm text-primary font-semibold'>
-              Download the Beauty Barn App
+              Download the {storeTitle} App
             </h3>
           </div>
           <div className='flex gap-4'>
@@ -182,8 +164,8 @@ const Footer: FC<FooterProps> = () => {
         <div className='flex items-center justify-between'>
           <div className='flex flex-col gap-2 py-7 pb-10'>
             <p className='text-xs text-gray-300'>
-              &copy; {new Date().getFullYear()} Beauty Barn India Inc. All
-              rights reserved.
+              &copy; {new Date().getFullYear()} {storeTitle}. All rights
+              reserved.
             </p>
 
             <div className='flex flex-wrap gap-3'>
@@ -225,8 +207,12 @@ const Footer: FC<FooterProps> = () => {
               </Link>
             </div>
             <div className='gap-3 flex text-xs text-gray-300'>
-            <a href='tel:+916009437477' className='hover:underline'>+91 6009437477</a>
-            <a href='tel:+916909812516' className='hover:underline'>+91 6909812516</a>
+              <a href='tel:+916009437477' className='hover:underline'>
+                +91 6009437477
+              </a>
+              <a href='tel:+916909812516' className='hover:underline'>
+                +91 6909812516
+              </a>
             </div>
           </div>
           <div className='hidden lg:block'>
