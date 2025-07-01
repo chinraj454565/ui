@@ -1,0 +1,38 @@
+"use client"
+import CustomSwiper from "@/modules/common/components/custom-swiper"
+import Link from "next/link"
+import { FC } from "react"
+import { LuChevronRight } from "react-icons/lu"
+import SectionHeading from "../components/section-heading"
+import SwiperCategoryCard from "../components/swiper-category-card"
+import { shopByCategories } from "../data/shop-by-category"
+
+interface ShopByCategorySectionProps {}
+
+const ShopByCategorySection: FC<ShopByCategorySectionProps> = () => {
+  return (
+    <div className='container'>
+      <div className='flex items-center  justify-between'>
+        <SectionHeading title='Shop by category' />
+        <Link
+          href='/categories'
+          className='flex items-center gap-2 font-medium'
+        >
+          View all <LuChevronRight />
+        </Link>
+      </div>
+      <CustomSwiper swiperSlideProps={{ className: "w-[240px] my-8" }}>
+        {shopByCategories.map((category, index) => (
+          <SwiperCategoryCard
+            key={index}
+            image={category.image || ""}
+            name={category.name || ""}
+            url={category.url || ""}
+          />
+        ))}
+      </CustomSwiper>
+    </div>
+  )
+}
+
+export default ShopByCategorySection

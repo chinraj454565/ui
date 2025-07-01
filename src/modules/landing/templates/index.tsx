@@ -1,5 +1,7 @@
 import { LandingSliderClient } from "@/api/clients/LnadingSliderKyClient"
 import { WordpressPost } from "@/modules/types/posts"
+import Carousel from "../components/carousel"
+import ShopByCategorySection from "../sections/shop-by-category"
 
 export default async function ModernLandingTemplate({
   posts,
@@ -8,7 +10,10 @@ export default async function ModernLandingTemplate({
 }) {
   const landingSliderClient = new LandingSliderClient()
   const { data: sliders } = await landingSliderClient.all()
-  return <div>
-    <
-  </div>
+  return (
+    <div>
+      <Carousel sliders={sliders || []} />
+      <ShopByCategorySection />
+    </div>
+  )
 }

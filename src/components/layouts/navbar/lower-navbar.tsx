@@ -456,8 +456,8 @@ const LowerNavbar: FC = () => {
 
   return (
     <>
-      <div className='hidden sticky max-w-6xl my-3 mx-auto top-16 w-full md:flex items-center lg:top-[72px]   z-30'>
-        <div className='relative bg-white rounded-lg flex items-center w-full text-black drop-shadow-[0_1px_17px_rgba(136,136,136,0.25)]'>
+      <div className='hidden sticky  py-3 top-16 w-full md:flex items-center lg:top-[80px] bg-white  z-30'>
+        <div className='relative bg-white max-w-6xl mx-auto  rounded-lg flex items-center w-full text-black drop-shadow-[0_1px_17px_rgba(136,136,136,0.25)]'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
             <div className='flex w-full justify-center lg:items-center gap-4 md:gap-2 lg:gap-5 xl:gap-8 text-sm flex-nowrap hide-scrollbar touch-pan-x'>

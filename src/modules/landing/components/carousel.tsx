@@ -2,23 +2,34 @@
 import { useEffect, useState, type FC } from "react"
 
 import { cn } from "@/libs/cn"
-import { ILandingSlider } from "@/modules/types/landing-slider"
-import { Navigation } from "swiper/modules"
+import {
+  ILandingSlider,
+  LandingSliderStatusEnum,
+} from "@/modules/types/landing-slider"
+import { Navigation, Autoplay, Pagination } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
+import CarouselCard from "./carousel-card"
 
 interface CarouselProps {
   sliders: ILandingSlider[]
 }
 
 const Carousel: FC<CarouselProps> = ({ sliders }) => {
-  const [activeIndex, setActiveIndex] = useState(0)
   const [isInitialized, setIsInitialized] = useState(false)
 
-  // Clone slides if fewer than 4 to prevent white gaps
+  // Filter only active sliders with images and URLs
+  const activeSliders = sliders.filter(
+    (slider) =>
+      slider.status === LandingSliderStatusEnum.ACTIVE &&
+      slider.image &&
+      slider.url
+  )
+
+  // Clone slides if fewer than 3 to prevent white gaps
   const adjustedSliders =
-    sliders.length < 4
-      ? [...sliders, ...sliders.slice(0, 4 - sliders.length)]
-      : sliders
+    activeSliders.length < 3
+      ? [...activeSliders, ...activeSliders.slice(0, 3 - activeSliders.length)]
+      : activeSliders
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -27,46 +38,45 @@ const Carousel: FC<CarouselProps> = ({ sliders }) => {
     return () => clearTimeout(timer)
   }, [])
 
+  if (adjustedSliders.length === 0) {
+    return null
+  }
+
   return (
-    <div className='relative w-full my-[6px]'>
+    <div className='relative w-full my-[6px] container mx-auto pb-8'>
       <Swiper
-        modules={[Navigation]}
-        navigation
-        loop
-        centeredSlides={adjustedSliders.length >= 4}
+        modules={[Pagination, Autoplay]}
+        // navigation
+        pagination={{
+          clickable: true,
+          bulletClass: "landing-pagination-bullet",
+          bulletActiveClass: "landing-pagination-bullet-active",
+        }}
+        autoplay={{
+          delay: 4000,
+          disableOnInteraction: false,
+        }}
+        loop={adjustedSliders.length > 1}
+        centeredSlides={true}
         speed={800}
-        spaceBetween={0}
-        slidesPerView={1.4}
-        onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
+        spaceBetween={10}
+        slidesPerView={1}
         onInit={() => setTimeout(() => setIsInitialized(true), 50)}
         className={`landing-carousel ${!isInitialized ? "initializing" : ""}`}
-        breakpoints={{
-          0: { slidesPerView: 1.2 },
-          640: { slidesPerView: 1.3 },
-          768: { slidesPerView: 1.6 },
-          1024: { slidesPerView: 1.6 },
-          1280: { slidesPerView: 1.6 },
-        }}
       >
         {adjustedSliders.map((slider, index) => (
           <SwiperSlide
-            key={index}
+            key={`${slider.id}-${index}`}
             className={cn(
-              "w-full px-[3px]",
+              "w-full h-[200px] md:h-[350px] lg:h-[467px]",
               isInitialized ? "transition-all duration-300" : ""
             )}
           >
-            {/* <SwiperProductCard
-              bgColor={slider.bgColor}
-              textColor={slider.textColor}
-              image={slider.image || ""}
-              title={slider.title || ""}
-              description={slider.description || ""}
-              link={slider.url || ""}
-              price={"6"}
-              label={slider.label || ""}
-              isActive={index === activeIndex}
-            /> */}
+            <CarouselCard
+              image={slider.image!}
+              link={slider.url!}
+              alt={slider.title}
+            />
           </SwiperSlide>
         ))}
       </Swiper>
