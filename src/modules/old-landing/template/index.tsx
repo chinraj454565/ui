@@ -1,7 +1,7 @@
 import { LandingSliderClient } from "@/api/clients/LnadingSliderKyClient"
-import ChooseProduct from "@/modules/landing/sections/choose-product"
-import NewArrivals from "@/modules/landing/sections/new-arrivals"
-import ProductsCarousel from "@/modules/landing/sections/products-carousel"
+import ChooseProduct from "@/modules/old-landing/sections/choose-product"
+import NewArrivals from "@/modules/old-landing/sections/new-arrivals"
+import ProductsCarousel from "@/modules/old-landing/sections/products-carousel"
 import { WordpressPost } from "@/modules/types/posts"
 import { Divider } from "@mantine/core"
 import BestSellers from "../sections/best-sellers"
@@ -19,8 +19,6 @@ export default async function LandingTemplate({
 }) {
   const landingSliderClient = new LandingSliderClient()
   const { data: sliders } = await landingSliderClient.all()
-
-  console.log(sliders)
 
   return (
     <div>

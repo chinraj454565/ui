@@ -37,16 +37,16 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
       theme={{
         colors: {
           primary: [
-            "#F9E1EB",
-            "#F2BFD4",
-            "#ECA1BF",
-            "#E67FA8",
-            "#E06294",
-            "#D9407D",
-            "#AE235B",
-            "#77183E",
-            "#3C0C1F",
-            "#1E060F",
+            "#f4e6e7",
+            "#e3bec1",
+            "#d2969a",
+            "#c16e74",
+            "#b0464d",
+            "#962e3c",
+            "#78252f",
+            "#5a1b23",
+            "#3c1217",
+            "#1e090b",
           ],
         },
         components: {

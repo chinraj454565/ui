@@ -14,7 +14,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#d9407d",
+        primary: "#962E3C",
         secondary: "rgb(246, 246, 248)",
       },
       boxShadow: {

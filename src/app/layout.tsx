@@ -13,8 +13,11 @@ import "swiper/css/navigation"
 import "./globals.css"
 import { StoreSettingProvider } from "@/providers/store-setting-provider"
 import { getAsset } from "@/libs/util"
+import { DM_Sans } from "next/font/google"
+import Head from "next/head"
 
-const inter = Inter({ subsets: ["latin"] })
+// const inter = Inter({ subsets: ["latin"] })
+const dmSans = DM_Sans({ subsets: ["latin"] })
 
 export const generateMetadata = async (): Promise<Metadata> => {
   const storeSettings = await kyApi.storeSetting.storeSettings()
@@ -80,12 +83,13 @@ export default async function RootLayout({
               <div
                 id={script.id}
                 dangerouslySetInnerHTML={{ __html: script.content }}
-              ></div>
+              />
             </Fragment>
           )
         })}
       </head>
-      <body className={inter.className}>
+
+      <body className={dmSans.className}>
         {bodyStartScripts.data?.map((script) => {
           return (
             <Fragment key={script.id}>
@@ -96,25 +100,23 @@ export default async function RootLayout({
             </Fragment>
           )
         })}
-        <CSPostHogProvider>
-          <BaseProvider>
-            <StoreSettingProvider settingsResponse={storeSettings.data || []}>
-              {children}
-            </StoreSettingProvider>
-          </BaseProvider>
+        <BaseProvider>
+          <StoreSettingProvider settingsResponse={storeSettings.data || []}>
+            {children}
+          </StoreSettingProvider>
+        </BaseProvider>
 
-          <Script
-            id='analytics'
-            strategy='afterInteractive'
-            src='/analytics.js'
-          ></Script>
+        <Script
+          id='analytics'
+          strategy='afterInteractive'
+          src='/analytics.js'
+        ></Script>
 
-          {/* <Script
+        {/* <Script
             type='text/javascript'
             async
             src={`https://static.klaviyo.com/onsite/js/${process.env.NEXT_PUBLIC_KLAVIYO_API_KEY}/klaviyo.js`}
           ></Script> */}
-        </CSPostHogProvider>
 
         {bodyEndScripts.data?.map((script) => {
           return (

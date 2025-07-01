@@ -13,11 +13,8 @@ export const useSearchProducts = (params: ISearchProductsParams) => {
       }),
     getNextPageParam: (lastPage, allPages) => {
       const nextPage = allPages.length + 1
-      return lastPage?.data?.meta?.items
-        ? lastPage?.data?.meta?.items < 20
-          ? undefined
-          : nextPage
-        : undefined
+      const meta = lastPage?.data?.meta
+      return meta && meta.currentPage < meta.lastPage ? nextPage : undefined
     },
     initialPageParam: 1,
   })

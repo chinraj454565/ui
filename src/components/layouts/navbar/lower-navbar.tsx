@@ -367,7 +367,7 @@ const LowerNavbar: FC = () => {
     onClose?: () => void
   ) => {
     return (
-      <div className='container mx-auto py-6 flex flex-col md:flex-row gap-8'>
+      <div className='container mx-auto  py-6 flex flex-col md:flex-row gap-8'>
         {/* Left Section (Text Items) */}
         <div className='flex-1 grid grid-cols-2 md:grid-cols-4 gap-6'>
           {subItems.map((subItem) => (
@@ -419,7 +419,7 @@ const LowerNavbar: FC = () => {
                   className='w-full h-full object-cover transition-transform duration-300 group-hover:scale-105 rounded-lg'
                 />
                 <div className='absolute inset-0 bg-gradient-to-t from-black/50 to-transparent flex items-end p-2'>
-                  <span className='text-white text-sm font-medium'>
+                  <span className='text-black text-sm font-medium'>
                     {image.title}
                   </span>
                 </div>
@@ -444,7 +444,7 @@ const LowerNavbar: FC = () => {
           item.subItems && (
             <div
               className='absolute left-0 right-0 bg-white shadow-lg border-t '
-              style={{ zIndex: "1000" }}
+              style={{ zIndex: "99" }}
             >
               {renderSubItems(item.subItems, item.images, onClose)}
             </div>
@@ -456,28 +456,21 @@ const LowerNavbar: FC = () => {
 
   return (
     <>
-      <div className='bg-primary hidden md:block sticky top-16 lg:top-[72px]   z-30'>
-        <div className='relative bg-[#D93C7F] text-white'>
+      <div className='hidden sticky max-w-6xl my-3 mx-auto top-16 w-full md:flex items-center lg:top-[72px]   z-30'>
+        <div className='relative bg-white rounded-lg flex items-center w-full text-black drop-shadow-[0_1px_17px_rgba(136,136,136,0.25)]'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
-            <div className='flex w-full justify-between lg:items-center gap-4 md:gap-2 lg:gap-5 xl:gap-8 text-sm flex-nowrap hide-scrollbar touch-pan-x'>
+            <div className='flex w-full justify-center lg:items-center gap-4 md:gap-2 lg:gap-5 xl:gap-8 text-sm flex-nowrap hide-scrollbar touch-pan-x'>
               {renderTopLevelCategories()}
             </div>
 
             {/* Right: Social Icons */}
-            <div className='hidden lg:flex items-center gap-4 text-sm'>
+            {/* <div className='hidden lg:flex items-center gap-4 text-sm'>
               <HeaderSocialBar />
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
-
-      {/* <div className='flex'>
-            <div className='p-0 container mx-auto flex items-center justify-start gap-8 text-sm'>
-              {renderTopLevelCategories()}
-            </div>
-            <HeaderSocialBar />
-          </div> */}
 
       {pathname === "/" && (
         <div className='sticky top-12 z-30 md:hidden bg-primary'>

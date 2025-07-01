@@ -29,7 +29,7 @@ const Menu: FC<MenuProps> = ({
         onClick={onClose}
         onMouseOver={() => setOpen(true)}
         onMouseLeave={onClose}
-        className='flex items-center whitespace-nowrap text-white py-4 px-3 lg:px-4 text-sm hover:cursor-pointer relative group'
+        className='flex items-center whitespace-nowrap text-black font-medium py-4 px-3 lg:px-4 text-sm hover:cursor-pointer relative group'
       >
         {render}
 
@@ -66,10 +66,10 @@ const Menu: FC<MenuProps> = ({
       </Link>
       {open && containSubItem && (
         <>
-          <div
+          {/* <div
             className='absolute top-full left-0 right-0 h-[100vh] bg-black/50 z-[999]'
             onClick={onClose}
-          />
+          /> */}
           <div className='absolute z-[1000] w-full top-full left-0 right-0'>
             <div
               onMouseOver={() => setOpen(true)}
