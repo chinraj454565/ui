@@ -268,5 +268,35 @@ export type WordpressPost = {
         }>
       }
     }>
+    "wp:term": Array<
+      Array<{
+        id: number
+        link: string
+        name: string
+        slug: string
+        taxonomy: "category" | "post_tag"
+        embeddable: boolean
+        href: string
+        _links: {
+          self: Array<{
+            href: string
+          }>
+          collection: Array<{
+            href: string
+          }>
+          about: Array<{
+            href: string
+          }>
+          "wp:post_type": Array<{
+            href: string
+          }>
+          curies: Array<{
+            name: string
+            href: string
+            templated: boolean
+          }>
+        }
+      }>
+    >
   }
 }
