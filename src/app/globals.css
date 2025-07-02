@@ -250,3 +250,12 @@ select {
 .custom-swiper-next-offers {
   @apply !-right-[108px];
 }
+
+/* Review swiper specific styles */
+.review-swiper .swiper-button-disabled {
+  @apply !hidden;
+}
+
+.review-swiper .swiper-button-lock {
+  @apply !hidden;
+}

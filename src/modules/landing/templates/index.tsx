@@ -14,6 +14,8 @@ import OfferSlider from "../sections/offer-slider"
 import OffersSection from "../sections/offers"
 import ShopByCategorySection from "../sections/shop-by-category"
 import ShopByConcernSection from "../sections/shop-by-concern"
+import ConsultSection from "../sections/consult-section"
+import BlogsSection from "../sections/blogs-section"
 
 export default async function ModernLandingTemplate({
   posts,
@@ -37,6 +39,8 @@ export default async function ModernLandingTemplate({
       <BrandsSection />
       <Offer2Slider />
       <BestReviewedProduct />
+      <ConsultSection />
+      <BlogsSection posts={posts} />
       <FeaturesSection />
     </div>
   )
