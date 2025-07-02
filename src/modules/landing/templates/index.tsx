@@ -3,7 +3,9 @@ import { WordpressPost } from "@/modules/types/posts"
 import Carousel from "../components/carousel"
 import BestSellerProductsSection from "../sections/best-seller-products"
 import CouponSlider from "../sections/coupon-slider"
+import IngredientSection from "../sections/ingredient-section"
 import LoginSection from "../sections/login"
+import MustHaveSection from "../sections/must-have-section"
 import OfferSlider from "../sections/offer-slider"
 import OffersSection from "../sections/offers"
 import ShopByCategorySection from "../sections/shop-by-category"
@@ -25,7 +27,9 @@ export default async function ModernLandingTemplate({
       <LoginSection />
       <ShopByConcernSection />
       <OfferSlider />
-      <BestSellerProductsSection />s
+      <BestSellerProductsSection />
+      <IngredientSection />
+      <MustHaveSection />
     </div>
   )
 }

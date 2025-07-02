@@ -1,3 +1,5 @@
+"use client"
+
 import CartBaseProvider from "@/providers/cart-base-provider"
 import { FC } from "react"
 
