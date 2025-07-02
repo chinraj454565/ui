@@ -1,3 +1,8 @@
+export enum LandingSliderStatusEnum {
+  ACTIVE = "ACTIVE",
+  INACTIVE = "INACTIVE",
+}
+
 export interface ILandingSlider {
   id: string
   title: string
@@ -10,6 +15,7 @@ export interface ILandingSlider {
   createdById?: string | null
   bgColor?: string
   textColor?: string
+  status: LandingSliderStatusEnum
 }
 
 export interface ILandingSliderResponse {

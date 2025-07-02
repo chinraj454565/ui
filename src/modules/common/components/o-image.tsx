@@ -66,7 +66,6 @@ const OImage: FC<OImageProps> = ({
             setHasError(true)
             setIsLoading(false)
           }}
-          objectFit={fit}
           objectPosition={a}
           onMouseEnter={onMouseEnter}
           onMouseLeave={onMouseLeave}

@@ -27,7 +27,6 @@ interface SearchCardProps {
 }
 
 const SearchCard: FC<SearchCardProps> = ({ product }) => {
-
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
   const { addItemToCart, updateCartItemQuantity, removeCartItem, cart } =
@@ -193,7 +192,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         <Badge
           className='absolute top-2 left-2 z-10'
           color='#ffffff'
-          style={{color: "#068743"}}
+          style={{ color: "#068743" }}
           variant='filled'
         >
           {discountPercentage}% OFF
@@ -467,9 +466,17 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           <p className='text-xs'>
             {product?.averageRating?.toFixed(1)}
             {product?.reviews?.length > 0 &&
-              (product?.reviews?.length > 999
-                ? <span className="text-gray-500"> ({(product?.reviews?.length / 1000).toFixed(1)})K</span>
-                : <span className="text-gray-500"> ({product?.reviews?.length})</span>)}
+              (product?.reviews?.length > 999 ? (
+                <span className='text-gray-500'>
+                  {" "}
+                  ({(product?.reviews?.length / 1000).toFixed(1)})K
+                </span>
+              ) : (
+                <span className='text-gray-500'>
+                  {" "}
+                  ({product?.reviews?.length})
+                </span>
+              ))}
           </p>
         </div>
         <div className='flex items-center gap-2'>

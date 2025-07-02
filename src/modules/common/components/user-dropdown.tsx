@@ -1,9 +1,9 @@
+import { SolarUserLinear } from "@/components/icons/solar/user-linear"
 import { useSignOut } from "@/modules/auth/mutations/use-sign-out"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { ICustomerWithReward } from "@/modules/types/customer"
 import { Button, Menu } from "@mantine/core"
 import Image from "next/image"
-import Link from "next/link"
 import type { FC } from "react"
 import { useState } from "react"
 import { useCustomerRewardPoints } from "../hooks/use-customer-reward-points"
@@ -56,7 +56,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
         <div
           className={`fixed inset-0 bg-white z-50 flex items-center justify-center transition-all duration-500 ${
             isTransitioning ? "opacity-100" : "opacity-0"
-          }`}
+          }`}s
         ></div>
       )} */}
 
@@ -65,43 +65,9 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
         transitionProps={{ transition: "fade-up", duration: 300 }}
       >
         <Menu.Target>
-          {customer ? (
-            <button className='md:flex hidden group px-2 py-2 items-center md:gap-2'>
-              <Image src='/me-active.svg' alt='user' width={32} height={32} />
-              <div className='flex flex-col'>
-                <span className='text-xs font-bold text-left'>
-                  Hi,{" "}
-                  {customer.firstName?.length > 10
-                    ? customer?.firstName.slice(0, 10) + "…"
-                    : customer?.firstName}
-                </span>
-                <Link
-                  href='/account/rewards'
-                  className='text-xs group-hover:border-black border-b-2 border-transparent'
-                >
-                  Points {parseInt(rewardPoints?.toString())}
-                </Link>
-              </div>
-            </button>
-          ) : (
-            <button
-              onClick={() => handleOpenAuthModal("sign-in-email")}
-              className='md:flex hidden group px-2 py-2 items-center md:gap-2'
-            >
-              <Image
-                src='https://www.sephora.com/img/ufe/icons/me32.svg'
-                alt='user'
-                width={32}
-                height={32}
-              />
-              <div className='flex flex-col'>
-                <span className='text-xs font-bold text-left'>Sign In</span>
-                <span className='text-xs group-hover:border-black border-b-2 border-transparent'>
-                  for FREE Shipping🚌
-                </span>
-              </div>
-            </button>
-          )}
+          <button className='px-2 py-5'>
+            <SolarUserLinear className='w-6 h-6' />
+          </button>
         </Menu.Target>
 
         <Menu.Dropdown w={350}>
@@ -206,7 +172,6 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
               !customer ? () => handleOpenAuthModal("sign-up-email") : undefined
             }
           />
-
           {customer && (
             <>
               <Menu.Divider />
@@ -219,7 +184,6 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
               </Menu.Item>
             </>
           )}
-          <Menu.Divider />
         </Menu.Dropdown>
       </Menu>
     </>

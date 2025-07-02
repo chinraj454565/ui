@@ -26,7 +26,7 @@ export class PostsClient {
       }
 
       const response = await this.kf.get(
-        "wp-json/wp/v2/posts?_embed=wp:featuredmedia",
+        "wp-json/wp/v2/posts?_embed=wp:featuredmedia,wp:term&per_page=10",
         {
           next: {
             revalidate: 1000,

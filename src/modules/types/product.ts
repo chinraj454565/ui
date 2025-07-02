@@ -49,6 +49,8 @@ export interface IProduct {
   priceEnd: number | null
 
   averageRating?: number | null
+  reviewsCount?: number | null
+  ordersCount?: number | null
 
   reviews: IProductReview[]
 

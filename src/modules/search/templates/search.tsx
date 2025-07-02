@@ -65,7 +65,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     minPrice: minPrice ? String(minPrice) : undefined,
     maxPrice: maxPrice ? String(maxPrice) : undefined,
     page: page ? String(page) : undefined,
-    limit: limit ? String(limit) : undefined,
+    limit: limit ? String(limit) : "20",
     minRating: minRating ? String(minRating) : undefined,
     sortBy: sortBy || undefined,
     currentPage,
@@ -98,6 +98,17 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   const allProducts =
     searchResponse?.pages.flatMap((page) => page.data?.data?.products || []) ||
     []
+
+  // Temporary debug logging
+  if (searchResponse?.pages?.length) {
+    console.log("Debug - Pages:", searchResponse.pages.length)
+    console.log(
+      "Debug - First page products:",
+      searchResponse.pages[0]?.data?.data?.products?.length
+    )
+    console.log("Debug - All products:", allProducts.length)
+    console.log("Debug - First page structure:", searchResponse.pages[0]?.data)
+  }
   const lastPage = searchResponse?.pages[searchResponse.pages.length - 1]
   const firstPage = searchResponse?.pages[0]
 

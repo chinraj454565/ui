@@ -1,225 +1,304 @@
-import { cn } from "@/libs/cn"
-import { whatsappUrl } from "@/libs/wa"
-import { Divider } from "@mantine/core"
+"use client"
+import OImage from "@/modules/common/components/o-image"
+import { useStoreSetting } from "@/providers/store-setting-provider"
 import Image from "next/image"
 import Link from "next/link"
-import { type FC } from "react"
-import { LiaRupeeSignSolid } from "react-icons/lia"
-import FooterAccordion from "../../common/footer-accordion"
-import IconChat from "../../icons/icon-chat"
-import FooterForm from "./footer-form"
-import SocialLinks from "./social-links"
-import { kyApi } from "@/api/ky-api"
+import type { FC } from "react"
+import { FaFacebookSquare, FaInstagram, FaYoutube } from "react-icons/fa"
+import { RiTwitterXLine } from "react-icons/ri"
 
 interface FooterProps {}
 
-const Footer: FC<FooterProps> = async () => {
-
-  const storeSettings = await kyApi.storeSetting.storeSettings()
-  const storeTitle: string =
-    typeof storeSettings.data?.find((s) => s.key === "title")?.value ===
-    "string"
-      ? (storeSettings.data.find((s) => s.key === "title")!.value as string)
-      : ""
+const Footer: FC<FooterProps> = () => {
+  const { logo, title, description } = useStoreSetting()
 
   return (
-    <div className='bg-gray-900 p-4 pb-14 md:pb-4 text-white'>
-      <div className='container'>
-        <div className='flex flex-col lg:flex-row mb-6 gap-6 lg:justify-between'>
-          <Link
-            href='https://maps.app.goo.gl/z5TWsY3EN1ELGPg5A'
-            target='_blank'
-            className='flex items-center group gap-2'
-          >
-            <Image
-              src='https://www.sephora.com/img/ufe/icons/find-store.svg'
-              alt='find-store'
-              width={25}
-              height={25}
-            />
-            <div>
-              <p className='font-medium text-xs group-hover:underline'>
-                Visit our Store
+    <div className='bg-[#F3F3F3] text-black'>
+      <div className='container px-4 py-8'>
+        {/* Main Footer Content */}
+        <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12'>
+          {/* Left Section - Logo, Description, Social Links, App Downloads */}
+          <div className='lg:col-span-4 space-y-6'>
+            {/* Logo and Brand Description */}
+            <div className='space-y-4'>
+              <div className='w-48'>
+                <OImage
+                  src={logo}
+                  alt={title || "Beauty Barn"}
+                  width={200}
+                  height={80}
+                  className='w-full h-auto object-contain'
+                />
+              </div>
+              <p className='text-sm font-medium leading-relaxed'>
+                {description || "The #1 Korean Skincare Destination in India"}
               </p>
-              {/* <p className='text-xs'>Choose your store</p> */}
             </div>
-          </Link>
-          <Link
-            href={whatsappUrl("I need customer service support")}
-            className='flex items-center group gap-2'
-          >
-            <IconChat className='css-13o7eu2' />
-            <div>
-              <p className='font-medium text-xs group-hover:underline'>
-                Customer Service
-              </p>
-              <p className='text-xs'>Whatsapp</p>
-            </div>
-          </Link>
 
-          <Link href='/reward-points' className='flex items-center group gap-2'>
-            <LiaRupeeSignSolid className='text-lg' />
-            <div>
-              <p className='font-medium text-xs group-hover:underline'>
-                {storeTitle} Rewards Program
-              </p>
-              <p className='text-xs'>
-                Get rewards on every purchase?{" "}
-                <Link href='/reward-points' className='underline uppercase'>
-                  Details
+            {/* Social Links */}
+            <div className='space-y-3'>
+              <div className='flex gap-4'>
+                <Link
+                  href='https://www.instagram.com/beautybarnindia/#'
+                  target='_blank'
+                  className=' hover:text-pink-600 transition-colors'
+                >
+                  <FaInstagram className='w-6 h-6' />
                 </Link>
+                <Link
+                  href='https://www.facebook.com/beautybarnindia'
+                  target='_blank'
+                  className=' hover:text-blue-600 transition-colors'
+                >
+                  <FaFacebookSquare className='w-6 h-6' />
+                </Link>
+                <Link
+                  href='http://x.com/beautybarnindia'
+                  target='_blank'
+                  className=' hover:text-gray-900 transition-colors'
+                >
+                  <RiTwitterXLine className='w-6 h-6' />
+                </Link>
+                <Link
+                  href='https://www.youtube.com/beautybarnindia'
+                  target='_blank'
+                  className=' hover:text-red-600 transition-colors'
+                >
+                  <FaYoutube className='w-6 h-6' />
+                </Link>
+              </div>
+            </div>
+
+            {/* App Downloads */}
+            <div className='space-y-3'>
+              <h4 className='text-xs font-semibold '>Now on Android & iOS</h4>
+              <div className='flex flex-col sm:flex-row gap-3'>
+                <Link
+                  target='_blank'
+                  href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
+                  className='hover:opacity-80 transition-opacity'
+                >
+                  <Image
+                    src='https://www.sephora.com/img/ufe/badge-app-store.svg'
+                    alt='Download on App Store'
+                    width={120}
+                    height={40}
+                    className='h-10 w-auto'
+                  />
+                </Link>
+                <Link
+                  href='https://play.google.com/store/apps/details?id=com.beautybarn.mobile&hl=en'
+                  target='_blank'
+                  className='hover:opacity-80 transition-opacity'
+                >
+                  <Image
+                    src='https://www.sephora.com/img/ufe/badge-google-play.svg'
+                    alt='Get it on Google Play'
+                    width={135}
+                    height={40}
+                    className='h-10 w-auto'
+                  />
+                </Link>
+              </div>
+            </div>
+          </div>
+
+          {/* Middle Section - Links in Two Columns */}
+          <div className='lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8'>
+            {/* About Column */}
+            <div className='space-y-4'>
+              <h4 className='text font-semibold'>About</h4>
+              <ul className='space-y-2'>
+                <li>
+                  <Link
+                    href='/about-us'
+                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
+                  >
+                    Who are we
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href='/values'
+                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
+                  >
+                    Conscious Beauty
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href='/affiliate'
+                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
+                  >
+                    Become an Affiliate
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href='https://blog.beautybarn.in/'
+                    target='_blank'
+                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
+                  >
+                    Blog
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href='/consult'
+                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
+                  >
+                    Ask Us
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Customer Care Column */}
+            <div className='space-y-4'>
+              <h4 className='font-semibold '>Customer Care</h4>
+              <ul className='space-y-2'>
+                <li>
+                  <Link
+                    href='/account/info'
+                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
+                  >
+                    My Account
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href='/shipping'
+                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
+                  >
+                    Track Shipment
+                  </Link>
+                </li>
+                <li>
+                  <Link
+                    href='/faq'
+                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
+                  >
+                    FAQ&apos;s
+                  </Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Right Section - Contact Information */}
+          <div className='lg:col-span-3 space-y-4'>
+            <h4 className='font-semibold '>Contact us</h4>
+            <div className='space-y-3'>
+              <div>
+                <p className='text-sm text-black font-medium'>
+                  Customer Care:
+                  <a
+                    href='tel:+916009437477'
+                    className='text-gray-900 hover:underline ml-1'
+                  >
+                    +916009437477
+                  </a>
+                </p>
+              </div>
+              <div>
+                <p className='text-sm text-black font-medium'>
+                  Customer Care:
+                  <a
+                    href='tel:+916909812516'
+                    className='text-gray-900 hover:underline ml-1'
+                  >
+                    +916909812516
+                  </a>
+                </p>
+              </div>
+              <div>
+                <p className='text-sm text-black font-medium'>
+                  Business Hours:
+                  <span className='text-gray-900 ml-1'>09.30 AM - 5.30 PM</span>
+                </p>
+              </div>
+              <div>
+                <p className='text-sm text-black font-medium'>
+                  Email Address:
+                  <a
+                    href='mailto:care@beautybarn.in'
+                    className='text-gray-900 hover:underline ml-1'
+                  >
+                    care@beautybarn.in
+                  </a>
+                </p>
+              </div>
+              <div>
+                <p className='text-sm text-black font-medium'>
+                  For wholesale orders email us at
+                  <a
+                    href='mailto:wholesale@beautybarn.in'
+                    className='text-gray-900 hover:underline ml-1'
+                  >
+                    wholesale@beautybarn.in
+                  </a>
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom Section - Copyright and Legal Links */}
+        <div className='mt-8 pt-6 border-t border-gray-300'>
+          <div className='space-y-4'>
+            {/* Copyright */}
+            <div className='text-center lg:text-left'>
+              <p className='text-xs text-gray-500'>
+                &copy; {new Date().getFullYear()} Beauty Barn. All Rights
+                Reserved
               </p>
             </div>
-          </Link>
-        </div>
-        <Divider className='border-gray-400' />
-        <div className='grid lg:grid-cols-4'>
-          <FooterAccordion
-            title={`About `}
-            links={[
-              { title: `About ${storeTitle}`, href: "/about-us" },
 
-              {
-                title: "Blog",
-                href: "https://blog.beautybarn.in/",
-                target: "_blank",
-              },
-              { title: `${storeTitle} Values`, href: "/values" },
-              { title: "Affiliates", href: "/affiliate" },
-              {
-                title: `${storeTitle} Consultation`,
-                href: "/consult",
-              },
-              { title: "Gift Cards", href: "/gift-cards" },
-              {
-                title: "Report a Vulnerability",
-                href: "/report-a-vulnerability",
-              },
-            ]}
-          />
-          <FooterAccordion
-            title={`My ${storeTitle}`}
-            links={[
-              { title: `My ${storeTitle}`, href: "/account/info" },
-              {
-                title: `${storeTitle} Rewards`,
-                href: "/rewards-bazaar",
-              },
-              { title: "Account Settings", href: "/account/info" },
-              {
-                title: `${storeTitle} Recommendations`,
-                href: "/beauty-recommendation",
-              },
-              { title: "Rewards Bazaar", href: "/rewards" },
-              { title: "Loves", href: "/loves" },
-            ]}
-          />
-
-          <FooterAccordion
-            title='Help'
-            links={[
-              { title: "Customer Services", href: "/customer-service" },
-              { title: "Returns & Exchange", href: "/return-and-exchange" },
-              { title: "Shipping", href: "/shipping" },
-              { title: `${storeTitle} FAQ`, href: "/faq" },
-              { title: "Accessibility", href: "/accessibility" },
-            ]}
-          />
-
-          <FooterForm />
-        </div>
-
-        <div className='border-b lg:hidden border-gray-400 pb-6'>
-          <div className={cn("flex justify-between pt-7 pb-3", {})}>
-            <h3 className='text-sm text-primary font-semibold'>
-              Download the {storeTitle} App
-            </h3>
-          </div>
-          <div className='flex gap-4'>
-            <Link
-              target='_blank'
-              href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
-            >
-              <Image
-                src='https://www.sephora.com/img/ufe/badge-app-store.svg'
-                alt='app-store'
-                width={120}
-                height={100}
-              />
-            </Link>
-            <Link
-              href='https://play.google.com/store/apps/details?id=com.beautybarn.mobile&hl=en'
-              target='_blank'
-            >
-              <Image
-                src='https://www.sephora.com/img/ufe/badge-google-play.svg'
-                alt='app-store'
-                width={135}
-                height={100}
-              />
-            </Link>
-          </div>
-        </div>
-
-        <div className='flex items-center justify-between'>
-          <div className='flex flex-col gap-2 py-7 pb-10'>
-            <p className='text-xs text-gray-300'>
-              &copy; {new Date().getFullYear()} {storeTitle}. All rights
-              reserved.
-            </p>
-
-            <div className='flex flex-wrap gap-3'>
+            {/* Legal Links */}
+            <div className='flex flex-wrap justify-center lg:justify-start gap-4 lg:gap-6'>
+              <Link
+                href='/terms-and-conditions'
+                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
+              >
+                Terms & Conditions
+              </Link>
+              <Link
+                href='/shipping'
+                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
+              >
+                Shipping
+              </Link>
+              <Link
+                href='/return-and-exchange'
+                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
+              >
+                Exchange & Refund Policy
+              </Link>
               <Link
                 href='/privacy-policy'
-                className='hover:underline text-xs whitespace-nowrap text-gray-300'
+                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
               >
                 Privacy Policy
               </Link>
               <Link
-                href='/terms-and-conditions'
-                className='hover:underline text-xs whitespace-nowrap text-gray-300'
+                href='/rewards'
+                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
               >
-                Terms of Use
+                Rewards Policy
               </Link>
               <Link
-                href='/accessibility'
-                className='hover:underline text-xs whitespace-nowrap text-gray-300'
+                href='/promotions-policy'
+                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
               >
-                Accessibility
-              </Link>
-              {/* <Link
-                href='/'
-                className='hover:underline text-xs whitespace-nowrap'
-              >
-                Sitemap
-              </Link> */}
-              <Link
-                href='/privacy-choices'
-                className='hover:underline flex-row inline-flex items-center text-xs whitespace-nowrap text-gray-300'
-              >
-                Your Privacy Choices
-                <Image
-                  src='https://www.sephora.com/img/ufe/icons/opt-out.svg'
-                  alt='opt-out'
-                  width={25}
-                  height={25}
-                />
+                Promotions Policy
               </Link>
             </div>
-            <div className='gap-3 flex text-xs text-gray-300'>
-              <a href='tel:+916009437477' className='hover:underline'>
-                +91 6009437477
-              </a>
-              <a href='tel:+916909812516' className='hover:underline'>
-                +91 6909812516
-              </a>
-            </div>
-          </div>
-          <div className='hidden lg:block'>
-            <SocialLinks />
           </div>
         </div>
       </div>
+
+      {/* Mobile Bottom Padding for Fixed Navigation */}
+      <div className='pb-14 md:pb-0'></div>
     </div>
   )
 }

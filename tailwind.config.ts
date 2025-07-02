@@ -1,5 +1,4 @@
 import typography from "@tailwindcss/typography"
-import lineClamp from "@tailwindcss/line-clamp"
 
 import type { Config } from "tailwindcss"
 
@@ -14,7 +13,8 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        primary: "#d9407d",
+        primary: "#962E3C",
+        primaryLight: "#FFF2F2",
         secondary: "rgb(246, 246, 248)",
       },
       boxShadow: {
@@ -22,6 +22,6 @@ const config: Config = {
       },
     },
   },
-  plugins: [typography, lineClamp],
+  plugins: [typography],
 }
 export default config

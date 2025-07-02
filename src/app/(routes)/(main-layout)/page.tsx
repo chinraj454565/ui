@@ -1,5 +1,5 @@
 import { PostsClient } from "@/api/clients/PostClient"
-import LandingTemplate from "@/modules/landing/template"
+import ModernLandingTemplate from "@/modules/landing/templates"
 import type { FC } from "react"
 
 interface LandingPageProps {}
@@ -11,7 +11,7 @@ const LandingPage: FC<LandingPageProps> = async () => {
 
   return (
     <>
-      <LandingTemplate posts={posts || []} />
+      <ModernLandingTemplate posts={posts || []} />
     </>
   )
 }

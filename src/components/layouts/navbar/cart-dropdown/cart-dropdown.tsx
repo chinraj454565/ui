@@ -1,5 +1,3 @@
-import IconBasket from "@/components/icons/icon-basket"
-import IconBasketFill from "@/components/icons/icon-basket-fill"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { Anchor, Indicator, Menu, UnstyledButton } from "@mantine/core"
 import { useMediaQuery } from "@mantine/hooks"
@@ -7,6 +5,10 @@ import Link from "next/link"
 import { usePathname } from "next/navigation"
 import { useState, type FC } from "react"
 import CartLists from "./cart-lists"
+import { icons } from "@iconify-json/solar"
+import Icon from "@/components/icons/icon"
+import { SolarBagBold } from "@/components/icons/solar/bag-bold"
+import { SolarBagBroken } from "@/components/icons/solar/bag-broken"
 
 interface CartDropdownProps {}
 
@@ -38,9 +40,9 @@ const CartDropdown: FC<CartDropdownProps> = ({}) => {
             }}
           >
             {hovered || pathname === "/cart" ? (
-              <IconBasketFill className='w-6 h-6' />
+              <SolarBagBold className='w-6 h-6' />
             ) : (
-              <IconBasket className='w-6 h-6' />
+              <SolarBagBroken className='w-6 h-6' />
             )}
           </Indicator>
         </UnstyledButton>

@@ -38,20 +38,12 @@ const Navbar: FC<NavbarProps> = () => {
 
   return (
     <>
-      <header className=' bg-white shadow-card sticky top-0 z-[1000]'>
+      <header className=' bg-white shadow-card sticky top-0 z-[99]'>
         <div className='container  flex items-center gap-2 py-2 sm:gap-5'>
           <Link
             href='/'
             className='text-base sm:text-lg  md:text-2xl tracking-[5px] font-medium'
           >
-            {/* <Image
-            //   unoptimized
-            //   src='/logo.png'
-            //   alt='logo'
-            //   className='max-w-[120px] md:max-w-[200px]'
-            //   width={200}
-            //   height={100}
-            // /> */}
             <OImage
               src={logo || "/logo.png"}
               alt={title}
@@ -65,10 +57,10 @@ const Navbar: FC<NavbarProps> = () => {
               e.preventDefault()
               router.push(`/search?q=${inputValue || ""}`)
             }}
-            className='border w-16 flex-1 items-center bg-gray-100 flex h-8 md:h-10 focus-within:bg-white px-2 rounded-full'
+            className=' w-16 flex-1 items-center bg-[#f4f4f4] flex h-8 md:h-10 focus-within:bg-[#f4f4f4] px-2 rounded-md'
           >
             <button type='submit'>
-              <LuSearch className='w-4 h-4' />
+              <LuSearch className='w-4 h-4 text-[#AEABAE]' />
             </button>
             <input
               type='search'
@@ -80,28 +72,24 @@ const Navbar: FC<NavbarProps> = () => {
             />
           </form>
 
-          <div className=' flex items-center gap-2 md:gap-4'>
+          <div className=' items-center gap-2 hidden md:flex md:gap-5'>
+            <Link target='_blank' href='https://track.beautybarn.in'>
+              Track order
+            </Link>
+
+            <CartDropdown />
             <SignedOut>
               <UserDropdown />
             </SignedOut>
-
             <SignedIn
               loader={
-                <div className='hidden md:flex items-center justify-center gap-2'>
-                  <Skeleton height={32} radius='xl' width={32} />
-                  <div className='flex flex-col gap-1'>
-                    <Skeleton height={16} width={60} />
-                    <Skeleton height={16} width={60} />
-                  </div>
+                <div className='px-2 py-5'>
+                  <Skeleton height={24} width={24} radius='xl' />
                 </div>
               }
             >
               {({ customer }) => <UserDropdown customer={customer} />}
             </SignedIn>
-
-            <WishlistDropdown />
-
-            <CartDropdown />
           </div>
         </div>
       </header>
