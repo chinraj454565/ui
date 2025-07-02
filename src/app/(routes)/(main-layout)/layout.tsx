@@ -1,4 +1,3 @@
-import Feedback from "@/components/layouts/footer/feedback"
 import Footer from "@/components/layouts/footer/footer"
 import FooterNavbar from "@/components/layouts/footer/footer-navbar"
 import LowerNavbar from "@/components/layouts/navbar/lower-navbar"
@@ -20,7 +19,6 @@ const MainLayout: FC<MainLayoutProps> = ({ children }) => {
       <LowerNavbar />
       <div className='mt-[6px]'>{children}</div>
       <SubscriptionSection />
-      <Feedback />
 
       <Footer />
       <FooterNavbar />

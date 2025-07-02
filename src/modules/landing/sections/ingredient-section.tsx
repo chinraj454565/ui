@@ -14,7 +14,7 @@ const IngredientSection: FC<IngredientSectionProps> = () => {
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Shop by ingredients' />
       </div>
-      <div className='grid grid-cols-4 gap-6 mt-16'>
+      <div className='grid grid-cols-2 md:grid-cols-4 gap-6 mt-16'>
         {ingredients.map((ingredient, index) => (
           <IngredientCard key={index} {...ingredient} />
         ))}
