@@ -3,6 +3,7 @@ import { getAsset } from "@/libs/util"
 import { useBrands } from "@/modules/brands/queries/use-brands"
 import CustomSwiper from "@/modules/common/components/custom-swiper"
 import ProductCard from "@/modules/common/components/product-card/product-card"
+import ProductCardLoader from "@/modules/common/components/product-card/product-card-loader"
 import { useProducts } from "@/modules/product/queries/use-products"
 import { Avatar } from "@mantine/core"
 import Link from "next/link"
@@ -12,7 +13,7 @@ import { default as DSwiper } from "swiper"
 interface OffersSectionProps {}
 
 const OffersSection: FC<OffersSectionProps> = () => {
-  const { products } = useProducts({
+  const { products, isLoading } = useProducts({
     limit: 10,
     search: "axis",
     searchFields: "title",
@@ -72,9 +73,13 @@ const OffersSection: FC<OffersSectionProps> = () => {
                 spaceBetween: 12,
               }}
             >
-              {products?.map((product) => (
-                <ProductCard key={product.id} product={product} />
-              )) || []}
+              {isLoading
+                ? Array.from({ length: 10 }).map((_, index) => (
+                    <ProductCardLoader key={index} />
+                  ))
+                : products?.map((product) => (
+                    <ProductCard key={product.id} product={product} />
+                  )) || []}
             </CustomSwiper>
           </div>
           <div className=' w-[70px]'></div>

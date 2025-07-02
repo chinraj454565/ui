@@ -10,7 +10,7 @@ interface ShopByConcernSectionProps {}
 
 const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
   return (
-    <div className='container my-10'>
+    <div className='container mt-10 mb-4'>
       <div className='flex items-center justify-between mb-6'>
         <SectionHeading title='Shop by concern' />
         <Link
@@ -22,7 +22,7 @@ const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
       </div>
 
       {/* Grid layout for concerns */}
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-4'>
         {concerns.slice(0, 4).map((concern) => (
           <ConcernCard
             key={concern.id}
