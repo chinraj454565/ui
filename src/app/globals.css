@@ -51,6 +51,16 @@
   @apply !-left-5;
 }
 
+@media (max-width: 768px) {
+  .custom-swiper-next {
+    @apply !right-2;
+  }
+
+  .custom-swiper-prev {
+    @apply !left-2;
+  }
+}
+
 .custom-swiper-next:after,
 .custom-swiper-prev:after {
   @apply !text-lg !font-bold !inline-block !px-3;
