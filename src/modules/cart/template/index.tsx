@@ -2,18 +2,19 @@
 import { useAuthModalStore } from "@/modules/auth/store"
 import { Alert, Button, Card, Loader } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
-import { type FC } from "react"
+import { type FC, useEffect, useState } from "react"
 import { PiInfoLight, PiPackageThin, PiX } from "react-icons/pi"
 import Link from "next/link"
 
 import SignedOut from "@/modules/auth/components/signed-out"
-import { useSession } from "@/modules/auth/queries/use-session"
 import { ICart } from "@/modules/types/cart"
 import CostSummary from "../components/cost-summary"
 import StandardCart from "../components/standard-cart"
 import DiscountForm from "../forms/discount-form"
 import FreeReturnsModal from "../models/free-returns-modal"
 import { useCart } from "../providers/CartProvider"
+import { kyApi } from "@/api/ky-api"
+import { useStoreSetting } from "@/providers/store-setting-provider"
 
 interface CartTemplateProps {
   paymentFailed?: string
@@ -27,12 +28,11 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
   ] = useDisclosure(false)
 
   const { cart, isLoading } = useCart()
-
   const items = cart?.lineItems
 
-  if (isLoading && !cart) {
-    return <Loader />
-  }
+  const { title } = useStoreSetting()
+
+  if (isLoading && !cart) return <Loader />
 
   return (
     <>
@@ -40,6 +40,7 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
         opened={freeReturnsModalOpened}
         onClose={closeFreeReturnsModal}
       />
+
       {paymentFailed && (
         <div className='bg-red-100 border mb-5 border-red-500 text-red-500 p-3 pr-10 rounded-md relative'>
           <Link
@@ -53,16 +54,18 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
           to the cart.
         </div>
       )}
+
       <div className='grid xl:grid-cols-[1fr_400px] gap-10'>
-        <div className='flex flex-col  gap-6 mb-5'>
+        <div className='flex flex-col gap-6 mb-5'>
           <h1 className='md:text-2xl text-xl font-bold'>
-            Shipping and Delivery Basket ({items?.length})
+            {title} Shipping and Delivery Basket ({items?.length})
           </h1>
+
           <div className='flex flex-col gap-2'>
             <SignedOut>
               <div className='bg-secondary flex items-center justify-between py-3 px-4'>
                 <p className='text-sm'>
-                  Enjoy Beauty Barn rewards on all your purchases
+                  Enjoy {title} rewards on all your purchases
                 </p>
                 <Button
                   color='primary'
@@ -83,20 +86,20 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
               </button>
             </div>
           </div>
+
           <StandardCart cart={cart} />
-          {/* <AddAGiftMessage /> */}
         </div>
-        <div className='xl:flex flex-col hidden  gap-6 mb-5'>
+
+        <div className='xl:flex flex-col hidden gap-6 mb-5'>
           <CostSummary cart={cart as ICart} />
           <Card withBorder className='space-y-2'>
             <p className='text-sm'>Have a promo code?</p>
             <DiscountForm />
           </Card>
-          {/* <BeautyInsiderBenefits /> */}{" "}
         </div>
       </div>
 
-      <div className='xl:hidden flex-col flex  gap-6 mb-5'>
+      <div className='xl:hidden flex-col flex gap-6 mb-5'>
         <CostSummary cart={cart as ICart} />
         <Card withBorder className='space-y-2'>
           <p className='text-sm'>Have a promo code?</p>

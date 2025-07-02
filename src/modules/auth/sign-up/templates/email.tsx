@@ -1,7 +1,12 @@
+'use client'
+
 import { Divider } from "@mantine/core"
 import { useEffect, useState, type FC } from "react"
 import SocialLogin from "../../components/social-login"
 import SignUpEmailForm from "../form/email/sign-up-email"
+import { kyApi } from "@/api/ky-api"
+
+import { useStoreSetting } from "@/providers/store-setting-provider"
 
 interface EmailSignUpTemplateProps {}
 
@@ -15,6 +20,7 @@ const EmailSignUpTemplate: FC<EmailSignUpTemplateProps> = () => {
 
     return () => clearTimeout(timeout)
   }, [])
+const { title } = useStoreSetting()
 
   return (
     <div
@@ -33,7 +39,7 @@ const EmailSignUpTemplate: FC<EmailSignUpTemplateProps> = () => {
       <SocialLogin />
       <Divider my='md' label='Or Continue With' labelPosition='center' />
 
-      <SignUpEmailForm />
+      <SignUpEmailForm storeTitle={title} />
     </div>
   )
 }

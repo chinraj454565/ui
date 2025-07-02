@@ -1,0 +1,174 @@
+/* Basic reset and full-screen setup */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  width: 100%;
+  overflow: hidden; /* Prevents browser scrollbars */
+  background-color: #000;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Container for all the video slides */
+#video-container {
+  width: 100vw;
+  height: 100vh;
+  scroll-snap-type: y mandatory;
+  overflow-y: scroll;
+  overflow-x: hidden;
+}
+
+/* Hides the scrollbar across different browsers */
+#video-container::-webkit-scrollbar {
+  display: none;
+}
+
+#video-container {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Each individual video slide */
+.video-slide {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  scroll-snap-align: start;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Wrapper to contain the video and its overlay buttons */
+.video-wrapper {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 90vh;
+  width: auto;
+  max-width: calc(90vh * (9 / 16));
+  border-radius: 24px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  overflow: hidden; /* Ensures buttons respect the border-radius */
+}
+
+/* The video element now fills the wrapper */
+.video-slide video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* UI Icons */
+.icon-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 10;
+  pointer-events: none; /* Allows clicks to pass through */
+  opacity: 0;
+  transition: opacity 0.2s ease-in-out;
+}
+
+.icon-overlay.visible {
+  opacity: 1;
+}
+
+.icon-overlay svg {
+  width: 80px;
+  height: 80px;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.5));
+}
+
+/* --- CHANGE: Action buttons moved to the top --- */
+.action-buttons {
+  position: absolute;
+  top: 20px; /* Changed from bottom */
+  right: 15px;
+  z-index: 15;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.action-button {
+  cursor: pointer;
+  background-color: rgba(25, 25, 25, 0.5);
+  backdrop-filter: blur(5px);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: background-color 0.2s;
+}
+
+.action-button:hover {
+  background-color: rgba(25, 25, 25, 0.7);
+}
+
+.action-button svg {
+  width: 24px;
+  height: 24px;
+}
+
+/* Global mute button remains in the corner of the screen */
+.mute-toggle-button {
+  position: absolute;
+  bottom: 25px;
+  right: 25px;
+  z-index: 20;
+  cursor: pointer;
+  background-color: rgba(0, 0, 0, 0.4);
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: width 0.2s, height 0.2s;
+}
+
+.mute-toggle-button svg {
+  width: 24px;
+  height: 24px;
+  transition: width 0.2s, height 0.2s;
+}
+
+/* MOBILE STYLES - for screens smaller than 600px */
+@media (max-width: 600px) {
+  .video-wrapper {
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .video-slide video {
+    object-fit: contain;
+  }
+
+  .action-buttons {
+    top: 15px; /* Changed from bottom */
+  }
+
+  .mute-toggle-button {
+    width: 36px;
+    height: 36px;
+    bottom: 15px;
+    right: 15px;
+  }
+
+  .mute-toggle-button svg {
+    width: 20px;
+    height: 20px;
+  }
+}

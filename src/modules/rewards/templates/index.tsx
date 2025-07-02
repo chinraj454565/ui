@@ -4,11 +4,15 @@ import { ActionIcon, Card } from "@mantine/core"
 import type { FC } from "react"
 import { CiBarcode } from "react-icons/ci"
 import RewardProductSection from "../components/reward-product-section"
+import { useStoreSetting } from "@/providers/store-setting-provider"
+
 
 interface RewardTemplateProps {}
 
 const RewardTemplate: FC<RewardTemplateProps> = () => {
   const rewardPoints = useCustomerRewardPoints()
+ const { title } = useStoreSetting()
+
   return (
     <>
       <div className='space-y-10 container '>
@@ -22,7 +26,7 @@ const RewardTemplate: FC<RewardTemplateProps> = () => {
                   </p>
                   <p className='md:text-sm text-xs'>
                     Get rewards on each purchase & use across all products on
-                    Beauty Barn!
+                    {title}!
                   </p>
                 </div>
                 <ActionIcon
