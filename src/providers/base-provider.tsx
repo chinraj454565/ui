@@ -50,14 +50,14 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
           ],
         },
         components: {
-          Button: {
-            defaultProps: {
-              radius: "xl",
-            },
-          },
           Modal: {
             defaultProps: {
               zIndex: 5000,
+            },
+          },
+          Button: {
+            defaultProps: {
+              radius: "md",
             },
           },
         },

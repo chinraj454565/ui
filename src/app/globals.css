@@ -246,3 +246,7 @@ select {
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+.custom-swiper-next-offers {
+  @apply !-right-[108px];
+}

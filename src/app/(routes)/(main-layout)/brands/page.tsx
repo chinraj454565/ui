@@ -1,20 +1,14 @@
-import BrandsTemplate from '@/modules/brands/templates';
-import { useParams } from 'next/navigation';
-import type { FC } from 'react';
-import { Metadata } from "next"
-// export const metadata: Metadata = {
-//   title: "Brands",
-// }
-
+import BrandsTemplate from "@/modules/brands/templates"
+import type { FC } from "react"
 
 interface BrandsPageProps {}
 
 const BrandsPage: FC<BrandsPageProps> = () => {
-	return (
-		<>
-			<BrandsTemplate />
-		</>
-	);
-};
+  return (
+    <>
+      <BrandsTemplate />
+    </>
+  )
+}
 
-export default BrandsPage;
+export default BrandsPage

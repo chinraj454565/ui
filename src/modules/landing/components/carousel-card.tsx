@@ -18,8 +18,8 @@ const CarouselCard: FC<CarouselCardProps> = ({ image, link, alt }) => {
       <OImage
         src={image}
         alt={alt}
-        width={1200}
-        height={1200}
+        width={1911}
+        height={672}
         className='w-full h-full object-cover rounded-lg'
         fit='cover'
         notModal
