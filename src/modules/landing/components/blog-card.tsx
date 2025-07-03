@@ -102,6 +102,7 @@ const BlogCard: FC<BlogCardProps> = ({ post }) => {
         <Button
           component={Link}
           href={post.link}
+          aria-label={`Read more about ${post.title.rendered} blog post`}
           target='_blank'
           variant='outline'
           size='md'

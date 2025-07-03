@@ -129,6 +129,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
     <Link
       href={`/product/${product.handle}`}
       target='_blank'
+      aria-label={`View ${product.title} product details`}
       className='py-3 block'
     >
       <div className='w-[245px] bg-white rounded relative  shadow-[0_0_20px_rgba(0,0,0,0.1)]'>

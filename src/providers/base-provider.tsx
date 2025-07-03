@@ -70,10 +70,9 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
             zIndex: 5000,
           }}
         >
-          <ProgressBar color='#D9407D' />
           <QueryClientProvider client={queryClient}>
-            <LoaderProvider />
             <Suspense>
+              <ProgressBar color='#D9407D' />
               <SignedIn loader={<></>}>
                 <VerificationHeader />
               </SignedIn>

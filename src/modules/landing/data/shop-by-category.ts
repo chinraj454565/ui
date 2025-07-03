@@ -32,7 +32,7 @@ export const shopByCategories = [
   {
     id: 6,
     name: "Bath & Body",
-    image: "/images/shop-by-category/bath-body.png",
+    image: "/images/shop-by-category/travel-kits.png",
     url: "/search?q=bath+body",
   },
 ]

@@ -41,6 +41,7 @@ const Footer: FC<FooterProps> = () => {
                 <Link
                   href='https://www.instagram.com/beautybarnindia/#'
                   target='_blank'
+                  aria-label='Follow us on Instagram'
                   className=' hover:text-pink-600 transition-colors'
                 >
                   <FaInstagram className='w-6 h-6' />
@@ -48,6 +49,7 @@ const Footer: FC<FooterProps> = () => {
                 <Link
                   href='https://www.facebook.com/beautybarnindia'
                   target='_blank'
+                  aria-label='Follow us on Facebook'
                   className=' hover:text-blue-600 transition-colors'
                 >
                   <FaFacebookSquare className='w-6 h-6' />
@@ -55,6 +57,7 @@ const Footer: FC<FooterProps> = () => {
                 <Link
                   href='http://x.com/beautybarnindia'
                   target='_blank'
+                  aria-label='Follow us on X'
                   className=' hover:text-gray-900 transition-colors'
                 >
                   <RiTwitterXLine className='w-6 h-6' />
@@ -62,6 +65,7 @@ const Footer: FC<FooterProps> = () => {
                 <Link
                   href='https://www.youtube.com/beautybarnindia'
                   target='_blank'
+                  aria-label='Follow us on YouTube'
                   className=' hover:text-red-600 transition-colors'
                 >
                   <FaYoutube className='w-6 h-6' />

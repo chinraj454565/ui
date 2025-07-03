@@ -1,0 +1,154 @@
+# BeautyBarn Robots.txt
+# This file controls how search engines crawl and index our ecommerce site
+# Last updated: 2025-07-03
+
+# Default rules for all crawlers
+User-agent: *
+
+# Allow crawling of main content pages
+Allow: /
+Allow: /product/
+Allow: /product-category/
+Allow: /product-tag/
+Allow: /brands/
+Allow: /search
+Allow: /rewards
+Allow: /ai-skin-analysis
+Allow: /skin-analysis
+
+# Allow crawling of static assets
+Allow: /images/
+Allow: /brands/
+Allow: /offers/
+Allow: /guidance/
+Allow: /essentials/
+Allow: /_next/static/
+Allow: /favicon.ico
+Allow: /logo.png
+
+# Block private/sensitive areas
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /cart/
+Disallow: /wish-list/
+Disallow: /auth/
+Disallow: /verify/
+Disallow: /order/
+
+# Block API endpoints
+Disallow: /api/
+Disallow: /ingest/
+
+# Block admin and development files
+Disallow: /_next/
+Disallow: /admin/
+Disallow: /.well-known/
+
+# Block duplicate content and filters
+Disallow: /*?view=*
+Disallow: /*?sort=*
+Disallow: /*?filter=*
+Disallow: /*?page=*
+Disallow: /*?limit=*
+Disallow: /*?offset=*
+
+# Block search result pages with queries to prevent duplicate content
+Disallow: /search?q=*
+
+# Block temporary and test pages
+Disallow: /page-old
+Disallow: /test/
+Disallow: /dev/
+
+# Block tracking and analytics
+Disallow: /analytics.js
+Disallow: /ingest/
+
+# Special rules for Google
+User-agent: Googlebot
+Allow: /
+Allow: /product/
+Allow: /product-category/
+Allow: /product-tag/
+Allow: /brands/
+Allow: /search
+Allow: /rewards
+Allow: /ai-skin-analysis
+Allow: /skin-analysis
+Allow: /images/
+Allow: /_next/static/
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /cart/
+Disallow: /wish-list/
+Disallow: /auth/
+Disallow: /api/
+Disallow: /*?view=*
+Disallow: /*?sort=*
+Disallow: /*?filter=*
+
+# Special rules for Bing
+User-agent: Bingbot
+Allow: /
+Allow: /product/
+Allow: /product-category/
+Allow: /product-tag/
+Allow: /brands/
+Allow: /search
+Allow: /rewards
+Allow: /ai-skin-analysis
+Allow: /skin-analysis
+Allow: /images/
+Disallow: /account/
+Disallow: /checkout/
+Disallow: /cart/
+Disallow: /wish-list/
+Disallow: /auth/
+Disallow: /api/
+
+# Block aggressive crawlers that might impact performance
+User-agent: AhrefsBot
+Disallow: /
+
+User-agent: MJ12bot
+Disallow: /
+
+User-agent: DotBot
+Disallow: /
+
+User-agent: SemrushBot
+Disallow: /
+
+User-agent: MegaIndex
+Disallow: /
+
+# Allow social media crawlers for better sharing
+User-agent: facebookexternalhit
+Allow: /
+Allow: /product/
+Allow: /product-category/
+Allow: /brands/
+
+User-agent: Twitterbot
+Allow: /
+Allow: /product/
+Allow: /product-category/
+Allow: /brands/
+
+User-agent: LinkedInBot
+Allow: /
+Allow: /product/
+Allow: /product-category/
+Allow: /brands/
+
+# Crawl delay to prevent server overload
+Crawl-delay: 1
+
+# Sitemap location (you should create these)
+Sitemap: https://beautybarn.in/sitemap.xml
+Sitemap: https://beautybarn.in/sitemap-products.xml
+Sitemap: https://beautybarn.in/sitemap-categories.xml
+Sitemap: https://beautybarn.in/sitemap-brands.xml
+
+# Host directive (helps with canonical domain)
+Host: beautybarn.in

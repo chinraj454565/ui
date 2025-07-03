@@ -43,7 +43,11 @@ const OffersSection: FC<OffersSectionProps> = () => {
                 </p>
                 <Avatar.Group>
                   {brands?.map((brand) => (
-                    <Link href={`/brands/${brand.handle}`} key={brand.id}>
+                    <Link
+                      href={`/brands/${brand.handle}`}
+                      key={brand.id}
+                      aria-label={`View ${brand.title} products`}
+                    >
                       <Avatar
                         key={brand.id}
                         src={getAsset(brand.image || "")}
