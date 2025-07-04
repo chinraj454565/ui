@@ -26,6 +26,10 @@ export async function middleware(req: NextRequest) {
     return NextResponse.next()
   }
 
+  if (!isProtectedRoute) {
+    return NextResponse.next()
+  }
+
   try {
     const user = await ky<IApiResponse<ISession>>(
       process.env.NEXT_PUBLIC_BASE_URL + "/api/v1/store/auth/session",
@@ -71,5 +75,5 @@ export async function middleware(req: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/account/:path*", "/", "/checkout/:path*", "/wish-list/:path*"],
+  matcher: ["/account/:path*", "/checkout/:path*", "/wish-list/:path*"],
 }
