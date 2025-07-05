@@ -8,11 +8,13 @@ import PhoneSignInTemplate from "../sign-in/templates/phone"
 import PhoneOtpTemplate from "../sign-in/templates/phone-otp"
 import EmailSignUpTemplate from "../sign-up/templates/email"
 import { AuthModalView, useAuthModalStore } from "../store"
+import { useSession } from "../queries/use-session"
 
 interface AuthModalProps {}
 
 const AuthModal: FC<AuthModalProps> = () => {
   const [view, setView] = useQueryState("view")
+  const { isAuthenticated, isLoading } = useSession()
   const { isModalOpened, currentView, setIsModalOpened, setCurrentView } =
     useAuthModalStore()
   const currentTemplate = useMemo(() => {
@@ -33,10 +35,10 @@ const AuthModal: FC<AuthModalProps> = () => {
   }, [currentView])
 
   useEffect(() => {
-    if (view) {
+    if (view && !isAuthenticated && !isLoading) {
       setCurrentView(view as AuthModalView)
     }
-  }, [view, setCurrentView])
+  }, [view, setCurrentView, isAuthenticated, isLoading])
 
   return (
     <ResponsiveModal
