@@ -6,7 +6,7 @@ import "@mantine/core/styles.css"
 import type { Metadata, Viewport } from "next"
 import { Inter } from "next/font/google"
 import Script from "next/script"
-import { Fragment } from "react"
+
 import "react-toastify/ReactToastify.css"
 import "swiper/css"
 import "swiper/css/navigation"
@@ -16,6 +16,14 @@ import { StoreSettingProvider } from "@/providers/store-setting-provider"
 import { getAsset } from "@/libs/util"
 import { DM_Sans } from "next/font/google"
 import Head from "next/head"
+import {
+  parseScriptContent,
+  renderMetaTags,
+  renderLinkTags,
+  renderScriptTags,
+  renderStyleTags,
+  renderOtherContent,
+} from "@/lib/script-renderer"
 
 // const inter = Inter({ subsets: ["latin"] })
 const dmSans = DM_Sans({ subsets: ["latin"] })
@@ -75,32 +83,45 @@ export default async function RootLayout({
 
   const storeSettings = await kyApi.storeSetting.storeSettings()
 
+  // Parse all head scripts content
+  const headElements =
+    headScripts.data?.flatMap((script) => parseScriptContent(script.content)) ||
+    []
+
+  // Parse body start scripts content
+  const bodyStartElements =
+    bodyStartScripts.data?.flatMap((script) =>
+      parseScriptContent(script.content)
+    ) || []
+
+  // Parse body end scripts content
+  const bodyEndElements =
+    bodyEndScripts.data?.flatMap((script) =>
+      parseScriptContent(script.content)
+    ) || []
+
   return (
     <html lang='en'>
       <head>
-        {headScripts.data?.map((script) => {
-          return (
-            <Fragment key={script.id}>
-              <div
-                id={script.id}
-                dangerouslySetInnerHTML={{ __html: script.content }}
-              />
-            </Fragment>
-          )
-        })}
+        {/* Render meta tags from head scripts */}
+        {renderMetaTags(headElements, "head")}
+
+        {/* Render link tags from head scripts */}
+        {renderLinkTags(headElements, "head")}
+
+        {/* Render style tags from head scripts */}
+        {renderStyleTags(headElements, "head")}
+
+        {/* Render script tags from head scripts */}
+        {renderScriptTags(headElements, "head")}
       </head>
 
       <body className={dmSans.className}>
-        {bodyStartScripts.data?.map((script) => {
-          return (
-            <Fragment key={script.id}>
-              <div
-                id={script.id}
-                dangerouslySetInnerHTML={{ __html: script.content }}
-              ></div>
-            </Fragment>
-          )
-        })}
+        {/* Render body start scripts - only non-head elements */}
+        {renderOtherContent(bodyStartElements, "body-start")}
+        {renderScriptTags(bodyStartElements, "body-start")}
+        {renderStyleTags(bodyStartElements, "body-start")}
+
         <BaseProvider>
           <StoreSettingProvider settingsResponse={storeSettings.data || []}>
             {children}
@@ -119,16 +140,10 @@ export default async function RootLayout({
             src={`https://static.klaviyo.com/onsite/js/${process.env.NEXT_PUBLIC_KLAVIYO_API_KEY}/klaviyo.js`}
           ></Script> */}
 
-        {bodyEndScripts.data?.map((script) => {
-          return (
-            <Fragment key={script.id}>
-              <div
-                id={script.id}
-                dangerouslySetInnerHTML={{ __html: script.content }}
-              ></div>
-            </Fragment>
-          )
-        })}
+        {/* Render body end scripts */}
+        {renderOtherContent(bodyEndElements, "body-end")}
+        {renderScriptTags(bodyEndElements, "body-end")}
+        {renderStyleTags(bodyEndElements, "body-end")}
       </body>
     </html>
   )
