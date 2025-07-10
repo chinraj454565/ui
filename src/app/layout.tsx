@@ -83,6 +83,11 @@ export default async function RootLayout({
 
   const storeSettings = await kyApi.storeSetting.storeSettings()
 
+  // Get Klaviyo public key for script injection
+  const klaviyoPublicKey = storeSettings.data?.find(
+    (setting) => setting.key === "klaviyo_public_key"
+  )?.value as string
+
   // Parse all head scripts content
   const headElements =
     headScripts.data?.flatMap((script) => parseScriptContent(script.content)) ||
@@ -134,11 +139,16 @@ export default async function RootLayout({
           src='/analytics.js'
         ></Script>
 
-        {/* <Script
+        {/* Klaviyo Script - Conditionally loaded based on public key */}
+        {klaviyoPublicKey && (
+          <Script
+            id='klaviyo-script'
             type='text/javascript'
             async
-            src={`https://static.klaviyo.com/onsite/js/${process.env.NEXT_PUBLIC_KLAVIYO_API_KEY}/klaviyo.js`}
-          ></Script> */}
+            src={`https://static.klaviyo.com/onsite/js/${klaviyoPublicKey}/klaviyo.js`}
+            strategy='afterInteractive'
+          />
+        )}
 
         {/* Render body end scripts */}
         {renderOtherContent(bodyEndElements, "body-end")}
