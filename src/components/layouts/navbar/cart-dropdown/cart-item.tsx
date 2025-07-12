@@ -1,45 +1,45 @@
-import { api } from "@/api"
-import { useSession } from "@/modules/auth/queries/use-session"
-import { useAuthModalStore } from "@/modules/auth/store"
-import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import Rupee from "@/modules/common/components/rupee"
-import ProductImage from "@/modules/product/components/product-image"
-import { ILineItem } from "@/modules/types/cart"
-import { IProductOptionValue, IProductVariant } from "@/modules/types/product"
-import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { Anchor, Menu } from "@mantine/core"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import Link from "next/link"
-import type { FC } from "react"
-import { toast } from "react-toastify"
+import { api } from "@/api";
+import { useSession } from "@/modules/auth/queries/use-session";
+import { useAuthModalStore } from "@/modules/auth/store";
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
+import Rupee from "@/modules/common/components/rupee";
+import ProductImage from "@/modules/product/components/product-image";
+import { ILineItem } from "@/modules/types/cart";
+import { IProductOptionValue, IProductVariant } from "@/modules/types/product";
+import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list";
+import { Anchor, Menu } from "@mantine/core";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import Link from "next/link";
+import type { FC } from "react";
+import { toast } from "react-toastify";
 
 interface CartItemProps {
-  lineItem: ILineItem
+  lineItem: ILineItem;
 }
 
 const CartItem: FC<CartItemProps> = ({ lineItem }) => {
-  const variant = lineItem?.productVariant
-  const { cart, updateCartItemQuantity, removeCartItem } = useCartManager()
-  const queryClient = useQueryClient()
-  const { customer } = useSession()
-  const { setCurrentView } = useAuthModalStore()
+  const variant = lineItem?.productVariant;
+  const { cart, updateCartItemQuantity, removeCartItem } = useCartManager();
+  const queryClient = useQueryClient();
+  const { customer } = useSession();
+  const { setCurrentView } = useAuthModalStore();
 
   const { data: isProductInWishList } = useIsProductInWishList(
     lineItem.variantId
-  )
+  );
 
   const renderOptionValues = (variant: IProductVariant | null) => {
-    if (!variant) return null
+    if (!variant) return null;
 
     return variant?.optionValues?.map((optionValue: IProductOptionValue) => (
-      <div key={optionValue.id} className=''>
-        <p className='text-[10px] text-gray-500 font-medium'>
+      <div key={optionValue.id} className="">
+        <p className="text-[10px] text-gray-500 font-medium">
           {optionValue?.productOption?.title}:
-          <span className=' text-gray-700'>{optionValue?.value}</span>
+          <span className=" text-gray-700">{optionValue?.value}</span>
         </p>
       </div>
-    ))
-  }
+    ));
+  };
 
   const addCartItemToWishlistMutation = useMutation({
     mutationFn: (data: { lineItemId: string; variantId: string }) => {
@@ -47,57 +47,57 @@ const CartItem: FC<CartItemProps> = ({ lineItem }) => {
         id: cart?.id as string,
         lineItemId: data.lineItemId,
         variantId: data.variantId,
-      })
+      });
     },
     onSuccess: (response) => {
-      toast.success("Item added to wishlist successfully")
+      toast.success("Item added to wishlist successfully");
       queryClient.invalidateQueries({
         queryKey: ["wish-lists"],
         refetchType: "all",
-      })
+      });
       queryClient.invalidateQueries({
         queryKey: ["cart"],
         refetchType: "all",
-      })
+      });
     },
-  })
+  });
   return (
-    <Menu.Item className='group'>
-      <div className='flex  w-full grid-cols-1 p-1'>
-        <div className='pr-4 flex-1'>
-          <div className='flex gap-1'>
-            <div className='md:w-[50px] w-[50px] h-[50px] md:h-[50px]'>
+    <Menu.Item className="group">
+      <div className="flex  w-full grid-cols-1 p-1">
+        <div className="pr-4 flex-1">
+          <div className="flex gap-1">
+            <div className="md:w-[50px] w-[50px] h-[50px] md:h-[50px]">
               <ProductImage
                 thumbnail={lineItem?.product?.thumbnail ?? ""}
                 images={lineItem?.product?.images ?? []}
                 currentVariant={variant}
-                className='rounded-lg w-full h-full object-cover'
+                className="rounded-lg w-full h-full object-cover"
                 width={100}
                 height={100}
                 alt={lineItem?.title as string}
                 quality={100}
               />
             </div>
-            <div className='flex flex-col justify-between flex-1'>
+            <div className="flex flex-col justify-between flex-1">
               <div>
                 <Link
                   href={`/product/${lineItem?.product?.handle}`}
-                  className='text-sm'
+                  className="text-sm"
                 >
-                  <strong className='text-xs leading-tight'>
+                  <strong className="text-xs leading-tight">
                     {lineItem?.product?.title}
                   </strong>
                 </Link>
 
-                <div className='flex'>
+                <div className="flex">
                   {lineItem.quantity > 1 && (
-                    <p className='text-[10px]'>&nbsp;(x {lineItem.quantity})</p>
+                    <p className="text-[10px]">&nbsp;(x {lineItem.quantity})</p>
                   )}
                 </div>
 
                 {!isProductInWishList && (
                   <Anchor
-                    className=''
+                    className=""
                     onClick={(e) =>
                       customer?.id
                         ? addCartItemToWishlistMutation.mutate({
@@ -106,7 +106,7 @@ const CartItem: FC<CartItemProps> = ({ lineItem }) => {
                           })
                         : setCurrentView("sign-in-email")
                     }
-                    size='xs'
+                    size="xs"
                   >
                     Move to loves
                   </Anchor>
@@ -118,21 +118,23 @@ const CartItem: FC<CartItemProps> = ({ lineItem }) => {
             </div>
           </div>
         </div>
-        <div className='min-w-[100px] justify-self-end flex justify-center items-end flex-col'>
+        <div className="min-w-[100px] justify-self-end flex justify-center items-end flex-col">
           <p>
             <Rupee value={variant?.currentPrice} />
           </p>
           <Anchor
-            size='xs'
-            className='invisible group-hover:visible'
-            onClick={() => removeCartItem(lineItem.id)}
+            size="xs"
+            className="invisible group-hover:visible"
+            onClick={() =>
+              removeCartItem(lineItem.id, lineItem?.product! as any)
+            }
           >
             Remove
           </Anchor>
         </div>
       </div>
     </Menu.Item>
-  )
-}
+  );
+};
 
-export default CartItem
+export default CartItem;
