@@ -7,6 +7,7 @@ import { useCallback, useMemo, useState } from "react"
 import { HiMinus, HiPlus } from "react-icons/hi2"
 import OImage from "../o-image"
 import WishlistButton from "./wishlist-button"
+import { useKlaviyo } from "../../hooks/use-klaviyo"
 
 interface ProductCardProps {
   product: IProduct
@@ -43,6 +44,8 @@ const ProductCard = ({ product }: ProductCardProps) => {
     return cart?.lineItems?.find((item) => item.variantId === firstVariant?.id)
   }, [cart?.lineItems, firstVariant?.id])
 
+  const {trackAddedToCart} = useKlaviyo()
+
   const currentQuantity = cartItem?.quantity || 0
 
   // Handle add to cart
@@ -60,7 +63,9 @@ const ProductCard = ({ product }: ProductCardProps) => {
           variantId: firstVariant.id,
           quantity: 1,
           type: "PRODUCT",
+          product: product,
         })
+   
       } catch (error) {
         console.error("Error adding to cart:", error)
       } finally {
@@ -84,6 +89,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity + 1,
+          product: product
         })
       } catch (error) {
         console.error("Error updating quantity:", error)
@@ -115,6 +121,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity - 1,
+          product: product,
         })
       } catch (error) {
         console.error("Error updating quantity:", error)

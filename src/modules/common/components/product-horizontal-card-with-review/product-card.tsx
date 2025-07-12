@@ -66,6 +66,7 @@ const ProductHorizontalCardWithReview = ({
           variantId: firstVariant.id,
           quantity: 1,
           type: "PRODUCT",
+          product: product
         })
       } catch (error) {
         console.error("Error adding to cart:", error)
@@ -90,6 +91,7 @@ const ProductHorizontalCardWithReview = ({
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity + 1,
+          product: product
         })
       } catch (error) {
         console.error("Error updating quantity:", error)
@@ -121,6 +123,7 @@ const ProductHorizontalCardWithReview = ({
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity - 1,
+          product: product
         })
       } catch (error) {
         console.error("Error updating quantity:", error)

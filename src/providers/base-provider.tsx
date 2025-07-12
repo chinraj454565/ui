@@ -10,6 +10,7 @@ import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar"
 import { Suspense, type FC, type ReactNode } from "react"
 import LoaderProvider from "./loader-provider"
+import { IdentifyCustomer } from "@/modules/klaviyo/components/identify-customer"
 
 interface BaseProviderProps {
   children: ReactNode
@@ -79,6 +80,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
               {children}
               <AuthModal />
               <Toaster />
+              <IdentifyCustomer />
             </Suspense>
             <ReactQueryDevtools />
           </QueryClientProvider>

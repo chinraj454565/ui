@@ -3,7 +3,7 @@ import { useSession } from "@/modules/auth/queries/use-session"
 import { useActivityLog } from "@/modules/common/hooks/use-activity-log"
 import { CustomerActivityEnum } from "@/modules/types/activity-log"
 import { IAddress } from "@/modules/types/address"
-import { IProductVariant } from "@/modules/types/product"
+import { IProduct, IProductVariant } from "@/modules/types/product"
 import { useLoaderStore } from "@/providers/loader-provider"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useCallback } from "react"
@@ -42,7 +42,8 @@ export const useCartManager = () => {
     async (
       variant: string | VariantWithProduct,
       productId: string,
-      quantity: number
+      quantity: number,
+      product?: IProduct
     ) => {
       setIsLoading(true)
       const variantId =
@@ -55,6 +56,7 @@ export const useCartManager = () => {
           productId,
           type: "PRODUCT",
           cartId: cart?.id,
+          product: product,
         })
       } else {
         await addItemToCart({
@@ -64,7 +66,8 @@ export const useCartManager = () => {
           type: "PRODUCT",
           cartId: cart?.id,
           price: variant.selectedVariant.price,
-          title: variant.product.title,
+          title: variant.product.title, 
+          product: product,
         })
 
         log({
