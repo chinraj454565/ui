@@ -1,6 +1,7 @@
 import { cn } from "@/libs/cn"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
+import { useCart } from "@/modules/cart/providers/CartProvider"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import ProductImage from "@/modules/product/components/product-image"
 import { IProduct, IProductVariant } from "@/modules/types/product"
@@ -29,8 +30,8 @@ interface SearchCardProps {
 const SearchCard: FC<SearchCardProps> = ({ product }) => {
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
-  const { addItemToCart, updateCartItemQuantity, removeCartItem, cart } =
-    useCartManager()
+  const { addItemToCart, updateItemQuantity, removeItem, cart } =
+    useCart()
   const [showVariants, setShowVariants] = useState(false)
   const [isAdded, setIsAdded] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
@@ -134,14 +135,13 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     setIsLoading(true)
     addItemToCart(
       {
-        selectedVariant: {
-          ...variant,
-          price: variant.currentPrice || 0,
-        },
-        product: { id: product.id, title: product.title },
-      },
-      product.id,
-      1
+        cartId: cart?.id || "",
+        productId: product.id,
+        variantId: variant.id,
+        quantity: 1,
+        type: "PRODUCT",
+        product: product,
+      }
     )
       .then(() => {
         setShowVariants(false)
@@ -160,7 +160,12 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     if (!cartItem) return
 
     setIsLoading(true)
-    updateCartItemQuantity(cartItem.id, cartItem.quantity + 1).finally(() => {
+    updateItemQuantity({
+      cartId: cart?.id || "",
+      itemId: cartItem.id,
+      quantity: cartItem.quantity + 1,
+      product: product
+    }).finally(() => {
       setIsLoading(false)
     })
   }
@@ -172,11 +177,20 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     setIsLoading(true)
 
     if (cartItem.quantity === 1) {
-      removeCartItem(cartItem.id).finally(() => {
+      removeItem({
+        cartId: cart?.id || "",
+        itemId: cartItem.id,
+        product: product
+      }).finally(() => {
         setIsLoading(false)
       })
     } else {
-      updateCartItemQuantity(cartItem.id, cartItem.quantity - 1).finally(() => {
+      updateItemQuantity({
+        cartId: cart?.id || "",
+        itemId: cartItem.id,
+        quantity: cartItem.quantity - 1,
+        product: product
+      }).finally(() => {
         setIsLoading(false)
       })
     }

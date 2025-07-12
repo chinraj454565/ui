@@ -21,6 +21,7 @@ import { useCallback, useEffect, useMemo, useState } from "react"
 import { HiHeart, HiMinus, HiOutlineHeart, HiPlus } from "react-icons/hi2"
 import ProductImage from "./product-image"
 import { useCartManager } from "../queries/use-cart-manager"
+import { useCart } from "@/modules/cart/providers/CartProvider"
 
 const calculateDiscount = (
   currentPrice?: number,
@@ -43,8 +44,8 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
 }) => {
   const { isAuthenticated } = useSession()
   const { setCurrentView } = useAuthModalStore()
-  const { addItemToCart, updateCartItemQuantity, removeCartItem, cart } =
-    useCartManager()
+  const { addItemToCart, updateItemQuantity, removeItem, cart } =
+    useCart()
   const [isAdded, setIsAdded] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
 
@@ -110,14 +111,13 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
     setIsLoading(true)
     addItemToCart(
       {
-        selectedVariant: {
-          ...variant,
-          price: variant.currentPrice || 0,
-        },
-        product: { id: product.id, title: product.title },
-      },
-      product.id,
-      1
+        cartId: cart?.id || "",
+        productId: product.id,
+        variantId: variant.id,
+        quantity: 1,
+        type: "PRODUCT",
+        product: product as any
+      }
     )
       .then(() => {
         setIsAdded(true)
@@ -132,7 +132,12 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
     const cartItem = getVariantCartItem(variant)
     if (!cartItem) return
     setIsLoading(true)
-    updateCartItemQuantity(cartItem.id, cartItem.quantity + 1).finally(() => {
+    updateItemQuantity({
+      cartId: cart?.id || "",
+      itemId: cartItem.id,
+      quantity: cartItem.quantity + 1,
+      product: product as any
+    }).finally(() => {
       setIsLoading(false)
     })
   }
@@ -142,11 +147,20 @@ const RecommandedProductCart: FC<RecommandedProductCartProps> = ({
     if (!cartItem) return
     setIsLoading(true)
     if (cartItem.quantity === 1) {
-      removeCartItem(cartItem.id).finally(() => {
+      removeItem({
+        cartId: cart?.id || "",
+        itemId: cartItem.id,
+        product: product as any
+      }).finally(() => {
         setIsLoading(false)
       })
     } else {
-      updateCartItemQuantity(cartItem.id, cartItem.quantity - 1).finally(() => {
+      updateItemQuantity({
+        cartId: cart?.id || "",
+        itemId: cartItem.id,
+        quantity: cartItem.quantity - 1,
+        product: product as any
+      }).finally(() => {
         setIsLoading(false)
       })
     }

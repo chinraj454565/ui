@@ -3,7 +3,7 @@ import { cn } from "@/libs/cn"
 import { IProduct } from "@/modules/types/product"
 import { Anchor, Breadcrumbs, Divider } from "@mantine/core"
 import Link from "next/link"
-import { useMemo, type FC } from "react"
+import { useEffect, useMemo, type FC } from "react"
 import { LuChevronRight } from "react-icons/lu"
 import ProductDescription from "../components/product-description"
 import ProductDetail from "../components/product-detail"
@@ -13,12 +13,14 @@ import AboutBrand from "../sections/about-brand"
 import RelatedContent from "../sections/related-content"
 import Reviews from "../sections/reviews"
 import SimilarProducts from "../sections/similar-products"
+import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo"
 interface ProductTemplateProps {
   handler: string
   product: IProduct
 }
 
 const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
+  const { trackViewedProduct } = useKlaviyo()
   const breadCrumbsItems = useMemo(() => {
     const items: { label: string; href: string; disabled?: boolean }[] = []
 
@@ -39,6 +41,10 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
 
     return items
   }, [product?.breadCrumbs, product?.title, product?.handle])
+
+  useEffect(() => {
+    trackViewedProduct(product)
+  }, [trackViewedProduct, product])
 
   return (
     <ProductProvider product={product} variant={product?.variants[0]}>

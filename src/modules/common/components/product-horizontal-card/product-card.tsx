@@ -60,6 +60,7 @@ const ProductHorizontalCard = ({ product }: ProductHorizontalCardProps) => {
           variantId: firstVariant.id,
           quantity: 1,
           type: "PRODUCT",
+          product: product
         })
       } catch (error) {
         console.error("Error adding to cart:", error)
@@ -84,6 +85,7 @@ const ProductHorizontalCard = ({ product }: ProductHorizontalCardProps) => {
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity + 1,
+          product: product
         })
       } catch (error) {
         console.error("Error updating quantity:", error)
@@ -115,6 +117,7 @@ const ProductHorizontalCard = ({ product }: ProductHorizontalCardProps) => {
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity - 1,
+          product: product
         })
       } catch (error) {
         console.error("Error updating quantity:", error)

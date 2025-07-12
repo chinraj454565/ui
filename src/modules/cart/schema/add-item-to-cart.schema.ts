@@ -1,4 +1,5 @@
-import { z } from "zod"
+import { IProduct } from "@/modules/types/product";
+import { z } from "zod";
 
 export const addItemToCartSchema = z.object({
   cartId: z.string().optional(),
@@ -8,6 +9,8 @@ export const addItemToCartSchema = z.object({
   type: z.enum(["PRODUCT", "GIFT"]).default("PRODUCT"),
   price: z.number().optional(),
   title: z.string().optional(),
-})
+});
 
-export type AddItemToCartDto = z.infer<typeof addItemToCartSchema>
+export type AddItemToCartDto = z.infer<typeof addItemToCartSchema> & {
+  product: IProduct;
+};

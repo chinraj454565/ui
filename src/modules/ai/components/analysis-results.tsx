@@ -5,6 +5,7 @@ import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import OImage from "@/modules/common/components/o-image"
+import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo"
 
 import { useStoreSetting } from "@/providers/store-setting-provider"
 import { Badge, Button, Progress, Tabs } from "@mantine/core"
@@ -49,6 +50,8 @@ const { title } = useStoreSetting()
   const [loadingProducts, setLoadingProducts] = useState<Set<string>>(new Set())
   const [addingAllProducts, setAddingAllProducts] = useState(false)
 
+  const { trackAddedToCart } = useKlaviyo()
+
   // Helper function to check if a product variant is out of stock
   const isProductOutOfStock = (product: any): boolean => {
     // Since we don't have variant info from the AI API, we'll assume products are in stock
@@ -62,6 +65,7 @@ const { title } = useStoreSetting()
       toast.error("This product is currently out of stock")
       return
     }
+
 
     addItemToCart(product.variant_id, product.id, 1)
   }
