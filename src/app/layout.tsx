@@ -85,7 +85,9 @@ export default async function RootLayout({
   // Get Klaviyo public key for script injection
   const klaviyoPublicKey = storeSettings.data?.find(
     (setting) => setting.key === "klaviyo_public_key"
-  )?.value as string;
+  )?.value as {
+    publickey: string;
+  };
 
   // Parse all head scripts content
   const headElements =
@@ -145,7 +147,7 @@ export default async function RootLayout({
               id="klaviyo-script"
               type="text/javascript"
               async
-              src={`/klaviyo/js/${klaviyoPublicKey}`}
+              src={`/klaviyo/js/${klaviyoPublicKey.publickey}`}
               strategy="afterInteractive"
             />
             <Script id="load-klaviyo-script" src="/js/load-klaviyo.js" />
