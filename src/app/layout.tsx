@@ -145,7 +145,7 @@ export default async function RootLayout({
               id="klaviyo-script"
               type="text/javascript"
               async
-              src={`https://static.klaviyo.com/onsite/js/${klaviyoPublicKey}/klaviyo.js`}
+              src={`/klaviyo/js/${klaviyoPublicKey}`}
               strategy="afterInteractive"
             />
             <Script id="load-klaviyo-script" src="/js/load-klaviyo.js" />

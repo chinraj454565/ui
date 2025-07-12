@@ -330,25 +330,25 @@ export function useKlaviyo() {
     [trackEvent]
   );
 
-  const trackPlacedOrder = useCallback(
-    (
-      orderId: string,
-      orderValue: number,
-      items: any[],
-      callback?: Function
-    ) => {
-      const properties = {
-        $event_id: orderId,
-        $value: orderValue,
-        OrderId: orderId,
-        ItemNames: items.map((item) => item.ProductName),
-        Categories: items.flatMap((item) => item.Categories || []),
-      };
+  // const trackPlacedOrder = useCallback(
+  //   (
+  //     orderId: string,
+  //     orderValue: number,
+  //     items: any[],
+  //     callback?: Function
+  //   ) => {
+  //     const properties = {
+  //       $event_id: orderId,
+  //       $value: orderValue,
+  //       OrderId: orderId,
+  //       ItemNames: items.map((item) => item.ProductName),
+  //       Categories: items.flatMap((item) => item.Categories || []),
+  //     };
 
-      return trackEvent("Placed Order", properties, callback);
-    },
-    [trackEvent]
-  );
+  //     return trackEvent("Placed Order", properties, callback);
+  //   },
+  //   [trackEvent]
+  // );
 
   // Form and utility methods
   const openForm = useCallback(
@@ -400,7 +400,6 @@ export function useKlaviyo() {
     // E-commerce tracking
     trackAddedToCart,
     trackStartedCheckout,
-    trackPlacedOrder,
 
     // Form and utility methods
     openForm,
