@@ -1,4 +1,5 @@
 import { useSession } from "@/modules/auth/queries/use-session";
+import { ILineItem } from "@/modules/types/cart";
 import { IProduct } from "@/modules/types/product";
 import { useEffect, useState, useCallback } from "react";
 
@@ -41,7 +42,23 @@ interface EventProperties {
     | undefined;
 }
 
-// Product tracking data interface
+// Product tracking data interface for Viewed Product event
+interface ViewedProductTrackingData {
+  Title: string;
+  Categories: string[];
+  variantId: string | number;
+  Url: string;
+  ProductID: string | number;
+  ImageUrl?: string;
+  ItemId: string | number;
+  Metadata: {
+    Price: number;
+  };
+  $value: number;
+  $value_currency: string;
+}
+
+// Legacy product tracking data interface (for other events)
 interface ProductTrackingData {
   ProductName?: string;
   ProductID?: string | number;
@@ -154,23 +171,24 @@ export function useKlaviyo() {
     (product: IProduct) => {
       if (!klaviyoInstance) return;
 
-      const trackingData: ProductTrackingData = {
-        ProductName: product.title,
-        ProductID: product.id,
-        SKU: product?.variants?.[0]?.sku || null,
+      const primaryVariant = product?.variants?.[0];
+      const price = primaryVariant?.currentPrice || 0;
+
+      const trackingData: ViewedProductTrackingData = {
+        Title: product.title,
         Categories: convertProductAttributesToCategories(product),
-        ImageURL: product?.images?.[0],
-        URL: process.env.NEXT_PUBLIC_BASE_URL + "/product/" + product.handle,
-        Brand: product.brand?.title,
-        Price: product?.variants?.[0]?.currentPrice,
-        CompareAtPrice: product?.variants?.[0]?.originalPrice,
-        ProductType: product?.productCategory?.name || null,
-        ProductCategory: product?.productCategory?.name || null,
-        ProductTags: product?.tags?.map((tag) => tag.tag.title).join(", "),
-        ProductDescription: product?.description || null,
-        ProductURL:
-          process.env.NEXT_PUBLIC_BASE_URL + "/product/" + product.handle,
-        ProductImageURL: product?.images?.[0],
+        variantId: primaryVariant?.id || product.id,
+        Url: process.env.NEXT_PUBLIC_BASE_URL + "/product/" + product.handle,
+        ProductID: product.id,
+        ImageUrl: product?.images?.[0]
+          ? process.env.NEXT_PUBLIC_ASSETS_URL + product.images[0]
+          : undefined,
+        ItemId: product.id,
+        Metadata: {
+          Price: price,
+        },
+        $value: price,
+        $value_currency: "INR",
       };
 
       klaviyoInstance.track("Viewed Product", trackingData);
@@ -194,7 +212,7 @@ export function useKlaviyo() {
       product: IProduct,
       quantity: number = 1,
       variantId?: string | number,
-      cartItems?: any[],
+      cartItems?: ILineItem[],
       cartTotals?: {
         subTotal?: number;
         taxTotal?: number;
@@ -205,8 +223,8 @@ export function useKlaviyo() {
       callback?: Function
     ) => {
       const selectedVariant =
-        product.variants?.find((v) => v.id === variantId) ||
-        product.variants?.[0];
+        product?.variants?.find((v) => v.id === variantId) ||
+        product?.variants?.[0];
       const itemPrice = selectedVariant?.currentPrice || 0;
       const itemTotal = itemPrice * quantity;
 
@@ -226,9 +244,9 @@ export function useKlaviyo() {
         AddedItemImageURL: product?.images?.[0] || "",
 
         // Cart-level properties
-        ItemNames: cartItems?.map(
-          (item) => item?.ProductName || item?.Name
-        ) || [product?.title],
+        ItemNames: cartItems?.map((item) => item?.product?.title) || [
+          product?.title,
+        ],
         Categories:
           product?.breadCrumbs?.map((breadcrumb) => breadcrumb?.label) || [],
         Tags: product?.tags?.map((tag) => tag?.tag?.title) || [],
@@ -242,19 +260,27 @@ export function useKlaviyo() {
         extra: {
           TaxTotal: cartTotals?.taxTotal || 0,
           Items: cartItems?.map((item) => ({
-            Categories: item?.Categories || [],
-            Total: item?.Total || 0,
-            Quantity: item?.Quantity || 1,
-            URL: item?.URL || "",
-            VariantID: item?.VariantID || variantId,
-            SubTotal: item?.SubTotal || itemPrice,
-            ProductID: item?.ProductID || product?.id,
-            Tax: item?.Tax || 0,
-            TotalWithTax: item?.TotalWithTax || itemPrice,
-            Variation: item?.Variation || [],
-            LineTotal: item?.LineTotal || itemTotal,
-            Name: item?.Name || product?.title,
-            Images: item?.Images || [{ URL: product?.images?.[0] || "" }],
+            Categories:
+              item?.product?.breadCrumbs?.map((bc) => bc?.label) || [],
+            Total: (item?.unitPrice ?? 0) * (item?.quantity ?? 0),
+            Quantity: item?.quantity || 1,
+            URL:
+              process.env.NEXT_PUBLIC_BASE_URL +
+                "/product/" +
+                item?.product?.handle || "",
+            VariantID: item?.variantId || item?.product?.id,
+            SubTotal: item?.unitPrice ?? itemPrice,
+            ProductID: item?.product?.id,
+            Tax: 0,
+            TotalWithTax:
+              (item?.unitPrice ?? itemPrice) * (item?.quantity ?? 1) ||
+              itemPrice,
+            Variation: [],
+            LineTotal:
+              (item?.unitPrice ?? itemPrice) * (item?.quantity ?? 1) ||
+              itemTotal,
+            Name: item?.product?.title,
+            Images: [{ URL: item?.product?.images?.[0] || "" }],
           })) || [
             {
               Categories:

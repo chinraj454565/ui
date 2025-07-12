@@ -20,7 +20,7 @@ interface ProductTemplateProps {
 }
 
 const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
-  const { trackViewedProduct, klaviyoInstance } = useKlaviyo()
+  const { trackViewedProduct } = useKlaviyo()
   const breadCrumbsItems = useMemo(() => {
     const items: { label: string; href: string; disabled?: boolean }[] = []
 
