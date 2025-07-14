@@ -133,6 +133,7 @@ export default async function RootLayout({
           strategy='afterInteractive'
           src='/analytics.js'
         ></Script>
+        
 
         {/* <Script
             type='text/javascript'
