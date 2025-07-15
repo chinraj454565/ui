@@ -12,6 +12,7 @@ export class RedirectionClient extends KyCrudClient<IRedirection> {
   }
 
   async getByPath(path: string): Promise<IApiResponse<IRedirection>> {
-    return this.get<IRedirection>(`/${path}`)
+    const encodedPath = encodeURIComponent(path)
+    return this.get<IRedirection>(`?path=${encodedPath}`)
   }
 }
