@@ -14,39 +14,49 @@ import SubscriptionSection from "@/modules/old-landing/sections/subscription-sec
 import Link from "next/link"
 import { kyApi } from "@/api/ky-api"
 
-const ignoredPaths = [
-  "/favicon.ico",
-  "/robots.txt",
-  "/sitemap.xml",
-  "/manifest.json",
-  "/apple-touch-icon.png",
-  "/_next",
-  "/.well-known",
-  "/api",
-]
+// const ignoredPaths = [
+//   "/favicon.ico",
+//   "/robots.txt",
+//   "/sitemap.xml",
+//   "/manifest.json",
+//   "/apple-touch-icon.png",
+//   "/_next",
+//   "/.well-known",
+//   "/api",
+// ]
 
-function shouldIgnore(pathname: string) {
-  return ignoredPaths.some((prefix) => pathname.startsWith(prefix))
-}
+// function shouldIgnore(pathname: string) {
+//   return ignoredPaths.some((prefix) => pathname.startsWith(prefix))
+// }
 
 export default function Missing() {
-  const pathname = usePathname()
+  const [path, setPath] = useState<string | null>(null)
+
+  useEffect(() => {
+    setPath(window.location.pathname)
+  }, [])
   const router = useRouter()
   const [checkingRedirect, setCheckingRedirect] = useState(true)
 
   useEffect(() => {
     const checkRedirection = async () => {
-      if (!pathname || shouldIgnore(pathname)) {
+      if (!path) {
         setCheckingRedirect(false)
         return
       }
 
       try {
-        const res = await kyApi.redirection.getByPath(pathname)
+        const res = await kyApi.redirection.getByPath(path)
+
         const target = res?.data?.redirectTo
 
-        if (target && target !== pathname) {
-          router.replace(target)
+        if (target && target !== path) {
+          const normalizedTarget =
+            target.startsWith("/") || target.startsWith("http")
+              ? target
+              : `/${target}`
+
+          router.replace(normalizedTarget)
           return
         }
       } catch (error) {
@@ -57,7 +67,7 @@ export default function Missing() {
     }
 
     checkRedirection()
-  }, [pathname, router])
+  }, [path, router])
 
   if (checkingRedirect) {
     return (
