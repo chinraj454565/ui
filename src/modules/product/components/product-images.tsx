@@ -6,6 +6,16 @@ import { Swiper as ISwiper } from "swiper"
 import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import { useProduct } from "../provider/product-provider"
+import { IoIosHeart } from "react-icons/io"
+import { CiHeart } from "react-icons/ci"
+import Image from "next/image"
+import { ActionIcon } from "@mantine/core"
+import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
+import { HiHeart, HiOutlineHeart } from "react-icons/hi2"
+import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
+import { useSession } from "@/modules/auth/queries/use-session"
+import { useAuthModalStore } from "@/modules/auth/store"
+import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
 
 interface ProductImagesProps {}
 
@@ -14,13 +24,39 @@ interface ProductImagesProps {}
 const ProductImages: FC<ProductImagesProps> = () => {
   const { product, currentVariant } = useProduct()
   const [currentImage, setCurrentImage] = useState(0)
+  const { isAuthenticated } = useSession()
+  const { setCurrentView } = useAuthModalStore()
 
   const [swiperRef, setSwiperRef] = useState<ISwiper | null>(null)
+  const { mutate: addToWishList, isPending: isAddingToWishList } =
+    useAddToWishList()
+  const { mutate: removeFromWishList, isPending: isRemovingFromWishList } =
+    useRemoveFromWishList()
+
+  const { data: isProductInWishList } = useIsProductInWishList(
+    product?.variants[0]?.id
+  )
 
   const handleThumbnailClick = (index: number) => {
     setCurrentImage(index)
     if (swiperRef) {
       swiperRef.slideTo(index)
+    }
+  }
+
+  const handleHeartClick = (e: React.MouseEvent) => {
+    e.preventDefault()
+    e.stopPropagation()
+    if (!isAuthenticated) {
+      setCurrentView("sign-in-email")
+      return
+    }
+    const variantId = product?.variants?.[0]?.id
+    if (!variantId) return
+    if (isProductInWishList) {
+      removeFromWishList(product?.variants[0]?.id)
+    } else {
+      addToWishList(product?.variants[0]?.id)
     }
   }
 
@@ -96,7 +132,25 @@ const ProductImages: FC<ProductImagesProps> = () => {
           ))}
         </Swiper>
       </div>
-      <div className='flex-1 lg:h-[415px] lg:w-[415px] max-w-[100vw] lg:max-w-[calc(100vw-2rem)]'>
+      <div className='flex-1 lg:h-[415px] lg:w-[415px] max-w-[100vw] lg:max-w-[calc(100vw-2rem)] relative'>
+        <div className='absolute top-2 left-2 z-10'>
+          <span className='flex items-center gap-1 bg-[#DA708A] text-white mt-2 text-xs px-2 py-1 rounded-md font-medium shadow'>
+            <IoIosHeart className='text-white text-base' />
+            Wishlisted by 50 people
+          </span>
+        </div>
+
+        <div className='absolute top-2 right-2 z-10'>
+          <ActionIcon
+            variant='subtle'
+            radius='xl'
+            loading={isAddingToWishList || isRemovingFromWishList}
+            onClick={handleHeartClick}
+            className='absolute top-2 right-2 z-10 lg:block hidden'
+          >
+            {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
+          </ActionIcon>
+        </div>
         <Swiper
           className=' w-full h-full'
           modules={[Navigation]}
@@ -150,6 +204,18 @@ const ProductImages: FC<ProductImagesProps> = () => {
             </SwiperSlide>
           ))}
         </Swiper>
+        <div className='absolute -bottom-4 left-1/2 transform -translate-x-1/2 z-10'>
+          <span className='flex items-center gap-1.5 sm:gap-2 bg-white text-[11px] sm:text-sm px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-md border border-gray-300 shadow-sm font-medium text-gray-700 whitespace-nowrap leading-tight min-w-[180px]'>
+            <Image
+              src='/images/svg/ok.svg'
+              alt='ok icon'
+              width={14}
+              height={14}
+              className='sm:w-[18px] sm:h-[18px] shrink-0'
+            />
+            <span className='truncate'>100+ units sold last month</span>
+          </span>
+        </div>
       </div>
     </div>
   )
