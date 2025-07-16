@@ -41,7 +41,6 @@ export default async function ModernLandingTemplate({
       <BestReviewedProduct />
       <ConsultSection />
       <BlogsSection posts={posts} />
-      <FeaturesSection />
     </div>
   )
 }

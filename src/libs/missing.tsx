@@ -13,6 +13,7 @@ import TopHeader from "@/components/layouts/navbar/top-header"
 import SubscriptionSection from "@/modules/old-landing/sections/subscription-section"
 import Link from "next/link"
 import { kyApi } from "@/api/ky-api"
+import FeaturesSection from "@/modules/landing/sections/features-section"
 
 // const ignoredPaths = [
 //   "/favicon.ico",
@@ -93,6 +94,7 @@ export default function Missing() {
           Go to Homepage
         </Link>
       </div>
+      <FeaturesSection />
       <SubscriptionSection />
       <Feedback />
       <Footer />
