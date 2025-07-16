@@ -1,10 +1,11 @@
 "use client"
+
 import { useSession } from "@/modules/auth/queries/use-session"
 import ProtectedLink from "@/modules/common/components/protected-link"
 import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
 import { useCheckReview } from "@/modules/product-review/queries/use-check-review"
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
-import { Anchor, Pagination } from "@mantine/core"
+import { Anchor, Divider, Pagination, Rating } from "@mantine/core"
 import { useState, type FC } from "react"
 import { FaStar } from "react-icons/fa"
 import ReviewProgress from "../components/progress"
@@ -25,9 +26,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
     customer?.id as string
   )
   const [page, setPage] = useState(1)
-  const { averageRating, isLoading: isLoadingAverageRating } = useAverageRating(
-    product?.id as string
-  )
+  const { averageRating } = useAverageRating(product?.id as string)
 
   const params = {
     page: page,
@@ -45,102 +44,104 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
 
   return (
     <>
-      <div className='space-y-2 ' id='ratings'>
-        <h2 className='text-xl font-bold'>Ratings & Reviews</h2>
-        {!hasReviewed && isReviewModuleEnabled ? (
+      <div className='space-y-2 text-center mt-6' id='ratings'>
+        <h2 className='text-xl font-bold'>Ratings</h2>
+        <p className='text-sm mb-2 font-medium text-gray-600'>
+          From {averageRating?.totalReviews || 0} customers
+        </p>
+        {!hasReviewed && isReviewModuleEnabled && (
           <ProtectedLink
             href={`/product/${product?.handle}/review`}
             className='text-blue-500 text-sm'
           >
             Write a review
           </ProtectedLink>
-        ) : null}
+        )}
       </div>
-      <div className='flex flex-wrap flex-col md:flex-row md:flex-nowrap'>
-        {/* Left Section: max-width 80%, aligned left */}
-        <div className='w-full md:w-1/2 md:max-w-[40%]'>
-          <div className='pr-6'>
-            <p className='text-sm mb-3'>Summary</p>
-            <div className='flex items-center gap-5'>
-              <div className='space-y-3 flex-1'>
-                <ReviewProgress
-                  value={averageRating?.ratingCounts[5] || 0}
-                  total={averageRating?.totalReviews || 0}
-                  label='5'
+
+      <div className='mt-5 flex justify-center'>
+        <div className='flex flex-col md:flex-row items-center md:items-start gap-8 max-w-4xl w-full px-4'>
+          {/* LEFT: Rating Average */}
+          <div className='my-auto flex flex-col justify-center items-start w-full md:w-1/3  '>
+            <div className='flex items-center space-x-3'>
+              <p className='text-4xl font-bold text-black leading-none mr-2'>
+                {averageRating?.averageRating?.toFixed(1) || "0.0"}
+                <span className='text-base text-gray-500 font-normal'>/5</span>
+              </p>
+              <div className='flex flex-col'>
+                <Rating
+                  readOnly
+                  value={Number(averageRating?.averageRating || 0)}
+                  fractions={2}
+                  color='yellow'
+                  size='md'
                 />
-                <ReviewProgress
-                  value={averageRating?.ratingCounts[4] || 0}
-                  total={averageRating?.totalReviews || 0}
-                  label='4'
-                />
-                <ReviewProgress
-                  value={averageRating?.ratingCounts[3] || 0}
-                  total={averageRating?.totalReviews || 0}
-                  label='3'
-                />
-                <ReviewProgress
-                  value={averageRating?.ratingCounts[2] || 0}
-                  total={averageRating?.totalReviews || 0}
-                  label='2'
-                />
-                <ReviewProgress
-                  value={averageRating?.ratingCounts[1] || 0}
-                  total={averageRating?.totalReviews || 0}
-                  label='1'
-                />
-              </div>
-              <div className='flex flex-1 md:flex-none justify-center items-center flex-col'>
-                <p className='text-2xl flex items-center gap-1 font-bold'>
-                  {averageRating?.averageRating?.toFixed(1)} <FaStar />
+                <p className='text-sm text-gray-500 font-medium mt-1'>
+                  Based on {averageRating?.totalReviews || 0} Reviews
                 </p>
-                <p className='text-sm'>{averageRating?.totalReviews} reviews</p>
               </div>
             </div>
           </div>
-        </div>
+          <Divider orientation='vertical' />
 
-        {/* Right Section: max-width 80%, centered */}
-        <div className='w-full md:w-1/2 md:max-w-[40%] md:mx-auto flex md:justify-center md:items-center md:p-5 text-xs mt-10 md:mt-0 text-center'>
-          <div>
-            Product reviews are managed by a third party to verify authenticity
-            and compliance with our{" "}
-            <Anchor
-              target='_blank'
-              className='text-blue-500 text-xs'
-              href='/ratings-and-review-guidelines'
-            >
-              Ratings & Reviews Guidelines
-            </Anchor>
+          <div className='w-full md:w-2/3'>
+            <div className='space-y-2'>
+              <ReviewProgress
+                value={averageRating?.ratingCounts[5] || 0}
+                total={averageRating?.totalReviews || 0}
+                label='5'
+              />
+              <ReviewProgress
+                value={averageRating?.ratingCounts[4] || 0}
+                total={averageRating?.totalReviews || 0}
+                label='4'
+              />
+              <ReviewProgress
+                value={averageRating?.ratingCounts[3] || 0}
+                total={averageRating?.totalReviews || 0}
+                label='3'
+              />
+              <ReviewProgress
+                value={averageRating?.ratingCounts[2] || 0}
+                total={averageRating?.totalReviews || 0}
+                label='2'
+              />
+              <ReviewProgress
+                value={averageRating?.ratingCounts[1] || 0}
+                total={averageRating?.totalReviews || 0}
+                label='1'
+              />
+            </div>
           </div>
         </div>
       </div>
 
-      <div className='mt-4'>
-        <div>
-          {reviews?.length!! > 0 && (
-            <p className='text-xs font-light'>
-              Viewing {reviews?.length || 0} of {meta?.total || 0} reviews
-            </p>
-          )}
-          <div className='divide-y-8 lg:divide-y'>
-            {reviews?.map((review) => (
-              <ReviewCard key={review.id} review={review} />
-            ))}
-          </div>
+      {/* Reviews Section */}
+      {/* <div className='mt-8 max-w-3xl mx-auto px-4'>
+        {reviews?.length && (
+          <p className='text-xs font-light mb-3 text-gray-500'>
+            Viewing {reviews.length} of {meta?.total || 0} reviews
+          </p>
+        )}
+
+        <div className='divide-y divide-gray-100'>
+          {reviews?.map((review) => (
+            <ReviewCard key={review.id} review={review} />
+          ))}
         </div>
 
-        <Pagination
-          className='mt-10 mb-10'
-          total={meta?.lastPage as number}
-          classNames={{
-            control: "!border-none font-bold",
-          }}
-          onChange={(page) => {
-            setPage(page)
-          }}
-          color='primary'
-        />
-      </div>
+        {meta?.lastPage && meta?.lastPage > 1 && (
+          <Pagination
+            className='mt-8'
+            total={meta?.lastPage}
+            onChange={(page) => setPage(page)}
+            classNames={{
+              control: "!border-none font-bold",
+            }}
+            color='primary'
+          />
+        )}
+      </div> */}
     </>
   )
 }

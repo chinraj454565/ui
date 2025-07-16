@@ -10,22 +10,31 @@ const TopBar: FC<TopBarProps> = () => {
   if (!show) return null
   return (
     <div className='bg-primary  relative py-1 w-full md:py-2 text-sm'>
-      <div className=' w-full px-4 mx-auto flex justify-between items-center text-white'>
+      <div className='w-full px-4 mx-auto max-w-[1560px]'>
         <Link
-          href='/search?q=mother-day '
-          className='w-full flex justify-between font-semibold items-center max-w-[1560px] mx-auto'
+          href='/search?q=mother-day'
+          className='flex justify-center md:justify-between items-center text-white font-semibold gap-4'
         >
-          <span>Free shipping over Rs. 1499 Returns are always on us! </span>
-          <span>Mother day offers flat 20% off on selected products</span>
-          <span> Free shipping over Rs. 1499 Returns are always on us!</span>
+          {/* Always shown (mobile and desktop) */}
+          <span className='text-center w-full md:w-auto'>
+            Free shipping over Rs. 1499 Returns are always on us!
+          </span>
+
+          {/* Only shown on desktop */}
+          <span className='hidden md:inline'>
+            Mother day offers flat 20% off on selected products
+          </span>
+          <span className='hidden md:inline'>
+            Free shipping over Rs. 1499 Returns are always on us!
+          </span>
         </Link>
-        <button
-          className='absolute right-5 top-1/2 -translate-y-1/2'
-          onClick={() => setShow(!show)}
-        >
-          <FaTimes className='text-white w-5 h-5' />
-        </button>
       </div>
+      <button
+        className='absolute right-5 top-1/2 -translate-y-1/2'
+        onClick={() => setShow(!show)}
+      >
+        <FaTimes className='text-white w-5 h-5' />
+      </button>
     </div>
   )
 }
