@@ -7,8 +7,6 @@ import { Navigation } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import { useProduct } from "../provider/product-provider"
 import { IoIosHeart } from "react-icons/io"
-import { CiHeart } from "react-icons/ci"
-import Image from "next/image"
 import { ActionIcon } from "@mantine/core"
 import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
 import { HiHeart, HiOutlineHeart } from "react-icons/hi2"
@@ -16,8 +14,8 @@ import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-
 import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-
-interface ProductImagesProps {}
+import Image from "next/image"
+import { cn } from "@/libs/cn"
 
 interface ProductImagesProps {}
 
@@ -32,7 +30,6 @@ const ProductImages: FC<ProductImagesProps> = () => {
     useAddToWishList()
   const { mutate: removeFromWishList, isPending: isRemovingFromWishList } =
     useRemoveFromWishList()
-
   const { data: isProductInWishList } = useIsProductInWishList(
     product?.variants[0]?.id
   )
@@ -54,14 +51,19 @@ const ProductImages: FC<ProductImagesProps> = () => {
     const variantId = product?.variants?.[0]?.id
     if (!variantId) return
     if (isProductInWishList) {
-      removeFromWishList(product?.variants[0]?.id)
+      removeFromWishList(variantId)
     } else {
-      addToWishList(product?.variants[0]?.id)
+      addToWishList(variantId)
     }
   }
 
+  const thumbnails = currentVariant?.images?.length
+    ? currentVariant.images
+    : product?.productImages || []
+
   return (
-    <div className='flex gap-4'>
+    <div className='flex flex-col lg:flex-row gap-4'>
+      {/* Desktop Thumbnails */}
       <div className='w-[100px] hidden lg:block'>
         <Swiper
           modules={[Navigation]}
@@ -70,13 +72,13 @@ const ProductImages: FC<ProductImagesProps> = () => {
           onSlideChange={(swiper) => setCurrentImage(swiper.activeIndex)}
           spaceBetween={5}
           direction='vertical'
-          className=' h-[415px]'
+          className='h-[415px]'
         >
           {currentVariant?.thumbnail ? (
             <SwiperSlide className='w-[100px] h-[100px] hover:cursor-pointer'>
               <div
-                onClick={() => handleThumbnailClick(-1)}
-                className='w-[100px] h-[100px] '
+                onClick={() => handleThumbnailClick(0)}
+                className='w-[100px] h-[100px]'
               >
                 <OImage
                   width={300}
@@ -92,8 +94,8 @@ const ProductImages: FC<ProductImagesProps> = () => {
             product?.thumbnail && (
               <SwiperSlide className='w-[100px] h-[100px] hover:cursor-pointer'>
                 <div
-                  onClick={() => handleThumbnailClick(-1)}
-                  className='w-[100px] h-[100px] '
+                  onClick={() => handleThumbnailClick(0)}
+                  className='w-[100px] h-[100px]'
                 >
                   <OImage
                     width={300}
@@ -107,17 +109,14 @@ const ProductImages: FC<ProductImagesProps> = () => {
               </SwiperSlide>
             )
           )}
-          {(currentVariant?.images?.length
-            ? currentVariant.images
-            : product?.productImages
-          )?.map((image, index) => (
+          {thumbnails.map((image, index) => (
             <SwiperSlide
-              className='w-[100px] h-[100px] hover:cursor-pointer'
               key={index}
+              className='w-[100px] h-[100px] hover:cursor-pointer'
             >
               <div
                 onClick={() => handleThumbnailClick(index + 1)}
-                className='w-[100px] h-[100px] '
+                className='w-[100px] h-[100px]'
               >
                 <OImage
                   width={200}
@@ -132,78 +131,75 @@ const ProductImages: FC<ProductImagesProps> = () => {
           ))}
         </Swiper>
       </div>
-      <div className='flex-1 lg:h-[415px] lg:w-[415px] max-w-[100vw] lg:max-w-[calc(100vw-2rem)] relative'>
-        <div className='absolute top-2 left-2 z-10'>
-          <span className='flex items-center gap-1 bg-[#DA708A] text-white mt-2 text-xs px-2 py-1 rounded-md font-medium shadow'>
-            <IoIosHeart className='text-white text-base' />
-            Wishlisted by 50 people
-          </span>
-        </div>
 
-        <div className='absolute top-2 right-2 z-10'>
-          <ActionIcon
-            variant='subtle'
-            radius='xl'
-            loading={isAddingToWishList || isRemovingFromWishList}
-            onClick={handleHeartClick}
-            className='absolute top-2 right-2 z-10 lg:block hidden'
-          >
-            {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
-          </ActionIcon>
-        </div>
+      {/* Main Image + Tags */}
+      <div className='flex-1  lg:h-[415px] lg:w-[415px] max-w-full max-h-[380px] mx-auto flex items-center justify-center'>
+        {/* Main Image Swiper */}
         <Swiper
-          className=' w-full h-full'
+          className='w-full h-full flex items-center justify-center relative'
           modules={[Navigation]}
           navigation={true}
           onSwiper={(swiper) => setSwiperRef(swiper)}
-          slidesPerView={"auto"}
-          breakpoints={{
-            1024: {
-              slidesPerView: 1,
-            },
-          }}
+          slidesPerView={1}
+          spaceBetween={10}
         >
           {currentVariant?.thumbnail ? (
-            <SwiperSlide className='w-[315px] h-full aspect-square'>
+            <SwiperSlide className='w-full flex justify-center items-center'>
               <OImage
                 src={currentVariant.thumbnail ?? "/no-image.jpg"}
                 width={500}
                 height={500}
                 alt={product?.title ?? ""}
-                className='border rounded border-gray-50 w-full h-full object-contain relative'
+                className='border rounded border-gray-50 w-full   aspect-square object-contain'
               />
             </SwiperSlide>
           ) : (
             product?.thumbnail && (
-              <SwiperSlide className='w-[315px] h-full aspect-square'>
+              <SwiperSlide className='w-full flex justify-center items-center'>
                 <OImage
                   src={product.thumbnail ?? "/no-image.jpg"}
                   width={500}
                   height={500}
                   alt={product?.title ?? ""}
-                  className='border rounded border-gray-50 w-full h-full object-contain relative'
+                  className='border rounded border-gray-50 w-full   aspect-square object-contain'
                 />
               </SwiperSlide>
             )
           )}
-          {(currentVariant?.images?.length
-            ? currentVariant.images
-            : product?.productImages
-          )?.map((image) => (
+          {thumbnails.map((image) => (
             <SwiperSlide
               key={image.id}
-              className='w-[315px] h-full aspect-square'
+              className='w-full flex justify-center items-center'
             >
               <OImage
                 src={image.image}
                 width={500}
                 height={500}
                 alt={product?.title ?? ""}
-                className='border rounded border-gray-50 w-full h-full object-contain relative'
+                className='border rounded border-gray-50 w-full   aspect-square object-contain'
               />
             </SwiperSlide>
           ))}
+          {/* Tags — absolute positioning */}
+          <div className='absolute top-2 left-2 z-10'>
+            <span className='flex items-center gap-1 bg-[#DA708A] text-white mt-2 text-xs px-2 py-1 rounded-md font-medium shadow'>
+              <IoIosHeart className='text-white text-base' />
+              Wishlisted by 50 people
+            </span>
+          </div>
+
+          <div className='absolute top-2 right-2 z-10'>
+            <ActionIcon
+              variant='subtle'
+              radius='xl'
+              loading={isAddingToWishList || isRemovingFromWishList}
+              onClick={handleHeartClick}
+            >
+              {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
+            </ActionIcon>
+          </div>
         </Swiper>
+
         <div className='absolute -bottom-4 left-1/2 transform -translate-x-1/2 z-10'>
           <span className='flex items-center gap-1.5 sm:gap-2 bg-white text-[11px] sm:text-sm px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-md border border-gray-300 shadow-sm font-medium text-gray-700 whitespace-nowrap leading-tight min-w-[180px]'>
             <Image
@@ -215,6 +211,30 @@ const ProductImages: FC<ProductImagesProps> = () => {
             />
             <span className='truncate'>100+ units sold last month</span>
           </span>
+        </div>
+      </div>
+
+      {/* Mobile Thumbnails */}
+      <div className='mt-3 block lg:hidden mx-auto w-full max-w-[560px]'>
+        <div className='flex gap-2 justify-center overflow-x-auto'>
+          {thumbnails?.map((img, index) => (
+            <div
+              key={index}
+              onClick={() => handleThumbnailClick(index + 1)}
+              className={cn(
+                "w-[75px] h-[75px] md:w-[110px] md:h-[110px] flex-shrink-0 cursor-pointer border-2 p-1",
+                currentImage === index + 1 ? "border-black" : "border-[#d9d9d9]"
+              )}
+            >
+              <OImage
+                width={60}
+                height={60}
+                src={img.image}
+                alt={product?.title ?? ""}
+                className='w-full h-full object-cover'
+              />
+            </div>
+          ))}
         </div>
       </div>
     </div>

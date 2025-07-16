@@ -39,6 +39,7 @@ import { useCart } from "@/modules/cart/providers/CartProvider"
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
 import Image from "next/image"
 import RewardPointsDisplay from "./reward-points"
+import ProductDescription from "./product-description"
 
 interface ProductDetailProps {}
 
@@ -208,122 +209,123 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const isLovesCountLoading = !product?._count
 
   return (
-    <div className='flex gap-2 px-3 flex-col h-full justify-between'>
-      <div className='flex flex-col gap-2'>
-        <div className='flex items-center gap-2 overflow-hidden'>
-          {isPriceLoading ? (
-            <div className='flex items-center gap-2 w-full'>
-              <Skeleton height={32} width='80%' />
-              <Skeleton height={24} width={50} radius='xl' />
-            </div>
-          ) : (
-            <Tooltip label={product?.title} multiline withArrow>
-              <h1 className='text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help'>
-                {product?.title}
-              </h1>
-            </Tooltip>
-          )}
-        </div>
-        <div className='flex items-center gap-2'>
-          {isReviewsLoading ? (
-            <div className='flex items-center gap-1 group'>
-              <Skeleton height={20} width={100} />
-              <Skeleton height={16} width={40} />
-              <Skeleton height={16} width={80} />
-            </div>
-          ) : (
-            <div
-              className='flex items-center gap-1 group'
-              onClick={() => {
-                const el = document.getElementById("related")
-                el?.scrollIntoView({ behavior: "smooth" })
-              }}
-            >
-              <button>
-                <Rating
-                  value={averageRatingData?.averageRating || 0}
-                  readOnly
-                  styles={{
-                    root: {},
-                    symbolBody: {
-                      cursor: "pointer",
-                      marginLeft: "5px 0 3px",
-                    },
-                  }}
-                />
-              </button>
-              <span className='mx-2 text-sm  cursor-pointer'>
-                {averageRatingData?.averageRating?.toFixed(1) || 0} / 5.0
-              </span>
-              <Divider orientation='vertical' />
-              <button
-                className='cursor-pointer ms-2'
+    <>
+      <div className='flex gap-2 px-3 flex-col h-full justify-between'>
+        <div className='flex flex-col gap-2'>
+          <div className='flex items-center gap-2 overflow-hidden'>
+            {isPriceLoading ? (
+              <div className='flex items-center gap-2 w-full'>
+                <Skeleton height={32} width='80%' />
+                <Skeleton height={24} width={50} radius='xl' />
+              </div>
+            ) : (
+              <Tooltip label={product?.title} multiline withArrow>
+                <h1 className='text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help'>
+                  {product?.title}
+                </h1>
+              </Tooltip>
+            )}
+          </div>
+          <div className='flex items-center gap-2'>
+            {isReviewsLoading ? (
+              <div className='flex items-center gap-1 group'>
+                <Skeleton height={20} width={100} />
+                <Skeleton height={16} width={40} />
+                <Skeleton height={16} width={80} />
+              </div>
+            ) : (
+              <div
+                className='flex items-center gap-1 group'
                 onClick={() => {
                   const el = document.getElementById("related")
                   el?.scrollIntoView({ behavior: "smooth" })
                 }}
               >
-                <span className='text-sm  border-b-2 border-transparent group-hover:border-gray-400 transition'>
-                  {averageRatingData?.totalReviews || 0} ratings & &nbsp;
-                  {reviews?.length} reviews
+                <button>
+                  <Rating
+                    value={averageRatingData?.averageRating || 0}
+                    readOnly
+                    styles={{
+                      root: {},
+                      symbolBody: {
+                        cursor: "pointer",
+                        marginLeft: "5px 0 3px",
+                      },
+                    }}
+                  />
+                </button>
+                <span className='mx-2 text-sm  cursor-pointer'>
+                  {averageRatingData?.averageRating?.toFixed(1) || 0} / 5.0
                 </span>
-              </button>
-            </div>
-          )}
-        </div>
-      </div>
-      {isReviewsLoading ? (
-        <div className='flex items-center gap-2'>
-          <div className='flex items-center gap-1 group'>
-            <Skeleton height={20} width={100} />
-            <Skeleton height={16} width={40} />
-            <Skeleton height={16} width={80} />
-          </div>
-        </div>
-      ) : (
-        product?.tags &&
-        product.tags.length > 0 && (
-          <div className='w-full flex flex-wrap gap-2 mt-2 max-w-[80%]'>
-            {product.tags.slice(0, 3).map((tag, index) => (
-              <div
-                key={`tags--${index}`}
-                className='flex items-center gap-2 py-1.5 text-green-800 text-sm font-medium mb-1'
-              >
-                <Image
-                  src='/images/svg/ok.svg'
-                  alt='ok icon'
-                  width={16}
-                  height={16}
-                />
-                {tag.tag.title}
+                <Divider orientation='vertical' />
+                <button
+                  className='cursor-pointer ms-2'
+                  onClick={() => {
+                    const el = document.getElementById("related")
+                    el?.scrollIntoView({ behavior: "smooth" })
+                  }}
+                >
+                  <span className='text-sm  border-b-2 border-transparent group-hover:border-gray-400 transition'>
+                    {averageRatingData?.totalReviews || 0} ratings & &nbsp;
+                    {reviews?.length} reviews
+                  </span>
+                </button>
               </div>
-            ))}
+            )}
           </div>
-        )
-      )}
-
-      <div className='flex max-w-md flex-col gap-2'>
-        {isPriceLoading ? (
-          <div className='flex flex-col gap-1'>
-            <div className='flex gap-2 items-center'>
-              <Skeleton height={32} width={100} />
-              <Skeleton height={20} width={80} />
-              <Skeleton height={20} width={60} />
+        </div>
+        {isReviewsLoading ? (
+          <div className='flex items-center gap-2'>
+            <div className='flex items-center gap-1 group'>
+              <Skeleton height={20} width={100} />
+              <Skeleton height={16} width={40} />
+              <Skeleton height={16} width={80} />
             </div>
-            <Skeleton height={16} width={150} />
           </div>
         ) : (
-          <Amount variant={currentVariant} />
+          product?.tags &&
+          product.tags.length > 0 && (
+            <div className='w-full flex flex-wrap gap-2 mt-2 max-w-[80%]'>
+              {product.tags.slice(0, 3).map((tag, index) => (
+                <div
+                  key={`tags--${index}`}
+                  className='flex items-center gap-2 py-1.5 text-green-800 text-sm font-medium mb-1'
+                >
+                  <Image
+                    src='/images/svg/ok.svg'
+                    alt='ok icon'
+                    width={16}
+                    height={16}
+                  />
+                  {tag.tag.title}
+                </div>
+              ))}
+            </div>
+          )
         )}
-      </div>
 
-      <RewardPointsDisplay
-        amount={currentVariant?.currentPrice ?? 0}
-        checkMinCartTotal={false}
-      />
-      <Divider className='my-3' />
+        <div className='flex max-w-md flex-col gap-2'>
+          {isPriceLoading ? (
+            <div className='flex flex-col gap-1'>
+              <div className='flex gap-2 items-center'>
+                <Skeleton height={32} width={100} />
+                <Skeleton height={20} width={80} />
+                <Skeleton height={20} width={60} />
+              </div>
+              <Skeleton height={16} width={150} />
+            </div>
+          ) : (
+            <Amount variant={currentVariant} />
+          )}
+        </div>
 
-      {/* {isInventoryLoading ? (
+        <RewardPointsDisplay
+          amount={currentVariant?.currentPrice ?? 0}
+          checkMinCartTotal={false}
+        />
+        <Divider className='my-3' />
+
+        {/* {isInventoryLoading ? (
         <div className='flex items-center gap-2'>
           <Skeleton height={16} width={16} radius='xl' />
           <Skeleton height={16} width={80} />
@@ -342,8 +344,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </div>
       )} */}
 
-      {/* Desktop View Cart Button */}
-      {/* <div className='md:flex items-center justify-between hidden'>
+        {/* Desktop View Cart Button */}
+        {/* <div className='md:flex items-center justify-between hidden'>
         <div className='flex flex-col flex-1 max-w-md gap-2'>
           <div className='flex w-full gap-2'>
             {isInventoryLoading ? (
@@ -444,182 +446,193 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         )}
       </div> */}
 
-      <div className='flex w-full gap-4 items-center'>
-        {/* Quantity Selector */}
-        <div className='flex items-center border border-gray-300  overflow-hidden px-2 rounded-sm'>
-          <Button
-            variant='subtle'
-            size='md'
-            px={0}
-            className='w-10 h-[42px] text-lg'
-            onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
-            disabled={quantity <= 1 || isOutOfStock || isItemMoreThan100InCart}
-            styles={{
-              root: {
-                backgroundColor: "transparent",
-                "&:hover": {
+        <div className='flex w-full gap-4 items-center'>
+          {/* Quantity Selector */}
+          <div className='flex items-center border border-gray-300  overflow-hidden px-2 rounded-sm'>
+            <Button
+              variant='subtle'
+              size='md'
+              px={0}
+              className='w-10 h-[42px] text-lg'
+              onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
+              disabled={
+                quantity <= 1 || isOutOfStock || isItemMoreThan100InCart
+              }
+              styles={{
+                root: {
                   backgroundColor: "transparent",
-                  color: "inherit",
+                  "&:hover": {
+                    backgroundColor: "transparent",
+                    color: "inherit",
+                  },
                 },
-              },
-            }}
-          >
-            −
-          </Button>
+              }}
+            >
+              −
+            </Button>
 
-          <input
-            type='string'
-            min={1}
-            max={100}
-            value={quantity}
+            <input
+              type='string'
+              min={1}
+              max={100}
+              value={quantity}
+              disabled={isOutOfStock || isItemMoreThan100InCart}
+              className='w-12 h-[42px] text-center text-sm focus:outline-none   border-gray-300'
+            />
+
+            <Button
+              variant='subtle'
+              size='md'
+              px={0}
+              className='w-10 h-[42px] text-lg'
+              onClick={() => setQuantity((prev) => Math.min(100, prev + 1))}
+              disabled={
+                quantity >= 100 || isOutOfStock || isItemMoreThan100InCart
+              }
+              styles={{
+                root: {
+                  backgroundColor: "transparent",
+                  "&:hover": {
+                    backgroundColor: "transparent",
+                    color: "inherit",
+                  },
+                },
+              }}
+            >
+              +
+            </Button>
+          </div>
+
+          {/* Add To Bag */}
+          <Button
+            onClick={handleAddToBasket}
+            fullWidth
+            size='md'
+            radius='sm'
+            h={42}
+            className='tracking-wide font-medium text-sm'
+            color='primary'
             disabled={isOutOfStock || isItemMoreThan100InCart}
-            className='w-12 h-[42px] text-center text-sm focus:outline-none   border-gray-300'
-          />
-
-          <Button
-            variant='subtle'
-            size='md'
-            px={0}
-            className='w-10 h-[42px] text-lg'
-            onClick={() => setQuantity((prev) => Math.min(100, prev + 1))}
-            disabled={
-              quantity >= 100 || isOutOfStock || isItemMoreThan100InCart
-            }
-            styles={{
-              root: {
-                backgroundColor: "transparent",
-                "&:hover": {
-                  backgroundColor: "transparent",
-                  color: "inherit",
-                },
-              },
-            }}
+            style={{ textTransform: "uppercase" }}
           >
-            +
+            Add to Bag
           </Button>
         </div>
 
-        {/* Add To Bag */}
-        <Button
-          onClick={handleAddToBasket}
-          fullWidth
-          size='md'
-          radius='sm'
-          h={42}
-          className='tracking-wide font-medium text-sm'
-          color='primary'
-          disabled={isOutOfStock || isItemMoreThan100InCart}
-          style={{ textTransform: "uppercase" }}
-        >
-          Add to Bag
-        </Button>
-      </div>
-
-      {/* Mobile View Cart Button */}
-      <div className='bottom-[64px] flex gap-0.5 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-2'>
-        <div className='flex flex-col flex-1 gap-0.5'>
-          <div className='flex w-full gap-0.5'>
-            {isInventoryLoading ? (
-              <div className='flex w-full gap-2'>
-                <div className='flex flex-1'>
-                  <Skeleton height={32} width={68} className='rounded-l-full' />
-                  <Skeleton
-                    height={32}
-                    width='100%'
-                    className='rounded-r-full'
-                  />
-                </div>
-                <Skeleton height={32} width={80} className='rounded-full' />
-              </div>
-            ) : (
-              <>
-                {!isOutOfStock && product?.handle && (
-                  <div className='w-[100px]'>
-                    <BuyNow
-                      handler={product.handle}
-                      size='compact-lg'
-                      className='text-center uppercase tracking-wide font-normal text-sm'
+        {/* Mobile View Cart Button */}
+        <div className='bottom-[64px] flex gap-0.5 items-center md:hidden shadow-[0_0px_20px_0px_rgba(0,0,0,0.5)] bg-white z-[10] py-2 fixed left-0 w-full px-2'>
+          <div className='flex flex-col flex-1 gap-0.5'>
+            <div className='flex w-full gap-0.5'>
+              {isInventoryLoading ? (
+                <div className='flex w-full gap-2'>
+                  <div className='flex flex-1'>
+                    <Skeleton
+                      height={32}
+                      width={68}
+                      className='rounded-l-full'
+                    />
+                    <Skeleton
+                      height={32}
+                      width='100%'
+                      className='rounded-r-full'
                     />
                   </div>
-                )}
+                  <Skeleton height={32} width={80} className='rounded-full' />
+                </div>
+              ) : (
+                <>
+                  {!isOutOfStock && product?.handle && (
+                    <div className='w-[100px]'>
+                      <BuyNow
+                        handler={product.handle}
+                        size='compact-lg'
+                        className='text-center uppercase tracking-wide font-normal text-sm'
+                      />
+                    </div>
+                  )}
 
-                <div className='flex flex-1'>
-                  <NativeSelect
-                    classNames={{
-                      wrapper: "h-full",
-                      input: `h-full rounded-none rounded-l-full w-[50px] pl-[15px] disabled:cursor-not-allowed
+                  <div className='flex flex-1'>
+                    <NativeSelect
+                      classNames={{
+                        wrapper: "h-full",
+                        input: `h-full rounded-none rounded-l-full w-[50px] pl-[15px] disabled:cursor-not-allowed
               ${
                 isOutOfStock
                   ? "bg-gray-100 text-gray-500"
                   : "bg-[#AE235B] hover:bg-[#77183E] text-white"
               }`,
-                    }}
-                    rightSection={
-                      <IoChevronDown
-                        className={`w-3 h-3 ${
-                          isOutOfStock ? "text-gray-500" : "text-white"
-                        }`}
-                      />
-                    }
-                    rightSectionWidth={20}
-                    variant='unstyled'
-                    value={quantity}
-                    size='compact-lg'
-                    onChange={(event) => setQuantity(event.target.value)}
-                    data={safeQuantityOptions}
-                    disabled={isOutOfStock || isItemMoreThan100InCart}
-                  />
-
-                  {isOutOfStock ? (
-                    <Button
-                      disabled
-                      variant='light'
+                      }}
+                      rightSection={
+                        <IoChevronDown
+                          className={`w-3 h-3 ${
+                            isOutOfStock ? "text-gray-500" : "text-white"
+                          }`}
+                        />
+                      }
+                      rightSectionWidth={20}
+                      variant='unstyled'
+                      value={quantity}
                       size='compact-lg'
-                      className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
-                    >
-                      Sold out
-                    </Button>
-                  ) : (
-                    <>
-                      <Divider orientation='vertical' />
+                      onChange={(event) =>
+                        setQuantity(Number(event.target.value))
+                      }
+                      data={safeQuantityOptions}
+                      disabled={isOutOfStock || isItemMoreThan100InCart}
+                    />
+
+                    {isOutOfStock ? (
                       <Button
-                        onClick={handleAddToBasket}
+                        disabled
+                        variant='light'
                         size='compact-lg'
-                        className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
-                        color='primary'
-                        disabled={isItemMoreThan100InCart}
+                        className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
                       >
-                        Add to Basket
+                        Sold out
                       </Button>
-                    </>
-                  )}
-                </div>
-              </>
-            )}
+                    ) : (
+                      <>
+                        <Divider orientation='vertical' />
+                        <Button
+                          onClick={handleAddToBasket}
+                          size='compact-lg'
+                          className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
+                          color='primary'
+                          disabled={isItemMoreThan100InCart}
+                        >
+                          Add to Basket
+                        </Button>
+                      </>
+                    )}
+                  </div>
+                </>
+              )}
+            </div>
+
+            {!isInventoryLoading &&
+              isOutOfStock &&
+              customer?.email &&
+              currentVariant?.id && (
+                <NotifyMeButton
+                  email={customer.email}
+                  variantId={currentVariant.id}
+                />
+              )}
           </div>
 
-          {!isInventoryLoading &&
-            isOutOfStock &&
-            customer?.email &&
-            currentVariant?.id && (
-              <NotifyMeButton
-                email={customer.email}
-                variantId={currentVariant.id}
-              />
-            )}
+          {isPriceLoading ? (
+            <Skeleton height={40} width={40} radius='xl' />
+          ) : (
+            <ProductDetailWishlist
+              variantId={currentVariant?.id as string}
+              wishlistCount={wishlistCount}
+              setWishlistCount={setWishlistCount}
+            />
+          )}
         </div>
-
-        {isPriceLoading ? (
-          <Skeleton height={40} width={40} radius='xl' />
-        ) : (
-          <ProductDetailWishlist
-            variantId={currentVariant?.id as string}
-            wishlistCount={wishlistCount}
-            setWishlistCount={setWishlistCount}
-          />
-        )}
       </div>
-    </div>
+      
+      
+    </>
   )
 }
 
