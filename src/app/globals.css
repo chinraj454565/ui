@@ -1,6 +1,7 @@
 @layer tailwind {
   @tailwind base;
 }
+
 @tailwind components;
 @tailwind utilities;
 
@@ -12,12 +13,15 @@
 
 /* Hide scrollbar for a cleaner appearance */
 .hide-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none;
+  /* IE and Edge */
+  scrollbar-width: none;
+  /* Firefox */
 }
 
 .hide-scrollbar::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
+  display: none;
+  /* Chrome, Safari and Opera */
 }
 
 @media (max-width: 768px) {
@@ -26,50 +30,42 @@
   }
 }
 
-.custom-swiper-next,
-.custom-swiper-prev {
-  @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm;
+@media (min-width: 768px) {
+
+  .products-carousel:hover .swiper-button-next,
+  .products-carousel:hover .swiper-button-prev {
+    @apply !opacity-100;
+  }
+
+  .products-carousel .swiper-button-next,
+  .products-carousel .swiper-button-prev {
+    @apply !opacity-0 transition-opacity duration-200;
+  }
 }
 
-.custom-swiper-next::after {
-  @apply !text-black;
+.swiper-button-next,
+.swiper-button-prev {
+  @apply !bg-white !text-black !w-10 !h-10 flex items-center justify-center rounded-full shadow-lg text-lg z-10 transition hover:shadow-xl;
 }
 
-.swiper.swiper-vertical .custom-swiper-next {
+.swiper.swiper-vertical .swiper-button-next {
   @apply !top-[90%] !-translate-x-1/2 !rotate-90;
 }
 
-.swiper.swiper-vertical .custom-swiper-prev {
+.swiper.swiper-vertical .swiper-button-prev {
   @apply !top-[10%] !translate-x-1/2 !rotate-90;
 }
 
-.custom-swiper-next {
-  @apply !-right-5;
-}
-
-.custom-swiper-prev {
-  @apply !-left-5;
-}
-
-@media (max-width: 768px) {
-  .custom-swiper-next {
-    @apply !right-2;
-  }
-
-  .custom-swiper-prev {
-    @apply !left-2;
-  }
-}
-
-.custom-swiper-next:after,
-.custom-swiper-prev:after {
-  @apply !text-lg !font-bold !inline-block !px-3;
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  @apply !text-black !text-lg !font-bold !inline-block !px-3;
 }
 
 .swiper-button-disabled,
 .swiper-button-lock {
   @apply !hidden;
 }
+
 
 .bg-real-life-card::before {
   content: "";
@@ -78,13 +74,11 @@
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.5) 0%,
-    rgba(0, 0, 0, 0) 20%,
-    rgba(0, 0, 0, 0) 80%,
-    rgba(0, 0, 0, 0.5) 100%
-  );
+  background-image: linear-gradient(to bottom,
+      rgba(0, 0, 0, 0.5) 0%,
+      rgba(0, 0, 0, 0) 20%,
+      rgba(0, 0, 0, 0) 80%,
+      rgba(0, 0, 0, 0.5) 100%);
 }
 
 select {
@@ -132,89 +126,6 @@ select {
   @apply transition-all duration-300;
 }
 
-/* Landing carousel specific navigation styling */
-.landing-carousel .custom-swiper-next,
-.landing-carousel .custom-swiper-prev {
-  @apply !w-12 !h-12 !bg-white !text-gray-800 !rounded-full !shadow-lg;
-  @apply !border-2 !border-gray-200 !opacity-90 hover:!opacity-100;
-  @apply !transition-all !duration-300 hover:!scale-110;
-  @apply !top-1/2 !-translate-y-1/2;
-  @apply !mt-0;
-}
-
-.landing-carousel .custom-swiper-next:after,
-.landing-carousel .custom-swiper-prev:after {
-  @apply !text-gray-800 !text-lg !font-bold;
-}
-
-.landing-carousel .custom-swiper-next {
-  @apply !right-4;
-}
-
-.landing-carousel .custom-swiper-prev {
-  @apply !left-4;
-}
-
-.landing-carousel .swiper-button-disabled {
-  @apply !opacity-30 !cursor-not-allowed;
-}
-
-/* Landing carousel pagination styling - Override any global pagination hiding */
-.landing-carousel .swiper-pagination {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 8px !important;
-  margin-top: 16px !important;
-  visibility: visible !important;
-  position: relative !important;
-  bottom: auto !important;
-}
-
-.landing-carousel .landing-pagination-bullet {
-  display: block !important;
-  width: 8px !important;
-  height: 8px !important;
-  border-radius: 50% !important;
-  background: #d1d5db !important;
-  opacity: 1 !important;
-  transition: all 0.3s ease !important;
-  cursor: pointer !important;
-  margin: 0 !important;
-  visibility: visible !important;
-}
-
-.landing-carousel .landing-pagination-bullet:hover {
-  background: #9ca3af !important;
-}
-
-.landing-carousel .landing-pagination-bullet-active {
-  background: #000000 !important;
-  width: 24px !important;
-  height: 8px !important;
-  border-radius: 4px !important;
-}
-
-/* Hide navigation on mobile, show on hover on desktop */
-@media (max-width: 768px) {
-  .landing-carousel .custom-swiper-next,
-  .landing-carousel .custom-swiper-prev {
-    @apply !hidden;
-  }
-}
-
-@media (min-width: 768px) {
-  .landing-carousel .custom-swiper-next,
-  .landing-carousel .custom-swiper-prev {
-    @apply !opacity-0;
-  }
-
-  .landing-carousel:hover .custom-swiper-next,
-  .landing-carousel:hover .custom-swiper-prev {
-    @apply !opacity-90;
-  }
-}
-
 /* Table for prose */
 
 /* Prose class extensions for tables - for backward compatibility */
@@ -244,20 +155,8 @@ select {
 .no-scrollbar::-webkit-scrollbar {
   display: none;
 }
+
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
-}
-
-.custom-swiper-next-offers {
-  @apply !-right-[108px];
-}
-
-/* Review swiper specific styles */
-.review-swiper .swiper-button-disabled {
-  @apply !hidden;
-}
-
-.review-swiper .swiper-button-lock {
-  @apply !hidden;
 }

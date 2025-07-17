@@ -21,7 +21,7 @@ const imageUrls = [
 
 const RealCustomerMedia: FC = () => {
   return (
-    <div className='container'>
+    <div className='container mt-4 lg:mt-0'>
       <h2 className='text-lg font-semibold mb-4'>Media from Real Customer</h2>
 
       <Swiper

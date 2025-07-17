@@ -67,7 +67,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
       <div className='w-[100px] hidden lg:block'>
         <Swiper
           modules={[Navigation]}
-          navigation={true}
+          navigation={false}
           slidesPerView={4}
           onSlideChange={(swiper) => setCurrentImage(swiper.activeIndex)}
           spaceBetween={5}
@@ -133,12 +133,12 @@ const ProductImages: FC<ProductImagesProps> = () => {
       </div>
 
       {/* Main Image + Tags */}
-      <div className='flex-1  lg:h-[415px] lg:w-[415px] max-w-full max-h-[380px] mx-auto flex items-center justify-center'>
+      <div className='flex-1  lg:h-[415px] lg:w-[415px] max-w-full max-h-[380px] mx-auto flex items-center justify-center relative'>
         {/* Main Image Swiper */}
         <Swiper
           className='w-full h-full flex items-center justify-center relative'
           modules={[Navigation]}
-          navigation={true}
+          navigation={false}
           onSwiper={(swiper) => setSwiperRef(swiper)}
           slidesPerView={1}
           spaceBetween={10}
@@ -199,7 +199,6 @@ const ProductImages: FC<ProductImagesProps> = () => {
             </ActionIcon>
           </div>
         </Swiper>
-
         <div className='absolute -bottom-4 left-1/2 transform -translate-x-1/2 z-10'>
           <span className='flex items-center gap-1.5 sm:gap-2 bg-white text-[11px] sm:text-sm px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-md border border-gray-300 shadow-sm font-medium text-gray-700 whitespace-nowrap leading-tight min-w-[180px]'>
             <Image
@@ -215,20 +214,20 @@ const ProductImages: FC<ProductImagesProps> = () => {
       </div>
 
       {/* Mobile Thumbnails */}
-      <div className='mt-3 block lg:hidden mx-auto w-full max-w-[560px]'>
+      <div className='mt-3 block lg:hidden mx-auto w-full max-w-full '>
         <div className='flex gap-2 justify-center overflow-x-auto'>
           {thumbnails?.map((img, index) => (
             <div
               key={index}
               onClick={() => handleThumbnailClick(index + 1)}
               className={cn(
-                "w-[75px] h-[75px] md:w-[110px] md:h-[110px] flex-shrink-0 cursor-pointer border-2 p-1",
+                "w-[50px] h-[50px] md:w-[110px] md:h-[110px] flex-shrink-0 cursor-pointer border-2 p-1",
                 currentImage === index + 1 ? "border-black" : "border-[#d9d9d9]"
               )}
             >
               <OImage
-                width={60}
-                height={60}
+                width={50}
+                height={50}
                 src={img.image}
                 alt={product?.title ?? ""}
                 className='w-full h-full object-cover'
