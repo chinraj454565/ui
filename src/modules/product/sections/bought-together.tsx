@@ -64,7 +64,7 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
               return (
                 <SwiperSlide
                   key={product.id}
-                  className='h-auto w-[300px] min-w-[300px] max-w-[300px] py-2'
+                  className='h-auto w-[300px] min-w-[300px] max-w-[300px] sm:w-[260px] sm:min-w-[260px] sm:max-w-[260px]  py-2'
                 >
                   <HorizontalSearchCard product={product} bgColor={bgColor} />
                 </SwiperSlide>

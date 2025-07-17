@@ -88,14 +88,13 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
       <div className='container'>
         {/* <CompareProduct /> */}
         <SimilarProducts productId={product?.id} />
-        <Divider className='my-4' id='related' />
+        <Divider className='my-4 ' id='related' />
         {/* <Questions /> */}
         {/* <RelatedContent /> */}
         <Reviews handler={handler} />
-        <Divider className='my-8' />
+        <Divider className='my-8 hidden lg:block' />
         <RealCustomerMedia />
 
-        <Divider className='my-4 mb-8' />
         <ReviewSlider />
         {/* <Reallife /> */}
         {/* <Divider className='mt-10' /> */}
