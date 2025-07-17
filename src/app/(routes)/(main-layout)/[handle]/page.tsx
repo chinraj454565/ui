@@ -6,14 +6,8 @@ import { notFound } from "next/navigation"
 
 export const generateStaticParams = async () => {
   const client = new PageClient()
-
-  try {
-    const pages = await client.all()
-    return pages.data?.map((page) => ({ handle: page.handle })) ?? []
-  } catch (error) {
-    console.error("Error in generateStaticParams:", error)
-    return []
-  }
+  const pages = await client.all()
+  return pages.data?.map((page) => ({ handle: page.handle })) ?? []
 }
 
 export const generateMetadata = async ({
@@ -62,39 +56,23 @@ export const generateMetadata = async ({
 
 export default async function Page({ params }: { params: { handle: string } }) {
   const client = new PageClient()
-  let page
-
-  try {
-    page = await client.one(params.handle)
-    if (!page.data) {
-      return {
-        title: "Page Not Found",
-        description: "This page is not available.",
-        openGraph: {
-          title: "Page Not Found",
-          description: "This page is not available.",
-        },
-      }
-    }
-    if (page.statusCode === 404 || !page.data) return notFound()
-  } catch (err) {
-    console.error("Error in generateStaticParams:", err)
-    // Return an empty array to prevent build errors
-    return []
+  const page = await client.one(params.handle)
+  if (page.statusCode === 404) {
+    return notFound()
   }
+  const pageData = page?.data
 
-  const pageData = page.data
   return (
     <>
       {pageData?.template === "html" ? (
-        <div className='container'>
+        <div className=''>
           <ShadowDOMComponent
             htmlContent={pageData?.content ?? ""}
             type='html'
           />
         </div>
       ) : (
-        <article className='max-w-7xl mx-auto py-10 px-4 container'>
+        <article className='max-w-7xl mx-auto py-10 px-4'>
           <div className='prose max-w-none'>
             <ShadowDOMComponent
               htmlContent={pageData?.content ?? ""}

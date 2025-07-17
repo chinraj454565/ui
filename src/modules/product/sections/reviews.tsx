@@ -60,7 +60,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
       </div>
 
       <div className='mt-5 flex justify-center'>
-        <div className='flex flex-col md:flex-row items-center md:items-start gap-8 max-w-4xl w-full px-4'>
+        <div className='flex flex-col md:flex-row items-center md:items-start lg:gap-8 gap:2 max-w-4xl w-full px-4'>
           {/* LEFT: Rating Average */}
           <div className='my-auto flex flex-col justify-center items-start w-full md:w-1/3  '>
             <div className='flex items-center space-x-3'>

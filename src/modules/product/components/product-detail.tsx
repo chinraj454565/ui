@@ -285,11 +285,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         ) : (
           product?.tags &&
           product.tags.length > 0 && (
-            <div className='w-full flex flex-wrap gap-2 mt-2 max-w-[80%]'>
+            <div className='w-full flex flex-wrap gap-2 mt-1 max-w-[80%]'>
               {product.tags.slice(0, 3).map((tag, index) => (
                 <div
                   key={`tags--${index}`}
-                  className='flex items-center gap-2 py-1.5 text-green-800 text-sm font-medium mb-1'
+                  className='flex items-center gap-2  text-green-800 text-sm font-medium mb-1'
                 >
                   <Image
                     src='/images/svg/ok.svg'
@@ -630,8 +630,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           )}
         </div>
       </div>
-      
-      
     </>
   )
 }
