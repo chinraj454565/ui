@@ -10,6 +10,10 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* Hide scrollbar for a cleaner appearance */
 .hide-scrollbar {
   -ms-overflow-style: none; /* IE and Edge */

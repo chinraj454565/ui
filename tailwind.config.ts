@@ -25,6 +25,7 @@ const config: Config = {
         primaryRedLight: "#FEF6F6",
         primaryBlueLight: "#F1FBFC",
         primaryGreenLight: "#F1FAF5",
+        borderPrimary: "#AEAEAE",
       },
       boxShadow: {
         card: "rgba(0, 0, 0, 0.2) 0px 0px 6px",

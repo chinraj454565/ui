@@ -30,10 +30,20 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = () => {
     search: searchTerm,
     searchFields: "title,description",
   })
+
+  const bgColors = [
+    "#FDF4DD",
+    "#FFF2F2",
+    "#FBEBE0",
+    "#FFD4DA",
+    "#E2F2FF",
+    "#F4FFCE",
+    "#DDFFFB",
+  ]
   return (
     <div className='container my-8'>
       <div className='flex items-center  justify-between'>
-        <SectionHeading title='Best seller products' />
+        <SectionHeading title='Our Best seller products' />
         <Link href='/products' className='flex items-center gap-2 font-medium'>
           View all <LuChevronRight />
         </Link>
@@ -82,7 +92,11 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = () => {
               <ProductHorizontalCardLoader key={index} />
             ))
           : products?.map((product, index) => (
-              <ProductHorizontalCard key={index} product={product} />
+              <ProductHorizontalCard
+                key={index}
+                product={product}
+                bgColor={bgColors[index % bgColors.length]}
+              />
             )) ?? []}
       </CustomSwiper>
 
@@ -103,7 +117,11 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = () => {
               <ProductHorizontalCardLoader key={index} />
             ))
           : products2?.map((product, index) => (
-              <ProductHorizontalCard key={index} product={product} />
+              <ProductHorizontalCard
+                key={index}
+                product={product}
+                bgColor={bgColors[index % bgColors.length]}
+              />
             )) ?? []}
       </CustomSwiper>
     </div>

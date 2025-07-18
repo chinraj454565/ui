@@ -20,19 +20,19 @@ const EmailSignInTemplate: FC<EmailSignInTemplateProps> = () => {
 
   return (
     <div
-      className={`transition-opacity duration-700 ${
+      className={`transition-opacity duration-700  ${
         showContent ? "opacity-100" : "opacity-0"
       }`}
     >
       <SignInEmailForm storeTitle={storeTitle} />
 
-      <div className='my-4 text-center text-gray-500 text-sm'>
+      <div className='my-1 text-center text-gray-500 text-sm'>
         Or login with
       </div>
 
       <SocialLogin />
 
-      <div className='mt-4 text-center text-sm'>
+      <div className=' text-center text-sm'>
         Don’t have an account?{" "}
         <button
           onClick={() =>

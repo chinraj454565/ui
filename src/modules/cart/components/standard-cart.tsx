@@ -15,58 +15,49 @@ const StandardCart: FC<StandardCartProps> = (props) => {
   const { cart, isLoading } = useCart()
 
   return (
-    <Card shadow='xl' className='shadow-card w-full'>
-      {cart?.lineItems.length!! > 0 && !isLoading && (
-        <>
-          <Card.Section className='border-b py-3 flex items-center px-4 gap-4'>
-            <IconStandardCart size={24} color='#000000' />
-            <p className='text-xl font-bold'>
-              Get It Shipped ({cart?.lineItems?.length})
-            </p>
-          </Card.Section>
+    <>
+      <Card className='border border-borderPrimary w-full rounded-lg'>
+        {cart?.lineItems.length!! > 0 && !isLoading && (
+          <>
+            <Card.Section className='p-4'>
+              <div className='divide-y'>
+                {cart?.lineItems?.map((e) => {
+                  return <CartProduct lineItem={e} key={e.id} />
+                })}
+              </div>
+            </Card.Section>
+          </>
+        )}
+        {cart?.lineItems.length == 0 && !isLoading && (
+          <Card.Section className='p-10'>
+            <div className='flex flex-col items-center justify-center gap-2'>
+              <p className='text-xl max-w-md text-center font-semibold'>
+                Your basket is currently empty.
+              </p>
 
-          <Card.Section className='p-4'>
-            <div className='divide-y'>
-              {cart?.lineItems?.map((e) => {
-                return <CartProduct lineItem={e} key={e.id} />
-              })}
+              <Button component={Link} href='/' color='primary'>
+                Shop Now
+              </Button>
             </div>
           </Card.Section>
-        </>
-      )}
-      {cart?.lineItems.length == 0 && !isLoading && (
-        <Card.Section className='p-10'>
-          <div className='flex flex-col items-center justify-center gap-2'>
-            <p className='text-xl max-w-md text-center font-semibold'>
-              Your basket is currently empty.
-            </p>
+        )}
 
-            <Button component={Link} href='/' color='primary'>
-              Shop Now
-            </Button>
-          </div>
-        </Card.Section>
-      )}
-
-      {isLoading && (
-        <>
-          <Card.Section className='border-b py-3 flex items-center px-4 gap-4'>
-            <IconStandardCart size={24} color='#000000' />
-            <Skeleton height={24} width={200} />
-          </Card.Section>
-          <Card.Section className='border-b py-3 flex items-center px-4 gap-4'>
-            <Skeleton height={16} width={300} />
-          </Card.Section>
-          <Card.Section className='p-4'>
-            <div className='divide-y'>
-              <CartProductLoader />
-              <CartProductLoader />
-              <CartProductLoader />
-            </div>
-          </Card.Section>
-        </>
-      )}
-    </Card>
+        {isLoading && (
+          <>
+            <Card.Section className='border-b py-3 flex items-center px-4 gap-4'>
+              <Skeleton height={16} width={300} />
+            </Card.Section>
+            <Card.Section className='p-4'>
+              <div className='divide-y'>
+                <CartProductLoader />
+                <CartProductLoader />
+                <CartProductLoader />
+              </div>
+            </Card.Section>
+          </>
+        )}
+      </Card>
+    </>
   )
 }
 

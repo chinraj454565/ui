@@ -1,5 +1,4 @@
 import { api } from "@/api"
-import { Button } from "@mantine/core"
 import type { FC } from "react"
 import { FaApple } from "react-icons/fa6"
 import { FcGoogle } from "react-icons/fc"
@@ -8,27 +7,21 @@ interface SocialLoginProps {}
 
 const SocialLogin: FC<SocialLoginProps> = () => {
   return (
-    <>
-      <Button
-        fullWidth
-        variant='outline'
-        className='border-gray-300 text-sm py-2'
+    <div className='flex gap-4 justify-center'>
+      <div
+        className='cursor-pointer p-2 rounded-full hover:bg-gray-100 transition'
         onClick={() => api.auth.loginWithGoogle()}
-        leftSection={<FcGoogle className='text-xl' />}
       >
-        Google
-      </Button>
+        <FcGoogle className='text-4xl' />
+      </div>
 
-      <Button
-        fullWidth
-        variant='outline'
-        className='border-gray-300 text-sm py-2'
-        onClick={() => api.auth.loginWithApple?.()} // updated to Apple
-        leftSection={<FaApple className='text-black text-xl' />}
+      <div
+        className='cursor-pointer p-2 rounded-full hover:bg-gray-100 transition'
+        onClick={() => api.auth.loginWithApple?.()}
       >
-        Apple
-      </Button>
-    </>
+        <FaApple className='text-4xl text-black' />
+      </div>
+    </div>
   )
 }
 

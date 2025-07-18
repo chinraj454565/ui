@@ -15,7 +15,7 @@ const CartPage: FC<CartPageProps> = async ({ searchParams }) => {
 
   return (
     <>
-      <div className='container'>
+      <div className='container mt-6'>
         <CartTemplate paymentFailed={payment_failed} />
       </div>
     </>
