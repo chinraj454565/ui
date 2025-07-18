@@ -36,7 +36,7 @@ const Navbar: FC = () => {
 
   return (
     <>
-      <header className='bg-white  sticky top-0 z-[99] mb-3'>
+      <header className='bg-white  sticky top-0 z-[99] pb-3'>
         <div className='container py-2 flex items-center justify-between gap-4 flex-wrap'>
           <div className='flex items-center gap-3 flex-shrink-0'>
             <button className='md:hidden' onClick={() => setSidebarOpen(true)}>
@@ -129,7 +129,7 @@ const Navbar: FC = () => {
       </header>
 
       {/* Mobile-only Sign-in prompt on home page */}
-      <SignedOut>
+      {/* <SignedOut>
         {pathname === "/" && (
           <div className=' md:hidden'>
             <div className='container py-2 flex items-center justify-between'>
@@ -160,9 +160,11 @@ const Navbar: FC = () => {
             </div>
           </div>
         )}
-      </SignedOut>
-      <MobileNavbar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-
+      </SignedOut> */}
+      <MobileNavbar
+        isOpen={sidebarOpen}
+        onClose={() => setSidebarOpen(false)}
+      />
     </>
   )
 }

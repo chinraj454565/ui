@@ -18,6 +18,8 @@ import clsx from "clsx"
 import { HiChevronDown } from "react-icons/hi2"
 import { useMediaQuery } from "@mantine/hooks"
 import { ReviewCardSkeleton } from "../components/review-skeleton"
+import CustomSwiper from "@/modules/common/components/custom-swiper"
+import { default as DSwiper } from "swiper"
 
 const sortOptions = [
   { value: "-createdAt", label: "Latest" },
@@ -35,6 +37,7 @@ export default function ReviewSlider() {
     customer?.id as string
   )
   const { averageRating } = useAverageRating(product?.id as string)
+  const [swiper, setSwiper] = useState<DSwiper | null>(null)
 
   const isMobile = useMediaQuery("(max-width: 639px)")
   const [page, setPage] = useState(1)
@@ -254,32 +257,29 @@ export default function ReviewSlider() {
           )}
         </>
       ) : (
-        <Swiper
-          slidesPerView='auto'
-          spaceBetween={20}
-          navigation
-          modules={[Navigation]}
-          className='review-swiper'
-          onReachEnd={loadMore}
+        <CustomSwiper
+          swiperSlideProps={{
+            className: "!w-[250px] sm:!w-[320px] !h-[300px] flex-shrink-0 my-6",
+          }}
+          swiperOptions={{
+            controller: {
+              control: swiper,
+            },
+            slidesPerView: "auto",
+            spaceBetween: 16,
+            onSwiper: (swiper) => {
+              setSwiper(swiper as DSwiper)
+            },
+          }}
         >
-          {isLoadingReviews &&
-            Array.from({ length: 3 }).map((_, i) => (
-              <SwiperSlide
-                key={`skeleton-${i}`}
-                className='!w-[250px] sm:!w-[320px]'
-              >
-                <ReviewCardSkeleton />
-              </SwiperSlide>
-            ))}
-          {allReviews.map((review) => (
-            <SwiperSlide
-              key={review.id}
-              className='!w-[250px] sm:!w-[320px] flex-shrink-0 !h-[300px]'
-            >
-              <ReviewCard review={review} />
-            </SwiperSlide>
-          ))}
-        </Swiper>
+          {isLoadingReviews
+            ? Array.from({ length: 3 }).map((_, i) => (
+                <ReviewCardSkeleton key={`skeleton-${i}`} />
+              ))
+            : allReviews.map((review) => (
+                <ReviewCard key={review.id} review={review} />
+              ))}
+        </CustomSwiper>
       )}
     </div>
   )

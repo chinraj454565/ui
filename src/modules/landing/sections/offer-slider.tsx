@@ -10,7 +10,7 @@ interface OfferSliderProps {}
 const OfferSlider: FC<OfferSliderProps> = () => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
   return (
-    <div className='container'>
+    <div className='container mt-2'>
       <CustomSwiper
         swiperSlideProps={{ className: "w-[360px] " }}
         swiperOptions={{
