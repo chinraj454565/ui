@@ -11,27 +11,22 @@ const SocialLogin: FC<SocialLoginProps> = () => {
     <>
       <Button
         fullWidth
-        variant='default'
-        radius='sm'
-        my='sm'
-        onClick={() => {
-          api.auth.loginWithGoogle()
-        }}
-        leftSection={<FcGoogle />}
+        variant='outline'
+        className='border-gray-300 text-sm py-2'
+        onClick={() => api.auth.loginWithGoogle()}
+        leftSection={<FcGoogle className='text-xl' />}
       >
-        Sign In With Google
+        Google
       </Button>
+
       <Button
         fullWidth
-        variant='default'
-        radius='sm'
-        my='sm'
-        onClick={() => {
-          api.auth.loginWithApple()
-        }}
-        leftSection={<FaApple />}
+        variant='outline'
+        className='border-gray-300 text-sm py-2'
+        onClick={() => api.auth.loginWithApple?.()} // updated to Apple
+        leftSection={<FaApple className='text-black text-xl' />}
       >
-        Sign In With Apple
+        Apple
       </Button>
     </>
   )

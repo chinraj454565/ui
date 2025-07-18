@@ -105,7 +105,7 @@ const HorizontalSearchCard: FC<SearchCardProps> = ({ product, bgColor }) => {
               </Link>
             </div>
 
-            <div className='flex items-center gap-1 mb-1'>
+            <div className='flex items-center gap-1 mb-1 whitespace-nowrap'>
               <Rating
                 readOnly
                 size='xs'

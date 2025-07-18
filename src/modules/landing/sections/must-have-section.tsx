@@ -32,7 +32,7 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
         <SectionHeading title='Must have' />
       </div>
 
-      <div className='grid grid-cols-3 gap-6 mt-3'>
+      <div className='md:grid md:grid-cols-3 gap-6 mt-3'>
         {mustHave.map((item) => (
           <Image
             key={item.id}
@@ -40,7 +40,7 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
             alt={item.title}
             width={1000}
             height={1000}
-            className='w-full h-full object-cover rounded-lg'
+            className='w-full h-full object-cover rounded-lg mb-5 md:mb-0'
           />
         ))}
       </div>
