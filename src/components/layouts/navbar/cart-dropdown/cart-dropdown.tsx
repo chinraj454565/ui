@@ -29,7 +29,7 @@ const CartDropdown: FC<CartDropdownProps> = ({}) => {
         <UnstyledButton
           component={Link}
           href='/cart'
-          className='py-3 pb-3 md:py-4 hidden md:flex'
+          className='py-3 pb-3 md:py-4 '
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
         >

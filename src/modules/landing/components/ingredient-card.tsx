@@ -20,12 +20,12 @@ const IngredientCard: FC<IngredientCardProps> = ({
   return (
     <div
       className={cn(
-        "ingredient-card rounded-lg flex items-center relative justify-between shadow p-5",
+        "ingredient-card rounded-lg flex items-center relative justify-between shadow p-5 mt:3 lg:mt-0",
         className
       )}
     >
       <div className='max-w-[60%]'>
-        <p className='text-xl font-bold'>{name}</p>
+        <p className='text-xl text:sm font-bold'>{name}</p>
         <p className='text-sm font-medium'>{description}</p>
       </div>
       <Image
@@ -33,7 +33,7 @@ const IngredientCard: FC<IngredientCardProps> = ({
         alt={name}
         width={150}
         height={150}
-        className='w-[150px] absolute right-0 -top-[60px] h-[150px] object-contain'
+        className='w-[110px] lg:w-[150px] lg:h-[150px] absolute right-0 -top-[30px] lg:-top-[60px] h-[110px] lg:w-[150px] lg:h-[150px] object-contain'
       />
     </div>
   )
