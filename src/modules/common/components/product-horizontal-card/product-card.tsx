@@ -10,6 +10,7 @@ import WishlistButton from "../product-card/wishlist-button"
 
 interface ProductHorizontalCardProps {
   product: IProduct
+  bgColor?: string
 }
 
 const calculateDiscount = (
@@ -21,7 +22,10 @@ const calculateDiscount = (
   return Math.round(((originalPrice - currentPrice) / originalPrice) * 100)
 }
 
-const ProductHorizontalCard = ({ product }: ProductHorizontalCardProps) => {
+const ProductHorizontalCard = ({
+  product,
+  bgColor,
+}: ProductHorizontalCardProps) => {
   const firstVariant = useMemo(() => product.variants[0], [product.variants])
   const { cart, addItemToCart, updateItemQuantity } = useCart()
   const [isLoading, setIsLoading] = useState(false)
@@ -60,7 +64,7 @@ const ProductHorizontalCard = ({ product }: ProductHorizontalCardProps) => {
           variantId: firstVariant.id,
           quantity: 1,
           type: "PRODUCT",
-          product: product
+          product: product,
         })
       } catch (error) {
         console.error("Error adding to cart:", error)
@@ -85,7 +89,7 @@ const ProductHorizontalCard = ({ product }: ProductHorizontalCardProps) => {
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity + 1,
-          product: product
+          product: product,
         })
       } catch (error) {
         console.error("Error updating quantity:", error)
@@ -117,7 +121,7 @@ const ProductHorizontalCard = ({ product }: ProductHorizontalCardProps) => {
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity - 1,
-          product: product
+          product: product,
         })
       } catch (error) {
         console.error("Error updating quantity:", error)
@@ -216,10 +220,11 @@ const ProductHorizontalCard = ({ product }: ProductHorizontalCardProps) => {
             className={`w-full font-bold text-sm py-3 rounded-b-md ${
               isOutOfStock
                 ? "bg-gray-100 text-gray-500 cursor-not-allowed"
-                : "bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors"
+                : " text-primary hover:bg-primary hover:text-white transition-colors"
             }`}
             onClick={handleAddToCart}
             disabled={isOutOfStock || isLoading}
+            style={{ backgroundColor: isOutOfStock ? "" : bgColor }}
           >
             {isOutOfStock
               ? "Out of Stock"

@@ -461,7 +461,7 @@ const LowerNavbar: FC = () => {
 
   return (
     <>
-      <div className='hidden sticky  py-3 top-20 w-full md:flex items-center lg:top-[101px] bg-white  z-30'>
+      <div className='hidden sticky  py-3 top-20 w-full md:flex items-center lg:top-[85px] bg-white  z-30'>
         <div className='relative bg-white max-w-6xl mx-auto  rounded-lg flex items-center w-full text-black shadow-[0px_1px_17px_3px_rgba(139,139,139,0.25)]'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}

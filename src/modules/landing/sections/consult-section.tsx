@@ -5,17 +5,17 @@ import Image from "next/image"
 
 const items = [
   {
-    title: "Consult Doctor",
-    cta: "Consult Now",
+    title: "Fix My Routine",
+    cta: "Book a 1:1 Consultation",
     description:
-      "Get a free 1:1 consultation with our skincare experts.Share your skin concerns, and they’ll recommend the best solutions tailored to your needs.",
+      "Let our expert skincare consultants analyse your skin type, goals and budget to recommend what actually works.",
     image: "/images/consult/doctor.png",
   },
   {
-    title: "Self Diagnostics",
-    cta: "Start",
+    title: "Not Seeing Results?",
+    cta: "Take Quiz",
     description:
-      "Share your skin concerns with us through a short questionnaire, and we’ll guide you to the best products.",
+      "Discover skincare made for you. Take our Smart Skin Analysis Quiz- it cuts through the clutter and recommends only what your skin needs.  You’ll get personalized routine, expert tips, and products that finally deliver.",
     image: "/images/consult/self.png",
   },
 ]

@@ -128,7 +128,7 @@ export default function SignInEmailForm({
       <Button
         fullWidth
         size='md'
-        radius='xl'
+        radius='sm'
         loading={mutation.isPending}
         disabled={!isTurnstileVerified}
         type='submit'
@@ -136,13 +136,6 @@ export default function SignInEmailForm({
       >
         Sign In
       </Button>
-
-      {/* Divider */}
-      <Divider
-        label='Or login with'
-        labelPosition='center'
-        className='my-2 w-full'
-      />
     </form>
   )
 }

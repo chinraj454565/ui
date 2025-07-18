@@ -13,7 +13,7 @@ const Footer: FC<FooterProps> = () => {
   const { logo, title, description } = useStoreSetting()
 
   return (
-    <div className='bg-[#F3F3F3] text-black'>
+    <div className='bg-[#F3F3F3] text-black' id='footer'>
       <div className='container px-4 py-8'>
         {/* Main Footer Content */}
         <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12'>

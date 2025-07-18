@@ -16,6 +16,16 @@ const BestReviewedProduct: FC<BestReviewedProductProps> = () => {
     sort: "reviewsCount:desc",
     page: 1,
   })
+
+  const bgColors = [
+    "#FDF4DD",
+    "#FFF2F2",
+    "#FBEBE0",
+    "#FFD4DA",
+    "#E2F2FF",
+    "#F4FFCE",
+    "#DDFFFB",
+  ]
   return (
     <div className='container mt-10'>
       <SectionHeading title='Best Reviewed Products' />
@@ -36,7 +46,11 @@ const BestReviewedProduct: FC<BestReviewedProductProps> = () => {
               <ProductHorizontalCardLoader key={index} />
             ))
           : products?.map((product, index) => (
-              <ProductHorizontalCardWithReview key={index} product={product} />
+              <ProductHorizontalCardWithReview
+                key={index}
+                product={product}
+                bgColor={bgColors[index % bgColors.length]}
+              />
             )) ?? []}
       </CustomSwiper>
     </div>
