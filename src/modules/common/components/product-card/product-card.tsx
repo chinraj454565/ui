@@ -8,6 +8,7 @@ import { HiMinus, HiPlus } from "react-icons/hi2"
 import OImage from "../o-image"
 import WishlistButton from "./wishlist-button"
 import { useKlaviyo } from "../../hooks/use-klaviyo"
+import BuyNow from "@/modules/product/components/buy-now"
 
 interface ProductCardProps {
   product: IProduct
@@ -44,7 +45,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
     return cart?.lineItems?.find((item) => item.variantId === firstVariant?.id)
   }, [cart?.lineItems, firstVariant?.id])
 
-  const {trackAddedToCart} = useKlaviyo()
+  const { trackAddedToCart } = useKlaviyo()
 
   const currentQuantity = cartItem?.quantity || 0
 
@@ -65,7 +66,6 @@ const ProductCard = ({ product }: ProductCardProps) => {
           type: "PRODUCT",
           product: product,
         })
-   
       } catch (error) {
         console.error("Error adding to cart:", error)
       } finally {
@@ -89,7 +89,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity + 1,
-          product: product
+          product: product,
         })
       } catch (error) {
         console.error("Error updating quantity:", error)
@@ -184,47 +184,66 @@ const ProductCard = ({ product }: ProductCardProps) => {
             )}
           </div>
         </div>
-        {currentQuantity > 0 ? (
-          <div className='flex items-center h-[44px] bg-primaryLight rounded-md'>
-            <ActionIcon
-              variant='transparent'
-              color='primary'
-              className='h-full aspect-square flex items-center justify-center'
-              onClick={handleDecreaseQuantity}
-              disabled={isLoading || currentQuantity <= 1}
-            >
-              <HiMinus className='w-4 h-4' />
-            </ActionIcon>
-            <span className='text-primary font-bold flex-1 text-center py-3'>
-              {currentQuantity}
-            </span>
-            <ActionIcon
-              variant='transparent'
-              color='primary'
-              className='h-full aspect-square flex items-center justify-center'
-              onClick={handleIncreaseQuantity}
-              disabled={isLoading || isOutOfStock}
-            >
-              <HiPlus className='w-4 h-4' />
-            </ActionIcon>
+        {isOutOfStock ? (
+          <button
+            className='w-full bg-gray-100 text-gray-500 cursor-not-allowed font-bold text-sm py-3 rounded-md'
+            disabled
+          >
+            Out of Stock
+          </button>
+        ) : currentQuantity > 0 ? (
+          <div className='flex'>
+            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-1/2 rounded-bl-md'>
+              <ActionIcon
+                variant='transparent'
+                color='primary'
+                className='h-full aspect-square flex items-center justify-center'
+                onClick={handleDecreaseQuantity}
+                disabled={isLoading || currentQuantity <= 1}
+              >
+                <HiMinus className='w-4 h-4' />
+              </ActionIcon>
+              <span className='text-primary font-bold flex-1 text-center py-3'>
+                {currentQuantity}
+              </span>
+              <ActionIcon
+                variant='transparent'
+                color='primary'
+                className='h-full aspect-square flex items-center justify-center'
+                onClick={handleIncreaseQuantity}
+                disabled={isLoading}
+              >
+                <HiPlus className='w-4 h-4' />
+              </ActionIcon>
+            </div>
+
+            <div className='w-1/2 rounded-br-md overflow-hidden'>
+              <BuyNow
+                handler={product?.handle ?? ""}
+                size='compact-lg'
+                className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
+              />
+            </div>
           </div>
         ) : (
-          // Add to Cart Button
-          <button
-            className={`w-full font-bold text-sm py-3 rounded-md ${
-              isOutOfStock
-                ? "bg-gray-100 text-gray-500 cursor-not-allowed"
-                : "bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors"
-            }`}
-            onClick={handleAddToCart}
-            disabled={isOutOfStock || isLoading}
-          >
-            {isOutOfStock
-              ? "Out of Stock"
-              : isLoading
-              ? "Adding..."
-              : "Add to Cart"}
-          </button>
+          // Add to Cart + Buy Now View
+          <div className='flex'>
+            <button
+              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-1/2 font-bold text-sm py-3 rounded-bl-md'
+              onClick={handleAddToCart}
+              disabled={isLoading}
+            >
+              {isLoading ? "Adding..." : "Add to Cart"}
+            </button>
+
+            <div className='w-1/2 rounded-br-md overflow-hidden'>
+              <BuyNow
+                handler={product?.handle ?? ""}
+                size='compact-lg'
+                className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
+              />
+            </div>
+          </div>
         )}
       </div>
     </Link>

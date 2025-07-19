@@ -72,7 +72,6 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
           <RewardProgress />
 
           <StandardCart cart={cart} />
-          <SimilarProducts productId={"cmd8smd7i002rmqtdgien1mj3"} />
         </div>
 
         <div className='xl:flex flex-col hidden gap-6 mb-5'>
