@@ -36,8 +36,8 @@ const Navbar: FC = () => {
 
   return (
     <>
-      <header className='bg-white  sticky top-0 z-[99] '>
-        <div className='container py-2 flex items-center justify-between gap-4 flex-wrap border-b-2'>
+      <header className='bg-white sticky top-0 z-[99] md:mb-0 mb-[10px]'>
+        <div className='container py-2 flex items-center justify-between gap-4 flex-wrap border-b-0 md:border-b-2'>
           <div className='flex items-center gap-3 flex-shrink-0'>
             <button className='md:hidden' onClick={() => setSidebarOpen(true)}>
               <svg
@@ -105,7 +105,7 @@ const Navbar: FC = () => {
             </SignedIn>
           </div>
         </div>
-        <div className='px-3 mb-3'>
+        <div className='px-3 mb-3 pb-3 md:pb-0'>
           <form
             onSubmit={(e) => {
               e.preventDefault()

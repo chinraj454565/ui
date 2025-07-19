@@ -123,7 +123,7 @@ export default function ReviewSlider() {
         <p className='text-gray-700 mt-1'>{review.comment}</p>
 
         {/* Images (if any) */}
-        <div className='flex gap-2 mt-2'>
+        {/* <div className='flex gap-2 mt-2'>
           {[1, 2].map((_, idx) => (
             <Image
               key={idx}
@@ -134,7 +134,7 @@ export default function ReviewSlider() {
               className='rounded object-cover'
             />
           ))}
-        </div>
+        </div> */}
       </div>
     </div>
   )
@@ -176,7 +176,7 @@ export default function ReviewSlider() {
         </div>
       </div>
 
-      <div className='flex gap-2 mt-3 sm:mt-4 h-[60px]'>
+      {/* <div className='flex gap-2 mt-3 sm:mt-4 h-[60px]'>
         {[1, 2].map((_, idx) => (
           <Image
             key={idx}
@@ -187,7 +187,7 @@ export default function ReviewSlider() {
             className='rounded-md object-cover w-[60px] h-[60px]'
           />
         ))}
-      </div>
+      </div> */}
     </div>
   )
 
@@ -259,7 +259,7 @@ export default function ReviewSlider() {
       ) : (
         <CustomSwiper
           swiperSlideProps={{
-            className: "!w-[250px] sm:!w-[320px] !h-[300px] flex-shrink-0 my-6",
+            className: "!w-[250px] sm:!w-[320px] !h-[230px] flex-shrink-0 my-6",
           }}
           swiperOptions={{
             controller: {

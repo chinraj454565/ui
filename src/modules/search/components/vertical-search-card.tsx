@@ -152,22 +152,39 @@ const HorizontalSearchCard: FC<SearchCardProps> = ({ product, bgColor }) => {
         </div>
       </div>
 
-      <Button
-        className='text-sm font-medium w-full py-1 rounded-none'
-        style={{
-          backgroundColor: bgColor || "#FFF2F2",
-        }}
-        variant='light'
-        color={isOutOfStock || isAdded ? "gray" : "pink"}
-        disabled={isOutOfStock || isAdded}
-        onClick={(e) => {
-          e.preventDefault()
-          e.stopPropagation()
-          handleAddToCart()
-        }}
-      >
-        {isOutOfStock ? "Sold Out" : isAdded ? "Added" : "Add to Bag"}
-      </Button>
+      <div className='flex'>
+        <Button
+          className='text-sm font-medium w-1/2 py-1 rounded-none'
+          style={{
+            backgroundColor: "#FFF7EC", // Light yellow like in your image
+          }}
+          variant='light'
+          color={isOutOfStock || isAdded ? "gray" : "orange"}
+          disabled={isOutOfStock || isAdded}
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+            handleAddToCart()
+          }}
+        >
+          {isOutOfStock ? "Sold Out" : isAdded ? "Added" : "Add to Cart"}
+        </Button>
+
+        <Button
+          className='text-sm font-medium w-1/2 py-1 rounded-none'
+          style={{
+            backgroundColor: "#FFF2F2",
+          }}
+          variant='light'
+          color='pink'
+          onClick={(e) => {
+            e.preventDefault()
+            e.stopPropagation()
+          }}
+        >
+          Buy Now
+        </Button>
+      </div>
     </div>
   )
 }
