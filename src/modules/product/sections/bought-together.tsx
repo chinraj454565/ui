@@ -6,6 +6,7 @@ import { Controller, Navigation } from "swiper/modules"
 import CustomSwiper from "@/modules/common/components/custom-swiper" // Import your CustomSwiper
 import useSimilarProducts from "../queries/use-similarProduct"
 import HorizontalSearchCard from "@/modules/search/components/vertical-search-card"
+import ProductHorizontalCard from "@/modules/common/components/product-horizontal-card/product-card"
 
 interface SimilarProductsProps {
   productId: string
@@ -69,7 +70,7 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
                   key={product.id}
                   className='h-auto w-[300px] min-w-[300px] max-w-[300px]  py-2'
                 >
-                  <HorizontalSearchCard product={product} bgColor={bgColor} />
+                  <ProductHorizontalCard product={product} bgColor={bgColor} />
                 </div>
               )
             })}
