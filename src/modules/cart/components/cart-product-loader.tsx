@@ -13,9 +13,6 @@ const CartProductLoader: FC<CartProductLoaderProps> = () => {
     <div className='grid md:grid-cols-[1fr_300px] pt-5 w-full grid-cols-1 p-3'>
       <div className='pr-4 space-y-3'>
         <div className='flex gap-2'>
-          <Indicator size={20}>
-            <Skeleton className='md:w-[190px] w-[74px] h-[74px] md:h-[190px] rounded-lg' />
-          </Indicator>
           <div className='flex flex-col justify-between flex-1'>
             <div>
               <Skeleton height={16} width='70%' className='mb-2' />

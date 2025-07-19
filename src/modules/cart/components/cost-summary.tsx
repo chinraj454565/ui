@@ -3,7 +3,7 @@ import { useSession } from "@/modules/auth/queries/use-session"
 import { useAuthModalStore } from "@/modules/auth/store"
 import RewardPointsDisplay from "@/modules/common/components/reward-points-display"
 import { ICart } from "@/modules/types/cart"
-import { Button, Card, Divider } from "@mantine/core"
+import { Box, Button, Card, Divider, Group, Text } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import Image from "next/image"
 import { useRouter } from "next/navigation"
@@ -13,6 +13,8 @@ import { toast } from "react-toastify"
 import ShippingHandling from "../models/shipping-handling"
 import { useCartStockStatus } from "../queries/use-cart-stock-status"
 import { calculateFinalPrice } from "../utils"
+import PriceDetails from "./price-details"
+import DiscountLabel from "./discount-label"
 
 interface CostSummaryProps {
   cart: ICart
@@ -56,148 +58,56 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
 
   return (
     <>
-      <Card className='shadow-card w-full'>
-        <ShippingHandling
-          opened={shippingDetailsOpen}
-          onClose={closeShippingDetails}
-        />
-        <div className='w-full gap-2'>
-          <table className='w-full'>
-            <tr>
-              <td className='text-left text-sm'>Subtotal</td>
-              <td className='text-right text-sm'>
-                {calculateFinalPrice({ d: [subtotal], s: 0, e: 0 })}
-              </td>
-            </tr>
-            <tr>
-              <td className='text-left text-sm'>
-                <button
-                  className='flex items-center gap-2'
-                  onClick={toggleShippingDetails}
-                >
-                  <span>Shipping & Handling</span>
-                  <PiInfoLight size='18' />
-                </button>
-              </td>
-              <td className='text-right text-sm'>
-                {shippingTotal === 0 ? (
-                  <span className='text-red-500'>FREE</span>
-                ) : (
-                  calculateFinalPrice({ d: [shippingTotal], s: 0, e: 0 })
-                )}
-              </td>
-            </tr>
-            {discountTotal > 0 && (
-              <tr>
-                <td className='text-left text-sm'>Discount</td>
-                <td className='text-right text-sm text-red-500'>
-                  -{calculateFinalPrice({ d: [discountTotal], s: 0, e: 0 })}
-                </td>
-              </tr>
-            )}
-          </table>
-        </div>
-        <Divider className='mt-4 mb-3' />
-        <table className='w-full'>
-          <tr>
-            <td className='text-left font-bold'>Estimated Total</td>
-            <td className='text-right font-bold'>
-              {calculateFinalPrice({ d: [total], s: 0, e: 0 })}
-            </td>
-          </tr>
-        </table>
-        <p className='text-xs text-gray-500 mt-2'>
-          Prices inclusive of all taxes & shipping
-        </p>
-        <Button
-          disabled={
-            cart?.lineItems.length <= 0 ||
-            !stockStatus?.data?.data?.status?.status
-          }
-          onClick={handleCheckout}
-          className='mt-4 hidden md:block w-full'
-          radius='xl'
-        >
-          {stockStatusLoading
-            ? "Checking stock..."
-            : stockStatus?.data?.data?.status?.status === false
-            ? "Sold out"
-            : "Checkout"}
-        </Button>
+      <Card className='border w-full p-0'>
         {cart?.lineItems.length > 0 && (
           <RewardPointsDisplay
             amount={cart?.subtotal ?? 0}
-            className='text-md  text-center mt-4 text-[rgb(0,199,82)]'
-            labelText='Earn'
-            afterLabelText={(inRupee) =>
-              ` reward points on this purchase (${inRupee})`
-            }
+            isLoggedIn={!!customer}
+            className='text-center mt-4 px-4'
             checkMinCartTotal={true}
             showAdditionalForReward={true}
           />
         )}
+        <ShippingHandling
+          opened={shippingDetailsOpen}
+          onClose={closeShippingDetails}
+        />
 
-        <Divider className='mt-4 mb-3' />
+        <PriceDetails
+          itemCount={cart?.lineItems.length ?? 0}
+          subtotal={subtotal ?? 0}
+          discountTotal={discountTotal ?? 0}
+          shippingTotal={shippingTotal ?? 0}
+          onToggleShippingDetails={toggleShippingDetails}
+          currencyFormatter={(v) => `₹ ${v.toLocaleString("en-IN")}`}
+        />
+        {/* {discountTotal > 0 &&  */}
+        <DiscountLabel amount={discountTotal ?? 0} />
+        {/* } */}
+        <div className='flex p-4'>
+          <Box>
+            <Text size='xl' fw={700}>
+              ₹{total.toLocaleString("en-IN")}
+            </Text>
+            <Text size='sm' className='whitespace-nowrap'>
+              Grand Total
+            </Text>
+          </Box>
 
-        <div>
-          <p className='text-xs text-gray-500'>Secure payment provided by</p>
-          <div className='flex flex-wrap gap-2 mt-1'>
-            {paymentMethods.map((method) => (
-              <Image
-                src={method.icon}
-                alt={method.name}
-                className='w-[100px] h-auto object-contain'
-                width={100}
-                height={0}
-                key={method.name}
-              />
-            ))}
-          </div>
-
-          <p className='text-xs text-gray-500 mt-2'>
-            *Some payment methods may not be available at certain times.
-          </p>
-        </div>
-
-        <div
-          className={cn(
-            "fixed bottom-16 left-0 shadow-card z-[200] px-5 py-2 bg-white w-full md:hidden",
-            {
-              hidden: !cart?.lineItems.length,
-            }
-          )}
-        >
-          <table className='w-full'>
-            <tr>
-              <td className='text-left font-bold'>Estimated Total</td>
-              <td className='text-right font-bold'>
-                {calculateFinalPrice({ d: [total], s: 0, e: 0 })}
-              </td>
-            </tr>
-          </table>
-          {/* <Button
-            disabled={cart?.lineItems.length <= 0}
-            onClick={handleCheckout}
-            className='w-full'
-            radius='xl'
-          >
-            Checkout
-          </Button> */}
-          <Button
+          <button
             disabled={
               cart?.lineItems.length <= 0 ||
               !stockStatus?.data?.data?.status?.status
             }
             onClick={handleCheckout}
-            className='mt-4 block md:hidden w-full'
-            radius='xl'
+            className='ms-3 px-4 py-3 w-full font-semibold text-sm rounded-md bg-primary text-white disabled:opacity-50 disabled:cursor-not-allowed'
           >
             {stockStatusLoading
               ? "Checking stock..."
               : stockStatus?.data?.data?.status?.status === false
               ? "Sold out"
-              : "Checkout"}
-          </Button>
+              : "Proceed to checkout"}
+          </button>
         </div>
       </Card>
     </>

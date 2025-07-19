@@ -16,7 +16,7 @@ const StandardCart: FC<StandardCartProps> = (props) => {
 
   return (
     <>
-      <Card className='border border-borderPrimary w-full rounded-lg'>
+      <Card className='border  w-full rounded-lg'>
         {cart?.lineItems.length!! > 0 && !isLoading && (
           <>
             <Card.Section className='p-4'>
