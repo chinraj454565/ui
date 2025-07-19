@@ -42,11 +42,11 @@ const CouponSlider: FC<CouponSliderProps> = () => {
           bulletClass: "landing-pagination-bullet",
           bulletActiveClass: "landing-pagination-bullet-active",
         }}
-        autoplay={{
-          delay: 4000,
-          disableOnInteraction: false,
-        }}
-        loop={adjustedSliders.length > 1}
+        // autoplay={{
+        //   delay: 4000,
+        //   disableOnInteraction: false,
+        // }}
+        // loop={adjustedSliders.length > 1}
         centeredSlides={true}
         speed={800}
         spaceBetween={10}
@@ -67,7 +67,6 @@ const CouponSlider: FC<CouponSliderProps> = () => {
                 <Image
                   className='absolute 
     w-[140px] h-[140px] -top-[40px] 
-    sm:w-[180px] sm:h-[180px] sm:-top-[50px] 
     md:w-[200px] md:h-[200px] md:-top-[60px] 
     lg:w-[250px] lg:h-[250px] lg:-top-[70px]'
                   src={slider.image}

@@ -11,8 +11,8 @@ export const coupons = [
         {({ copied, copy }) => (
           <Button
             onClick={copy}
-            variant='subtle'
-            className='bg-white hover:bg-white/80 text-xs sm:text-sm md:text-base px-1 md:px-2 lg:px-4'
+            variant='unstyled'
+            className='bg-white text-black hover:bg-black hover:text-white text-xs sm:text-sm md:text-base px-1 md:px-2 lg:px-4 transition-colors duration-200 border border-gray-300'
             size='lg'
           >
             <span className='mr-1 md:mr-2 lg:mr-3'>Use Code BB20</span>
@@ -38,8 +38,8 @@ export const coupons = [
         {({ copied, copy }) => (
           <Button
             onClick={copy}
-            variant='subtle'
-            className='bg-white hover:bg-white/80 text-xs sm:text-sm md:text-base px-1 md:px-2 lg:px-4'
+            variant='unstyled'
+            className='bg-white text-black hover:bg-black hover:text-white text-xs sm:text-sm md:text-base px-1 md:px-2 lg:px-4 transition-colors duration-200 border border-gray-300'
             size='lg'
           >
             <span className='mr-1 md:mr-2 lg:mr-3'>Use Code SHIPO</span>
@@ -50,7 +50,7 @@ export const coupons = [
     ),
     label: (
       <p className='text-[12px] md:text-[14px] lg:text-[18px]'>
-        <span className='text-[14px] sm:text-[16px] md:text-[18px] font-bold'>
+        <span className='text-[10px] md:text-[14px] lg:text-[18px] font-bold'>
           Free shipping
         </span>{" "}
         on your first order
@@ -64,8 +64,8 @@ export const coupons = [
       <Button
         component={Link}
         href='/search'
-        variant='subtle'
-        className='bg-white hover:bg-white/80 text-xs sm:text-sm md:text-base px-1 md:px-2 lg:px-4'
+        variant='unstyled'
+        className='bg-white text-black hover:bg-black hover:text-white text-xs sm:text-sm md:text-base px-1 md:px-2 lg:px-4 transition-colors duration-200 border border-gray-300'
         size='lg'
       >
         Shop Now

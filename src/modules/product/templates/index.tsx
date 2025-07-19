@@ -93,7 +93,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         {/* <RelatedContent /> */}
         <Reviews handler={handler} />
         <Divider className='my-8 hidden lg:block' />
-        <RealCustomerMedia />
+        {/* <RealCustomerMedia /> */}
 
         <ReviewSlider />
         {/* <Reallife /> */}

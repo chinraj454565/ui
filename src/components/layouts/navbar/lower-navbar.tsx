@@ -472,7 +472,7 @@ const LowerNavbar: FC = () => {
         </div>
       </div>
 
-      {pathname === "/" && (
+      {/* {pathname === "/" && (
         <div className='sticky top-12 z-30 md:hidden bg-primary'>
           <div className='hide-scrollbar touch-pan-x overflow-x-auto flex flex-nowrap items-center gap-2'>
             <div className='flex container gap-2 py-2 pr-3'>
@@ -493,7 +493,7 @@ const LowerNavbar: FC = () => {
             </div>
           </div>
         </div>
-      )}
+      )} */}
     </>
   )
 }
