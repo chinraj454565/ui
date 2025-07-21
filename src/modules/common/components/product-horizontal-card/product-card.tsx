@@ -173,7 +173,7 @@ const ProductHorizontalCard = ({
                   fractions={2}
                   readOnly
                 />
-                <span className='text-xs text-gray-500 font-medium'>
+                <span className='text-xs text-gray-500 font-medium whitespace-nowrap'>
                   {Number((product.averageRating || 0).toFixed(1))} (
                   {product.reviewsCount})
                 </span>

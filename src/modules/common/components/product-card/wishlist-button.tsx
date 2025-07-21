@@ -49,7 +49,11 @@ const WishlistButton: FC<WishlistButtonProps> = ({ product, className }) => {
       onClick={handleHeartClick}
       className={cn(`absolute bg-white shadow top-2 right-2`, className)}
     >
-      {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
+      {isProductInWishList ? (
+        <HiHeart className='text-pink-500 text-base' />
+      ) : (
+        <HiOutlineHeart className='text-black text-base' />
+      )}
     </ActionIcon>
   )
 }
