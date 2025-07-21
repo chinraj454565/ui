@@ -12,7 +12,6 @@ import { useCheckoutStore } from "../store/use-checkout-store"
 import OrderButton from "./order-button"
 import { useStoreSetting } from "@/providers/store-setting-provider"
 
-
 interface CartSummaryProps {
   cart: ICart
   onPlaceOrder: () => void
@@ -22,7 +21,7 @@ const CartSummary: FC<CartSummaryProps> = ({ cart, onPlaceOrder }) => {
   const { isEligibleForCheckout } = useCartEligibility()
   const { handleAddressSelection } = useCartManager()
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id)
-const { title } = useStoreSetting()
+  const { title } = useStoreSetting()
 
   const { setPaymentMethodSelected } = useCheckout()
   const {
@@ -53,7 +52,11 @@ const { title } = useStoreSetting()
     <>
       <div className='flex flex-col gap-4'>
         <div className='lg:flex flex-col gap-2 hidden'>
-          <OrderButton cart={cart} onPlaceOrder={onPlaceOrder} />
+          <OrderButton
+            cart={cart}
+            onPlaceOrder={onPlaceOrder}
+            className='w-full'
+          />
           <p className='text-xs'>
             By placing your order, you agree to {title}
             <Anchor

@@ -153,8 +153,9 @@ const CheckoutTemplate: FC = () => {
             <h1 className='text-3xl font-serif'>Checkout</h1>
             <ShippingDetail cart={cart} />
             <PaymentMethod />
+            <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
           </div>
-          <div className="p-2 lg:p-0" >
+          <div className='p-2 lg:p-0'>
             <div className='flex lg:w-[400px] mb-6  w-full lg:p-6 lg:px-6 m-2 lg:m-0'>
               <div className='sticky top-4 space-y-4'>
                 <Card withBorder className='p-0'>
@@ -170,7 +171,6 @@ const CheckoutTemplate: FC = () => {
                   terms and conditions of each specific sale or promotion.
                 </span>
               </div> */}
-                <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
               </div>
             </div>
           </div>

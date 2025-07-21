@@ -33,8 +33,6 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
 
   const items = cart?.lineItems
 
-  console.log("items==========================", items)
-
   const { title } = useStoreSetting()
 
   if (isLoading && !cart) return <Loader />
@@ -75,7 +73,6 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
         </div>
 
         <div className='xl:flex flex-col hidden gap-6 mb-5'>
-
           <CostSummary cart={cart as ICart} />
           {/* <Card withBorder className='space-y-2'>
             <p className='text-sm'>Have a promo code?</p>
