@@ -15,6 +15,8 @@ import { useCartStockStatus } from "../queries/use-cart-stock-status"
 import { calculateFinalPrice } from "../utils"
 import PriceDetails from "./price-details"
 import DiscountLabel from "./discount-label"
+import DiscountForm from "../forms/discount-form"
+import RewardPointManager from "./reward-manager"
 
 interface CostSummaryProps {
   cart: ICart
@@ -63,9 +65,18 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
           <RewardPointsDisplay
             amount={cart?.subtotal ?? 0}
             isLoggedIn={!!customer}
-            className='text-center mt-4 px-4'
+            className=' mt-4 px-4'
             checkMinCartTotal={true}
             showAdditionalForReward={true}
+          />
+        )}
+        <DiscountForm />
+        {customer && (
+          <RewardPointManager
+            autoApply={false}
+            onSuccess={(cart) => {
+              console.log("Points applied, cart updated:", cart)
+            }}
           />
         )}
         <ShippingHandling
@@ -81,9 +92,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
           onToggleShippingDetails={toggleShippingDetails}
           currencyFormatter={(v) => `₹ ${v.toLocaleString("en-IN")}`}
         />
-        {/* {discountTotal > 0 &&  */}
-        <DiscountLabel amount={discountTotal ?? 0} />
-        {/* } */}
+        {discountTotal > 0 && <DiscountLabel amount={discountTotal ?? 0} />}
         <div className='flex p-4'>
           <Box>
             <Text size='xl' fw={700}>
@@ -100,7 +109,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
               !stockStatus?.data?.data?.status?.status
             }
             onClick={handleCheckout}
-            className='ms-3 px-4 py-3 w-full font-semibold text-sm rounded-md bg-primary text-white disabled:opacity-50 disabled:cursor-not-allowed'
+            className='ms-3 px-4 py-3 w-full max-w-[280px] font-semibold text-sm rounded-md bg-primary text-white disabled:opacity-50 disabled:cursor-not-allowed'
           >
             {stockStatusLoading
               ? "Checking stock..."

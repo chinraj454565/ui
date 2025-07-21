@@ -75,71 +75,74 @@ const DiscountForm = ({
   }
 
   return (
-    <div className='space-y-4'>
-      <form onSubmit={handleSubmit(onSubmit)} className='flex gap-2'>
-        <TextInput
-          {...register("code")}
-          placeholder='Enter coupon code'
-          error={errors.code?.message}
-          className='flex-1'
-        />
-        <Button
-          type='submit'
-          loading={applyCouponMutation.isPending}
-          disabled={applyCouponMutation.isPending}
-        >
-          Apply
-        </Button>
-      </form>
+    <>
+      <div className='space-y-2 p-3 w-full md:max-w-[50%] lg:max-w-[80%]'>
+        <div className='flex items-center '>
+          <h2 className='text-sm font-semibold whitespace-nowrap'>
+            Coupon code
+          </h2>
+        </div>
+        <form onSubmit={handleSubmit(onSubmit)} className='flex gap-2'>
+          <TextInput
+            {...register("code")}
+            placeholder='Enter coupon code'
+            error={errors.code?.message}
+            styles={{
+              input: {
+                backgroundColor: "#F4F4F4",
+              },
+            }}
+            className='flex-1 max-w-[200px]'
+          />
+          <Button
+            type='submit'
+            loading={applyCouponMutation.isPending}
+            disabled={applyCouponMutation.isPending}
+          >
+            Apply
+          </Button>
+        </form>
 
-      {cart?.cartDiscounts?.length ? (
-        <div className='space-y-2'>
-          <p className='text-sm font-semibold'>Applied Coupons:</p>
-          {cart.cartDiscounts.map((discount) => (
-            <div
-              key={discount.cartId}
-              className='flex items-center justify-between bg-gray-50 p-2 rounded'
-            >
-              <div>
-                <p className='text-sm font-medium'>
-                  {discount.discount.code} ({discount.discount.name})
-                </p>
-                {discount.discount.type === "percentage" ? (
-                  <p className='text-xs text-gray-500'>
-                    {discount.discount.amount}% off
-                  </p>
-                ) : (
-                  <p className='text-xs text-gray-500'>
-                    ₹{discount.discount.totalAmount} off
-                  </p>
-                )}
-              </div>
-              <Button
-                variant='subtle'
-                color='red'
-                size='xs'
-                onClick={handleRemoveCoupon}
-                loading={removeCouponMutation.isPending}
-                disabled={removeCouponMutation.isPending}
+        {cart?.cartDiscounts?.length ? (
+          <div className='space-y-2'>
+            <p className='text-sm font-semibold'>Applied Coupons:</p>
+            {cart.cartDiscounts.map((discount) => (
+              <div
+                key={discount.cartId}
+                className='flex items-center justify-between bg-gray-50 p-2 rounded'
               >
-                Remove
-              </Button>
-            </div>
-          ))}
-        </div>
-      ) : (
-        ""
-      )}
-
-      {/* Show any active discounts */}
-      {cart?.discountTotal && !hideTotalSaving ? (
-        <div className='text-sm text-green-600'>
-          Total Savings: ₹{cart.discountTotal}
-        </div>
-      ) : (
-        ""
-      )}
-    </div>
+                <div>
+                  <p className='text-sm font-medium'>
+                    {discount.discount.code} ({discount.discount.name})
+                  </p>
+                  {discount.discount.type === "percentage" ? (
+                    <p className='text-xs text-gray-500'>
+                      {discount.discount.amount}% off
+                    </p>
+                  ) : (
+                    <p className='text-xs text-gray-500'>
+                      ₹{discount.discount.totalAmount} off
+                    </p>
+                  )}
+                </div>
+                <Button
+                  variant='subtle'
+                  color='red'
+                  size='xs'
+                  onClick={handleRemoveCoupon}
+                  loading={removeCouponMutation.isPending}
+                  disabled={removeCouponMutation.isPending}
+                >
+                  Remove
+                </Button>
+              </div>
+            ))}
+          </div>
+        ) : (
+          ""
+        )}
+      </div>
+    </>
   )
 }
 
