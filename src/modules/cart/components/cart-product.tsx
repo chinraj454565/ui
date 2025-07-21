@@ -73,7 +73,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
     <div className='grid md:grid-cols-[1fr_300px] pt-5 w-full grid-cols-1 p-3'>
       <div className='pr-4 space-y-3'>
         <div className='flex gap-2'>
-          <div className='md:w-[190px] w-[74px] h-[74px] md:h-[190px] rounded-2xl	'>
+          <div className='md:w-[190px] w-[140px] h-[140px] md:h-[190px] rounded-2xl	'>
             <ProductImage
               thumbnail={lineItem?.product?.thumbnail!}
               images={lineItem?.product?.images!}
@@ -112,8 +112,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
               )}
             </div>
             {!lineItem.freeGiftId && (
-              <div className='mt-auto hidden lg:flex justify-between items-center'>
-                {/* Quantity UI */}
+              <div className='mt-auto  justify-between items-center'>
                 <div className='items-center flex gap-3'>
                   <div className='flex items-center border border-gray-300 overflow-hidden px-2 rounded-sm'>
                     <Button
@@ -227,80 +226,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
             )}
           </div>
         </div>
-        {!lineItem.freeGiftId && (
-          <div className=' mt-auto flex lg:hidden justify-between items-center'>
-            <div className='items-center flex gap-2'>
-              <select
-                value={lineItem?.quantity}
-                onChange={(e) => {
-                  const newQuantity = parseInt(e.target.value, 10)
-                  updateCartItemQuantity(
-                    lineItem.id,
-                    newQuantity,
-                    lineItem?.product! as any
-                  )
-                }}
-                className='text-xs border w-[40px] py-1 px-2 rounded-full'
-              >
-                {Array.from(
-                  { length: Math.max(10, lineItem?.quantity || 0) },
-                  (_, i) => (
-                    <option key={i} value={i + 1}>
-                      {i + 1}
-                    </option>
-                  )
-                )}
-              </select>
-              <ActionIcon
-                onClick={() => {
-                  modals.openConfirmModal({
-                    title: "Remove item from cart",
-                    children: (
-                      <Text>
-                        Are you sure you want to remove this item from your
-                        cart?
-                      </Text>
-                    ),
-                    labels: {
-                      confirm: "Remove",
-                      cancel: "Cancel",
-                    },
-                    onConfirm: () => {
-                      removeCartItem(lineItem?.id, lineItem?.product! as any)
-                    },
-                  })
-                }}
-                variant='outline'
-                color='gray'
-                size='sm'
-                radius='xl'
-              >
-                <IoTrashOutline className=' w-4 h-4' />
-              </ActionIcon>
-            </div>
-            {!isProductInWishList && (
-              <div className='gap-3 flex'>
-                <Button
-                  className=''
-                  variant='outline'
-                  color='gray'
-                  size='compact-xs'
-                  radius='xl'
-                  onClick={(e) =>
-                    customer?.id
-                      ? addCartItemToWishlistMutation.mutate({
-                          lineItemId: lineItem?.id,
-                          variantId: lineItem?.productVariant?.id,
-                        })
-                      : setCurrentView("sign-in-email")
-                  }
-                >
-                  Move to loves
-                </Button>
-              </div>
-            )}
-          </div>
-        )}
+
       </div>
     </div>
   )
