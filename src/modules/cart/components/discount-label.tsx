@@ -20,7 +20,6 @@ const DiscountLabel: FC<DiscountLabelProps> = ({ amount }) => {
         gap: "8px",
         justifyContent: "center",
         alignItems: "center",
-        marginTop: "8px",
       }}
     >
       <Image src='/svg/whoh.svg' alt='confetti' width={16} height={16} />

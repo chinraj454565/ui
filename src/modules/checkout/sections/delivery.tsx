@@ -10,14 +10,13 @@ import OrderButton from "../components/order-button"
 import { OrderNote } from "./order-note"
 import { useStoreSetting } from "@/providers/store-setting-provider"
 
-
 interface DeliveryProps {
   cart: ICart
   onPlaceOrder: () => void
 }
 
 const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
-const { title } = useStoreSetting()
+  const { title } = useStoreSetting()
   const formatPrice = (amount: number) => {
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
@@ -27,7 +26,7 @@ const { title } = useStoreSetting()
     }).format(amount)
   }
   return (
-    <div className=' py-4 flex flex-col gap-4'>
+    <div className='py-4 flex flex-col gap-4'>
       <h2 className='text-lg md:text-xl font-bold'>Items and Delivery</h2>
       {/* <Box
         p='sm'
@@ -94,15 +93,14 @@ const { title } = useStoreSetting()
 
       <Card
         withBorder
-        className='fixed lg:static bottom-0 w-full left-0 bg-white z-[1000] h-auto'
+        className='static bottom-0 w-full left-0 bg-white z-[1000] h-auto'
       >
         <div className='flex flex-col lg:flex-row items-center gap-4'>
           <OrderButton
             cart={cart}
             onPlaceOrder={onPlaceOrder}
-            radius='xl'
+            radius='sm'
             size='sm'
-            className='block w-full lg:w-auto '
           />
           <div className='flex flex-col gap-0.5'>
             <p className='text-sm font-semibold'>

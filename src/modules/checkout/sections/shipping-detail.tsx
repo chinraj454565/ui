@@ -4,7 +4,7 @@ import useAddresses from "@/modules/account/queries/use-addresses"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import { IAddress } from "@/modules/types/address"
 import { ICart } from "@/modules/types/cart"
-import { Anchor, Box, Text } from "@mantine/core"
+import { Anchor, Box, Card, Text } from "@mantine/core"
 import React, { useCallback, useEffect, useMemo, useRef } from "react"
 import { toast } from "react-toastify"
 import { useCheckout } from "../providers/checkout-provider"
@@ -280,22 +280,20 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
         <div className='text-sm flex flex-col gap-1'>
           <Text>{`${storeSelectedAddress?.firstName} ${storeSelectedAddress?.lastName}`}</Text>
           {storeSelectedAddress?.street && (
-            <Text>{storeSelectedAddress.street}</Text>
+            <Text>
+              {"Shipping Address: " +
+                storeSelectedAddress.street +
+                ", " +
+                storeSelectedAddress?.city +
+                ", " +
+                storeSelectedAddress?.state +
+                ", " +
+                storeSelectedAddress?.zipCode}
+            </Text>
           )}
-          <Text>{`${storeSelectedAddress?.city}, ${
-            storeSelectedAddress?.countryCode || ""
-          } ${storeSelectedAddress?.zipCode}`}</Text>
-          <Text>{storeSelectedAddress?.phone}</Text>
+
+          <Text>{"Contact: " + storeSelectedAddress?.phone}</Text>
         </div>
-        <Anchor
-          size='sm'
-          onClick={() => {
-            setShowAddressList(true)
-            setEditingAddress(true)
-          }}
-        >
-          Change
-        </Anchor>
       </div>
     ),
     [storeSelectedAddress, setShowAddressList, setEditingAddress]
@@ -326,27 +324,42 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
   }
 
   return (
-    <Box className='border-b pb-5'>
-      <p className='text-lg font-semibold'>Shipping Address</p>
+    <Card className='border pb-5'>
+      {!showAddressList && (
+        <div className='flex justify-between'>
+          <p className='text-lg font-semibold'>Details</p>
+          <Anchor
+            size='md'
+            onClick={() => {
+              setShowAddressList(true)
+              setEditingAddress(true)
+            }}
+          >
+            Add/Update Address
+          </Anchor>
+        </div>
+      )}
       {showAddressList ? (
-        <AddressList
-          addresses={addressList}
-          onEdit={(address) => {
-            setEditingAddress(true)
-            setEditAddressSelected(address)
-            setIsAddingOrEditing(true)
-            setIsCreatingAddress(false)
-            setInternallyEditingAddress(true)
-          }}
-          onRemove={handleAddressRemoval}
-          setSelectedAddress={handleLocalAddressSelection}
-          handleAddNewAddress={() => {
-            setEditingAddress(true)
-            setIsAddingOrEditing(true)
-            setIsCreatingAddress(true)
-          }}
-          selectedAddress={storeSelectedAddress}
-        />
+        <>
+          <AddressList
+            addresses={addressList}
+            onEdit={(address) => {
+              setEditingAddress(true)
+              setEditAddressSelected(address)
+              setIsAddingOrEditing(true)
+              setIsCreatingAddress(false)
+              setInternallyEditingAddress(true)
+            }}
+            onRemove={handleAddressRemoval}
+            setSelectedAddress={handleLocalAddressSelection}
+            handleAddNewAddress={() => {
+              setEditingAddress(true)
+              setIsAddingOrEditing(true)
+              setIsCreatingAddress(true)
+            }}
+            selectedAddress={storeSelectedAddress}
+          />
+        </>
       ) : storeSelectedAddress ? (
         renderShippingAddress
       ) : (
@@ -363,7 +376,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
           </Anchor>
         )
       )}
-    </Box>
+    </Card>
   )
 }
 
