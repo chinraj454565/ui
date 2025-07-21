@@ -70,87 +70,118 @@ const AddressForm: FC<AddressFormProps> = ({
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
-      className='max-w-2xl grid grid-cols-2 gap-4 mt-2'
+      className='max-w-2xl space-y-6'
     >
-      <TextInput
-        control={form.control}
-        name='firstName'
-        label='First Name'
-        withAsterisk
-        placeholder='First Name'
-      />
-      <TextInput
-        control={form.control}
-        name='lastName'
-        label='Last Name'
-        withAsterisk
-        placeholder='Last Name'
-      />
-      <Select
-        control={form.control}
-        name='countryCode'
-        label='Country'
-        placeholder='Country'
-        withAsterisk
-        disabled
-        data={[
-          { label: "United States", value: "US" },
-          { label: "Canada", value: "CA" },
-          { label: "India", value: "IN" },
-        ]}
-      />
-      <TextInput
-        control={form.control}
-        name='phone'
-        label='Phone Number'
-        placeholder='Phone Number'
-        min={0}
-      />
-      <div className='grid grid-cols-2  col-span-2 gap-4'>
+      {/* Contact Section */}
+      <div className='space-y-4'>
+        <h2 className='text-lg font-semibold'>Contact</h2>
+        <div className='grid grid-cols-1  gap-4'>
+          <TextInput
+            control={form.control}
+            name='phone'
+            label='Contact number'
+            withAsterisk
+            placeholder='Contact number'
+          />
+          {/* <TextInput
+            control={form.control}
+            name='email'
+            label='Email ID'
+            placeholder='Email ID'
+          /> */}
+        </div>
+      </div>
+
+      {/* Delivery Address Section */}
+      <div className='space-y-4'>
+        <h2 className='text-lg font-semibold'>Delivery address</h2>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+          <TextInput
+            control={form.control}
+            name='firstName'
+            label='First name'
+            withAsterisk
+            placeholder='First name'
+          />
+          <TextInput
+            control={form.control}
+            name='lastName'
+            label='Last name'
+            withAsterisk
+            placeholder='Last name'
+          />
+        </div>
+
+        {/* <TextInput
+          control={form.control}
+          name='flat'
+          label='Flat no/House no/ Building no'
+          withAsterisk
+          placeholder='e.g., 402, A-Wing'
+        /> */}
+
         <TextInput
           control={form.control}
           name='street'
-          label='Street Address'
+          label='Building name/Society name/Street'
           withAsterisk
-          placeholder='Street Address'
+          placeholder='e.g., Palm Grove Road'
         />
-        <Select
-          control={form.control}
-          name='state'
-          label='State'
-          withAsterisk
-          searchable
-          placeholder='State'
-          data={states.map((state) => ({
-            label: state,
-            value: state,
-          }))}
-        />
-      </div>
-      <div className='col-span-2 grid grid-cols-2 md:grid-cols-3 gap-5'>
-        <TextInput
-          control={form.control}
-          name='zipCode'
-          label='Zip Code'
-          withAsterisk
-          placeholder='Zip Code'
-        />
+
         <TextInput
           control={form.control}
           name='city'
-          label='City'
+          label='City/District'
           withAsterisk
-          placeholder='City'
+          placeholder='City/District'
         />
+
+        <div className='grid grid-cols-2 gap-4'>
+          <TextInput
+            control={form.control}
+            name='zipCode'
+            label='Pincode'
+            withAsterisk
+            placeholder='Pincode'
+          />
+          <Select
+            control={form.control}
+            name='state'
+            label='State'
+            withAsterisk
+            searchable
+            placeholder='State'
+            data={states.map((state) => ({ label: state, value: state }))}
+          />
+        </div>
       </div>
 
-      <div className='col-span-2 '>
+      {/* <div className='space-y-2'>
+        <p className='text-sm font-medium'>Save as</p>
+        <div className='flex gap-3'>
+          {["Home", "Office", "Other"].map((type) => (
+            <Button
+              key={type}
+              variant={form.watch("label") === type ? "filled" : "light"}
+              color='pink'
+              onClick={() => form.setValue("label", type)}
+              size='xs'
+              radius='xl'
+            >
+              {type}
+            </Button>
+          ))}
+        </div>
+      </div> */}
+
+      {/* Default Checkbox & Actions */}
+      <div className='space-y-4'>
         <Checkbox
           control={form.control}
           name='isDefault'
-          label='Set as default shipping address'
+          label='Make this as my default address'
         />
-        <div className='flex  gap-2 mt-5'>
+        <div className='flex gap-2'>
           <Button variant='default' type='button' onClick={onCancel} px='xl'>
             Cancel
           </Button>
