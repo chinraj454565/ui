@@ -95,7 +95,7 @@ export default function Missing() {
           <SubscriptionSection />
           <Feedback />
           <Footer />
-          <FooterNavbar />
+          {/* <FooterNavbar /> */}
         </>
       )}
     </>
