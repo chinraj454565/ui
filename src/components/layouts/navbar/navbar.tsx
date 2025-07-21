@@ -105,7 +105,7 @@ const Navbar: FC = () => {
             </SignedIn>
           </div>
         </div>
-        <div className='px-3 mb-3 pb-3 md:pb-0'>
+        <div className='px-3  pb-3 md:pb-0'>
           <form
             onSubmit={(e) => {
               e.preventDefault()

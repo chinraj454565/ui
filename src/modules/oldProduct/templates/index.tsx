@@ -6,7 +6,7 @@ import Link from "next/link"
 import { useEffect, useMemo, type FC } from "react"
 import { LuChevronRight } from "react-icons/lu"
 import ProductDescription from "../components/product-description"
-import ProductDetail from "../components/product-detail"
+// import ProductDetail from "../components/product-detail"
 import ProductImages from "../components/product-images"
 import ProductProvider from "../provider/product-provider"
 import AboutBrand from "../sections/about-brand"
@@ -76,7 +76,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
 
       <div className='grid lg:grid-cols-2 container px-0 md:px-4 gap-4 grid-cols-1'>
         <ProductImages />
-        <ProductDetail />
+        {/* <ProductDetail /> */}
       </div>
       <div className='container'>
         <ProductDescription />
