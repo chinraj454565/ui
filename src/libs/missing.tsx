@@ -31,27 +31,17 @@ import FeaturesSection from "@/modules/landing/sections/features-section"
 // }
 
 export default function Missing() {
-  const [path, setPath] = useState<string | null>(null)
-
-  useEffect(() => {
-    setPath(window.location.pathname)
-  }, [])
   const router = useRouter()
   const [checkingRedirect, setCheckingRedirect] = useState(true)
-
   useEffect(() => {
     const checkRedirection = async () => {
-      if (!path) {
-        setCheckingRedirect(false)
-        return
-      }
+      const currentPath = window.location.pathname
 
       try {
-        const res = await kyApi.redirection.getByPath(path)
-
+        const res = await kyApi.redirection.getByPath(currentPath)
         const target = res?.data?.redirectTo
 
-        if (target && target !== path) {
+        if (target && target !== currentPath) {
           const normalizedTarget =
             target.startsWith("/") || target.startsWith("http")
               ? target
@@ -68,11 +58,11 @@ export default function Missing() {
     }
 
     checkRedirection()
-  }, [path, router])
+  }, [router])
 
   if (checkingRedirect) {
     return (
-      <div className='flex items-center justify-center py-32'>
+      <div className='flex items-center justify-center h-screen w-screen'>
         <Loader />
       </div>
     )
@@ -80,25 +70,34 @@ export default function Missing() {
 
   return (
     <>
-      <TopHeader />
-      <Navbar />
-      <LowerNavbar />
-      <div className='flex flex-col items-center justify-center min-h-[50vh] py-16 text-center'>
-        <h1 className='text-2xl font-semibold text-gray-700 mb-4'>
-          This page is not available right now.
-        </h1>
-        <Link
-          href='/'
-          className='bg-primary text-white px-6 py-2 rounded-md text-sm hover:bg-secondary'
-        >
-          Go to Homepage
-        </Link>
-      </div>
-      <FeaturesSection />
-      <SubscriptionSection />
-      <Feedback />
-      <Footer />
-      <FooterNavbar />
+      {checkingRedirect && (
+        <div className='flex items-center justify-center h-screen w-screen'>
+          <Loader />
+        </div>
+      )}
+      {!checkingRedirect && (
+        <>
+          <TopHeader />
+          <Navbar />
+          <LowerNavbar />
+          <div className='flex flex-col items-center justify-center min-h-[50vh] py-16 text-center'>
+            <h1 className='text-2xl font-semibold text-gray-700 mb-4'>
+              This page is not available right now.
+            </h1>
+            <Link
+              href='/'
+              className='bg-primary text-white px-6 py-2 rounded-md text-sm hover:bg-secondary'
+            >
+              Go to Homepage
+            </Link>
+          </div>
+          <FeaturesSection />
+          <SubscriptionSection />
+          <Feedback />
+          <Footer />
+          <FooterNavbar />
+        </>
+      )}
     </>
   )
 }

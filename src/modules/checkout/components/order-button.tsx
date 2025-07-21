@@ -219,7 +219,6 @@ const OrderButton: FC<OrderButtonProps> = ({
 
   return (
     <Button
-      fullWidth
       disabled={buttonDisabled || !stockStatus?.status}
       onClick={handleButtonClick}
       {...props}

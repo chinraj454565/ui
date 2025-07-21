@@ -6,6 +6,7 @@ interface PriceDetailsProps {
   subtotal: number
   shippingTotal: number
   discountTotal?: number
+  className?: string
   onToggleShippingDetails?: () => void
   currencyFormatter: (value: number) => string
 }
@@ -17,11 +18,12 @@ const PriceDetails: FC<PriceDetailsProps> = ({
   onToggleShippingDetails,
   currencyFormatter,
   discountTotal = 0,
+  className = "",
 }) => {
   const finalTotal = subtotal - discountTotal + shippingTotal
 
   return (
-    <div className='border rounded-md p-4 m-3 '>
+    <div className={`${className} border rounded-md p-4 m-3 `}>
       <h2 className='font-semibold text-sm mb-3'>Price Details</h2>
       <div className='text-sm space-y-3'>
         <div className='flex justify-between'>
