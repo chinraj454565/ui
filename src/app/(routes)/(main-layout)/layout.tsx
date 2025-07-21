@@ -23,7 +23,7 @@ const MainLayout: FC<MainLayoutProps> = ({ children }) => {
       <SubscriptionSection />
 
       <Footer />
-      <FooterNavbar />
+      {/* <FooterNavbar /> */}
     </>
   )
 }
