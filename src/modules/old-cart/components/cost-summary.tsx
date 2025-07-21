@@ -124,7 +124,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             ? "Sold out"
             : "Checkout"}
         </Button>
-        {cart?.lineItems.length > 0 && (
+        {/* {cart?.lineItems.length > 0 && (
           <RewardPointsDisplay
             amount={cart?.subtotal ?? 0}
             className='text-md  text-center mt-4 text-[rgb(0,199,82)]'
@@ -135,7 +135,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             checkMinCartTotal={true}
             showAdditionalForReward={true}
           />
-        )}
+        )} */}
 
         <Divider className='mt-4 mb-3' />
 

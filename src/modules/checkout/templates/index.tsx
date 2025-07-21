@@ -172,11 +172,8 @@ const CheckoutTemplate: FC = () => {
               <div className='text-center'>
                 <RewardPointsDisplay
                   amount={cart?.subtotal ?? 0}
+                  isLoggedIn
                   className='text-xs  text-center mt-4 text-[rgb(0,199,82)]'
-                  labelText='Earn'
-                  afterLabelText={(inRupee) =>
-                    ` reward points on this purchase (${inRupee})`
-                  }
                   checkMinCartTotal={true}
                   showAdditionalForReward={true}
                 />
