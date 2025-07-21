@@ -96,12 +96,7 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
         className='static bottom-0 w-full left-0 bg-white z-[1000] h-auto'
       >
         <div className='flex flex-col lg:flex-row items-center gap-4'>
-          <OrderButton
-            cart={cart}
-            onPlaceOrder={onPlaceOrder}
-            radius='sm'
-            size='sm'
-          />
+          <OrderButton cart={cart} onPlaceOrder={onPlaceOrder} radius='sm' />
           <div className='flex flex-col gap-0.5'>
             <p className='text-sm font-semibold'>
               Order Total: {formatPrice(cart?.total || 0)}
