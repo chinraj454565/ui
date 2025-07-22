@@ -34,6 +34,8 @@ const ProductImages: FC<ProductImagesProps> = () => {
     product?.variants[0]?.id
   )
 
+  console.log("Product=========================", product)
+
   const handleThumbnailClick = (index: number) => {
     setCurrentImage(index)
     if (swiperRef) {
@@ -199,7 +201,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
             </ActionIcon>
           </div>
         </Swiper>
-        <div className='absolute -bottom-4 left-1/2 transform -translate-x-1/2 z-10'>
+        {/* <div className='absolute -bottom-4 left-1/2 transform -translate-x-1/2 z-10'>
           <span className='flex items-center gap-1.5 sm:gap-2 bg-white text-[11px] sm:text-sm px-3 sm:px-3.5 py-1 sm:py-1.5 rounded-md border border-gray-300 shadow-sm font-medium text-gray-700 whitespace-nowrap leading-tight min-w-[180px]'>
             <Image
               src='/images/svg/ok.svg'
@@ -210,7 +212,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
             />
             <span className='truncate'>100+ units sold last month</span>
           </span>
-        </div>
+        </div> */}
       </div>
 
       {/* Mobile Thumbnails */}

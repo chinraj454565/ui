@@ -32,7 +32,7 @@ html {
 
 .custom-swiper-next,
 .custom-swiper-prev {
-  @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm;
+  @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm  !-right-[16px];;
 }
 
 .custom-swiper-next::after {
