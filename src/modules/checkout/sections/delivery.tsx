@@ -98,7 +98,7 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
             onPlaceOrder={onPlaceOrder}
             radius='sm'
             fullWidth
-            className="max-w-[180px]"
+            className="max-w-[205px]"
           />
           <div className='flex flex-col gap-0.5'>
             <p className='text-sm font-semibold'>
