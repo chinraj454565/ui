@@ -154,7 +154,7 @@ const HorizontalSearchCard: FC<SearchCardProps> = ({ product, bgColor }) => {
 
       <div className='flex'>
         <Button
-          className='text-sm font-medium w-1/2 py-1 rounded-none'
+          className='text-sm font-medium w-full py-1 rounded-none'
           style={{
             backgroundColor: "#FFF7EC", // Light yellow like in your image
           }}
@@ -170,7 +170,7 @@ const HorizontalSearchCard: FC<SearchCardProps> = ({ product, bgColor }) => {
           {isOutOfStock ? "Sold Out" : isAdded ? "Added" : "Add to Cart"}
         </Button>
 
-        <Button
+        {/* <Button
           className='text-sm font-medium w-1/2 py-1 rounded-none'
           style={{
             backgroundColor: "#FFF2F2",
@@ -183,7 +183,7 @@ const HorizontalSearchCard: FC<SearchCardProps> = ({ product, bgColor }) => {
           }}
         >
           Buy Now
-        </Button>
+        </Button> */}
       </div>
     </div>
   )

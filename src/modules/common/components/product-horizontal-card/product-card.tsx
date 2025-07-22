@@ -233,23 +233,22 @@ const ProductHorizontalCard = ({
             </div>
           </div>
         ) : (
-          // Add to Cart + Buy Now View
           <div className='flex'>
             <button
-              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-1/2 font-bold text-sm py-3 rounded-bl-md'
+              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-bl-md'
               onClick={handleAddToCart}
               disabled={isLoading}
             >
               {isLoading ? "Adding..." : "Add to Cart"}
             </button>
 
-            <div className='w-1/2 rounded-br-md overflow-hidden'>
+            {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
               <BuyNow
                 handler={product?.handle ?? ""}
                 size='compact-lg'
                 className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
               />
-            </div>
+            </div> */}
           </div>
         )}
       </div>
