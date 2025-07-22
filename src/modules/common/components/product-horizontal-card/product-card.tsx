@@ -200,7 +200,7 @@ const ProductHorizontalCard = ({
           </button>
         ) : currentQuantity > 0 ? (
           <div className='flex'>
-            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-1/2 rounded-bl-md'>
+            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-bl-md'>
               <ActionIcon
                 variant='transparent'
                 color='primary'
@@ -224,32 +224,31 @@ const ProductHorizontalCard = ({
               </ActionIcon>
             </div>
 
-            <div className='w-1/2 rounded-br-md overflow-hidden'>
+            {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
               <BuyNow
                 handler={product?.handle ?? ""}
                 size='compact-lg'
                 className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
               />
-            </div>
+            </div> */}
           </div>
         ) : (
-          // Add to Cart + Buy Now View
           <div className='flex'>
             <button
-              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-1/2 font-bold text-sm py-3 rounded-bl-md'
+              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-bl-md'
               onClick={handleAddToCart}
               disabled={isLoading}
             >
               {isLoading ? "Adding..." : "Add to Cart"}
             </button>
 
-            <div className='w-1/2 rounded-br-md overflow-hidden'>
+            {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
               <BuyNow
                 handler={product?.handle ?? ""}
                 size='compact-lg'
                 className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
               />
-            </div>
+            </div> */}
           </div>
         )}
       </div>
