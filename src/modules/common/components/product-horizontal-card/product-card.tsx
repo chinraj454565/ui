@@ -200,7 +200,7 @@ const ProductHorizontalCard = ({
           </button>
         ) : currentQuantity > 0 ? (
           <div className='flex'>
-            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-1/2 rounded-bl-md'>
+            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-bl-md'>
               <ActionIcon
                 variant='transparent'
                 color='primary'
@@ -224,13 +224,13 @@ const ProductHorizontalCard = ({
               </ActionIcon>
             </div>
 
-            <div className='w-1/2 rounded-br-md overflow-hidden'>
+            {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
               <BuyNow
                 handler={product?.handle ?? ""}
                 size='compact-lg'
                 className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
               />
-            </div>
+            </div> */}
           </div>
         ) : (
           <div className='flex'>

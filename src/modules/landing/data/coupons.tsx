@@ -12,7 +12,7 @@ export const coupons = [
           <Button
             onClick={copy}
             variant='unstyled'
-            className='bg-white text-black hover:bg-black hover:text-white text-xs sm:text-sm md:text-base px-1 md:px-2 lg:px-4 transition-colors duration-200 border border-gray-300'
+            className='bg-white text-black hover:bg-black  hover:text-white text-xs md:text-sm md:text-base px-1 md:px-2 lg:px-4 transition-colors duration-200 border border-gray-300'
             size='lg'
           >
             <span className='mr-1 md:mr-2 lg:mr-3'>Use Code BB20</span>
