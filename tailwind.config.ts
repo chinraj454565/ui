@@ -29,6 +29,8 @@ const config: Config = {
       },
       boxShadow: {
         card: "rgba(0, 0, 0, 0.2) 0px 0px 6px",
+        "custom-faint":
+          "0px 1px 3px 3px rgba(139, 139, 139, 0.25), 0px 1px 17px rgba(139, 139, 139, 0.25)",
       },
     },
   },
