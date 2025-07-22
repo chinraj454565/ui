@@ -183,12 +183,12 @@ const ProductImages: FC<ProductImagesProps> = () => {
             </SwiperSlide>
           ))}
           {/* Tags — absolute positioning */}
-          <div className='absolute top-2 left-2 z-10'>
+          {/* <div className='absolute top-2 left-2 z-10'>
             <span className='flex items-center gap-1 bg-[#DA708A] text-white mt-2 text-xs px-2 py-1 rounded-md font-medium shadow'>
               <IoIosHeart className='text-white text-base' />
               Wishlisted by 50 people
             </span>
-          </div>
+          </div> */}
 
           <div className='absolute top-2 right-2 z-10'>
             <ActionIcon
