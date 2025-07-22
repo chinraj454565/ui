@@ -147,35 +147,49 @@ const CheckoutTemplate: FC = () => {
 
   return (
     <div className='max-w-6xl mx-auto lg:px-4'>
-      {cart && (
-        <div className='flex lg:flex-row flex-col lg:px-6'>
-          <div className='flex-1 p-6 space-y-6'>
-            <h1 className='text-3xl font-serif'>Checkout</h1>
-            <ShippingDetail cart={cart} />
-            <PaymentMethod />
-            <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
-          </div>
-          <div className='p-2 lg:p-0'>
-            <div className='flex lg:w-[400px] mb-6  w-full lg:p-6 lg:px-6 m-2 lg:m-0'>
-              <div className='sticky top-4 space-y-4'>
-                <Card withBorder className='p-0'>
-                  <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
-                </Card>
+      <div className='max-w-6xl mx-auto lg:px-4'>
+        {cart && (
+          <div className='flex lg:flex-row flex-col lg:px-6'>
+            {/* LEFT MAIN CONTENT */}
+            <div className='flex-1 p-6 space-y-6'>
+              <h1 className='text-3xl font-serif'>Checkout</h1>
+              <ShippingDetail cart={cart} />
+              <PaymentMethod />
 
-                {/* <div className='bg-yellow-50 border border-yellow-100 rounded px-4 py-3 text-[13px] text-yellow-900'>
-                <span className='font-semibold block mb-1'>Please Note</span>
-                <span>
-                  Please note that our Sale Events might restrict the use of
-                  reward points. This is because while offering you some of our
-                  deepest discounts yet! However, this can vary depending on the
-                  terms and conditions of each specific sale or promotion.
-                </span>
-              </div> */}
+              <div className='hidden lg:block'>
+                <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+              </div>
+            </div>
+
+            <div className='p-2 lg:p-0'>
+              <div className='flex lg:w-[400px] mb-6 w-full lg:p-6 lg:px-6 m-2 lg:m-0'>
+                <div className='sticky top-4 space-y-4'>
+                  <Card withBorder className='p-0'>
+                    <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
+                  </Card>
+
+                  <div className='bg-yellow-50 border border-yellow-100 rounded px-4 py-3 text-[13px] text-yellow-900'>
+                    <span className='font-semibold block mb-1'>
+                      Please Note
+                    </span>
+                    <span>
+                      Please note that our Sale Events might restrict the use of
+                      reward points. This is because while offering you some of
+                      our deepest discounts yet! However, this can vary
+                      depending on the terms and conditions of each specific
+                      sale or promotion.
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className='block lg:hidden'>
+                <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
               </div>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
     </div>
   )
 }

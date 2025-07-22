@@ -91,12 +91,15 @@ const Delivery: FC<DeliveryProps> = ({ cart, onPlaceOrder }) => {
 
       <OrderNote />
 
-      <Card
-        withBorder
-        className='static bottom-0 w-full left-0 bg-white z-[1000] h-auto'
-      >
-        <div className='flex flex-col lg:flex-row items-center gap-4'>
-          <OrderButton cart={cart} onPlaceOrder={onPlaceOrder} radius='sm' />
+      <Card withBorder className='w-full bg-white z-[1000] px-4 py-3'>
+        <div className='flex flex-col md:flex-row items-center gap-4'>
+          <OrderButton
+            cart={cart}
+            onPlaceOrder={onPlaceOrder}
+            radius='sm'
+            fullWidth
+            className="max-w-[180px]"
+          />
           <div className='flex flex-col gap-0.5'>
             <p className='text-sm font-semibold'>
               Order Total: {formatPrice(cart?.total || 0)}
