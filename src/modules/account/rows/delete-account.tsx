@@ -10,7 +10,7 @@ const DeleteAccount: FC<DeleteAccountProps> = () => {
 
   return (
     <tr>
-      <td className='text-sm font-medium'>Account Deletion</td>
+      <td className='text-sm font-medium pt-6'>Account Deletion</td>
       <td className='text-sm max-w-[100px] whitespace-break-spaces text-wrap md:max-w-full w-full'>
         Your account is currently active
       </td>

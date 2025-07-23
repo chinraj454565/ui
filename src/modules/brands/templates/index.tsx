@@ -17,7 +17,7 @@ const BrandsTemplate: FC<BrandsTemplateProps> = async () => {
     <div className='container'>
       <BrandIntro />
       <Carousel sliders={sliders || []} />
-      <FeaturedBrandsSection />
+      {/* <FeaturedBrandsSection /> */}
       <Brands />
     </div>
   )

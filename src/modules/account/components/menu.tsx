@@ -10,10 +10,10 @@ interface AccountMenuProps {}
 
 const menuItems = [
   { href: "/account/info", label: "Account Information" },
-  { href: "/account/orders?tab=orders", label: "Recent Orders" },
+  { href: "/account/addresses", label: "Addresses" },
+  { href: "/account/orders?tab=orders", label: "Order History" },
   { href: "/account/rewards", label: "Rewards" },
   // { href: "/account/affiliates", label: "Affiliates" },
-  { href: "/account/addresses", label: "Addresses" },
   { href: "/ai-skin-analysis", label: "AI Skin Analysis" },
   { href: "/account/skin-analysis", label: "Skin Analysis" },
   // { href: "/account/payments", label: "Payments & Credits" },
