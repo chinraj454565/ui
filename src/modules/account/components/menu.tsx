@@ -2,56 +2,97 @@
 import { cn } from "@/libs/cn"
 import { useSignOut } from "@/modules/auth/mutations/use-sign-out"
 import { Box } from "@mantine/core"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import type { FC } from "react"
+import { FC } from "react"
+import { FaSignOutAlt } from "react-icons/fa"
 
 interface AccountMenuProps {}
 
 const menuItems = [
-  { href: "/account/info", label: "Account Information" },
-  { href: "/account/addresses", label: "Addresses" },
-  { href: "/account/orders?tab=orders", label: "Order History" },
-  { href: "/account/rewards", label: "Rewards" },
-  // { href: "/account/affiliates", label: "Affiliates" },
-  { href: "/ai-skin-analysis", label: "AI Skin Analysis" },
-  { href: "/account/skin-analysis", label: "Skin Analysis" },
-  // { href: "/account/payments", label: "Payments & Credits" },
-  // { href: "/account/email", label: "Email & Mail Preferences" },
+  { href: "/account/info", label: "Account Details", icon: "/svg/menu1.svg" },
+  { href: "/account/addresses", label: "Addresses", icon: "/svg/menu2.svg" },
+  {
+    href: "/account/orders?tab=orders",
+    label: "Order History",
+    icon: "/svg/menu3.svg",
+  },
+  { href: "/account/rewards", label: "Rewards", icon: "/svg/menu4.svg" },
+  { href: "/account/wishlist", label: "Wishlist", icon: "/svg/menu5.svg" },
+  {
+    href: "/ai-skin-analysis",
+    label: "AI Skin Analysis",
+    icon: "/svg/menu6.svg",
+  },
+  {
+    href: "/account/skin-analysis",
+    label: "Skin Analysis",
+    icon: "/svg/menu6.svg",
+  },
 ]
 
+interface CustomIconProps {
+  src: string
+  alt: string
+  isActive?: boolean
+  className?: string
+}
+
+const CustomIcon: FC<CustomIconProps> = ({ src, alt, isActive, className }) => {
+  return (
+    <Image
+      src={src}
+      alt={alt}
+      width={20}
+      height={20}
+      className={cn(
+        "transition-opacity",
+        isActive ? "filter-primary" : "",
+        className // merged custom classes
+      )}
+    />
+  )
+}
 const AccountMenu: FC<AccountMenuProps> = () => {
   const pathname = usePathname()
   const signOutMutation = useSignOut()
-  return (
-    <aside className='flex mt-6 md:mt-0 flex-col '>
-      {menuItems.map((item) => (
-        <Box
-          key={item.href}
-          color='primary'
-          className={cn(
-            "text-black flex text-sm py-2.5  border-b md:border-b-0  border-gray-200 hover:underline",
-            {
-              "font-bold": pathname === item.href.split("?")[0],
-            }
-          )}
-          variant='text'
-          component={Link}
-          href={item.href}
-        >
-          {item.label}
-        </Box>
-      ))}
 
-      <Box
-        key='logout'
-        color='primary'
-        className='text-red-500 flex md:hidden text-sm py-2.5  border-b md:border-b-0  border-gray-200 hover:underline'
-        variant='text'
+  return (
+    <aside className='flex mt-6 md:mt-0 flex-col gap-1'>
+      {menuItems.map(({ href, label, icon }, index: number) => {
+        const isActive = pathname === href.split("?")[0]
+
+        return (
+          <Link
+            key={href}
+            href={href}
+            className={cn(
+              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium",
+              isActive
+                ? "bg-[#F6E4E8] text-primary"
+                : "text-gray-700  text-primary"
+            )}
+          >
+            <CustomIcon
+              src={icon}
+              alt={label}
+              isActive={isActive}
+              className={cn((index === 5 || index === 6) && "opacity-50")}
+            />
+
+            {label}
+          </Link>
+        )
+      })}
+
+      <button
         onClick={() => signOutMutation.mutate()}
+        className='flex md:hidden items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-[#F6E4E8]'
       >
+        <FaSignOutAlt className='w-5 h-5 text-primary' />
         Sign Out
-      </Box>
+      </button>
     </aside>
   )
 }
