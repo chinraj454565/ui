@@ -29,30 +29,34 @@ const nextConfig = {
       {
         hostname: "beautybarn-new.blr1.cdn.digitaloceanspaces.com",
       },
+      {
+        hostname: "eu2.contabostorage.com",
+      },
     ],
   },
   rewrites: async () => {
     return [
       {
-      source: "/api/v1/:path*",
-      destination: `${process.env.NEXT_PUBLIC_API_URL}/:path*`,
+        source: "/api/v1/:path*",
+        destination: `${process.env.NEXT_PUBLIC_API_URL}/:path*`,
       },
       {
-      source: "/ingest/static/:path*",
-      destination: "https://us-assets.i.posthog.com/static/:path*",
+        source: "/ingest/static/:path*",
+        destination: "https://us-assets.i.posthog.com/static/:path*",
       },
       {
-      source: "/ingest/:path*",
-      destination: "https://us.i.posthog.com/:path*",
+        source: "/ingest/:path*",
+        destination: "https://us.i.posthog.com/:path*",
       },
       {
-      source: "/ingest/decide",
-      destination: "https://us.i.posthog.com/decide",
+        source: "/ingest/decide",
+        destination: "https://us.i.posthog.com/decide",
       },
       {
-      source: '/klaviyo/js/:klaviyoPublicKey',
-      destination: 'https://static.klaviyo.com/onsite/js/:klaviyoPublicKey/klaviyo.js',
-      }
+        source: "/klaviyo/js/:klaviyoPublicKey",
+        destination:
+          "https://static.klaviyo.com/onsite/js/:klaviyoPublicKey/klaviyo.js",
+      },
     ]
   },
   experimental: {

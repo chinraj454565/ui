@@ -128,68 +128,74 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     }
   }
 
-  const handleAddToCart = (variant: IProductVariant) => {
+  const delay = (ms: number) => new Promise((res) => setTimeout(res, ms))
+
+  const handleAddToCart = async (variant: IProductVariant) => {
     if (isVariantOutOfStock(variant)) return
 
     setIsLoading(true)
-    addItemToCart({
-      cartId: cart?.id || "",
-      productId: product.id,
-      variantId: variant.id,
-      quantity: 1,
-      type: "PRODUCT",
-      product: product,
-    })
-      .then(() => {
-        setShowVariants(false)
-        setIsAdded(true)
-        setSelectedVariantId(null)
+    try {
+      await addItemToCart({
+        cartId: cart?.id || "",
+        productId: product.id,
+        variantId: variant.id,
+        quantity: 1,
+        type: "PRODUCT",
+        product,
       })
-      .finally(() => {
-        setIsLoading(false)
-      })
-  }
 
-  const handleIncreaseQuantity = (variant: IProductVariant) => {
-    if (isVariantOutOfStock(variant)) return
-
-    const cartItem = getVariantCartItem(variant)
-    if (!cartItem) return
-
-    setIsLoading(true)
-    updateItemQuantity({
-      cartId: cart?.id || "",
-      itemId: cartItem.id,
-      quantity: cartItem.quantity + 1,
-      product: product,
-    }).finally(() => {
+      setShowVariants(false)
+      setIsAdded(true)
+      setSelectedVariantId(null)
+    } finally {
+      await delay(400)
       setIsLoading(false)
-    })
+    }
   }
 
-  const handleDecreaseQuantity = (variant: IProductVariant) => {
+  const handleIncreaseQuantity = async (variant: IProductVariant) => {
+    if (isVariantOutOfStock(variant)) return
+
     const cartItem = getVariantCartItem(variant)
     if (!cartItem) return
 
     setIsLoading(true)
+    try {
+      await updateItemQuantity({
+        cartId: cart?.id || "",
+        itemId: cartItem.id,
+        quantity: cartItem.quantity + 1,
+        product,
+      })
+    } finally {
+      await delay(400)
+      setIsLoading(false)
+    }
+  }
 
-    if (cartItem.quantity === 1) {
-      removeItem({
-        cartId: cart?.id || "",
-        itemId: cartItem.id,
-        product: product,
-      }).finally(() => {
-        setIsLoading(false)
-      })
-    } else {
-      updateItemQuantity({
-        cartId: cart?.id || "",
-        itemId: cartItem.id,
-        quantity: cartItem.quantity - 1,
-        product: product,
-      }).finally(() => {
-        setIsLoading(false)
-      })
+  const handleDecreaseQuantity = async (variant: IProductVariant) => {
+    const cartItem = getVariantCartItem(variant)
+    if (!cartItem) return
+
+    setIsLoading(true)
+    try {
+      if (cartItem.quantity === 1) {
+        await removeItem({
+          cartId: cart?.id || "",
+          itemId: cartItem.id,
+          product,
+        })
+      } else {
+        await updateItemQuantity({
+          cartId: cart?.id || "",
+          itemId: cartItem.id,
+          quantity: cartItem.quantity - 1,
+          product,
+        })
+      }
+    } finally {
+      await delay(400)
+      setIsLoading(false)
     }
   }
 
@@ -513,10 +519,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       </div>
       <div
         className={cn(
-          " items-end justify-center py-4 pointer-events-none hidden lg:flex",
-          {
-            "": !areAllVariantsOutOfStock,
-          }
+          "items-end justify-center py-4 pointer-events-none hidden lg:flex"
         )}
       >
         {product.variants.length === 1 ? (
@@ -570,7 +573,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             ) : (
               <Button
                 variant='outline'
-                className='w-[90%] mx-auto pointer-events-auto bg-white text-primary border border-primary hover:bg-primary hover:text-white transition'
+                className={`w-[90%] mx-auto pointer-events-auto border   transition ${
+                  isSingleVariantOutOfStock
+                    ? "pointer-events-none bg-gray "
+                    : "text-primary hover:bg-primary hover:text-white  border-primary  bg-white"
+                }`}
                 disabled={Boolean(isSingleVariantOutOfStock)}
                 onClick={(e) => {
                   e.preventDefault()
