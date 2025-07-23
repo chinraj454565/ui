@@ -6,33 +6,53 @@ import { IoAdd } from "react-icons/io5"
 import AddressItem from "../components/address-item"
 import AddressForm from "../forms/address/form"
 import useAddresses from "../queries/use-addresses"
+import Image from "next/image"
 
 interface AddressesTemplateProps {}
 
 const AddressesTemplate: FC<AddressesTemplateProps> = () => {
   const { data: addresses } = useAddresses()
   const [showForm, setShowForm] = useState(false)
+
+  const isEmpty = !addresses?.data?.data?.length
+
   return (
-    <div className='divide-y mt-5'>
-      {addresses?.data?.data?.map((address) => (
-        <AddressItem key={address.id} address={address} />
-      ))}
+    <div className='mt-5'>
       {showForm && (
-        <div className='py-5'>
+        <div className='py-5 '>
           <p className='font-bold'>Add Address</p>
           <AddressForm onCancel={() => setShowForm(false)} />
         </div>
       )}
-
-      <Button
-        leftSection={<IoAdd />}
-        size='sm'
-        mb='sm'
-        onClick={() => setShowForm(true)}
-        variant='light'
-      >
-        Add Address
-      </Button>
+      {isEmpty && !showForm ? (
+        <div className='flex flex-col items-center justify-center py-20 text-center'>
+          <Image
+            src='/location.png' // Make sure this is inside `public` folder
+            alt='No Address'
+            width={80}
+            height={80}
+          />
+          <h2 className='mt-4 text-lg font-semibold'>No addresses saved</h2>
+          <p className='text-sm text-gray-600 mb-4 font-semibold'>
+            Add your addresses and enjoy faster checkout
+          </p>
+          <Button
+            color='primary'
+            className='rounded-[3px]'
+            onClick={() => setShowForm(true)}
+          >
+            Add new Address
+          </Button>
+        </div>
+      ) : (
+        <>
+          <div className='divide-y'>
+            {addresses?.data?.data?.map((address) => (
+              <AddressItem key={address.id} address={address} />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   )
 }

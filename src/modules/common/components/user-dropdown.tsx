@@ -104,9 +104,9 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
           Wishlist
         </Menu.Item>
 
-        <Menu.Item component={Link} href='/'>
+        {/* <Menu.Item component={Link} href='/'>
           Locate a store
-        </Menu.Item>
+        </Menu.Item> */}
 
         <Menu.Item component='a' href='/#footer'>
           Contact us
