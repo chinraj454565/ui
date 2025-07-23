@@ -519,10 +519,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       </div>
       <div
         className={cn(
-          " items-end justify-center py-4 pointer-events-none hidden lg:flex",
-          {
-            "": !areAllVariantsOutOfStock,
-          }
+          "items-end justify-center py-4 pointer-events-none hidden lg:flex"
         )}
       >
         {product.variants.length === 1 ? (
@@ -576,7 +573,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             ) : (
               <Button
                 variant='outline'
-                className='w-[90%] mx-auto pointer-events-auto bg-white text-primary border border-primary hover:bg-primary hover:text-white transition'
+                className={`w-[90%] mx-auto pointer-events-auto border   transition ${
+                  isSingleVariantOutOfStock
+                    ? "pointer-events-none bg-gray "
+                    : "text-primary hover:bg-primary hover:text-white  border-primary  bg-white"
+                }`}
                 disabled={Boolean(isSingleVariantOutOfStock)}
                 onClick={(e) => {
                   e.preventDefault()
