@@ -361,7 +361,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           radius='xl'
           loading={isAddingToWishList || isRemovingFromWishList}
           onClick={handleHeartClick}
-          className='absolute top-2 right-2 z-10 lg:block hidden'
+          className='absolute top-2 right-2 z-10 '
         >
           {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
@@ -419,8 +419,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         </div>
       </Link>
 
-      {/* Mobile Action Buttons */}
-      <div className='flex gap-2 mt-3 lg:hidden'>
+      {/* <div className='flex gap-2 mt-3 lg:hidden'>
         <ActionIcon
           variant='light'
           radius='md'
@@ -516,11 +515,10 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
             Preview Variants
           </Button>
         )}
-      </div>
+      </div> */}
+
       <div
-        className={cn(
-          "items-end justify-center py-4 pointer-events-none hidden lg:flex"
-        )}
+        className={cn("items-end justify-center py-4 pointer-events-none flex")}
       >
         {product.variants.length === 1 ? (
           <>

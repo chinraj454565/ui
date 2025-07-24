@@ -8,6 +8,7 @@ import {
   NumberInput,
   Radio,
   Rating,
+  Tabs,
   TextInput,
 } from "@mantine/core"
 import { useQueryState } from "nuqs"
@@ -54,6 +55,7 @@ const FilterModal: FC<FilterModalProps> = ({
 
   const [brandSearch, setBrandSearch] = useState("")
   const [filteredBrands, setFilteredBrands] = useState(brands)
+  const [activeTab, setActiveTab] = useState("profile")
 
   useEffect(() => {
     if (!tempBrandsQuery) {
@@ -156,217 +158,176 @@ const FilterModal: FC<FilterModalProps> = ({
     onClose()
   }
 
+  const handleResetFilters = () => {
+    setTempBrandsQuery(null)
+    setTempMinRatingQuery(null)
+    setTempAttributesQuery(null)
+    setTempMinPriceQuery(null)
+    setTempMaxPriceQuery(null)
+  }
+
   return (
-    <ResponsiveModal
-      opened={opened}
-      onClose={onClose}
-      title='Filters'
-      size='lg'
-    >
-      <Accordion multiple value={activeTabs} onChange={setActiveTabs}>
-        <Accordion.Item value='sort'>
-          <Accordion.Control>Sort By</Accordion.Control>
-          <Accordion.Panel>
-            <Radio.Group
-              value={tempSortBy || "relevance"}
-              onChange={(value) => setTempSortBy(value)}
-            >
-              <div className='space-y-2'>
-                {sortByOptions.map((option) => (
-                  <Radio
-                    key={option.value}
-                    value={option.value}
-                    label={option.label}
-                  />
-                ))}
-              </div>
-            </Radio.Group>
-          </Accordion.Panel>
-        </Accordion.Item>
+    <ResponsiveModal opened={opened} onClose={onClose} title='Filter by'>
+      <Tabs
+        value={activeTab}
+        onChange={(val) => {
+          if (val !== null) {
+            setActiveTab(val)
+          }
+        }}
+        orientation='vertical'
+        variant='default'
+      >
+        <Tabs.List>
+          <Tabs.Tab value='brand'>Brand</Tabs.Tab>
+          <Tabs.Tab value='rating'>Rating</Tabs.Tab>
+          {attributes?.map((attr) => (
+            <Tabs.Tab key={attr.code} value={attr.code}>
+              {attr.title}
+            </Tabs.Tab>
+          ))}
+          <Tabs.Tab value='price-range'>Price Range</Tabs.Tab>
+        </Tabs.List>
 
-        <Accordion.Item value='rating'>
-          <Accordion.Control>Rating</Accordion.Control>
-          <Accordion.Panel>
-            <Radio.Group
-              value={tempMinRatingQuery}
-              onChange={(value) => setTempMinRatingQuery(value)}
-            >
-              <div className='space-y-2'>
-                {[4, 3, 2, 1].map((rating) => (
-                  <Radio
-                    key={rating}
-                    value={rating.toString()}
-                    label={
-                      <div className='flex items-center gap-1'>
-                        <Rating
-                          readOnly
-                          value={rating}
-                          size='xs'
-                          color='primary'
-                        />
-                        <p className='text-sm whitespace-nowrap'>
-                          {rating} & up ({ratingsCounts?.[rating]})
-                        </p>
-                      </div>
-                    }
-                  />
-                ))}
-              </div>
-            </Radio.Group>
-          </Accordion.Panel>
-        </Accordion.Item>
-
-        <Accordion.Item value='brand'>
-          <Accordion.Control id='brand'>Brand</Accordion.Control>
-          <Accordion.Panel>
-            <TextInput
-              placeholder='Search brand'
-              value={brandSearch}
-              onChange={(e) => setBrandSearch(e.target.value)}
-              leftSection={<LuSearch />}
-            />
-            <div className='mt-2 grid grid-cols-2 md:grid-cols-3 gap-2'>
-              {filteredBrands.map((brand) => (
-                <Checkbox
-                  key={brand.id}
-                  label={`${brand.name} (${brand.productCount})`}
-                  checked={
-                    tempBrandsQuery?.split(",").includes(brand.handle) || false
-                  }
-                  onChange={(event) => {
-                    if (event.target.checked) {
-                      setTempBrandsQuery((prev) => {
-                        if (prev) {
-                          return [prev, brand.handle].join(",")
-                        }
-                        return brand.handle
-                      })
-                    } else {
-                      setTempBrandsQuery((prev) => {
-                        if (prev) {
-                          const filtered = prev
+        {/* Brand Tab */}
+        <Tabs.Panel value='brand' className='ms-4'>
+          <TextInput
+            placeholder='Search brand'
+            value={brandSearch}
+            onChange={(e) => setBrandSearch(e.target.value)}
+            leftSection={<LuSearch />}
+          />
+          <div className='mt-2 grid grid-cols-2 md:grid-cols-3 gap-2'>
+            {filteredBrands.map((brand) => (
+              <Checkbox
+                key={brand.id}
+                label={`${brand.name} (${brand.productCount})`}
+                checked={
+                  tempBrandsQuery?.split(",").includes(brand.handle) || false
+                }
+                onChange={(event) => {
+                  if (event.target.checked) {
+                    setTempBrandsQuery((prev) =>
+                      prev ? [prev, brand.handle].join(",") : brand.handle
+                    )
+                  } else {
+                    setTempBrandsQuery((prev) =>
+                      prev
+                        ? prev
                             .split(",")
                             .filter((b) => b !== brand.handle)
-                            .join(",")
-                          return filtered || null
-                        }
-                        return null
-                      })
-                    }
-                  }}
+                            .join(",") || null
+                        : null
+                    )
+                  }
+                }}
+              />
+            ))}
+          </div>
+        </Tabs.Panel>
+
+        {/* Rating Tab */}
+        <Tabs.Panel value='rating' className='ms-4'>
+          <Radio.Group
+            value={tempMinRatingQuery}
+            onChange={(value) => setTempMinRatingQuery(value)}
+          >
+            <div className='space-y-2'>
+              {[4, 3, 2, 1].map((rating) => (
+                <Radio
+                  key={rating}
+                  value={rating.toString()}
+                  label={
+                    <div className='flex items-center gap-1'>
+                      <Rating
+                        readOnly
+                        value={rating}
+                        size='xs'
+                        color='primary'
+                      />
+                      <p className='text-sm whitespace-nowrap'>
+                        {rating} & up ({ratingsCounts?.[rating]})
+                      </p>
+                    </div>
+                  }
                 />
               ))}
             </div>
-          </Accordion.Panel>
-        </Accordion.Item>
+          </Radio.Group>
+        </Tabs.Panel>
 
+        {/* Attribute Tabs */}
         {attributes?.map((attribute) => (
-          <Accordion.Item key={attribute.code} value={attribute.code}>
-            <Accordion.Control>{attribute.title}</Accordion.Control>
-            <Accordion.Panel>
-              <Checkbox.Group
-                value={
-                  tempAttributesQuery
-                    ? JSON.parse(tempAttributesQuery)[attribute.code] || []
-                    : []
-                }
-                onChange={(value) =>
-                  handleAttributeChange(attribute.code, value)
-                }
-              >
-                <div className='grid grid-cols-2 md:grid-cols-3 gap-2'>
-                  {attribute.values.map((value) => (
-                    <Checkbox
-                      key={value.value}
-                      label={`${value.value} (${value.productCount})`}
-                      value={value.value}
-                    />
-                  ))}
-                </div>
-              </Checkbox.Group>
-            </Accordion.Panel>
-          </Accordion.Item>
+          <Tabs.Panel
+            key={attribute.code}
+            value={attribute.code}
+            className='ms-4'
+          >
+            <Checkbox.Group
+              value={
+                tempAttributesQuery
+                  ? JSON.parse(tempAttributesQuery)[attribute.code] || []
+                  : []
+              }
+              onChange={(value) => handleAttributeChange(attribute.code, value)}
+            >
+              <div className='grid grid-cols-2 md:grid-cols-3 gap-2'>
+                {attribute.values.map((value) => (
+                  <Checkbox
+                    key={value.value}
+                    label={`${value.value} (${value.productCount})`}
+                    value={value.value}
+                  />
+                ))}
+              </div>
+            </Checkbox.Group>
+          </Tabs.Panel>
         ))}
 
-        <Accordion.Item value='price-range'>
-          <Accordion.Control>Price Range</Accordion.Control>
-          <Accordion.Panel>
-            <Radio.Group
-              value={`${tempMinPriceQuery}${
-                tempMaxPriceQuery ? "-" + tempMaxPriceQuery : ""
-              }`}
-              onChange={(value) => {
-                if (value === "custom") return
-                const [min, max] = value.split("-")
-                setTempMinPriceQuery(min)
-                setTempMaxPriceQuery(max === "plus" ? null : max)
-              }}
-            >
-              <div className='flex flex-col gap-2'>
-                <Radio
-                  label='Under ₹250'
-                  value='0-250'
-                  checked={
-                    tempMinPriceQuery === "0" && tempMaxPriceQuery === "250"
-                  }
-                />
-                <Radio
-                  label='₹250 to ₹500'
-                  value='250-500'
-                  checked={
-                    tempMinPriceQuery === "250" && tempMaxPriceQuery === "500"
-                  }
-                />
-                <Radio
-                  label='₹500 to ₹1000'
-                  value='500-1000'
-                  checked={
-                    tempMinPriceQuery === "500" && tempMaxPriceQuery === "1000"
-                  }
-                />
-                <Radio
-                  label='₹1000 and above'
-                  value='1000'
-                  checked={
-                    tempMinPriceQuery === "1000" && tempMaxPriceQuery === "plus"
-                  }
-                />
+        {/* Price Range Tab */}
+        <Tabs.Panel value='price-range' className='ms-4'>
+          <Radio.Group
+            value={`${tempMinPriceQuery}${
+              tempMaxPriceQuery ? "-" + tempMaxPriceQuery : ""
+            }`}
+            onChange={(value) => {
+              if (value === "custom") return
+              const [min, max] = value.split("-")
+              setTempMinPriceQuery(min)
+              setTempMaxPriceQuery(max === "plus" ? null : max)
+            }}
+          >
+            <div className='flex flex-col gap-2'>
+              <Radio label='Under ₹250' value='0-250' />
+              <Radio label='₹250 to ₹500' value='250-500' />
+              <Radio label='₹500 to ₹1000' value='500-1000' />
+              <Radio label='₹1000 and above' value='1000' />
 
-                <div className='flex flex-col gap-2'>
-                  <div className='flex items-center gap-2'>
-                    <NumberInput
-                      placeholder='₹ Min'
-                      leftSection='₹'
-                      hideControls
-                      min={0}
-                      value={
-                        tempMinPriceQuery
-                          ? parseInt(tempMinPriceQuery)
-                          : undefined
-                      }
-                      onChange={(value) =>
-                        setTempMinPriceQuery(value.toString())
-                      }
-                    />
-                    <NumberInput
-                      placeholder='₹ Max'
-                      leftSection='₹'
-                      hideControls
-                      min={0}
-                      value={
-                        tempMaxPriceQuery ? parseInt(tempMaxPriceQuery) : ""
-                      }
-                      onChange={(value) =>
-                        setTempMaxPriceQuery(value.toString())
-                      }
-                    />
-                  </div>
-                </div>
+              {/* Custom Inputs */}
+              <div className='flex items-center gap-2 mt-2'>
+                <NumberInput
+                  placeholder='₹ Min'
+                  leftSection='₹'
+                  hideControls
+                  min={0}
+                  value={
+                    tempMinPriceQuery ? parseInt(tempMinPriceQuery) : undefined
+                  }
+                  onChange={(value) => setTempMinPriceQuery(value.toString())}
+                />
+                <NumberInput
+                  placeholder='₹ Max'
+                  leftSection='₹'
+                  hideControls
+                  min={0}
+                  value={tempMaxPriceQuery ? parseInt(tempMaxPriceQuery) : ""}
+                  onChange={(value) => setTempMaxPriceQuery(value.toString())}
+                />
               </div>
-            </Radio.Group>
-          </Accordion.Panel>
-        </Accordion.Item>
-      </Accordion>
+            </div>
+          </Radio.Group>
+        </Tabs.Panel>
+      </Tabs>
 
       <div className='mt-3'>
         <div className='overflow-hidden w-full'>
@@ -435,9 +396,15 @@ const FilterModal: FC<FilterModalProps> = ({
             )}
           </CurrentFilter>
         </div>
-        <Button variant='filled' onClick={applyFilters} className='mt-2'>
-          Show Results
-        </Button>
+        <div className='flex items-center gap-3 mt-2'>
+          <Button variant='filled' onClick={applyFilters}>
+            Show Results
+          </Button>
+
+          <Button variant='outline' color='gray' onClick={handleResetFilters}>
+            Reset
+          </Button>
+        </div>
       </div>
     </ResponsiveModal>
   )
