@@ -75,6 +75,9 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
               {meta?.total} {meta?.total === 1 ? "result" : "results"}{" "}
               {q ? `for "${q}"` : ""}
             </p>
+            <div className='hidden lg:block'>
+              <Sorter />
+            </div>
           </div>
           {headerContent}
           <ResponseRender
