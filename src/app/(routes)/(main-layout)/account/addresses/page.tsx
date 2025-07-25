@@ -6,7 +6,7 @@ interface AddressPageProps {}
 const AddressPage: FC<AddressPageProps> = () => {
   return (
     <>
-      <h1 className='md:text-2xl text-xl font-bold pb-5 '>Addresses</h1>
+  
 
       <AddressesTemplate />
     </>
