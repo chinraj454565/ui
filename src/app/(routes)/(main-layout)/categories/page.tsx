@@ -1,4 +1,4 @@
-import BrandsTemplate from "@/modules/brands/templates"
+import CategoryTemplate from "@/modules/category-landing/templates"
 import type { FC } from "react"
 
 interface CategoriesPageProps {}
@@ -6,7 +6,7 @@ interface CategoriesPageProps {}
 const CategoriesPage: FC<CategoriesPageProps> = () => {
   return (
     <>
-      <BrandsTemplate />
+      <CategoryTemplate />
     </>
   )
 }

@@ -1,0 +1,39 @@
+import Image from "next/image"
+import Link from "next/link"
+import { FC } from "react"
+
+interface SwiperSkinCareCardProps {
+  image: string
+  name: string
+  url: string
+  desc?: string
+}
+
+const SwiperSkinCareCard: FC<SwiperSkinCareCardProps> = ({
+  image,
+  name,
+  url,
+  desc,
+}) => {
+  return (
+    <Link
+      href={url}
+      target='_blank'
+      className='w-[240px] block bg-white overflow-hidden'
+    >
+      <div className='h-[200px] relative rounded-lg'>
+        <Image src={image} alt={name} fill className='object-contain p-4' />
+        {/* Overlay */}
+        <div className='absolute inset-0 bg-black/25 rounded-lg'></div>
+      </div>
+      <div className='p-4 text-center'>
+        <p className='text-xs '>{name}</p>
+        {desc && (
+          <p className='text-base font-semibold  mt-1 leading-snug'>{desc}</p>
+        )}
+      </div>
+    </Link>
+  )
+}
+
+export default SwiperSkinCareCard
