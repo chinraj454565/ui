@@ -18,20 +18,19 @@ const AddressesTemplate: FC<AddressesTemplateProps> = () => {
 
   return (
     <div className='mt-5'>
+      <div className='flex items-center justify-between'>
+        <p className='font-bold' onClick={() => setShowForm(true)}>
+          Add Address
+        </p>
+      </div>
       {showForm && (
         <div className='py-5 '>
-          <p className='font-bold'>Add Address</p>
           <AddressForm onCancel={() => setShowForm(false)} />
         </div>
       )}
       {isEmpty && !showForm ? (
         <div className='flex flex-col items-center justify-center py-20 text-center'>
-          <Image
-            src='/location.png' // Make sure this is inside `public` folder
-            alt='No Address'
-            width={80}
-            height={80}
-          />
+          <Image src='/location.png' alt='No Address' width={80} height={80} />
           <h2 className='mt-4 text-lg font-semibold'>No addresses saved</h2>
           <p className='text-sm text-gray-600 mb-4 font-semibold'>
             Add your addresses and enjoy faster checkout
