@@ -19,7 +19,7 @@ const menuItems = [
     icon: "/svg/menu3.svg",
   },
   { href: "/account/rewards", label: "Rewards", icon: "/svg/menu4.svg" },
-  { href: "/account/wishlist", label: "Wishlist", icon: "/svg/menu5.svg" },
+  { href: "/wish-list", label: "Wishlist", icon: "/svg/menu5.svg" },
   {
     href: "/ai-skin-analysis",
     label: "AI Skin Analysis",

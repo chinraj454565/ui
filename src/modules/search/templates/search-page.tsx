@@ -70,13 +70,14 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
               )}
             </CurrentFilter>
           </div>
-          <div className='flex justify-between'>
+          <div className='flex justify-between mb-1'>
             <p className='text-gray-500 text-sm'>
               {meta?.total} {meta?.total === 1 ? "result" : "results"}{" "}
               {q ? `for "${q}"` : ""}
             </p>
-
-            <Sorter />
+            <div className='hidden lg:block'>
+              <Sorter />
+            </div>
           </div>
           {headerContent}
           <ResponseRender
@@ -91,7 +92,7 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
               </div>
             }
             render={(data) => (
-              <div className='grid grid-cols-2 md:grid-cols-3 gap-4'>
+              <div className='grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-4'>
                 {data?.map((product, index) => (
                   <SearchCard product={product} key={index} />
                 ))}
