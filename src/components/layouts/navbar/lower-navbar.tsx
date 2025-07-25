@@ -360,7 +360,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Sale",
-        href: "/product-tag?tag=Sale",
+        href: "/sale",
       },
       {
         label: "Offers",
