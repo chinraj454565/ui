@@ -46,7 +46,7 @@ const AuthModal: FC<AuthModalProps> = () => {
       withCloseButton={false}
       onClose={() => setIsModalOpened(false)}
       classNames={{
-        content: "rounded-3xl	 ![--paper-radius:0px] ",
+        content: "rounded-t-3xl md:rounded-3xl ![--paper-radius:0px]",
       }}
     >
       <div>{currentTemplate}</div>
