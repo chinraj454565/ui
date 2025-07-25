@@ -19,7 +19,12 @@ const AddressesTemplate: FC<AddressesTemplateProps> = () => {
   return (
     <div className='mt-5'>
       <div className='flex items-center justify-between'>
-        <p className='font-bold' onClick={() => setShowForm(true)}>
+        <h1 className='md:text-2xl text-xl font-bold pb-5 '>Addresses</h1>
+
+        <p
+          className='font-bold text-primary cursor-pointer'
+          onClick={() => setShowForm(true)}
+        >
           Add Address
         </p>
       </div>
