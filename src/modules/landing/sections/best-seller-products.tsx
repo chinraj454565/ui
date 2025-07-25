@@ -10,9 +10,13 @@ import { default as DSwiper } from "swiper"
 import BadgeCustom from "../components/badge-custom"
 import SectionHeading from "../components/section-heading"
 
-interface BestSellerProductsSectionProps {}
+interface BestSellerProductsSectionProps {
+  disabled?: "enable" | "disable"
+}
 
-const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = () => {
+const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
+  disabled = "enable",
+}) => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
   const [swiper2, setSwiper2] = useState<DSwiper | null>(null)
   const [searchTerm, setSearchTerm] = useState("acne")
@@ -44,7 +48,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = () => {
     <div className='container my-8'>
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Our Best seller products' />
-        <Link href='/products' className='flex items-center gap-2 font-medium'>
+        <Link href='/search' className='flex items-center gap-2 font-medium'>
           View all <LuChevronRight />
         </Link>
       </div>
@@ -99,31 +103,32 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = () => {
               />
             )) ?? []}
       </CustomSwiper>
-
-      <CustomSwiper
-        swiperSlideProps={{ className: "w-[340px]" }}
-        swiperOptions={{
-          controller: {
-            control: swiper2,
-          },
-          spaceBetween: 20,
-          onSwiper: (swiper) => {
-            setSwiper2(swiper as DSwiper)
-          },
-        }}
-      >
-        {isLoading2
-          ? Array.from({ length: 10 }).map((_, index) => (
-              <ProductHorizontalCardLoader key={index} />
-            ))
-          : products2?.map((product, index) => (
-              <ProductHorizontalCard
-                key={index}
-                product={product}
-                bgColor={bgColors[index % bgColors.length]}
-              />
-            )) ?? []}
-      </CustomSwiper>
+      {disabled !== "disable" && (
+        <CustomSwiper
+          swiperSlideProps={{ className: "w-[340px]" }}
+          swiperOptions={{
+            controller: {
+              control: swiper2,
+            },
+            spaceBetween: 20,
+            onSwiper: (swiper) => {
+              setSwiper2(swiper as DSwiper)
+            },
+          }}
+        >
+          {isLoading2
+            ? Array.from({ length: 10 }).map((_, index) => (
+                <ProductHorizontalCardLoader key={index} />
+              ))
+            : products2?.map((product, index) => (
+                <ProductHorizontalCard
+                  key={index}
+                  product={product}
+                  bgColor={bgColors[index % bgColors.length]}
+                />
+              )) ?? []}
+        </CustomSwiper>
+      )}
     </div>
   )
 }
