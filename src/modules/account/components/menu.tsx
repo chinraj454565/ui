@@ -49,7 +49,7 @@ const CustomIcon: FC<CustomIconProps> = ({ src, alt, isActive, className }) => {
       className={cn(
         "transition-opacity",
         isActive ? "filter-primary" : "",
-        className // merged custom classes
+        className
       )}
     />
   )
