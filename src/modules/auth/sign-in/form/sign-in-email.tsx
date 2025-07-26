@@ -70,7 +70,7 @@ export default function SignInEmailForm({
       <Image
         src='/logo2.png'
         alt='Logo'
-        className='mx-auto h-10 mb-2'
+        className='mx-auto h-auto  mb-2'
         width={100}
         height={100}
       />
