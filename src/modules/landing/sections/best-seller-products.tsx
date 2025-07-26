@@ -9,6 +9,7 @@ import { LuChevronRight } from "react-icons/lu"
 import { default as DSwiper } from "swiper"
 import BadgeCustom from "../components/badge-custom"
 import SectionHeading from "../components/section-heading"
+import { IProduct } from "@/modules/types/product"
 
 interface BestSellerProductsSectionProps {
   disabled?: "enable" | "disable"
@@ -95,7 +96,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
           ? Array.from({ length: 10 }).map((_, index) => (
               <ProductHorizontalCardLoader key={index} />
             ))
-          : products?.map((product, index) => (
+          : products?.map((product: IProduct, index: number) => (
               <ProductHorizontalCard
                 key={index}
                 product={product}
@@ -120,7 +121,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
             ? Array.from({ length: 10 }).map((_, index) => (
                 <ProductHorizontalCardLoader key={index} />
               ))
-            : products2?.map((product, index) => (
+            : products2?.map((product: IProduct, index: number) => (
                 <ProductHorizontalCard
                   key={index}
                   product={product}
