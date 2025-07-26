@@ -1,9 +1,9 @@
 export interface ImageLoaderProps {
-  src: string
-  width: number
-  quality?: number
-  height?: number
-  fit?: "fill" | "inside" | "outside" | "cover" | "contain"
+  src: string;
+  width: number;
+  quality?: number;
+  height?: number;
+  fit?: "fill" | "inside" | "outside" | "cover" | "contain";
   a?:
     | "center"
     | "top"
@@ -16,9 +16,9 @@ export interface ImageLoaderProps {
     | "bottom-right"
     | "focal"
     | "entropy"
-    | "attention"
-  blur?: number
-  output?: "webp" | "jpeg" | "png" | "json" | "gif" | "tiff"
+    | "attention";
+  blur?: number;
+  output?: "webp" | "jpeg" | "png" | "json" | "gif" | "tiff";
 }
 
 export function wsrvLoader({
@@ -31,21 +31,27 @@ export function wsrvLoader({
   blur,
   output,
 }: ImageLoaderProps) {
-  if (process.env.NODE_ENV === "development") {
-    const url = "//wsrv.nl"
-    const params = new URLSearchParams()
-    params.set("url", src)
-    params.set("width", width.toString())
-    params.set("quality", (quality || 75).toString())
+  const isGif = src.toLowerCase().endsWith(".gif");
 
-    height && params.set("height", height.toString())
-    fit && params.set("fit", fit)
-    a && params.set("a", a)
-    blur && params.set("blur", blur.toString())
-    params.set("output", output || "webp")
-
-    return `${url}?${params.toString()}`
+  if (isGif) {
+    const url = "//wsrv.nl";
+    const params = new URLSearchParams();
+    params.set("url", src);
+    params.set("output", "gif");
+    return `${url}?${params.toString()}`;
   }
-  return src
-  // return src
+
+  const url = "//wsrv.nl";
+  const params = new URLSearchParams();
+  params.set("url", src);
+  params.set("width", width.toString());
+  params.set("quality", (quality || 75).toString());
+
+  height && params.set("height", height.toString());
+  fit && params.set("fit", fit);
+  a && params.set("a", a);
+  blur && params.set("blur", blur.toString());
+  params.set("output", output || "webp");
+
+  return `${url}?${params.toString()}`;
 }

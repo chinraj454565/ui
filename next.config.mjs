@@ -29,6 +29,9 @@ const nextConfig = {
       {
         hostname: "beautybarn-new.blr1.cdn.digitaloceanspaces.com",
       },
+      {
+        hostname: "eu2.contabostorage.com"
+      }
     ],
   },
   rewrites: async () => {
