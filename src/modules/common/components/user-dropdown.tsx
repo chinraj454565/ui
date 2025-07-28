@@ -86,10 +86,8 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
 
         <Menu.Item
           component={Link}
-          href={customer ? "/account/rewards" : "/rewards"}
-          onClick={
-            !customer ? () => handleOpenAuthModal("sign-in-email") : undefined
-          }
+          // href={customer ? "/account/rewards" : "/rewards"}
+          href={"/account/rewards"}
         >
           Rewards
         </Menu.Item>

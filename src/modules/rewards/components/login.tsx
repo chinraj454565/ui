@@ -12,8 +12,10 @@ export default function LoginSection() {
   const { title, logo } = useStoreSetting()
 
   return (
+    <div className="px-1">
+
     <SignedOut>
-      <div className='container bg-[#F5EDFF] rounded-md mt-6 p-0 md:px-1'>
+      <div className='container bg-[#F5EDFF] rounded-md mt-6  md:px-1 '>
         <div
           onClick={() => setCurrentView("sign-in-email")}
           className='bg-transparent flex items-center cursor-pointer px-1 md:px-2 py-4 text-sm'
@@ -43,5 +45,6 @@ export default function LoginSection() {
         </div>
       </div>
     </SignedOut>
+    </div>
   )
 }
