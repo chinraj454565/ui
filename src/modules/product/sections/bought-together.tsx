@@ -24,9 +24,7 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
 
   return (
     <div className='container'>
-      <h2 className='text-xl font-bold mt-5 mb-3'>
-        Frequently Bought Together
-      </h2>
+      <h2 className='text-xl font-bold mt-5 '>Frequently Bought Together</h2>
 
       <CustomSwiper
         swiperSlideProps={{

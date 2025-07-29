@@ -33,7 +33,7 @@ const CouponSlider: FC<CouponSliderProps> = () => {
   }
 
   return (
-    <div className='relative w-full my-[6px] container mx-auto pb-8 hidden sm:block'>
+    <div className='relative w-full my-[6px] container mx-auto pb-2 md:pb-8 hidden sm:block'>
       <Swiper
         modules={[Pagination, Autoplay]}
         // navigation
@@ -62,7 +62,7 @@ const CouponSlider: FC<CouponSliderProps> = () => {
               isInitialized ? "transition-all duration-300" : ""
             )}
           >
-            <div className='bg-gradient-to-r my-10 from-[#30749D] to-[#304E87] relative rounded-lg p-3 h-[40px] sm:h-[60px] md:h-[80px] lg:h-[100px]'>
+            <div className='bg-gradient-to-r my-5 md:my-10 from-[#30749D] to-[#304E87] relative rounded-lg p-3 h-[40px] sm:h-[60px] md:h-[80px] lg:h-[100px]'>
               <div className='container max-w-6xl flex justify-between'>
                 <Image
                   className='absolute 

@@ -49,9 +49,6 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
     <div className='container my-8'>
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Our Best seller products' />
-        <Link href='/search' className='flex items-center gap-2 font-medium'>
-          View all <LuChevronRight />
-        </Link>
       </div>
       <div className='mt-4 flex flex-nowrap gap-2 overflow-x-auto'>
         <BadgeCustom
