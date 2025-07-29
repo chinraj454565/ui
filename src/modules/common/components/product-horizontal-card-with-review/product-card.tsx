@@ -271,7 +271,7 @@ const ProductHorizontalCardWithReview = ({
           </button>
         ) : currentQuantity > 0 ? (
           <div className='flex'>
-            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-bl-md'>
+            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-b-md'>
               <ActionIcon
                 variant='transparent'
                 color='primary'
@@ -306,7 +306,7 @@ const ProductHorizontalCardWithReview = ({
         ) : (
           <div className='flex'>
             <button
-              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-bl-md'
+              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-b-md'
               onClick={handleAddToCart}
               disabled={isLoading}
             >

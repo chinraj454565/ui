@@ -68,7 +68,7 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
     }
   }, [searchResponse, minPrice, maxPrice])
   return (
-    <div className='!mt-10 !mb-32'>
+    <div className='!mt-10 !mb-32 sm:max-w-xl md:max-w-3xl lg:max-w-2xl xl:max-w-4xl'>
       <div className=''>
         <SectionHeading title='Handpicked for You' />
       </div>

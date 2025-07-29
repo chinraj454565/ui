@@ -139,8 +139,8 @@ const ProductHorizontalCard = ({
       target='_blank'
       className='py-3 block '
     >
-      <div className='border-2 w-full border-gray-200 rounded-md shadow-[0_0_20px_rgba(0,0,0,0.1)]'>
-        <div className='w-full  bg-white flex flex-row items-center rounded-t-md relative  '>
+      <div className='border-3 w-full border-gray-200 rounded-md shadow-[0_0_20px_rgba(0,0,0,0.1)]'>
+        <div className='w-full  bg-white flex flex-row items-center rounded-md relative  '>
           <OImage
             src={product.thumbnail || ""}
             alt={product.title}
@@ -200,7 +200,10 @@ const ProductHorizontalCard = ({
           </button>
         ) : currentQuantity > 0 ? (
           <div className='flex'>
-            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-bl-md'>
+            <div
+              className='flex items-center h-[44px]  w-full rounded-b-md'
+              style={{ backgroundColor: bgColor || "#FDF4DD" }}
+            >
               <ActionIcon
                 variant='transparent'
                 color='primary'
@@ -235,7 +238,16 @@ const ProductHorizontalCard = ({
         ) : (
           <div className='flex'>
             <button
-              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-bl-md'
+              className='text-primary !hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-b-md'
+              onMouseEnter={(e) => {
+                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor =
+                  "#962E3C"
+              }}
+              onMouseLeave={(e) => {
+                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor =
+                  bgColor || "#FDF4DD"
+              }}
+              style={{ backgroundColor: bgColor || "#FDF4DD" }}
               onClick={handleAddToCart}
               disabled={isLoading}
             >
