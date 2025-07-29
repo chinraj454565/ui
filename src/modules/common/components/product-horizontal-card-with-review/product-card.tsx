@@ -161,7 +161,7 @@ const ProductHorizontalCardWithReview = ({
             alt={product.title}
             width={130}
             height={130}
-            className='w-[130px] h-[130px] object-cover rounded-lg'
+            className='w-[110px] h-[110px] object-cover rounded-lg'
             fit='contain'
             notModal
           />
@@ -177,7 +177,7 @@ const ProductHorizontalCardWithReview = ({
             className='!bottom-2 top-auto !right-2'
           />
           <div className='flex flex-col flex-1'>
-            <div className='p-4'>
+            <div className='pt-4'>
               <h3 className=' font-semibold h-[2lh] line-clamp-2 '>
                 {product.title}
               </h3>

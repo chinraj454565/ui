@@ -137,16 +137,16 @@ const ProductHorizontalCard = ({
     <Link
       href={`/product/${product.handle}`}
       target='_blank'
-      className='py-3 block '
+      className='py-3 block  w-full '
     >
-      <div className='border-3 w-full border-gray-200 rounded-md shadow-[0_0_20px_rgba(0,0,0,0.1)]'>
-        <div className='w-full  bg-white flex flex-row items-center rounded-md relative  '>
+      <div className='border border-[#C5C5C5] w-full  rounded-[10px] '>
+        <div className='w-full flex flex-row items-center rounded-md relative  '>
           <OImage
             src={product.thumbnail || ""}
             alt={product.title}
             width={130}
             height={130}
-            className='w-[130px] h-[130px] object-cover rounded-lg'
+            className='w-[110px] h-[110px] object-cover rounded-lg'
             fit='contain'
             notModal
           />
@@ -162,7 +162,7 @@ const ProductHorizontalCard = ({
             className='!bottom-2 top-auto !right-2'
           />
           <div className='flex flex-col flex-1'>
-            <div className='p-4'>
+            <div className='pt-4'>
               <h3 className=' font-semibold h-[2lh] line-clamp-2 '>
                 {product.title}
               </h3>
@@ -201,7 +201,7 @@ const ProductHorizontalCard = ({
         ) : currentQuantity > 0 ? (
           <div className='flex'>
             <div
-              className='flex items-center h-[44px]  w-full rounded-b-md'
+              className='flex items-center h-[44px]  w-full rounded-b-[10px]'
               style={{ backgroundColor: bgColor || "#FDF4DD" }}
             >
               <ActionIcon
@@ -238,7 +238,7 @@ const ProductHorizontalCard = ({
         ) : (
           <div className='flex'>
             <button
-              className='text-primary !hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-b-md'
+              className='text-primary !hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-b-[10px]'
               onMouseEnter={(e) => {
                 ;(e.currentTarget as HTMLButtonElement).style.backgroundColor =
                   "#962E3C"
