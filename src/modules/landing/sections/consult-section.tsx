@@ -22,16 +22,16 @@ const items = [
 
 const ConsultSection = () => {
   return (
-    <div className='bg-primaryLight'>
-      <div className='container py-5 pt-8'>
+    <div className='bg:white md:bg-primaryLight mt-10'>
+      <div className='container py-5  px-0 md:px-4'>
         <SectionHeading title='We are here to help you with your skincare' />
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mt-4'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 bg-primaryLight px-4 md:px-0 py-10 md:py-0'>
           {items.map((item, index) => (
             <div
               key={index}
-              className='bg-white h-[300px] p-6 relative rounded'
+              className='bg-white h-[300px] p-6 relative rounded-[10px] '
             >
-              <div className='max-w-[400px] flex flex-col h-full'>
+              <div className='max-w-[400px] flex flex-col h-full overflow-hidden'>
                 <h3 className='text-lg font-semibold'>{item.title}</h3>
                 <p className='text-gray-500 mt-2'>{item.description}</p>
                 <div className='mt-auto '>
@@ -39,7 +39,7 @@ const ConsultSection = () => {
                 </div>
               </div>
               <Image
-                className='absolute bottom-0 -right-10'
+                className='absolute bottom-0 -right-10 overflow-hidden'
                 src={item.image}
                 alt={item.title}
                 width={400}

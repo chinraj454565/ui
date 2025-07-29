@@ -90,7 +90,7 @@ const RewardFaqAccordion = () => {
           </Accordion.Control>
           <Accordion.Panel style={getItemStyles("q4").panel}>
             &nbsp;&nbsp;4A: During checkout, you’ll see an option to apply your
-            loyalty points towards your order. Just select how many points you'd
+            loyalty points towards your order. Just select how many points you&apos;d
             like to use and the discount will be applied automatically.
           </Accordion.Panel>
         </Accordion.Item>

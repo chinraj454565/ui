@@ -66,7 +66,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
   return (
     <div className='flex flex-col lg:flex-row gap-4'>
       {/* Desktop Thumbnails */}
-      <div className='w-[100px] hidden lg:block'>
+      <div className='w-[80px] hidden lg:block'>
         <Swiper
           modules={[Navigation]}
           navigation={false}
@@ -74,18 +74,18 @@ const ProductImages: FC<ProductImagesProps> = () => {
           onSlideChange={(swiper) => setCurrentImage(swiper.activeIndex)}
           spaceBetween={5}
           direction='vertical'
-          className='h-[415px]'
+          className='h-[380px]'
         >
           {currentVariant?.thumbnail ? (
-            <SwiperSlide className='w-[100px] h-[100px] hover:cursor-pointer'>
+            <SwiperSlide className='w-[80px] h-[80px] hover:cursor-pointer'>
               <div
                 onClick={() => handleThumbnailClick(0)}
-                className='w-[100px] h-[100px]'
+                className='w-[80px] h-[80px]'
               >
                 <OImage
                   width={300}
                   height={300}
-                  className='rounded-lg w-full h-full object-cover'
+                  className='rounded-lg w-full max-w-[80px] max-h-[80px] object-cover '
                   alt={product?.title ?? ""}
                   src={currentVariant.thumbnail ?? "/no-image.jpg"}
                   quality={100}
@@ -94,15 +94,15 @@ const ProductImages: FC<ProductImagesProps> = () => {
             </SwiperSlide>
           ) : (
             product?.thumbnail && (
-              <SwiperSlide className='w-[100px] h-[100px] hover:cursor-pointer'>
+              <SwiperSlide className='w-[80px] h-[80px] hover:cursor-pointer'>
                 <div
                   onClick={() => handleThumbnailClick(0)}
-                  className='w-[100px] h-[100px]'
+                  className='w-[80px] h-[80px]'
                 >
                   <OImage
                     width={300}
                     height={300}
-                    className='rounded-lg w-full h-full object-cover'
+                    className='rounded-lg w-full max-w-[80px] max-h-[80px] object-cover'
                     alt={product?.title}
                     src={product.thumbnail ?? "/no-image.jpg"}
                     quality={100}
@@ -114,16 +114,16 @@ const ProductImages: FC<ProductImagesProps> = () => {
           {thumbnails.map((image, index) => (
             <SwiperSlide
               key={index}
-              className='w-[100px] h-[100px] hover:cursor-pointer'
+              className='w-[80px] h-[80px] hover:cursor-pointer'
             >
               <div
                 onClick={() => handleThumbnailClick(index + 1)}
-                className='w-[100px] h-[100px]'
+                className='w-[80px] h-[80px] boder'
               >
                 <OImage
                   width={200}
                   height={200}
-                  className='rounded-lg w-full h-full object-cover'
+                  className='rounded-lg !max-w-[80px] !max-h-[80px]  object-cover'
                   alt={product?.title ?? ""}
                   src={image.image ?? "/no-image.jpg"}
                   quality={100}
@@ -135,10 +135,10 @@ const ProductImages: FC<ProductImagesProps> = () => {
       </div>
 
       {/* Main Image + Tags */}
-      <div className='flex-1  lg:h-[415px] lg:w-[415px] max-w-full max-h-[380px] mx-auto flex items-center justify-center relative'>
+      <div className='flex-1   lg:w-[415px] max-w-full max-h-[380px] mx-auto flex items-center justify-center relative'>
         {/* Main Image Swiper */}
         <Swiper
-          className='w-full h-full flex items-center justify-center relative'
+          className='w-full max-h-[380px] flex items-center justify-center relative'
           modules={[Navigation]}
           navigation={false}
           onSwiper={(swiper) => setSwiperRef(swiper)}
@@ -146,25 +146,29 @@ const ProductImages: FC<ProductImagesProps> = () => {
           spaceBetween={10}
         >
           {currentVariant?.thumbnail ? (
-            <SwiperSlide className='w-full flex justify-center items-center'>
-              <OImage
-                src={currentVariant.thumbnail ?? "/no-image.jpg"}
-                width={500}
-                height={500}
-                alt={product?.title ?? ""}
-                className='border rounded border-gray-50 w-full   aspect-square object-contain'
-              />
-            </SwiperSlide>
-          ) : (
-            product?.thumbnail && (
-              <SwiperSlide className='w-full flex justify-center items-center'>
+            <SwiperSlide className='w-full max-h-[380px] flex justify-center items-center'>
+              <div className='w-full max-h-[380px] aspect-square border border-[#C5C5C5] rounded-[10px] flex items-center justify-center bg-white'>
                 <OImage
-                  src={product.thumbnail ?? "/no-image.jpg"}
+                  src={product?.thumbnail ?? "/no-image.jpg"}
                   width={500}
                   height={500}
                   alt={product?.title ?? ""}
-                  className='border rounded border-gray-50 w-full   aspect-square object-contain'
+                  className='object-contain w-full h-full rounded-[10px]'
                 />
+              </div>
+            </SwiperSlide>
+          ) : (
+            product?.thumbnail && (
+              <SwiperSlide className='w-full flex justify-center items-center max-h-[380px]'>
+                <div className='w-full max-h-[380px] aspect-square border border-[#C5C5C5] rounded-[10px] flex items-center justify-center bg-white'>
+                  <OImage
+                    src={product?.thumbnail ?? "/no-image.jpg"}
+                    width={500}
+                    height={500}
+                    alt={product?.title ?? ""}
+                    className='object-contain w-full h-full rounded-[10px]'
+                  />
+                </div>
               </SwiperSlide>
             )
           )}
@@ -178,7 +182,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 width={500}
                 height={500}
                 alt={product?.title ?? ""}
-                className='border rounded border-gray-50 w-full   aspect-square object-contain'
+                className='border rounded border-[#C5C5C5] w-full   aspect-square object-cover'
               />
             </SwiperSlide>
           ))}
@@ -232,7 +236,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 height={50}
                 src={img.image}
                 alt={product?.title ?? ""}
-                className='w-full h-full object-cover'
+                className='w-full max-h-full object-cover'
               />
             </div>
           ))}

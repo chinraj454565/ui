@@ -28,7 +28,7 @@ const OffersSection: FC<OffersSectionProps> = () => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
 
   return (
-    <div className='container py-4 mb-10'>
+    <div className='container py-4 mb-2 md:mb-8 lg:mb-10'>
       <div className='bg-primaryLight rounded-lg'>
         <div className='flex flex-col md:flex-row h-auto md:h-[410px]'>
           {/* Left Panel */}

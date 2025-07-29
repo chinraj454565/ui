@@ -44,7 +44,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
 
   return (
     <>
-      <div className='space-y-2 text-center mt-6' id='ratings'>
+      <div className='space-y-2 text-center mt-2' id='ratings'>
         <h2 className='text-xl font-bold'>Ratings</h2>
         <p className='text-sm mb-2 font-medium text-gray-600'>
           From {averageRating?.totalReviews || 0} customers
@@ -76,7 +76,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
                   color='yellow'
                   size='md'
                 />
-                <p className='text-sm text-gray-500 font-medium mt-1'>
+                <p className='text-sm  font-medium mt-1'>
                   Based on {averageRating?.totalReviews || 0} Reviews
                 </p>
               </div>

@@ -7,14 +7,15 @@ interface AccountLayoutProps {
 
 const AccountLayout: FC<AccountLayoutProps> = ({ children }) => {
   return (
-    <div className='md:pb-20 container max-w-5xl px-0 md:px-4'>
-      <div className='grid md:grid-cols-[20%_1fr]'>
-        <div className='mb-10 border-t-8 px-4 md:border-t-0 order-2 md:order-1 md:border-r'>
-          <div className=''>
-            <AccountMenu />
-          </div>
+    <div className='container max-w-5xl px-1 md:px-4 pb-20'>
+      <div className='grid md:grid-cols-[240px_1fr] gap-4'>
+        {/* Sidebar Menu */}
+        <div className='order-2 md:order-1 border-t-8 md:border-t-0 md:border-r px-0 md:px-4'>
+          <AccountMenu />
         </div>
-        <div className='md:px-6 px-3 order-1 md:order-2'>{children}</div>
+
+        {/* Main Content */}
+        <div className='order-1 md:order-2'>{children}</div>
       </div>
     </div>
   )

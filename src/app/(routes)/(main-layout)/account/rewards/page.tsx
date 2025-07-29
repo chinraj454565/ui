@@ -6,9 +6,7 @@ interface RewardPageProps {}
 const RewardPage: FC<RewardPageProps> = ({}) => {
   return (
     <div>
-      <h1 className='md:text-2xl text-xl font-bold pb-5 border-b-4 border-black'>
-        Rewards
-      </h1>
+      <h1 className='md:text-2xl text-xl font-bold pb-5 '>Rewards</h1>
       <RewardTemplate />
     </div>
   )

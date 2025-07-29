@@ -76,19 +76,19 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         </div>
       </div>
 
-      <div>
-        <div className='grid lg:grid-cols-2 container px-0 md:px-4 gap-4 grid-cols-1'>
+      <div className='container'>
+        <div className='grid lg:grid-cols-2  px-0 md:px-4 gap-2 grid-cols-1'>
           <ProductImages />
           <ProductDetail />
         </div>
-        <div className='w-full lg:w-1/2 lg:ml-auto'>
+        <div className='lg:w-1/2 lg:ml-auto'>
           <ProductDescription />
         </div>
       </div>
       <div className='container'>
         {/* <CompareProduct /> */}
         <SimilarProducts productId={product?.id} />
-        <Divider className='my-4 ' id='related' />
+        <Divider className='my-4 block md:hidden' id='related' />
         {/* <Questions /> */}
         {/* <RelatedContent /> */}
         <Reviews handler={handler} />

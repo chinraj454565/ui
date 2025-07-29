@@ -4,6 +4,7 @@ import ProductHorizontalCard from "@/modules/common/components/product-horizonta
 import ProductHorizontalCardLoader from "@/modules/common/components/product-horizontal-card/product-card-loader"
 import SectionHeading from "@/modules/landing/components/section-heading"
 import { useProducts } from "@/modules/product/queries/use-products"
+import { IProduct } from "@/modules/types/product"
 import Link from "next/link"
 import { FC, useState } from "react"
 import { LuChevronRight } from "react-icons/lu"
@@ -55,7 +56,7 @@ const TrendingOffersSection: FC<TrendingOffersSectionProps> = () => {
           ? Array.from({ length: 10 }).map((_, index) => (
               <ProductHorizontalCardLoader key={index} />
             ))
-          : products?.map((product, index) => (
+          : products?.map((product: IProduct, index: number) => (
               <ProductHorizontalCard
                 key={index}
                 product={product}
