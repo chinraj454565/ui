@@ -47,9 +47,17 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
       transitionProps={{ transition: "fade-up", duration: 300 }}
     >
       <Menu.Target>
-        <button className='px-2 py-5'>
-          <SolarUserLinear className='w-6 h-6' />
-        </button>
+        {customer ? (
+          <div className='w-8 h-8 rounded-full bg-blue-500 flex items-center justify-center text-white font-semibold text-sm cursor-pointer'>
+            {customer?.firstName
+              ? `${customer?.firstName[0]}${customer?.lastName[0]}`.toUpperCase()
+              : "G"}
+          </div>
+        ) : (
+          <button className='px-2 py-5'>
+            <SolarUserLinear className='w-6 h-6' />
+          </button>
+        )}
       </Menu.Target>
 
       <Menu.Dropdown w={220}>
@@ -86,8 +94,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
 
         <Menu.Item
           component={Link}
-          // href={customer ? "/account/rewards" : "/rewards"}
-          href={"/account/rewards"}
+          href={customer ? "/account/rewards" : "/rewards"}
         >
           Rewards
         </Menu.Item>
