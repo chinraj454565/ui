@@ -1,7 +1,9 @@
 "use client"
+import { buttonColors } from "@/components/data/bg-color"
 import { getAsset } from "@/libs/util"
 import { useBrands } from "@/modules/brands/queries/use-brands"
 import CustomSwiper from "@/modules/common/components/custom-swiper"
+import ProductCard from "@/modules/common/components/product-card/product-card"
 import ProductCardLoader from "@/modules/common/components/product-card/product-card-loader"
 import BadgeCustom from "@/modules/landing/components/badge-custom"
 import SectionHeading from "@/modules/landing/components/section-heading"
@@ -46,7 +48,7 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
   const productData =
     disountedData && disountedData?.length >= 10 ? disountedData : products
   return (
-    <div className='container py-4 my-20'>
+    <div className='container pb-4 mb-14'>
       <div className='rounded-lg'>
         <div className='mb-2'>
           <div className='flex justify-between items-center'>
@@ -73,11 +75,11 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
         <div className='flex flex-col md:flex-row h-auto md:h-[410px]'>
           <div className='flex-1 w-full bg-white md:h-[410px] py-3 h-auto  max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px]'>
             <CustomSwiper
-              className=' bg-white'
+              className='bg-white'
               swiperSlideProps={{
-                className: "w-[245px] py-2 px-1 !mr-1",
+                className: "w-[245px] py-2 px-1 !mr-3",
               }}
-              id='offers'
+              id='shop-by-discount'
               swiperOptions={{
                 controller: {
                   control: swiper,
@@ -89,12 +91,21 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
               }}
             >
               {isLoading
-                ? Array.from({ length: 10 }).map((_, index) => (
-                    <ProductCardLoader key={index} />
-                  ))
-                : productData?.map((product, index) => (
-                    <SearchCard product={product} key={index} />
-                  )) || []}
+                ? Array.from({ length: 10 }).map((_, index) => {
+                    return <ProductCardLoader key={index} />
+                  })
+                : products?.map((product, index) => {
+                    const bgColor = buttonColors[index % buttonColors.length]
+
+                    return (
+                      <ProductCard
+                        product={product}
+                        key={index}
+                        bgColor={bgColor}
+                        heightClass='h-[200px]'
+                      />
+                    )
+                  }) || []}
             </CustomSwiper>
           </div>
         </div>

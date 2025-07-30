@@ -36,6 +36,9 @@ const config: Config = {
         xs: "380px",
         "custom-md": "900px",
       },
+      borderRadius: {
+        primary: "10px",
+      },
     },
   },
   plugins: [typography],

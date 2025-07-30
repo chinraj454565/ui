@@ -7,12 +7,11 @@ import CustomSwiper from "@/modules/common/components/custom-swiper" // Import y
 import useSimilarProducts from "../queries/use-similarProduct"
 import HorizontalSearchCard from "@/modules/search/components/vertical-search-card"
 import ProductHorizontalCard from "@/modules/common/components/product-horizontal-card/product-card"
+import { buttonColors } from "@/components/data/bg-color"
 
 interface SimilarProductsProps {
   productId: string
 }
-
-const buttonBgColors = ["#FDF4DD", "#FFF2F2", "#FBEBE0", "#FFD4DA"]
 
 const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
   const [trendingPicksSwiper, setSimilarProductsSwiper] =
@@ -62,7 +61,7 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
               </div>
             ))
           : products.map((product: any, index: number) => {
-              const bgColor = buttonBgColors[index % buttonBgColors.length]
+              const bgColor = buttonColors[index % buttonColors.length]
               return (
                 <div
                   key={product.id}

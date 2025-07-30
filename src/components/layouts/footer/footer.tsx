@@ -17,7 +17,7 @@ const Footer = () => {
         <div className=' py-10 hidden md:flex   justify-around  '>
           {/* My Account */}
           <div>
-            <h4 className='font-semibold mb-4'>My Account</h4>
+            <h3 className='font-bold mb-4'>My Account</h3>
             <ul className='space-y-2'>
               <li>
                 <Link href='/shipping'>Track Order</Link>
@@ -41,7 +41,7 @@ const Footer = () => {
 
           {/* Help */}
           <div>
-            <h4 className='font-semibold mb-4'>Help</h4>
+            <h3 className='font-bold mb-4'>Help</h3>
             <ul className='space-y-2'>
               <li>
                 <Link href='/'>Customer Service</Link>
@@ -54,7 +54,7 @@ const Footer = () => {
 
           {/* About */}
           <div>
-            <h4 className='font-semibold mb-4'>About Beauty Barn</h4>
+            <h3 className='font-bold mb-4'>About Beauty Barn</h3>
             <ul className='space-y-2'>
               <li>
                 <Link href='/about-us'>About Us</Link>
@@ -78,7 +78,7 @@ const Footer = () => {
 
           {/* Terms */}
           <div>
-            <h4 className='font-semibold mb-4'>Terms & Policies</h4>
+            <h3 className='font-bold mb-4'>Terms & Policies</h3>
             <ul className='space-y-2'>
               <li>
                 <Link href='/terms-and-conditions'>Terms & Conditions</Link>
@@ -202,7 +202,7 @@ const Footer = () => {
           <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6'>
             {/* My Account */}
             <div>
-              <h4 className='font-semibold mb-4'>My Account</h4>
+              <h3 className='font-bold mb-4'>My Account</h3>
               <ul className='space-y-2'>
                 <li>
                   <Link href='/shipping'>Track Order</Link>
@@ -226,7 +226,7 @@ const Footer = () => {
 
             {/* Help */}
             <div>
-              <h4 className='font-semibold mb-4'>Help</h4>
+              <h3 className='font-bold mb-4'>Help</h3>
               <ul className='space-y-2'>
                 <li>
                   <Link href='/contact-us'>Customer Service</Link>
@@ -239,7 +239,7 @@ const Footer = () => {
 
             {/* About Beauty Barn */}
             <div>
-              <h4 className='font-semibold mb-4'>About Beauty Barn</h4>
+              <h3 className='font-bold mb-4'>About Beauty Barn</h3>
               <ul className='space-y-2'>
                 <li>
                   <Link href='/about-us'>About Us</Link>
@@ -261,7 +261,7 @@ const Footer = () => {
 
             {/* Terms & Policies */}
             <div>
-              <h4 className='font-semibold mb-4'>Terms & Policies</h4>
+              <h3 className='font-bold mb-4'>Terms & Policies</h3>
               <ul className='space-y-2'>
                 <li>
                   <Link href='/terms-and-conditions'>Terms & Conditions</Link>

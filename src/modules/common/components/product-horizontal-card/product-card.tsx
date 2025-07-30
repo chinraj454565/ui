@@ -139,7 +139,7 @@ const ProductHorizontalCard = ({
       target='_blank'
       className='py-3 block  w-full '
     >
-      <div className='border border-[#C5C5C5] w-full  rounded-[10px] '>
+      <div className='border border-[#C5C5C5] w-full  rounded-primary '>
         <div className='w-full flex flex-row items-center rounded-md relative  '>
           <OImage
             src={product.thumbnail || ""}

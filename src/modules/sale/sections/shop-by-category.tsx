@@ -14,7 +14,7 @@ import { shopByCategories } from "../data/categories" // Assuming this data stru
 
 export default function ShopByCategory() {
   return (
-    <Box py='xl' px='md' className='container rounded-lg mt-24 space-y-4'>
+    <Box py='xl' px='md' className='container rounded-lg  space-y-4'>
       <div className='bg-[#F6E4E8] py-4 rounded-lg px-6'>
         <Title order={2} mb='lg' className='ps-3'>
           Shop By Category
@@ -69,7 +69,12 @@ export default function ShopByCategory() {
                 </Box>
 
                 {/* Text + Button */}
-                <Stack align='center' mt='sm' gap='xs' className='max-w-[90%] mx-auto'>
+                <Stack
+                  align='center'
+                  mt='sm'
+                  gap='xs'
+                  className='max-w-[90%] mx-auto'
+                >
                   <Text size='xl' ta='center'>
                     {category.description}
                   </Text>

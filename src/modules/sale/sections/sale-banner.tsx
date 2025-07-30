@@ -32,7 +32,7 @@ const SaleBannerSection = () => {
   }, [])
 
   return (
-    <div className='bg-[#D71E23]'>
+    <div className='bg-[#D71E23] '>
       <div className='container w-full  text-white flex flex-col md:flex-row items-center justify-between px-6 py-6 rounded-lg'>
         {/* Text Content */}
         <div className=' flex flex-col items-start space-y-3  md:w-1/2 '>

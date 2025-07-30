@@ -1,4 +1,5 @@
 "use client"
+import { buttonColors } from "@/components/data/bg-color"
 import CustomSwiper from "@/modules/common/components/custom-swiper"
 import ProductHorizontalCard from "@/modules/common/components/product-horizontal-card/product-card"
 import ProductHorizontalCardLoader from "@/modules/common/components/product-horizontal-card/product-card-loader"
@@ -22,15 +23,6 @@ const MoreYouSaveSection: FC<MoreYouSaveSectionProps> = () => {
     sort: "relevance",
   })
 
-  const bgColors = [
-    "#FDF4DD",
-    "#FFF2F2",
-    "#FBEBE0",
-    "#FFD4DA",
-    "#E2F2FF",
-    "#F4FFCE",
-    "#DDFFFB",
-  ]
   return (
     <div className='my-8 sm:max-w-xl md:max-w-3xl lg:max-w-2xl xl:max-w-4xl'>
       <SectionHeading title='The More You Spend, the More You Save' />
@@ -57,7 +49,7 @@ const MoreYouSaveSection: FC<MoreYouSaveSectionProps> = () => {
                 <ProductHorizontalCard
                   key={index}
                   product={product}
-                  bgColor={bgColors[index % bgColors.length]}
+                  bgColor={buttonColors[index % buttonColors.length]}
                 />
               )) ?? []}
         </CustomSwiper>

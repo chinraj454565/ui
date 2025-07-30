@@ -29,7 +29,7 @@ const ConsultSection = () => {
           {items.map((item, index) => (
             <div
               key={index}
-              className='bg-white h-[300px] p-6 relative rounded-[10px] '
+              className='bg-white h-[300px] p-6 relative rounded-primary '
             >
               <div className='max-w-[400px] flex flex-col h-full overflow-hidden'>
                 <h3 className='text-lg font-semibold'>{item.title}</h3>

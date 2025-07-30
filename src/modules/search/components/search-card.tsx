@@ -204,7 +204,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
   const areAllVariantsOutOfStock = product.variants.every(isVariantOutOfStock)
 
   return (
-    <div className='group relative shadow-custom-faint py-2 px-4 rounded-[10px]'>
+    <div className='group relative shadow-custom-faint py-2 px-4 rounded-primary'>
       {discountPercentage && (
         <Badge
           className='absolute top-3 left-3 z-10 text-black rounded-[4px]'
