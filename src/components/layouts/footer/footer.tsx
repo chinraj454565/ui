@@ -1,310 +1,393 @@
 "use client"
+
 import OImage from "@/modules/common/components/o-image"
 import { useStoreSetting } from "@/providers/store-setting-provider"
-import Image from "next/image"
 import Link from "next/link"
-import type { FC } from "react"
-import { FaFacebookSquare, FaInstagram, FaYoutube } from "react-icons/fa"
+import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa"
 import { RiTwitterXLine } from "react-icons/ri"
+import Image from "next/image"
+import { Divider } from "@mantine/core"
 
-interface FooterProps {}
-
-const Footer: FC<FooterProps> = () => {
+const Footer = () => {
   const { logo, title, description } = useStoreSetting()
 
   return (
-    <div className='bg-[#F3F3F3] text-black' id='footer'>
-      <div className='container px-4 py-8'>
-        {/* Main Footer Content */}
-        <div className='grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12'>
-          {/* Left Section - Logo, Description, Social Links, App Downloads */}
-          <div className='lg:col-span-4 space-y-6'>
-            {/* Logo and Brand Description */}
-            <div className='space-y-4'>
-              <div className='w-48'>
-                <OImage
-                  src={logo}
-                  alt={title || "Beauty Barn"}
-                  width={200}
-                  height={80}
-                  className='w-full h-auto object-contain'
-                />
-              </div>
-              <p className='text-sm font-medium leading-relaxed'>
-                {description || "The #1 Korean Skincare Destination in India"}
-              </p>
-            </div>
+    <footer className='bg-[#1E1E1E] text-white text-sm '>
+      <div className='container'>
+        <div className=' py-10 hidden md:flex   justify-around  '>
+          {/* My Account */}
+          <div>
+            <h4 className='font-semibold mb-4'>My Account</h4>
+            <ul className='space-y-2'>
+              <li>
+                <Link href='/shipping'>Track Order</Link>
+              </li>
+              <li>
+                <Link href='/faq'>FAQs</Link>
+              </li>
+              <li>
+                <Link href='/shipping'>Shipping</Link>
+              </li>
+              <li>
+                <Link href='/return-and-exchange'>
+                  Exchange & Refund Policy
+                </Link>
+              </li>
+              <li>
+                <Link href='/rewards'>Rewards</Link>
+              </li>
+            </ul>
+          </div>
 
-            {/* Social Links */}
-            <div className='space-y-3'>
-              <div className='flex gap-4'>
-                <Link
-                  href='https://www.instagram.com/beautybarnindia/#'
-                  target='_blank'
-                  aria-label='Follow us on Instagram'
-                  className=' hover:text-pink-600 transition-colors'
-                >
-                  <FaInstagram className='w-6 h-6' />
-                </Link>
-                <Link
-                  href='https://www.facebook.com/beautybarnindia'
-                  target='_blank'
-                  aria-label='Follow us on Facebook'
-                  className=' hover:text-blue-600 transition-colors'
-                >
-                  <FaFacebookSquare className='w-6 h-6' />
-                </Link>
-                <Link
-                  href='http://x.com/beautybarnindia'
-                  target='_blank'
-                  aria-label='Follow us on X'
-                  className=' hover:text-gray-900 transition-colors'
-                >
-                  <RiTwitterXLine className='w-6 h-6' />
-                </Link>
-                <Link
-                  href='https://www.youtube.com/beautybarnindia'
-                  target='_blank'
-                  aria-label='Follow us on YouTube'
-                  className=' hover:text-red-600 transition-colors'
-                >
-                  <FaYoutube className='w-6 h-6' />
-                </Link>
-              </div>
-            </div>
+          {/* Help */}
+          <div>
+            <h4 className='font-semibold mb-4'>Help</h4>
+            <ul className='space-y-2'>
+              <li>
+                <Link href='/'>Customer Service</Link>
+              </li>
+              <li>
+                <Link href='/'>Wholesale Orders</Link>
+              </li>
+            </ul>
+          </div>
 
-            {/* App Downloads */}
-            <div className='space-y-3'>
-              <h4 className='text-xs font-semibold '>Now on Android & iOS</h4>
-              <div className='flex flex-col sm:flex-row gap-3'>
-                <Link
-                  target='_blank'
-                  href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
-                  className='hover:opacity-80 transition-opacity'
-                >
-                  <Image
-                    src='https://www.sephora.com/img/ufe/badge-app-store.svg'
-                    alt='Download on App Store'
-                    width={120}
-                    height={40}
-                    className='h-10 w-auto'
-                  />
+          {/* About */}
+          <div>
+            <h4 className='font-semibold mb-4'>About Beauty Barn</h4>
+            <ul className='space-y-2'>
+              <li>
+                <Link href='/about-us'>About Us</Link>
+              </li>
+              <li>
+                <Link href='/contact-us'>Contact Us</Link>
+              </li>
+              <li>
+                <Link href='/store-locator'>Store Locator</Link>
+              </li>
+              <li>
+                <Link href='/affiliate'>Affiliate</Link>
+              </li>
+              <li>
+                <Link href='https://blog.beautybarn.in/' target='_blank'>
+                  Blog
                 </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Terms */}
+          <div>
+            <h4 className='font-semibold mb-4'>Terms & Policies</h4>
+            <ul className='space-y-2'>
+              <li>
+                <Link href='/terms-and-conditions'>Terms & Conditions</Link>
+              </li>
+              <li>
+                <Link href='/privacy-policy'>Privacy Policy</Link>
+              </li>
+            </ul>
+            <div className='mt-4'>
+              <p className='mb-2'>Now on Android & iOS</p>
+              <div className='flex gap-3'>
                 <Link
                   href='https://play.google.com/store/apps/details?id=com.beautybarn.mobile&hl=en'
                   target='_blank'
-                  className='hover:opacity-80 transition-opacity'
                 >
                   <Image
-                    src='https://www.sephora.com/img/ufe/badge-google-play.svg'
-                    alt='Get it on Google Play'
-                    width={135}
+                    src='/social/google-badge.png'
+                    alt='Google Play'
+                    width={120}
                     height={40}
-                    className='h-10 w-auto'
                   />
                 </Link>
-              </div>
-            </div>
-          </div>
-
-          {/* Middle Section - Links in Two Columns */}
-          <div className='lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 gap-8'>
-            {/* About Column */}
-            <div className='space-y-4'>
-              <h4 className='text font-semibold'>About</h4>
-              <ul className='space-y-2'>
-                <li>
-                  <Link
-                    href='/about-us'
-                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
-                  >
-                    Who are we
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href='/values'
-                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
-                  >
-                    Conscious Beauty
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href='/affiliate'
-                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
-                  >
-                    Become an Affiliate
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href='https://blog.beautybarn.in/'
-                    target='_blank'
-                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
-                  >
-                    Blog
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href='/consult'
-                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
-                  >
-                    Ask Us
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Customer Care Column */}
-            <div className='space-y-4'>
-              <h4 className='font-semibold '>Customer Care</h4>
-              <ul className='space-y-2'>
-                <li>
-                  <Link
-                    href='/account/info'
-                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
-                  >
-                    My Account
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href='/shipping'
-                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
-                  >
-                    Track Shipment
-                  </Link>
-                </li>
-                <li>
-                  <Link
-                    href='/faq'
-                    className='text-sm text-black font-medium hover:text-gray-900 transition-colors'
-                  >
-                    FAQ&apos;s
-                  </Link>
-                </li>
-              </ul>
-            </div>
-          </div>
-
-          {/* Right Section - Contact Information */}
-          <div className='lg:col-span-3 space-y-4'>
-            <h4 className='font-semibold '>Contact us</h4>
-            <div className='space-y-3'>
-              <div>
-                <p className='text-sm text-black font-medium'>
-                  Customer Care:
-                  <a
-                    href='tel:+916009437477'
-                    className='text-gray-900 hover:underline ml-1'
-                  >
-                    +916009437477
-                  </a>
-                </p>
-              </div>
-              <div>
-                <p className='text-sm text-black font-medium'>
-                  Customer Care:
-                  <a
-                    href='tel:+916909812516'
-                    className='text-gray-900 hover:underline ml-1'
-                  >
-                    +916909812516
-                  </a>
-                </p>
-              </div>
-              <div>
-                <p className='text-sm text-black font-medium'>
-                  Business Hours:
-                  <span className='text-gray-900 ml-1'>09.30 AM - 5.30 PM</span>
-                </p>
-              </div>
-              <div>
-                <p className='text-sm text-black font-medium'>
-                  Email Address:
-                  <a
-                    href='mailto:care@beautybarn.in'
-                    className='text-gray-900 hover:underline ml-1'
-                  >
-                    care@beautybarn.in
-                  </a>
-                </p>
-              </div>
-              <div>
-                <p className='text-sm text-black font-medium'>
-                  For wholesale orders email us at
-                  <a
-                    href='mailto:wholesale@beautybarn.in'
-                    className='text-gray-900 hover:underline ml-1'
-                  >
-                    wholesale@beautybarn.in
-                  </a>
-                </p>
+                <Link
+                  href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
+                  target='_blank'
+                >
+                  <Image
+                    src='/social/apple-badge.png'
+                    alt='App Store'
+                    width={120}
+                    height={40}
+                  />
+                </Link>
               </div>
             </div>
           </div>
         </div>
 
-        {/* Bottom Section - Copyright and Legal Links */}
-        <div className='mt-8 pt-6 border-t border-gray-300'>
-          <div className='space-y-4'>
-            {/* Copyright */}
-            <div className='text-center lg:text-left'>
-              <p className='text-xs text-gray-500'>
+        {/* Bottom Bar */}
+        <div className='border-t border-gray-600 mt-6 py-6 text-xs hidden md:block '>
+          <div className='flex justify-between text-white'>
+            {/* Column 1: Logo */}
+            <div className='space-y-2 pr-6'>
+              <OImage
+                src={logo}
+                alt={title || "Beauty Barn"}
+                width={160}
+                height={60}
+                className='w-40 h-auto object-contain filter brightness-0 invert'
+              />
+              <p className='text-gray-300 text-sm'>
+                The #1 Korean Skincare Destination in India
+              </p>
+              <p className='text-gray-400 text-xs'>
                 &copy; {new Date().getFullYear()} Beauty Barn. All Rights
                 Reserved
               </p>
             </div>
 
-            {/* Legal Links */}
-            <div className='flex flex-wrap justify-center lg:justify-start gap-4 lg:gap-6'>
-              <Link
-                href='/terms-and-conditions'
-                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
-              >
-                Terms & Conditions
-              </Link>
-              <Link
-                href='/shipping'
-                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
-              >
-                Shipping
-              </Link>
-              <Link
-                href='/return-and-exchange'
-                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
-              >
-                Exchange & Refund Policy
-              </Link>
-              <Link
-                href='/privacy-policy'
-                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
-              >
-                Privacy Policy
-              </Link>
-              <Link
-                href='/rewards'
-                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
-              >
-                Rewards Policy
-              </Link>
-              <Link
-                href='/promotions-policy'
-                className='text-xs text-gray-500 hover:text-gray-700 transition-colors'
-              >
-                Promotions Policy
-              </Link>
+            {/* Column 2: Address */}
+            <div className='text-sm text-white border-l border-gray-700 pl-6 pr-6'>
+              <p className='font-medium leading-relaxed'>
+                Address: 983/18, Middle Point Colony, Tajen Ao Road,
+                <br />
+                Dimapur – 797112, Nagaland, India.
+              </p>
+            </div>
+
+            {/* Column 3: Business Hours */}
+            <div className='space-y-4 text-sm text-white border-l border-gray-700 pl-6 pr-6'>
+              <p className='font-medium leading-relaxed'>
+                Business Hours:{" "}
+                <span className='text-white'>09:30 AM – 6:30 PM</span>
+                <br />
+                Days Open: Monday to Saturday
+              </p>
+            </div>
+
+            {/* Column 4: Social Icons */}
+            <div className='flex gap-3  border-gray-700 pl-6'>
+              <SocialIcon
+                href='https://www.instagram.com/beautybarnindia/'
+                icon={<FaInstagram className='text-black' />}
+                label='Instagram'
+              />
+              <SocialIcon
+                href='http://x.com/beautybarnindia'
+                icon={<RiTwitterXLine className='text-black' />}
+                label='Twitter'
+              />
+              <SocialIcon
+                href='https://www.youtube.com/beautybarnindia'
+                icon={<FaYoutube className='text-black' />}
+                label='YouTube'
+              />
+              <SocialIcon
+                href='https://www.facebook.com/beautybarnindia'
+                icon={<FaFacebookF className='text-black' />}
+                label='Facebook'
+              />
             </div>
           </div>
         </div>
-      </div>
 
-      {/* Mobile Bottom Padding for Fixed Navigation */}
-      <div className='pb-14 md:pb-0'></div>
-    </div>
+        <div className=' px-4 py-10 space-y-10 block md:hidden '>
+          {/* Logo and Tagline */}
+          <div className='space-y-2'>
+            <OImage
+              src={logo}
+              alt={title || "Beauty Barn"}
+              width={160}
+              height={60}
+              className='w-40 h-auto object-contain'
+            />
+            <p className='text-gray-300'>
+              The #1 Korean Skincare Destination in India
+            </p>
+          </div>
+
+          {/* Main Columns (Stacked on mobile, grid on medium+) */}
+          <div className='grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6'>
+            {/* My Account */}
+            <div>
+              <h4 className='font-semibold mb-4'>My Account</h4>
+              <ul className='space-y-2'>
+                <li>
+                  <Link href='/shipping'>Track Order</Link>
+                </li>
+                <li>
+                  <Link href='/faq'>FAQs</Link>
+                </li>
+                <li>
+                  <Link href='/shipping'>Shipping</Link>
+                </li>
+                <li>
+                  <Link href='/return-and-exchange'>
+                    Exchange & Refund Policy
+                  </Link>
+                </li>
+                <li>
+                  <Link href='/rewards'>Rewards</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Help */}
+            <div>
+              <h4 className='font-semibold mb-4'>Help</h4>
+              <ul className='space-y-2'>
+                <li>
+                  <Link href='/contact-us'>Customer Service</Link>
+                </li>
+                <li>
+                  <Link href='/wholesale'>Wholesale Orders</Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* About Beauty Barn */}
+            <div>
+              <h4 className='font-semibold mb-4'>About Beauty Barn</h4>
+              <ul className='space-y-2'>
+                <li>
+                  <Link href='/about-us'>About Us</Link>
+                </li>
+                <li>
+                  <Link href='/contact-us'>Contact Us</Link>
+                </li>
+
+                <li>
+                  <Link href='/affiliate'>Affiliate</Link>
+                </li>
+                <li>
+                  <Link href='https://blog.beautybarn.in/' target='_blank'>
+                    Blog
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            {/* Terms & Policies */}
+            <div>
+              <h4 className='font-semibold mb-4'>Terms & Policies</h4>
+              <ul className='space-y-2'>
+                <li>
+                  <Link href='/terms-and-conditions'>Terms & Conditions</Link>
+                </li>
+                <li>
+                  <Link href='/privacy-policy'>Privacy Policy</Link>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          {/* Divider */}
+          <hr className='border-gray-600' />
+
+          {/* Bottom Info: Address, Business Hours, App Links */}
+          <div className='space-y-6'>
+            {/* Address & Business Hours */}
+            <div className='flex flex-col md:flex-row justify-between gap-6'>
+              <div>
+                <p className='text-white font-medium'>
+                  Address: 983/18, Middle Point Colony, Tajen Ao Road, Dimapur –
+                  797112, Nagaland, India.
+                </p>
+              </div>
+              <div>
+                <p className='text-white font-medium'>
+                  Business Hours:{" "}
+                  <span className='text-white'>09.30 AM – 6:30 PM</span>
+                  <br />
+                  Days Open: Monday to Saturday
+                </p>
+              </div>
+            </div>
+
+            {/* App Store Buttons */}
+            <div>
+              <p className='mb-2'>Now on Android & iOS</p>
+              <div className='flex gap-4 flex-wrap'>
+                <Link
+                  href='https://play.google.com/store/apps/details?id=com.beautybarn.mobile&hl=en'
+                  target='_blank'
+                >
+                  <Image
+                    src='/social/google-badge.png'
+                    alt='Google Play'
+                    width={120}
+                    height={40}
+                  />
+                </Link>
+                <Link
+                  href='https://apps.apple.com/in/app/beauty-barn-korean-skincare/id1598317441'
+                  target='_blank'
+                >
+                  <Image
+                    src='/social/apple-badge.png'
+                    alt='App Store'
+                    width={120}
+                    height={40}
+                  />
+                </Link>
+              </div>
+            </div>
+
+            {/* Social Icons */}
+            <div className='flex gap-4 text-white'>
+              <Link
+                href='https://www.instagram.com/beautybarnindia/'
+                target='_blank'
+                aria-label='Instagram'
+              >
+                <FaInstagram className='w-5 h-5 hover:text-pink-400' />
+              </Link>
+              <Link
+                href='https://www.facebook.com/beautybarnindia'
+                target='_blank'
+                aria-label='Facebook'
+              >
+                <FaFacebookF className='w-5 h-5 hover:text-blue-500' />
+              </Link>
+              <Link
+                href='http://x.com/beautybarnindia'
+                target='_blank'
+                aria-label='X'
+              >
+                <RiTwitterXLine className='w-5 h-5 hover:text-gray-300' />
+              </Link>
+              <Link
+                href='https://www.youtube.com/beautybarnindia'
+                target='_blank'
+                aria-label='YouTube'
+              >
+                <FaYoutube className='w-5 h-5 hover:text-red-500' />
+              </Link>
+            </div>
+
+            {/* Copyright */}
+            <p className='text-gray-400 text-xs'>
+              &copy; {new Date().getFullYear()} Beauty Barn. All Rights Reserved
+            </p>
+          </div>
+        </div>
+
+        {/* Padding for Mobile Nav */}
+        <div className='pb-14 md:pb-0'></div>
+      </div>
+    </footer>
   )
 }
 
 export default Footer
+
+const SocialIcon = ({
+  href,
+  icon,
+  label,
+}: {
+  href: string
+  icon: React.ReactNode
+  label: string
+}) => (
+  <Link
+    href={href}
+    target='_blank'
+    aria-label={label}
+    className='bg-white rounded-full p-1 w-8 h-8 flex items-center justify-center hover:scale-105 transition'
+  >
+    <span className='text-xl'>{icon}</span>
+  </Link>
+)
