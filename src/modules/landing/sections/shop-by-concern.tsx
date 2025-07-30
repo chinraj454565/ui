@@ -11,14 +11,14 @@ interface ShopByConcernSectionProps {}
 const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
   return (
     <div className='container mt-10 mb-4'>
-      <div className='flex items-center justify-between mb-6'>
+      <div className='flex items-center justify-between mb-4'>
         <SectionHeading title='Shop by concern' />
-        <Link
+        {/* <Link
           href='/concerns'
           className='flex items-center gap-2 font-medium text-gray-600 hover:text-gray-800 transition-colors'
         >
           View all <LuChevronRight />
-        </Link>
+        </Link> */}
       </div>
 
       {/* Grid layout for concerns */}

@@ -78,7 +78,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
         />
       </div>
       <CustomSwiper
-        swiperSlideProps={{ className: "w-[340px] my-6" }}
+        swiperSlideProps={{ className: "w-[340px] my-2" }}
         swiperOptions={{
           controller: {
             control: swiper,
