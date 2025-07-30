@@ -34,7 +34,7 @@ const CustomerRewardTransactionsTable: FC<
       <Title order={5} my='md' className='text-xl md:text-2xl lg:text-3xl'>
         Your Points History
       </Title>
-      <Card withBorder shadow radius='lg' my='sm' className=''>
+      <Card withBorder radius='lg' my='sm' className=''>
         <Table.ScrollContainer minWidth={300}>
           <Table stickyHeader highlightOnHover className='text-primary'>
             <Table.Thead>
