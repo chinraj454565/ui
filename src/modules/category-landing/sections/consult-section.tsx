@@ -6,7 +6,7 @@ import Image from "next/image"
 
 const ConsultSection = () => {
   return (
-    <div className='bg-[#F4F7FA] my-12 rounded-md'>
+    <div className='bg-[#F4F7FA] mt-12 mb-6 rounded-md'>
       <div className='container mx-auto px-4 md:px-8 lg:px-12 '>
         <div className='flex flex-col md:flex-row items-center gap-8'>
           {/* Text Section */}

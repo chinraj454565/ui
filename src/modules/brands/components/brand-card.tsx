@@ -14,7 +14,7 @@ const BrandCard: FC<BrandCardProps> = ({ image, title, handle }) => {
     <Link
       href={handle}
       target='_blank'
-      className='w-[240px] block bg-white shadow-xl rounded-lg'
+      className='w-[240px] block bg-white shadow-faint rounded-lg'
     >
       <OImage
         src={image}

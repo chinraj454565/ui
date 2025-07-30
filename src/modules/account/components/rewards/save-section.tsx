@@ -29,7 +29,7 @@ const MoreYouSaveSection: FC<MoreYouSaveSectionProps> = () => {
       <div className=''>
         <CustomSwiper
           swiperSlideProps={{
-            className: "w-[280px] sm:w-[300px] md:w-[340px] my-6",
+            className: "w-[280px] sm:w-[300px] md:w-[340px] my-4",
           }}
           swiperOptions={{
             controller: {
