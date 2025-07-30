@@ -39,13 +39,13 @@ const LimitedTimeDeals2Section: FC<LimitedTimeDeals2SectionProps> = ({
     "#DDFFFB",
   ]
   return (
-    <div className='container my-8'>
+    <div className='container  mt-2'>
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Limited Time Deals' />
       </div>
 
       <CustomSwiper
-        swiperSlideProps={{ className: "w-[340px] my-6" }}
+        swiperSlideProps={{ className: "w-[340px] my-2" }}
         swiperOptions={{
           controller: {
             control: swiper,

@@ -12,6 +12,8 @@ import BuyNow from "@/modules/product/components/buy-now"
 
 interface ProductCardProps {
   product: IProduct
+  bgColor?: string
+  heightClass?: string
 }
 
 const calculateDiscount = (
@@ -23,7 +25,11 @@ const calculateDiscount = (
   return Math.round(((originalPrice - currentPrice) / originalPrice) * 100)
 }
 
-const ProductCard = ({ product }: ProductCardProps) => {
+const ProductCard = ({
+  product,
+  bgColor,
+  heightClass = "h-[245px]",
+}: ProductCardProps) => {
   const firstVariant = useMemo(() => product.variants[0], [product.variants])
   const { cart, addItemToCart, updateItemQuantity } = useCart()
   const [isLoading, setIsLoading] = useState(false)
@@ -139,13 +145,13 @@ const ProductCard = ({ product }: ProductCardProps) => {
       aria-label={`View ${product.title} product details`}
       className='py-3 block'
     >
-      <div className='w-[245px] bg-white rounded relative  shadow-[0_0_20px_rgba(0,0,0,0.1)]'>
+      <div className='w-[245px] bg-white rounded-primary relative  shadow-[0_0_20px_rgba(0,0,0,0.1)]'>
         <OImage
           src={product.thumbnail || ""}
           alt={product.title}
           width={245}
           height={245}
-          className='w-[245px] mx-auto h-[245px] object-cover rounded-lg'
+          className={`w-[245px] mx-auto ${heightClass} object-cover rounded-lg`}
           fit='contain'
           notModal
         />
@@ -186,14 +192,17 @@ const ProductCard = ({ product }: ProductCardProps) => {
         </div>
         {isOutOfStock ? (
           <button
-            className='w-full bg-gray-100 text-gray-500 cursor-not-allowed font-bold text-sm py-3 rounded-md'
+            className='w-full bg-gray-100 text-gray-500 cursor-not-allowed font-bold text-sm py-3 rounded-primary'
             disabled
           >
             Out of Stock
           </button>
         ) : currentQuantity > 0 ? (
           <div className='flex'>
-            <div className='flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-b-md'>
+            <div
+              className='flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-b-primary'
+              style={{ backgroundColor: bgColor || "#FDF4DD" }}
+            >
               <ActionIcon
                 variant='transparent'
                 color='primary'
@@ -229,9 +238,18 @@ const ProductCard = ({ product }: ProductCardProps) => {
           // Add to Cart + Buy Now View
           <div className='flex'>
             <button
-              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-b-md'
+              className='bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-b-primary'
               onClick={handleAddToCart}
               disabled={isLoading}
+              onMouseEnter={(e) => {
+                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor =
+                  "#962E3C"
+              }}
+              onMouseLeave={(e) => {
+                ;(e.currentTarget as HTMLButtonElement).style.backgroundColor =
+                  bgColor || "#FDF4DD"
+              }}
+              style={{ backgroundColor: bgColor || "#FDF4DD" }}
             >
               {isLoading ? "Adding..." : "Add to Cart"}
             </button>

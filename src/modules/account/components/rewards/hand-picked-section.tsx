@@ -1,6 +1,7 @@
 "use client"
 import ResponseRender from "@/components/common/response-render"
 import CustomSwiper from "@/modules/common/components/custom-swiper"
+import ProductCard from "@/modules/common/components/product-card/product-card"
 import ProductHorizontalCard from "@/modules/common/components/product-horizontal-card/product-card"
 import ProductHorizontalCardLoader from "@/modules/common/components/product-horizontal-card/product-card-loader"
 import BadgeCustom from "@/modules/landing/components/badge-custom"
@@ -121,7 +122,7 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
 
                   return (
                     <div className='relative' key={product.id || index}>
-                      <SearchCard product={product} />
+                      <ProductCard product={product} />
                       <Badge
                         className='absolute top-9 left-3 z-10 text-black rounded-[4px] bg-[#E2F2FF]'
                         variant='filled'

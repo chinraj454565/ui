@@ -35,13 +35,13 @@ const TrendingOffersSection: FC<TrendingOffersSectionProps> = () => {
     <div className='container my-8'>
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Trending Offers' />
-        <Link href='/search' className='flex items-center gap-2 font-medium'>
+        {/* <Link href='/search' className='flex items-center gap-2 font-medium'>
           View all <LuChevronRight />
-        </Link>
+        </Link> */}
       </div>
 
       <CustomSwiper
-        swiperSlideProps={{ className: "w-[340px] my-6" }}
+        swiperSlideProps={{ className: "w-[340px] mt-2 mb-4" }}
         swiperOptions={{
           controller: {
             control: swiper,

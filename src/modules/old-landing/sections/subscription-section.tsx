@@ -6,7 +6,7 @@ interface SubscriptionSectionProps {}
 
 const SubscriptionSection: FC<SubscriptionSectionProps> = () => {
   return (
-    <div className='bg-white pb-20 pt-10'>
+    <div className='bg-white pb-16 pt-6'>
       <div className='container mx-auto px-4'>
         <div className='max-w-5xl mx-auto text-center'>
           {/* Heading */}

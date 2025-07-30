@@ -24,7 +24,7 @@ const TopCategorySection: FC<TopCategorySectionProps> = () => {
         </Link>
       </div>
       <CustomSwiper
-        swiperSlideProps={{ className: "w-[240px] my-8" }}
+        swiperSlideProps={{ className: "w-[240px] mb-8 mt-4" }}
         swiperOptions={{
           controller: {
             control: swiper,

@@ -147,26 +147,26 @@ const ProductImages: FC<ProductImagesProps> = () => {
         >
           {currentVariant?.thumbnail ? (
             <SwiperSlide className='w-full max-h-[380px] flex justify-center items-center'>
-              <div className='w-full max-h-[380px] aspect-square border border-[#C5C5C5] rounded-[10px] flex items-center justify-center bg-white'>
+              <div className='w-full max-h-[380px] aspect-square border border-[#C5C5C5] rounded-primary flex items-center justify-center bg-white'>
                 <OImage
                   src={product?.thumbnail ?? "/no-image.jpg"}
                   width={500}
                   height={500}
                   alt={product?.title ?? ""}
-                  className='object-contain w-full h-full rounded-[10px]'
+                  className='object-contain w-full h-full rounded-primary'
                 />
               </div>
             </SwiperSlide>
           ) : (
             product?.thumbnail && (
               <SwiperSlide className='w-full flex justify-center items-center max-h-[380px]'>
-                <div className='w-full max-h-[380px] aspect-square border border-[#C5C5C5] rounded-[10px] flex items-center justify-center bg-white'>
+                <div className='w-full max-h-[380px] aspect-square border border-[#C5C5C5] rounded-primary flex items-center justify-center bg-white'>
                   <OImage
                     src={product?.thumbnail ?? "/no-image.jpg"}
                     width={500}
                     height={500}
                     alt={product?.title ?? ""}
-                    className='object-contain w-full h-full rounded-[10px]'
+                    className='object-contain w-full h-full rounded-primary'
                   />
                 </div>
               </SwiperSlide>
