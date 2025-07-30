@@ -8,14 +8,10 @@ import { useProducts } from "@/modules/product/queries/use-products"
 import { IProduct } from "@/modules/types/product"
 import Link from "next/link"
 import { FC, useState } from "react"
-import { LuChevronRight } from "react-icons/lu"
-import { default as DSwiper } from "swiper"
 
 interface MoreYouSaveSectionProps {}
 
 const MoreYouSaveSection: FC<MoreYouSaveSectionProps> = () => {
-  const [swiper, setSwiper] = useState<DSwiper | null>(null)
-
   const { products, isLoading } = useProducts({
     limit: 10,
     page: 1,
@@ -32,13 +28,7 @@ const MoreYouSaveSection: FC<MoreYouSaveSectionProps> = () => {
             className: "w-[280px] sm:w-[300px] md:w-[340px] my-4",
           }}
           swiperOptions={{
-            controller: {
-              control: swiper,
-            },
             spaceBetween: 20,
-            onSwiper: (swiper) => {
-              setSwiper(swiper as DSwiper)
-            },
           }}
         >
           {isLoading

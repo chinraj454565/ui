@@ -16,6 +16,7 @@ import Link from "next/link"
 import { FC, useEffect, useState } from "react"
 import { LuChevronRight } from "react-icons/lu"
 import { default as DSwiper } from "swiper"
+import { buttonColors } from "@/components/data/bg-color"
 
 interface HandPickedForYouSectionProps {
   disabled?: "enable" | "disable"
@@ -94,7 +95,7 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
               <Skeleton height={36} width={180} />
             </div>
             <CustomSwiper
-              swiperOptions={{ slidesPerView: "auto", spaceBetween: 10 }}
+              swiperOptions={{ slidesPerView: "auto", spaceBetween: 20 }}
               swiperSlideProps={{
                 className:
                   "h-auto py-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px]",
@@ -108,11 +109,11 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
         }
         render={(data) => (
           <div className='flex flex-col md:flex-row h-auto md:h-[410px]'>
-            <div className='flex-1 w-full bg-white md:h-[410px] py-3 h-auto  max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px]'>
+            <div className='flex-1  bg-white md:h-[410px] py-3 h-auto w-[180px]  max-h-[500px] lg:max-h-[450px]  md:w-[199px]'>
               <CustomSwiper
-                swiperOptions={{ slidesPerView: "auto", spaceBetween: 5 }}
+                swiperOptions={{ slidesPerView: "auto" }}
                 swiperSlideProps={{
-                  className: "w-[245px] py-2 px-1 !mr-1",
+                  className: "w-[245px] py-2 px-1 !mr-2",
                 }}
               >
                 {data.map((product, index) => {
@@ -122,7 +123,7 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
 
                   return (
                     <div className='relative' key={product.id || index}>
-                      <ProductCard product={product} />
+                      <SearchCard product={product} />
                       <Badge
                         className='absolute top-9 left-3 z-10 text-black rounded-[4px] bg-[#E2F2FF]'
                         variant='filled'

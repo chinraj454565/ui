@@ -46,8 +46,8 @@ const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
           </div>
         </section>
 
-        <MoreYouSaveSection />
-        <HandPickedForYouSection />
+        {/* <MoreYouSaveSection />
+        <HandPickedForYouSection /> */}
       </div>
     </div>
   )
