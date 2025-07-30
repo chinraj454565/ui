@@ -146,7 +146,7 @@ const ProductHorizontalCard = ({
             alt={product.title}
             width={130}
             height={130}
-            className='w-[110px] h-[110px] object-cover rounded-lg'
+            className='w-[110px] h-[110px] object-cover rounded-tr-lg rounded-br-lg me-1'
             fit='contain'
             notModal
           />
