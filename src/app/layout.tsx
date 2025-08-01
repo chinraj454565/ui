@@ -1,4 +1,5 @@
 import { kyApi } from "@/api/ky-api";
+import { api } from "@/api";
 import { ScriptPosition } from "@/modules/types/website-script";
 import BaseProvider from "@/providers/base-provider";
 import { CSPostHogProvider } from "@/providers/posthog-provider";
@@ -23,6 +24,7 @@ import {
   renderStyleTags,
   renderOtherContent,
 } from "@/lib/script-renderer";
+import { FacebookPixelProvider } from "@/providers/facebook-pixel-provider";
 
 // const inter = Inter({ subsets: ["latin"] })
 const dmSans = DM_Sans({ subsets: ["latin"] });
@@ -82,6 +84,14 @@ export default async function RootLayout({
 
   const storeSettings = await kyApi.storeSetting.storeSettings();
 
+  // Fetch Facebook settings using ISR
+  let facebookSettings = null;
+  try {
+    facebookSettings = await api.facebook.getPixelSettings();
+  } catch (error) {
+    console.error("Failed to fetch Facebook settings:", error);
+  }
+
   // Get Klaviyo public key for script injection
   const klaviyoPublicKey = storeSettings.data?.find(
     (setting) => setting.key === "klaviyo_public_key"
@@ -131,7 +141,12 @@ export default async function RootLayout({
         <CSPostHogProvider>
           <BaseProvider>
             <StoreSettingProvider settingsResponse={storeSettings.data || []}>
-              {children}
+              <FacebookPixelProvider
+                settings={facebookSettings}
+                apiEndpoint={process.env.NEXT_PUBLIC_API_URL || ""}
+              >
+                {children}
+              </FacebookPixelProvider>
             </StoreSettingProvider>
           </BaseProvider>
         </CSPostHogProvider>
