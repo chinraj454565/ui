@@ -50,10 +50,10 @@ const CustomSwiper: FC<CustomSwiperProps> = ({
           </SwiperSlide>
         ))}
       </Swiper>
-      <div className={`${nextElClass} custom-swiper-next`}>
+      <div className={`${nextElClass} custom-swiper-next z-10`}>
         <LuChevronRight className='text-xl font-bold' strokeWidth={3} />
       </div>
-      <div className={`${prevElClass} custom-swiper-prev`}>
+      <div className={`${prevElClass} custom-swiper-prev z-10`}>
         <LuChevronLeft className='text-xl font-bold' strokeWidth={3} />
       </div>
     </div>
