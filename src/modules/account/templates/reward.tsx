@@ -13,7 +13,7 @@ const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
   const rewardPoints = useCustomerRewardPoints()
 
   return (
-    <div className='px-1  md:px-6'>
+    <div className='px-1  md:px-6 '>
       {/* max-width wrapper */}
       <div className='mx-auto w-full px-0 '>
         <div className='bg-[#F6E4E8] text-[#861C27] text-sm rounded-xl px-4 py-2'>
@@ -46,8 +46,8 @@ const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
           </div>
         </section>
 
-        {/* <MoreYouSaveSection />
-        <HandPickedForYouSection /> */}
+        <MoreYouSaveSection />
+        <HandPickedForYouSection />
       </div>
     </div>
   )

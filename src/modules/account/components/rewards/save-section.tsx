@@ -20,8 +20,8 @@ const MoreYouSaveSection: FC<MoreYouSaveSectionProps> = () => {
   })
 
   return (
-    <div className='my-8 sm:max-w-xl md:max-w-3xl lg:max-w-2xl xl:max-w-4xl'>
-      <SectionHeading title='The More You Spend, the More You Save' />
+    <div className='my-8 '>
+      <SectionHeading title='The More You Spend, the More You Save ' />
       <div className=''>
         <CustomSwiper
           swiperSlideProps={{

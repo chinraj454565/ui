@@ -70,12 +70,12 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
     }
   }, [searchResponse, minPrice, maxPrice])
   return (
-    <div className='!mt-10 !mb-32 sm:max-w-xl md:max-w-3xl lg:max-w-2xl xl:max-w-4xl'>
+    <div className='!mt-10 !mb-32 '>
       <div className=''>
         <SectionHeading title='Handpicked for You' />
       </div>
 
-      <div className='mt-4 flex flex-nowrap gap-2 overflow-x-auto'>
+      <div className='mt-4 flex flex-nowrap gap-2 '>
         {pointRanges.map((range) => (
           <BadgeCustom
             key={range.label}
@@ -90,15 +90,14 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
         data={products}
         loading={isLoading}
         loader={
-          <div>
+          <div className=''>
             <div className='flex justify-end mb-4'>
               <Skeleton height={36} width={180} />
             </div>
             <CustomSwiper
               swiperOptions={{ slidesPerView: "auto", spaceBetween: 20 }}
               swiperSlideProps={{
-                className:
-                  "h-auto py-3 max-h-[500px] lg:max-h-[450px] w-[180px] md:w-[199px]",
+                className: " py-3 ",
               }}
             >
               {Array.from({ length: 8 }).map((_, index) => (
@@ -108,12 +107,12 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
           </div>
         }
         render={(data) => (
-          <div className='flex flex-col md:flex-row h-auto md:h-[410px]'>
-            <div className='flex-1  bg-white md:h-[410px] py-3 h-auto w-[180px]  max-h-[500px] lg:max-h-[450px]  md:w-[199px]'>
+          <div className='flex flex-col md:flex-row  handpicked-section'>
+            <div className='flex-1  bg-white  py-3 overflow-hidden '>
               <CustomSwiper
                 swiperOptions={{ slidesPerView: "auto" }}
                 swiperSlideProps={{
-                  className: "w-[245px] py-2 px-1 !mr-2",
+                  className: "w-[245px] py-2 px-1 !mr-2 ",
                 }}
               >
                 {data.map((product, index) => {

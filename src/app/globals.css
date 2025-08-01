@@ -55,6 +55,15 @@ html {
   @apply !-left-5;
 }
 
+.handpicked-section .custom-swiper-next
+{
+  @apply !-right-0;
+}
+
+.handpicked-section .custom-swiper-prev {
+  @apply !-left-0;
+}
+
 @media (max-width: 768px) {
   .custom-swiper-next {
     @apply !right-2;
