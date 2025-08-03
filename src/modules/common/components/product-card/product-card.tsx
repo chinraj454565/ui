@@ -1,16 +1,16 @@
-import { useCart } from "@/modules/cart/providers/CartProvider"
-import { useOutOfStock } from "@/modules/product/lib/stock"
-import { IProduct } from "@/modules/types/product"
-import { ActionIcon, Rating } from "@mantine/core"
-import Link from "next/link"
-import { useCallback, useMemo, useState } from "react"
-import { HiMinus, HiPlus } from "react-icons/hi2"
-import OImage from "../o-image"
-import WishlistButton from "./wishlist-button"
-import { useKlaviyo } from "../../hooks/use-klaviyo"
+import { useCart } from "@/modules/cart/providers/CartProvider";
+import { useOutOfStock } from "@/modules/product/lib/stock";
+import { IProduct } from "@/modules/types/product";
+import { ActionIcon, Rating } from "@mantine/core";
+import Link from "next/link";
+import { useCallback, useMemo, useState } from "react";
+import { HiMinus, HiPlus } from "react-icons/hi2";
+import OImage from "../o-image";
+import WishlistButton from "./wishlist-button";
+import { useKlaviyo } from "../../hooks/use-klaviyo";
 
 interface ProductCardProps {
-  product: IProduct
+  product: IProduct;
 }
 
 const calculateDiscount = (
@@ -18,14 +18,14 @@ const calculateDiscount = (
   originalPrice?: number
 ): number | null => {
   if (!currentPrice || !originalPrice || currentPrice >= originalPrice)
-    return null
-  return Math.round(((originalPrice - currentPrice) / originalPrice) * 100)
-}
+    return null;
+  return Math.round(((originalPrice - currentPrice) / originalPrice) * 100);
+};
 
 const ProductCard = ({ product }: ProductCardProps) => {
-  const firstVariant = useMemo(() => product.variants[0], [product.variants])
-  const { cart, addItemToCart, updateItemQuantity } = useCart()
-  const [isLoading, setIsLoading] = useState(false)
+  const firstVariant = useMemo(() => product.variants[0], [product.variants]);
+  const { cart, addItemToCart, updateItemQuantity } = useCart();
+  const [isLoading, setIsLoading] = useState(false);
 
   const discountPercentage = useMemo(
     () =>
@@ -34,29 +34,29 @@ const ProductCard = ({ product }: ProductCardProps) => {
         firstVariant?.originalPrice
       ),
     [firstVariant?.currentPrice, firstVariant?.originalPrice]
-  )
+  );
 
   // Check if product is out of stock
-  const isOutOfStock = useOutOfStock(firstVariant)
+  const isOutOfStock = useOutOfStock(firstVariant);
 
   // Get current quantity in cart
   const cartItem = useMemo(() => {
-    return cart?.lineItems?.find((item) => item.variantId === firstVariant?.id)
-  }, [cart?.lineItems, firstVariant?.id])
+    return cart?.lineItems?.find((item) => item.variantId === firstVariant?.id);
+  }, [cart?.lineItems, firstVariant?.id]);
 
-  const {trackAddedToCart} = useKlaviyo()
+  const { trackAddedToCart } = useKlaviyo();
 
-  const currentQuantity = cartItem?.quantity || 0
+  const currentQuantity = cartItem?.quantity || 0;
 
   // Handle add to cart
   const handleAddToCart = useCallback(
     async (e: React.MouseEvent) => {
-      e.preventDefault()
-      e.stopPropagation()
+      e.preventDefault();
+      e.stopPropagation();
 
-      if (isOutOfStock || !firstVariant || isLoading) return
+      if (isOutOfStock || !firstVariant || isLoading) return;
 
-      setIsLoading(true)
+      setIsLoading(true);
       try {
         await addItemToCart({
           productId: product.id,
@@ -64,37 +64,36 @@ const ProductCard = ({ product }: ProductCardProps) => {
           quantity: 1,
           type: "PRODUCT",
           product: product,
-        })
-   
+        });
       } catch (error) {
-        console.error("Error adding to cart:", error)
+        console.error("Error adding to cart:", error);
       } finally {
-        setIsLoading(false)
+        setIsLoading(false);
       }
     },
-    [isOutOfStock, firstVariant, isLoading, addItemToCart, product.id]
-  )
+    [isOutOfStock, firstVariant, isLoading, addItemToCart, product]
+  );
 
   // Handle quantity increase
   const handleIncreaseQuantity = useCallback(
     async (e: React.MouseEvent) => {
-      e.preventDefault()
-      e.stopPropagation()
+      e.preventDefault();
+      e.stopPropagation();
 
-      if (!cartItem || isLoading || isOutOfStock) return
+      if (!cartItem || isLoading || isOutOfStock) return;
 
-      setIsLoading(true)
+      setIsLoading(true);
       try {
         await updateItemQuantity({
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity + 1,
-          product: product
-        })
+          product: product,
+        });
       } catch (error) {
-        console.error("Error updating quantity:", error)
+        console.error("Error updating quantity:", error);
       } finally {
-        setIsLoading(false)
+        setIsLoading(false);
       }
     },
     [
@@ -104,108 +103,116 @@ const ProductCard = ({ product }: ProductCardProps) => {
       updateItemQuantity,
       cart?.id,
       currentQuantity,
+      product,
     ]
-  )
+  );
 
   // Handle quantity decrease
   const handleDecreaseQuantity = useCallback(
     async (e: React.MouseEvent) => {
-      e.preventDefault()
-      e.stopPropagation()
+      e.preventDefault();
+      e.stopPropagation();
 
-      if (!cartItem || isLoading || currentQuantity <= 1) return
+      if (!cartItem || isLoading || currentQuantity <= 1) return;
 
-      setIsLoading(true)
+      setIsLoading(true);
       try {
         await updateItemQuantity({
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: currentQuantity - 1,
           product: product,
-        })
+        });
       } catch (error) {
-        console.error("Error updating quantity:", error)
+        console.error("Error updating quantity:", error);
       } finally {
-        setIsLoading(false)
+        setIsLoading(false);
       }
     },
-    [cartItem, isLoading, currentQuantity, updateItemQuantity, cart?.id]
-  )
+    [
+      cartItem,
+      isLoading,
+      currentQuantity,
+      updateItemQuantity,
+      cart?.id,
+      product,
+    ]
+  );
 
   return (
     <Link
       href={`/product/${product.handle}`}
-      target='_blank'
+      target="_blank"
       aria-label={`View ${product.title} product details`}
-      className='py-3 block'
+      className="py-3 block"
     >
-      <div className='w-[245px] bg-white rounded relative  shadow-[0_0_20px_rgba(0,0,0,0.1)]'>
+      <div className="w-[245px] bg-white rounded relative  shadow-[0_0_20px_rgba(0,0,0,0.1)]">
         <OImage
           src={product.thumbnail || ""}
           alt={product.title}
           width={245}
           height={245}
-          className='w-[245px] mx-auto h-[245px] object-cover rounded-lg'
-          fit='contain'
+          className="w-[245px] mx-auto h-[245px] object-cover rounded-lg"
+          fit="contain"
           notModal
         />
-        <div className='absolute top-2 left-2'>
+        <div className="absolute top-2 left-2">
           {discountPercentage && discountPercentage > 0 && (
-            <div className='bg-[#FFE121] py-0.5 text-xs text-black px-1 rounded'>
+            <div className="bg-[#FFE121] py-0.5 text-xs text-black px-1 rounded">
               Save {discountPercentage}% off
             </div>
           )}
         </div>
         <WishlistButton product={product} />
-        <div className='p-4'>
-          <h3 className=' font-semibold h-[2lh] line-clamp-2'>
+        <div className="p-4">
+          <h3 className=" font-semibold h-[2lh] line-clamp-2">
             {product.title}
           </h3>
-          <div className='flex items-center gap-1 my-2'>
+          <div className="flex items-center gap-1 my-2">
             <Rating
               value={product.averageRating || 0}
-              size='xs'
+              size="xs"
               fractions={2}
               readOnly
             />
-            <span className='text-xs text-gray-500 font-medium'>
+            <span className="text-xs text-gray-500 font-medium">
               {Number((product.averageRating || 0).toFixed(1))} (
               {product.reviewsCount})
             </span>
           </div>
-          <div className='flex items-center gap-2 pb-3 pt-2'>
-            <p className='font-bold text-lg'>
+          <div className="flex items-center gap-2 pb-3 pt-2">
+            <p className="font-bold text-lg">
               Rs. {Math.floor(firstVariant?.currentPrice || 0)}
             </p>
             {discountPercentage && firstVariant?.originalPrice && (
-              <p className='text-gray-500 line-through'>
+              <p className="text-gray-500 line-through">
                 Rs. {Math.floor(firstVariant.originalPrice)}
               </p>
             )}
           </div>
         </div>
         {currentQuantity > 0 ? (
-          <div className='flex items-center h-[44px] bg-primaryLight rounded-md'>
+          <div className="flex items-center h-[44px] bg-primaryLight rounded-md">
             <ActionIcon
-              variant='transparent'
-              color='primary'
-              className='h-full aspect-square flex items-center justify-center'
+              variant="transparent"
+              color="primary"
+              className="h-full aspect-square flex items-center justify-center"
               onClick={handleDecreaseQuantity}
               disabled={isLoading || currentQuantity <= 1}
             >
-              <HiMinus className='w-4 h-4' />
+              <HiMinus className="w-4 h-4" />
             </ActionIcon>
-            <span className='text-primary font-bold flex-1 text-center py-3'>
+            <span className="text-primary font-bold flex-1 text-center py-3">
               {currentQuantity}
             </span>
             <ActionIcon
-              variant='transparent'
-              color='primary'
-              className='h-full aspect-square flex items-center justify-center'
+              variant="transparent"
+              color="primary"
+              className="h-full aspect-square flex items-center justify-center"
               onClick={handleIncreaseQuantity}
               disabled={isLoading || isOutOfStock}
             >
-              <HiPlus className='w-4 h-4' />
+              <HiPlus className="w-4 h-4" />
             </ActionIcon>
           </div>
         ) : (
@@ -228,7 +235,7 @@ const ProductCard = ({ product }: ProductCardProps) => {
         )}
       </div>
     </Link>
-  )
-}
+  );
+};
 
-export default ProductCard
+export default ProductCard;

@@ -24,7 +24,6 @@ import {
   renderStyleTags,
   renderOtherContent,
 } from "@/lib/script-renderer";
-import { FacebookPixelProvider } from "@/providers/facebook-pixel-provider";
 
 // const inter = Inter({ subsets: ["latin"] })
 const dmSans = DM_Sans({ subsets: ["latin"] });
@@ -89,7 +88,7 @@ export default async function RootLayout({
   try {
     facebookSettings = await api.facebook.getPixelSettings();
   } catch (error) {
-    console.error("Failed to fetch Facebook settings:", error);
+    console.error("Failed to fetch Facebook settings");
   }
 
   // Get Klaviyo public key for script injection
@@ -141,12 +140,7 @@ export default async function RootLayout({
         <CSPostHogProvider>
           <BaseProvider>
             <StoreSettingProvider settingsResponse={storeSettings.data || []}>
-              <FacebookPixelProvider
-                settings={facebookSettings}
-                apiEndpoint={process.env.NEXT_PUBLIC_API_URL || ""}
-              >
-                {children}
-              </FacebookPixelProvider>
+              {children}
             </StoreSettingProvider>
           </BaseProvider>
         </CSPostHogProvider>
