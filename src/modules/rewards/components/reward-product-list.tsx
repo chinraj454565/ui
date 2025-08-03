@@ -56,7 +56,7 @@ const RewardProductList: FC<RewardProductListProps> = ({
     if (searchResponse?.pages[0]?.data?.data?.products) {
       // Filter products by price range if needed
       const filteredProducts =
-        searchResponse.pages[0].data.data.products.filter((product) => {
+        searchResponse.pages[0].data.data.products.filter((product: IProduct) => {
           // Get the price of the first variant or use priceStart
           const productPrice =
             product.variants[0]?.currentPrice || product.priceStart

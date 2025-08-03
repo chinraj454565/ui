@@ -149,6 +149,7 @@ export default async function RootLayout({
           strategy="afterInteractive"
           src="/analytics.js"
         ></Script>
+        
 
         {/* Klaviyo Script - Conditionally loaded based on public key */}
         {klaviyoPublicKey && (

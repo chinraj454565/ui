@@ -8,9 +8,12 @@ import { HiMinus, HiPlus } from "react-icons/hi2";
 import OImage from "../o-image";
 import WishlistButton from "./wishlist-button";
 import { useKlaviyo } from "../../hooks/use-klaviyo";
+import BuyNow from "@/modules/product/components/buy-now";
 
 interface ProductCardProps {
   product: IProduct;
+  bgColor?: string;
+  heightClass?: string;
 }
 
 const calculateDiscount = (
@@ -22,7 +25,11 @@ const calculateDiscount = (
   return Math.round(((originalPrice - currentPrice) / originalPrice) * 100);
 };
 
-const ProductCard = ({ product }: ProductCardProps) => {
+const ProductCard = ({
+  product,
+  bgColor,
+  heightClass = "h-[245px]",
+}: ProductCardProps) => {
   const firstVariant = useMemo(() => product.variants[0], [product.variants]);
   const { cart, addItemToCart, updateItemQuantity } = useCart();
   const [isLoading, setIsLoading] = useState(false);
@@ -146,13 +153,13 @@ const ProductCard = ({ product }: ProductCardProps) => {
       aria-label={`View ${product.title} product details`}
       className="py-3 block"
     >
-      <div className="w-[245px] bg-white rounded relative  shadow-[0_0_20px_rgba(0,0,0,0.1)]">
+      <div className="w-[245px] bg-white rounded-primary relative  shadow-[0_0_20px_rgba(0,0,0,0.1)]">
         <OImage
           src={product.thumbnail || ""}
           alt={product.title}
           width={245}
           height={245}
-          className="w-[245px] mx-auto h-[245px] object-cover rounded-lg"
+          className={`w-[245px] mx-auto ${heightClass} object-cover rounded-lg`}
           fit="contain"
           notModal
         />
@@ -191,47 +198,78 @@ const ProductCard = ({ product }: ProductCardProps) => {
             )}
           </div>
         </div>
-        {currentQuantity > 0 ? (
-          <div className="flex items-center h-[44px] bg-primaryLight rounded-md">
-            <ActionIcon
-              variant="transparent"
-              color="primary"
-              className="h-full aspect-square flex items-center justify-center"
-              onClick={handleDecreaseQuantity}
-              disabled={isLoading || currentQuantity <= 1}
+        {isOutOfStock ? (
+          <button
+            className="w-full bg-gray-100 text-gray-500 cursor-not-allowed font-bold text-sm py-3 rounded-primary"
+            disabled
+          >
+            Out of Stock
+          </button>
+        ) : currentQuantity > 0 ? (
+          <div className="flex">
+            <div
+              className="flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-b-primary"
+              style={{ backgroundColor: bgColor || "#FDF4DD" }}
             >
-              <HiMinus className="w-4 h-4" />
-            </ActionIcon>
-            <span className="text-primary font-bold flex-1 text-center py-3">
-              {currentQuantity}
-            </span>
-            <ActionIcon
-              variant="transparent"
-              color="primary"
-              className="h-full aspect-square flex items-center justify-center"
-              onClick={handleIncreaseQuantity}
-              disabled={isLoading || isOutOfStock}
-            >
-              <HiPlus className="w-4 h-4" />
-            </ActionIcon>
+              <ActionIcon
+                variant="transparent"
+                color="primary"
+                className="h-full aspect-square flex items-center justify-center"
+                onClick={handleDecreaseQuantity}
+                disabled={isLoading || currentQuantity <= 1}
+              >
+                <HiMinus className="w-4 h-4" />
+              </ActionIcon>
+              <span className="text-primary font-bold flex-1 text-center py-3">
+                {currentQuantity}
+              </span>
+              <ActionIcon
+                variant="transparent"
+                color="primary"
+                className="h-full aspect-square flex items-center justify-center"
+                onClick={handleIncreaseQuantity}
+                disabled={isLoading}
+              >
+                <HiPlus className="w-4 h-4" />
+              </ActionIcon>
+            </div>
+
+            {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
+              <BuyNow
+                handler={product?.handle ?? ""}
+                size='compact-lg'
+                className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
+              />
+            </div> */}
           </div>
         ) : (
-          // Add to Cart Button
-          <button
-            className={`w-full font-bold text-sm py-3 rounded-md ${
-              isOutOfStock
-                ? "bg-gray-100 text-gray-500 cursor-not-allowed"
-                : "bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors"
-            }`}
-            onClick={handleAddToCart}
-            disabled={isOutOfStock || isLoading}
-          >
-            {isOutOfStock
-              ? "Out of Stock"
-              : isLoading
-              ? "Adding..."
-              : "Add to Cart"}
-          </button>
+          // Add to Cart + Buy Now View
+          <div className="flex">
+            <button
+              className="bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-b-primary"
+              onClick={handleAddToCart}
+              disabled={isLoading}
+              onMouseEnter={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.backgroundColor =
+                  "#962E3C";
+              }}
+              onMouseLeave={(e) => {
+                (e.currentTarget as HTMLButtonElement).style.backgroundColor =
+                  bgColor || "#FDF4DD";
+              }}
+              style={{ backgroundColor: bgColor || "#FDF4DD" }}
+            >
+              {isLoading ? "Adding..." : "Add to Cart"}
+            </button>
+
+            {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
+              <BuyNow
+                handler={product?.handle ?? ""}
+                size='compact-lg'
+                className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
+              />
+            </div> */}
+          </div>
         )}
       </div>
     </Link>

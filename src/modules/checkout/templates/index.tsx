@@ -15,10 +15,16 @@ import Delivery from "../sections/delivery"
 import PaymentMethod from "../sections/payment-method"
 import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
+import { useSession } from "@/modules/auth/queries/use-session"
 
 const CheckoutTemplate: FC = () => {
   const { cart, isLoading } = useCartManager()
+  const { customer } = useSession()
   const router = useRouter()
+
+  if (!cart || !customer) {
+    router.push("/cart")
+  }
   const queryClient = useQueryClient()
   const [redirecting, setRedirecting] = useState(false)
   const {
@@ -119,10 +125,6 @@ const CheckoutTemplate: FC = () => {
       localStorage.removeItem("completingOrder")
       return
     }
-
-    if (!cart) {
-      router.push("/cart")
-    }
   }, [cart, router])
 
   if (!cart || !cart.id || isLoading) {
@@ -172,11 +174,8 @@ const CheckoutTemplate: FC = () => {
               <div className='text-center'>
                 <RewardPointsDisplay
                   amount={cart?.subtotal ?? 0}
+                  isLoggedIn
                   className='text-xs  text-center mt-4 text-[rgb(0,199,82)]'
-                  labelText='Earn'
-                  afterLabelText={(inRupee) =>
-                    ` reward points on this purchase (${inRupee})`
-                  }
                   checkMinCartTotal={true}
                   showAdditionalForReward={true}
                 />

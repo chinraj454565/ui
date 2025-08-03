@@ -11,9 +11,11 @@ import { Navigation } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import OImage from "../o-image";
 import WishlistButton from "../product-card/wishlist-button";
+import BuyNow from "@/modules/product/components/buy-now";
 
 interface ProductHorizontalCardWithReviewProps {
   product: IProduct;
+  bgColor?: string;
 }
 
 const calculateDiscount = (
@@ -27,6 +29,7 @@ const calculateDiscount = (
 
 const ProductHorizontalCardWithReview = ({
   product,
+  bgColor,
 }: ProductHorizontalCardWithReviewProps) => {
   const firstVariant = useMemo(() => product.variants[0], [product.variants]);
   const { cart, addItemToCart, updateItemQuantity } = useCart();
@@ -166,7 +169,7 @@ const ProductHorizontalCardWithReview = ({
             alt={product.title}
             width={130}
             height={130}
-            className="w-[130px] h-[130px] object-cover rounded-lg"
+            className="w-[110px] h-[110px] object-cover rounded-tr-lg rounded-br-lg me-1"
             fit="contain"
             notModal
           />
@@ -182,7 +185,7 @@ const ProductHorizontalCardWithReview = ({
             className="!bottom-2 top-auto !right-2"
           />
           <div className="flex flex-col flex-1">
-            <div className="p-4">
+            <div className="pt-4">
               <h3 className=" font-semibold h-[2lh] line-clamp-2 ">
                 {product.title}
               </h3>
@@ -267,47 +270,65 @@ const ProductHorizontalCardWithReview = ({
             </div>
           </div>
         )}
-        {currentQuantity > 0 ? (
-          <div className="flex items-center h-[44px] bg-primaryLight rounded-b-md">
-            <ActionIcon
-              variant="transparent"
-              color="primary"
-              className="h-full aspect-square flex items-center justify-center"
-              onClick={handleDecreaseQuantity}
-              disabled={isLoading || currentQuantity <= 1}
-            >
-              <HiMinus className="w-4 h-4" />
-            </ActionIcon>
-            <span className="text-primary font-bold flex-1 text-center py-3">
-              {currentQuantity}
-            </span>
-            <ActionIcon
-              variant="transparent"
-              color="primary"
-              className="h-full aspect-square flex items-center justify-center"
-              onClick={handleIncreaseQuantity}
-              disabled={isLoading || isOutOfStock}
-            >
-              <HiPlus className="w-4 h-4" />
-            </ActionIcon>
+        {isOutOfStock ? (
+          <button
+            className="w-full bg-gray-100 text-gray-500 cursor-not-allowed font-bold text-sm py-3 rounded-md"
+            disabled
+          >
+            Out of Stock
+          </button>
+        ) : currentQuantity > 0 ? (
+          <div className="flex">
+            <div className="flex items-center h-[44px] bg-[#FDF4DD] w-full rounded-b-md">
+              <ActionIcon
+                variant="transparent"
+                color="primary"
+                className="h-full aspect-square flex items-center justify-center"
+                onClick={handleDecreaseQuantity}
+                disabled={isLoading || currentQuantity <= 1}
+              >
+                <HiMinus className="w-4 h-4" />
+              </ActionIcon>
+              <span className="text-primary font-bold flex-1 text-center py-3">
+                {currentQuantity}
+              </span>
+              <ActionIcon
+                variant="transparent"
+                color="primary"
+                className="h-full aspect-square flex items-center justify-center"
+                onClick={handleIncreaseQuantity}
+                disabled={isLoading}
+              >
+                <HiPlus className="w-4 h-4" />
+              </ActionIcon>
+            </div>
+
+            {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
+              <BuyNow
+                handler={product?.handle ?? ""}
+                size='compact-lg'
+                className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
+              />
+            </div> */}
           </div>
         ) : (
-          // Add to Cart Button
-          <button
-            className={`w-full font-bold text-sm py-3 rounded-b-md ${
-              isOutOfStock
-                ? "bg-gray-100 text-gray-500 cursor-not-allowed"
-                : "bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors"
-            }`}
-            onClick={handleAddToCart}
-            disabled={isOutOfStock || isLoading}
-          >
-            {isOutOfStock
-              ? "Out of Stock"
-              : isLoading
-              ? "Adding..."
-              : "Add to Cart"}
-          </button>
+          <div className="flex">
+            <button
+              className="bg-[#FDF4DD] text-primary hover:bg-primary hover:text-white transition-colors w-full font-bold text-sm py-3 rounded-b-md"
+              onClick={handleAddToCart}
+              disabled={isLoading}
+            >
+              {isLoading ? "Adding..." : "Add to Cart"}
+            </button>
+
+            {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
+              <BuyNow
+                handler={product?.handle ?? ""}
+                size='compact-lg'
+                className='!bg-[#FCE5EA] text-primary hover:!bg-primary hover:!text-white rounded-none w-full h-[44px]'
+              />
+            </div> */}
+          </div>
         )}
       </div>
     </Link>

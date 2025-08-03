@@ -7,27 +7,16 @@ import { useMemo, type FC } from "react"
 
 interface RewardPointsDisplayProps {
   amount: number
+  isLoggedIn: boolean
   className?: string
-  showLabel?: boolean
-  labelText?: string | ((inRupee: string) => string)
-  afterLabelText?: string | ((inRupee: string) => string)
-  classNames?: {
-    label?: string
-    amount?: string
-    afterLabel?: string
-    additional?: string
-  }
   checkMinCartTotal?: boolean
   showAdditionalForReward?: boolean
 }
 
 const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   amount,
+  isLoggedIn,
   className,
-  showLabel = true,
-  labelText = "Earn",
-  afterLabelText = "Reward Points",
-  classNames = {},
   checkMinCartTotal = false,
   showAdditionalForReward = false,
 }) => {
@@ -54,20 +43,17 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
     (checkMinCartTotal && isMinCartTotalLoading)
 
   const rewardPoints = useMemo(() => {
-    if (!amount || !rewardPercentage?.data?.data?.value) return 0
-    const percent = Number(rewardPercentage.data.data.value) || 0
+    if (!amount || !rewardPercentage?.data?.data?.value)
+      return Math.ceil((amount / 100) * 10)
+    const percent = Number(rewardPercentage.data.data.value) || 10
     return Math.ceil((amount / 100) * percent)
   }, [amount, rewardPercentage])
-
-  const inRupee = useMemo(() => {
-    return `₹${Math.ceil(rewardPoints / 10)}`
-  }, [rewardPoints])
 
   const isModuleActive = moduleEnabled?.data?.data?.value === "true"
 
   const minCartTotal = useMemo(() => {
-    if (!checkMinCartTotal || !minCartTotalSetting?.data?.data?.value) return 0
-    return Number(minCartTotalSetting.data.data.value) || 0
+    const value = minCartTotalSetting?.data?.data?.value
+    return checkMinCartTotal && value ? Number(value) || 0 : 0
   }, [checkMinCartTotal, minCartTotalSetting])
 
   const meetsMinCartTotal = useMemo(() => {
@@ -77,9 +63,8 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
 
   if (isLoading) {
     return (
-      <div className={cn("flex items-center gap-2 animate-pulse", className)}>
-        <div className='h-4 w-12 bg-gray-200 rounded'></div>
-        <div className='h-4 w-16 bg-gray-200 rounded'></div>
+      <div className={cn("animate-pulse", className)}>
+        <div className='h-4 w-32 bg-gray-200 rounded'></div>
       </div>
     )
   }
@@ -87,9 +72,9 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   if (!isModuleActive || rewardPoints <= 0 || !meetsMinCartTotal) {
     if (isModuleActive && minCartTotal > 0 && showAdditionalForReward) {
       return (
-        <p className={cn("", className, classNames.additional)}>
-          Add more items worth ₹{minCartTotal - (cart?.subtotal || 0)} & get
-          rewards
+        <p className={cn("text-sm text-gray-700", className)}>
+          Add more items worth ₹
+          {Math.max(minCartTotal - (cart?.subtotal || 0), 0)} to get rewards
         </p>
       )
     } else {
@@ -98,23 +83,32 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   }
 
   return (
-    <p className={cn("", className)}>
-      {showLabel && (
-        <>
-          <span className={cn("", classNames.label)}>
-            {typeof labelText === "string" ? labelText : labelText(inRupee)}
+    <div className={cn("text-sm text-gray-800", className)}>
+      {isLoggedIn ? (
+        <div>
+          You&apos;re earning{" "}
+          <span className='text-primary font-medium'>
+            {rewardPoints} reward points
           </span>{" "}
-        </>
+          with this order.
+          <br />
+          <span className='text-gray-500'>
+            They’ll be added to your account after purchase.
+          </span>
+        </div>
+      ) : (
+        <div className='flex justify-between gap-1'>
+          <div className='flex items-center'>
+            <span>Login to Earn &nbsp;</span>
+            <span className='text-primary font-medium'>
+              {rewardPoints} rewards points&nbsp;
+            </span>
+            <span> with this order.</span>
+          </div>
+          <div className='text-[20px] cursor-pointer'>&gt;</div>
+        </div>
       )}
-      <span className={cn("", classNames.amount)}>{rewardPoints}</span>{" "}
-      {afterLabelText && (
-        <span className={cn("", classNames.afterLabel)}>
-          {typeof afterLabelText === "string"
-            ? afterLabelText
-            : afterLabelText(inRupee)}
-        </span>
-      )}
-    </p>
+    </div>
   )
 }
 

@@ -44,8 +44,10 @@ const AuthModal: FC<AuthModalProps> = () => {
     <ResponsiveModal
       opened={isModalOpened}
       withCloseButton={false}
-      size='lg'
       onClose={() => setIsModalOpened(false)}
+      classNames={{
+        content: "rounded-t-3xl md:rounded-3xl ![--paper-radius:0px]",
+      }}
     >
       <div>{currentTemplate}</div>
       <CloseButton

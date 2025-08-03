@@ -20,7 +20,7 @@ const BestSellers: FC<BestSellersProps> = () => {
     null
   )
   return (
-    <div className='container'>
+    <div className='container py-4'>
       <div className='justify-between flex items-center '>
         <h2 className='ml-2 text-xl font-bold '>Best Sellers</h2>
         <Anchor

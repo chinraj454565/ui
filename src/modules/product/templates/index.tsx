@@ -12,8 +12,10 @@ import ProductProvider from "../provider/product-provider"
 import AboutBrand from "../sections/about-brand"
 import RelatedContent from "../sections/related-content"
 import Reviews from "../sections/reviews"
-import SimilarProducts from "../sections/similar-products"
+import SimilarProducts from "../sections/bought-together"
 import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo"
+import RealCustomerMedia from "../sections/review-media"
+import ReviewSlider from "../sections/customer-review"
 interface ProductTemplateProps {
   handler: string
   product: IProduct
@@ -74,23 +76,29 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         </div>
       </div>
 
-      <div className='grid lg:grid-cols-2 container px-0 md:px-4 gap-4 grid-cols-1'>
-        <ProductImages />
-        <ProductDetail />
+      <div className='container'>
+        <div className='grid lg:grid-cols-2  px-0 md:px-4 gap-2 grid-cols-1'>
+          <ProductImages />
+          <ProductDetail />
+        </div>
+        <div className='lg:w-1/2 lg:ml-auto'>
+          <ProductDescription />
+        </div>
       </div>
       <div className='container'>
-        <ProductDescription />
         {/* <CompareProduct /> */}
         <SimilarProducts productId={product?.id} />
-        <Divider className='my-4' id='related' />
+        <Divider className='my-4 block md:hidden' id='related' />
         {/* <Questions /> */}
-        <RelatedContent />
-        <Divider className='my-4' />
+        {/* <RelatedContent /> */}
         <Reviews handler={handler} />
-        <Divider className='my-4 mb-8' />
+        <Divider className='my-8 hidden lg:block' />
+        {/* <RealCustomerMedia /> */}
+
+        <ReviewSlider />
         {/* <Reallife /> */}
         {/* <Divider className='mt-10' /> */}
-        {product?.brand && <AboutBrand handle={handler} />}
+        {/* {product?.brand && <AboutBrand handle={handler} />} */}
       </div>
     </ProductProvider>
   )

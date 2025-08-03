@@ -33,7 +33,7 @@ const CouponSlider: FC<CouponSliderProps> = () => {
   }
 
   return (
-    <div className='relative w-full my-[6px] container mx-auto pb-8'>
+    <div className='relative w-full my-[6px] container mx-auto pb-2 md:pb-8 hidden sm:block'>
       <Swiper
         modules={[Pagination, Autoplay]}
         // navigation
@@ -42,11 +42,11 @@ const CouponSlider: FC<CouponSliderProps> = () => {
           bulletClass: "landing-pagination-bullet",
           bulletActiveClass: "landing-pagination-bullet-active",
         }}
-        autoplay={{
-          delay: 4000,
-          disableOnInteraction: false,
-        }}
-        loop={adjustedSliders.length > 1}
+        // autoplay={{
+        //   delay: 4000,
+        //   disableOnInteraction: false,
+        // }}
+        // loop={adjustedSliders.length > 1}
         centeredSlides={true}
         speed={800}
         spaceBetween={10}
@@ -62,10 +62,13 @@ const CouponSlider: FC<CouponSliderProps> = () => {
               isInitialized ? "transition-all duration-300" : ""
             )}
           >
-            <div className='bg-gradient-to-r my-10 from-[#30749D] h-[100px] relative rounded-lg to-[#304E87] p-3'>
+            <div className='bg-gradient-to-r my-5 md:my-10 from-[#30749D] to-[#304E87] relative rounded-lg p-3 h-[40px] sm:h-[60px] md:h-[80px] lg:h-[100px]'>
               <div className='container max-w-6xl flex justify-between'>
                 <Image
-                  className='absolute -top-[70px]  w-[250px] h-[250px]'
+                  className='absolute 
+    w-[140px] h-[140px] -top-[40px] 
+    md:w-[200px] md:h-[200px] md:-top-[60px] 
+    lg:w-[250px] lg:h-[250px] lg:-top-[70px]'
                   src={slider.image}
                   unoptimized
                   alt={"Coupon"}

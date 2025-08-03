@@ -34,7 +34,7 @@ const ConcernCard: FC<ConcernCardProps> = ({
     >
       {/* Content */}
       <div className='p-4 mb-1'>
-        <h3 className='font-bold text-xl text-gray-900 mb-1 group-hover:text-gray-700 transition-colors'>
+        <h3 className='font-bold text-md md:text-xl text-gray-900 mb-1 group-hover:text-gray-700 transition-colors whitespace-nowrap'>
           {title}
         </h3>
         <p className='text-sm text-gray-600 leading-relaxed mb-2'>
@@ -50,7 +50,7 @@ const ConcernCard: FC<ConcernCardProps> = ({
           alt={title}
           width={300}
           height={199}
-          className='object-cover'
+          className='h-[199px] object-cover'
         />
       </div>
     </Link>

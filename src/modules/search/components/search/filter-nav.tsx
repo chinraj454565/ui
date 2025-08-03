@@ -1,6 +1,6 @@
 "use client"
 import { cn } from "@/libs/cn"
-import { ActionIcon, Button } from "@mantine/core"
+import { ActionIcon, Button, Divider } from "@mantine/core"
 import { useDisclosure } from "@mantine/hooks"
 import { useQueryState } from "nuqs"
 import { useState, type FC } from "react"
@@ -9,6 +9,7 @@ import { LuChevronDown } from "react-icons/lu"
 import { useSearch } from "../../providers/search-provider"
 import { currentSortBy } from "../sorter"
 import FilterModal from "./filter-modal"
+import SortModal from "./sort-modal"
 interface FilterNavProps {}
 
 interface FilterButtonProps {
@@ -45,138 +46,62 @@ const FilterButton: FC<FilterButtonProps> = ({
 
 const FilterNav: FC<FilterNavProps> = () => {
   const [sortBy] = useQueryState("sortBy")
-  const [minRatingQuery] = useQueryState("minRating")
   const [brandsQuery] = useQueryState("brands")
   const [attributesQuery] = useQueryState("attributes")
   const [minPriceQuery] = useQueryState("minPrice")
   const [maxPriceQuery] = useQueryState("maxPrice")
+  const [minRatingQuery] = useQueryState("minRating")
   const { attributes, brands, ratingsCounts } = useSearch()
+  const [activeFilter, setActiveFilter] = useState<"sort" | "filters" | null>(
+    null
+  )
 
-  const [opened, { open, close }] = useDisclosure(false)
-  const [activeFilter, setActiveFilter] = useState<string | null>(null)
-
-  // Calculate the number of available filters with products
-  const availableFilters = [
-    true, // Sort is always available
-    Object.values(ratingsCounts || {}).some((count: number) => count > 0),
-    brands &&
-      brands.length > 0 &&
-      brands.some((brand: { productCount: number }) => brand.productCount > 0),
-    true, // Price range is always available
-    ...(attributes
-      ?.filter((attr) => attr.values.some((value) => value.productCount > 0))
-      .map(() => true) || []),
-  ]
-
-  // Count how many filters are available
-  const filterCount = availableFilters.filter(Boolean).length
-
-  // Handle filter button click - only set the initialTab for the modal
-  const handleFilterClick = (filterType: string) => {
-    setActiveFilter(filterType)
-    open()
+  const handleOpen = (type: "sort" | "filters") => {
+    setActiveFilter(type)
   }
 
-  // Only render the filter navigation if there's more than one filter available
-  if (filterCount <= 1) return null
+  const handleClose = () => {
+    setActiveFilter(null)
+  }
 
   return (
-    <div className='w-full lg:hidden mt-3'>
-      <div className='flex items-center'>
-        <div
-          className='flex flex-nowrap w-full items-center gap-2 overflow-x-auto pb-2 pr-2 touch-pan-x'
-          style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
+    <>
+      {/* Sticky Bottom Filter Bar */}
+      <div
+        className='lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white  flex justify-between px-4 py-2 shadow-md'
+        style={{ borderTop: "1px solid rgba(0,0,0,0.1)" }}
+      >
+        <Button
+          fullWidth
+          onClick={() => handleOpen("sort")}
+          className='rounded-none text-sm border-none'
+          variant='outline'
         >
-          <ActionIcon
-            size='md'
-            color='primary'
-            radius='xl'
-            variant='filled'
-            onClick={open}
-            className='bg-primary/10'
-          >
-            <HiOutlineAdjustmentsHorizontal
-              size='20'
-              className='text-primary'
-            />
-          </ActionIcon>
-          {/* Sort By button - always show */}
-          <FilterButton
-            active={sortBy ? true : false}
-            onClick={() => handleFilterClick("sort")}
-          >
-            Sort By:
-            {sortBy && sortBy !== "relevance"
-              ? currentSortBy(sortBy)
-              : "Relevance"}
-          </FilterButton>
-
-          {/* Rating filter - only show if there are ratings */}
-          {Object.values(ratingsCounts || {}).some(
-            (count: number) => count > 0
-          ) && (
-            <FilterButton
-              active={minRatingQuery ? true : false}
-              onClick={() => handleFilterClick("rating")}
-            >
-              Rating
-            </FilterButton>
-          )}
-
-          {/* Brand filter - only show if there are brands with products */}
-          {brands &&
-            brands.length > 0 &&
-            brands.some(
-              (brand: { productCount: number }) => brand.productCount > 0
-            ) && (
-              <FilterButton
-                active={brandsQuery ? true : false}
-                onClick={() => handleFilterClick("brand")}
-              >
-                Brand
-              </FilterButton>
-            )}
-
-          {/* Price Range filter - always show */}
-          <FilterButton
-            active={minPriceQuery || maxPriceQuery ? true : false}
-            onClick={() => handleFilterClick("price-range")}
-          >
-            Price Range
-          </FilterButton>
-
-          {/* Dynamic attribute filters - only show attributes with product counts > 0 */}
-          {attributes
-            ?.filter((attribute) =>
-              attribute.values.some((value) => value.productCount > 0)
-            )
-            .map((attribute) => {
-              // Check if this attribute is active in the attributesQuery
-              const parsedAttributes = attributesQuery
-                ? JSON.parse(attributesQuery)
-                : {}
-              const isActive = parsedAttributes[attribute.code] !== undefined
-
-              return (
-                <FilterButton
-                  key={attribute.code}
-                  active={isActive ? true : false}
-                  onClick={() => handleFilterClick(attribute.code)}
-                >
-                  {attribute.title}
-                </FilterButton>
-              )
-            })}
-        </div>
+          Sort By: {sortBy ? currentSortBy(sortBy) : "Relevance"}
+        </Button>
+        <Divider orientation='vertical' />
+        <Button
+          fullWidth
+          onClick={() => handleOpen("filters")}
+          className='rounded-none text-sm border-none'
+          variant='outline'
+        >
+          Filter By
+        </Button>
       </div>
 
-      {/* Filter modal */}
-      <FilterModal
-        opened={opened}
-        onClose={close}
-        initialTab={activeFilter || "sort"}
+      <SortModal
+        opened={activeFilter === "sort"}
+        onClose={handleClose}
+        initialTab='sort'
       />
-    </div>
+
+      <FilterModal
+        opened={activeFilter === "filters"}
+        onClose={handleClose}
+        initialTab='filters'
+      />
+    </>
   )
 }
 

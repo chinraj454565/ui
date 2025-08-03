@@ -14,9 +14,7 @@ export const metadata: Metadata = {
 const ProfilePage: FC<ProfilePageProps> = () => {
   return (
     <>
-      <h1 className='md:text-2xl text-xl font-bold pb-5 border-b-4 border-black'>
-        Account Infomation
-      </h1>
+      <h1 className='md:text-2xl text-xl font-bold pb-3 '>Account Details</h1>
 
       <ProfileTemplate />
     </>

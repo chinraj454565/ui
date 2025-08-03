@@ -5,33 +5,33 @@ import Image from "next/image"
 
 const items = [
   {
-    title: "Consult Doctor",
-    cta: "Consult Now",
+    title: "Fix My Routine",
+    cta: "Book a 1:1 Consultation",
     description:
-      "Get a free 1:1 consultation with our skincare experts.Share your skin concerns, and they’ll recommend the best solutions tailored to your needs.",
+      "Let our expert skincare consultants analyse your skin type, goals and budget to recommend what actually works.",
     image: "/images/consult/doctor.png",
   },
   {
-    title: "Self Diagnostics",
-    cta: "Start",
+    title: "Not Seeing Results?",
+    cta: "Take Quiz",
     description:
-      "Share your skin concerns with us through a short questionnaire, and we’ll guide you to the best products.",
+      "Discover skincare made for you. Take our Smart Skin Analysis Quiz- it cuts through the clutter and recommends only what your skin needs.  You’ll get personalized routine, expert tips, and products that finally deliver.",
     image: "/images/consult/self.png",
   },
 ]
 
 const ConsultSection = () => {
   return (
-    <div className='bg-primaryLight'>
-      <div className='container py-5 pt-8'>
+    <div className='bg:white md:bg-primaryLight mt-10'>
+      <div className='container py-5  px-0 md:px-4'>
         <SectionHeading title='We are here to help you with your skincare' />
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mt-4'>
+        <div className='grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 bg-primaryLight px-4 md:px-0 py-10 md:py-0'>
           {items.map((item, index) => (
             <div
               key={index}
-              className='bg-white h-[300px] p-6 relative rounded'
+              className='bg-white h-[300px] p-6 relative rounded-primary '
             >
-              <div className='max-w-[400px] flex flex-col h-full'>
+              <div className='max-w-[400px] flex flex-col h-full overflow-hidden'>
                 <h3 className='text-lg font-semibold'>{item.title}</h3>
                 <p className='text-gray-500 mt-2'>{item.description}</p>
                 <div className='mt-auto '>
@@ -39,7 +39,7 @@ const ConsultSection = () => {
                 </div>
               </div>
               <Image
-                className='absolute bottom-0 -right-10'
+                className='absolute bottom-0 -right-10 overflow-hidden'
                 src={item.image}
                 alt={item.title}
                 width={400}
@@ -49,7 +49,6 @@ const ConsultSection = () => {
           ))}
         </div>
       </div>
-      s
     </div>
   )
 }

@@ -3,50 +3,58 @@ import { useEffect, useState, type FC } from "react"
 import SocialLogin from "../../components/social-login"
 import SignInEmailForm from "../form/sign-in-email"
 import { kyApi } from "@/api/ky-api"
+import OImage from "@/modules/common/components/o-image"
+import { useAuthModalStore } from "../../store"
+import Link from "next/link"
 
 interface EmailSignInTemplateProps {}
 
 const EmailSignInTemplate: FC<EmailSignInTemplateProps> = () => {
   const [showContent, setShowContent] = useState(false)
-  const [storeTitle, setStoreTitle] = useState("")
+  const [storeTitle, setStoreTitle] = useState("Beauty Barn")
 
   useEffect(() => {
     const timeout = setTimeout(() => setShowContent(true), 500)
     return () => clearTimeout(timeout)
   }, [])
 
-  // useEffect(() => {
-  //   const fetchSettings = async () => {
-  //     try {
-  //       const response = await kyApi.storeSetting.storeSettings()
-  //       const title = response?.data?.find((s) => s.key === "title")
-  //         ?.value as string
-  //       setStoreTitle(title)
-  //     } catch (err) {
-  //       console.error("Failed to fetch store title", err)
-  //     }
-  //   }
-
-  //   fetchSettings()
-  // }, [])
-
   return (
     <div
-      className={`transition-opacity duration-700 ${
+      className={`transition-opacity duration-700  ${
         showContent ? "opacity-100" : "opacity-0"
       }`}
     >
-      <div className='space-y-2 mb-2'>
-        <p className='font-semibold text-sm'>Sign In</p>
-        <p className='text-sm font-medium max-w-[80%]'>
-          Sign in or create an account to enjoy FREE shipping standard on all
-          orders
-        </p>
+      <SignInEmailForm storeTitle={storeTitle} />
+
+      <div className='my-1 text-center text-gray-500 text-sm'>
+        Or login with
       </div>
 
       <SocialLogin />
-      <Divider my='md' label='Or Continue With' labelPosition='center' />
-      <SignInEmailForm storeTitle={storeTitle} />
+
+      <div className=' text-center text-sm'>
+        Don’t have an account?{" "}
+        <button
+          onClick={() =>
+            useAuthModalStore.getState().setCurrentView("sign-up-email")
+          }
+          className='text-primary font-semibold'
+        >
+          Register
+        </button>
+      </div>
+
+      <p className='text-xs text-gray-500 text-center mt-2 px-2'>
+        By continuing, you agree to Beauty Barn’s{" "}
+        <Link className='text-primary underline' href='/terms-and-conditions'>
+          Terms of Use
+        </Link>{" "}
+        and{" "}
+        <Link className='text-primary underline' href='/privacy-policy'>
+          Privacy Policy
+        </Link>
+        .
+      </p>
     </div>
   )
 }

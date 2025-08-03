@@ -169,7 +169,7 @@ const PaymentMethod: FC = () => {
   return (
     <div className='py-4'>
       <div className='flex justify-between items-center'>
-        <h2 className='text-lg md:text-xl font-bold'>Payment Method</h2>
+        <h2 className='text-lg md:text-xl font-bold'>Payment</h2>
         <div className='flex items-center gap-2'>
           {cart?.paymentMethod && !editingPaymentMethod && (
             <p>{getPaymentMethod(cart.paymentMethod)}</p>
@@ -191,8 +191,6 @@ const PaymentMethod: FC = () => {
               {editingPaymentMethod ? "Cancel" : "Change"}
             </Anchor>
           )}
-          <CiLock size={20} />
-          <p className='text-sm'>Secured</p>
         </div>
       </div>
 
@@ -200,25 +198,9 @@ const PaymentMethod: FC = () => {
         <p className='mt-2'>{getPaymentMethod(cart.paymentMethod)}</p>
       ) : (
         <>
-          <Card className='shadow-card my-3'>
+          <Card className=' my-3'>
             <div>
-              <div className='flex items-center justify-between'>
-                <h2 className='text-lg font-semibold'>
-                  Your available balance
-                </h2>
-                <p className='text-sm'>
-                  {Math.max(0, availableBalance)} (₹
-                  {Math.max(0, Math.floor(availableBalance / 10))})
-                </p>
-              </div>
-              <Divider className='my-3' />
-
-              <RewardPointForm />
-
               <div>
-                <h2 className='text-lg font-semibold'>Payment Method</h2>
-                <Divider className='my-3' />
-
                 {(cart?.total ?? 0) === 0 && (
                   <div className='bg-green-50 border border-green-200 rounded-lg p-4 mb-4'>
                     <div className='flex items-center gap-2'>
@@ -240,20 +222,22 @@ const PaymentMethod: FC = () => {
                     onChange={handlePaymentMethodChange}
                     className='mt-6'
                   >
-                    <div className='space-y-5 border-b pb-5'>
+                    <div className='space-y-5  pb-5'>
                       {paymentMethods.map((method) => (
-                        <Radio
-                          key={method.value}
-                          value={method.value}
-                          label={
-                            <div className='flex flex-col gap-2'>
-                              <p className='font-bold'>{method.label}</p>
-                              {/* {method.value === "ccavenue" && renderCardOptions} */}
-                              <p className='text-xs'>{method.description}</p>
-                            </div>
-                          }
-                          disabled={(cart?.total ?? 0) === 0}
-                        />
+                        <Card className='border' key={method.value}>
+                          <Radio
+                            key={method.value}
+                            value={method.value}
+                            label={
+                              <div className='flex flex-col gap-2'>
+                                <p className='font-bold'>{method.label}</p>
+                                {/* {method.value === "ccavenue" && renderCardOptions} */}
+                                <p className='text-xs'>{method.description}</p>
+                              </div>
+                            }
+                            disabled={(cart?.total ?? 0) === 0}
+                          />
+                        </Card>
                       ))}
                     </div>
                   </Radio.Group>
@@ -262,26 +246,24 @@ const PaymentMethod: FC = () => {
             </div>
 
             {(selectedPaymentMethod || cart?.total === 0) && (
-              <Card.Section className='pb-3 bg-secondary px-3'>
-                <Button
-                  onClick={handleUsePaymentMethod}
-                  px='xl'
-                  mt='lg'
-                  radius='xl'
-                  color='primary'
-                  disabled={(cart?.total ?? 0) > 0 && !selectedPaymentMethod}
-                  loading={updatePaymentMethodMutation.isPending}
-                  fullWidth
-                >
-                  {cart?.total === 0
-                    ? "Continue to Review"
-                    : paymentMethods.length === 1 && !cart?.paymentMethod
-                    ? "Continue to Review"
-                    : cart?.paymentMethod && editingPaymentMethod
-                    ? "Update Payment Method"
-                    : "Use this payment method"}
-                </Button>
-              </Card.Section>
+              <Button
+                onClick={handleUsePaymentMethod}
+                px='xl'
+                mt='lg'
+                radius='sm'
+                color='primary'
+                disabled={(cart?.total ?? 0) > 0 && !selectedPaymentMethod}
+                loading={updatePaymentMethodMutation.isPending}
+                fullWidth
+              >
+                {cart?.total === 0
+                  ? "Continue to Review"
+                  : paymentMethods.length === 1 && !cart?.paymentMethod
+                  ? "Continue to Review"
+                  : cart?.paymentMethod && editingPaymentMethod
+                  ? "Update Payment Method"
+                  : "Use this payment method"}
+              </Button>
             )}
           </Card>
         </>

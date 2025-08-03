@@ -56,6 +56,26 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
               zIndex: 5000,
             },
           },
+          TextInput: {
+            styles: {
+              label: { color: "#AEAEAE", marginBottom: 6 },
+            },
+          },
+          PasswordInput: {
+            styles: {
+              label: { color: "#AEAEAE", marginBottom: 6 },
+            },
+          },
+          Textarea: {
+            styles: {
+              label: { color: "#AEAEAE", marginBottom: 6 },
+            },
+          },
+          Select: {
+            styles: {
+              label: { color: "#AEAEAE", marginBottom: 6 },
+            },
+          },
           Button: {
             defaultProps: {
               radius: "md",

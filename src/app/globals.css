@@ -10,6 +10,10 @@
   }
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 /* Hide scrollbar for a cleaner appearance */
 .hide-scrollbar {
   -ms-overflow-style: none; /* IE and Edge */
@@ -28,7 +32,7 @@
 
 .custom-swiper-next,
 .custom-swiper-prev {
-  @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm;
+  @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm  !-right-[16px];;
 }
 
 .custom-swiper-next::after {
@@ -51,6 +55,15 @@
   @apply !-left-5;
 }
 
+.handpicked-section .custom-swiper-next
+{
+  @apply !-right-0;
+}
+
+.handpicked-section .custom-swiper-prev {
+  @apply !-left-0;
+}
+
 @media (max-width: 768px) {
   .custom-swiper-next {
     @apply !right-2;
@@ -61,8 +74,51 @@
   }
 }
 
-.custom-swiper-next:after,
-.custom-swiper-prev:after {
+.swiper-button-next:after,
+.swiper-button-prev:after {
+  @apply !text-lg !font-bold !inline-block !px-3;
+}
+
+.swiper-button-next,
+.swiper-button-prev {
+  @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm;
+}
+
+.swiper-button-next::after {
+  @apply !text-black;
+}
+
+.swiper.swiper-vertical .swiper-button-next {
+  @apply !top-[90%] !-translate-x-1/2 !rotate-90;
+}
+
+.swiper.swiper-vertical .swiper-button-prev {
+  @apply !top-[10%] !translate-x-1/2 !rotate-90;
+}
+
+
+
+.swiper-button-next {
+  @apply !-right-5;
+}
+
+.swiper-button-prev {
+  @apply !-left-5;
+}
+
+
+@media (max-width: 768px) {
+  .swiper-button-next {
+    @apply !right-2;
+  }
+
+  .swiper-button-prev {
+    @apply !left-2;
+  }
+}
+
+.swiper-button-next:after,
+.swiper-button-prev:after {
   @apply !text-lg !font-bold !inline-block !px-3;
 }
 
@@ -114,6 +170,8 @@ select {
 :root {
   color-scheme: light !important;
 }
+
+
 
 /* Fix for slider initialization */
 .products-carousel.initializing .swiper-slide {
@@ -248,12 +306,35 @@ select {
 }
 
 .custom-swiper-next-offers {
-  @apply !-right-[108px];
+  @apply !-right-[16px];
 }
+
+  @media (max-width: 1024px) {
+   .custom-swiper-next-offers {
+  @apply !-right-[16px];
+}
+  }
+
+  @media (max-width: 768px) {
+    .custom-swiper-next-offers {
+  @apply !-right-[7px];
+}
+    .custom-swiper-prev-offers {
+  @apply !-right-[7px];
+}
+  }
+
+  @media (max-width: 480px) {
+    .custom-swiper-next-offers {
+  @apply !-right-[4px];
+}
+  }
 
 /* Review swiper specific styles */
 .review-swiper .swiper-button-disabled {
-  @apply !hidden;
+  .custom-swiper-next-offers {
+  @apply !-right-[108px];
+}
 }
 
 .review-swiper .swiper-button-lock {

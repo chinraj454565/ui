@@ -1,4 +1,5 @@
 import { IProductVariant } from "@/modules/types/product"
+import { Divider } from "@mantine/core"
 import type { FC } from "react"
 
 interface AmountProps {
@@ -28,13 +29,15 @@ const Amount: FC<AmountProps> = ({ variant }) => {
             <p className='line-through text-gray-400 font-semibold'>
               ₹ {originalPrice}
             </p>
-            <p className='font-semibold' style={{ color: '#068743' }}>
+            <Divider orientation='vertical' className='mx-4' />
+
+            <p className='font-semibold' style={{ color: "#068743" }}>
               {discountPercent}% OFF
             </p>
           </>
         )}
       </div>
-      <p className='text-sm text-gray-500'>inclusive of all taxes</p>
+      <p className='text-sm text-gray-400'>Inclusive of all taxes</p>
     </div>
   )
 }

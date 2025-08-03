@@ -13,18 +13,18 @@ interface ShopByCategorySectionProps {}
 const ShopByCategorySection: FC<ShopByCategorySectionProps> = () => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
   return (
-    <div className='container'>
+    <div className='container mb-5'>
       <div className='flex items-center  justify-between'>
-        <SectionHeading title='Shop by category' />
-        <Link
+        <SectionHeading title='Shop By Category' />
+        {/* <Link
           href='/categories'
           className='flex items-center gap-2 font-medium'
         >
           View all <LuChevronRight />
-        </Link>
+        </Link> */}
       </div>
       <CustomSwiper
-        swiperSlideProps={{ className: "w-[240px] my-8" }}
+        swiperSlideProps={{ className: "w-[240px] mb-8 mt-4" }}
         swiperOptions={{
           controller: {
             control: swiper,

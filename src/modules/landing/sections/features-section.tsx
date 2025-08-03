@@ -45,9 +45,9 @@ const FeaturesSection: FC<FeaturesSectionProps> = () => {
   ]
 
   return (
-    <div className='container py-8 sm:py-12'>
+    <div className='container py-6'>
       <div
-        className='bg-[#FCF1EE] rounded-lg p-6 sm:p-8'
+        className='bg-[#FCF1EE] rounded-lg p-6 sm:p-8 '
         style={{ backgroundColor: "#FCF1EE" }}
       >
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6'>

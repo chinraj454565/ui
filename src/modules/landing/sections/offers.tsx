@@ -19,26 +19,33 @@ const OffersSection: FC<OffersSectionProps> = () => {
     searchFields: "title",
     sort: "reviewsCount:desc",
   })
+
   const { data: brands } = useBrands({
     limit: 3,
     page: 2,
   })
+
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
+
   return (
-    <div className='container py-4 mb-10'>
-      <div className='bg-primaryLight rounded-lg '>
-        <div className='flex h-[410px]'>
-          <div className='w-[140px] rounded-tl-xl text-white'>
-            <h2 className=' bg-primary text-center rounded-tl-xl text-lg py-1.5 font-bold'>
+    <div className='container py-4 mb-2 md:mb-8 lg:mb-10'>
+      <div className='bg-primaryLight rounded-lg'>
+        <div className='flex flex-col md:flex-row h-auto md:h-[410px]'>
+          {/* Left Panel */}
+          <div className='w-full md:w-[140px] rounded-tl-xl text-white'>
+            <h2 className='bg-primary text-center rounded-tl-xl text-lg py-1.5 font-bold'>
               Offers
             </h2>
             <div className='relative h-full'>
-              <p className='text-4xl p-3 font-semibold text-left text-black h-full'>
+              <p className='text-4xl p-3 font-semibold text-left text-black block md:hidden'>
+                Deals of the week
+              </p>
+              <p className='text-4xl p-3 font-semibold text-left text-black hidden md:block'>
                 Deals
                 <br /> of <br /> the <br /> week
               </p>
-              <div className='p-3 absolute bottom-10'>
-                <p className=' font-medium text-xs text-left mt-auto text-black'>
+              <div className='p-3 mt-4 md:absolute md:bottom-10'>
+                <p className='font-medium text-xs text-left text-black'>
                   Brands spotlight of the week
                 </p>
                 <Avatar.Group>
@@ -60,9 +67,11 @@ const OffersSection: FC<OffersSectionProps> = () => {
               </div>
             </div>
           </div>
-          <div className='flex-1 max-w-[1015px] bg-white h-[410px] py-3 relative'>
+
+          {/* Right Panel - Swiper */}
+          <div className='flex-1 w-full bg-white md:h-[410px] py-3 relative'>
             <CustomSwiper
-              className='-top-[30px] absolute left-0 right-0'
+              className='px-3 md:absolute md:-top-[30px] md:left-0 md:right-0'
               swiperSlideProps={{
                 className: "w-[245px]",
               }}
@@ -86,7 +95,9 @@ const OffersSection: FC<OffersSectionProps> = () => {
                   )) || []}
             </CustomSwiper>
           </div>
-          <div className=' w-[70px]'></div>
+
+          {/* Right side spacing - hidden on mobile */}
+          <div className='hidden md:block w-[70px]'></div>
         </div>
       </div>
     </div>

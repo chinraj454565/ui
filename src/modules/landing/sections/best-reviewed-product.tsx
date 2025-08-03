@@ -16,11 +16,21 @@ const BestReviewedProduct: FC<BestReviewedProductProps> = () => {
     sort: "reviewsCount:desc",
     page: 1,
   })
+
+  const bgColors = [
+    "#FDF4DD",
+    "#FFF2F2",
+    "#FBEBE0",
+    "#FFD4DA",
+    "#E2F2FF",
+    "#F4FFCE",
+    "#DDFFFB",
+  ]
   return (
     <div className='container mt-10'>
       <SectionHeading title='Best Reviewed Products' />
       <CustomSwiper
-        swiperSlideProps={{ className: "w-[340px] mt-6" }}
+        swiperSlideProps={{ className: "w-[295px] md:[340px] mt-6 " }}
         swiperOptions={{
           controller: {
             control: swiper,
@@ -36,7 +46,11 @@ const BestReviewedProduct: FC<BestReviewedProductProps> = () => {
               <ProductHorizontalCardLoader key={index} />
             ))
           : products?.map((product, index) => (
-              <ProductHorizontalCardWithReview key={index} product={product} />
+              <ProductHorizontalCardWithReview
+                key={index}
+                product={product}
+                bgColor={bgColors[index % bgColors.length]}
+              />
             )) ?? []}
       </CustomSwiper>
     </div>
