@@ -1,57 +1,46 @@
-FROM node:20-slim
+# Build stage
+FROM node:20-alpine AS builder
 
 WORKDIR /usr/src/app
 
-# Install dependencies needed for Puppeteer
-RUN apt-get update && apt-get install -y \
-    ca-certificates \
-    fonts-liberation \
-    libappindicator3-1 \
-    libasound2 \
-    libatk-bridge2.0-0 \
-    libatk1.0-0 \
-    libc6 \
-    libcairo2 \
-    libcups2 \
-    libdbus-1-3 \
-    libexpat1 \
-    libfontconfig1 \
-    libgbm1 \
-    libgcc1 \
-    libglib2.0-0 \
-    libgtk-3-0 \
-    libnspr4 \
-    libnss3 \
-    libpango-1.0-0 \
-    libpangocairo-1.0-0 \
-    libstdc++6 \
-    libx11-6 \
-    libx11-xcb1 \
-    libxcb1 \
-    libxcomposite1 \
-    libxcursor1 \
-    libxdamage1 \
-    libxext6 \
-    libxfixes3 \
-    libxi6 \
-    libxrandr2 \
-    libxrender1 \
-    libxss1 \
-    libxtst6 \
-    lsb-release \
-    wget \
-    xdg-utils \
-    && rm -rf /var/lib/apt/lists/*
-
+# Copy package files
 COPY package.json yarn.lock ./
-COPY .env.local ./
 
-# Let Puppeteer download its own Chromium
-RUN yarn install
+# Install dependencies (including dev dependencies for build)
+RUN yarn install --frozen-lockfile
 
+# Copy source code
 COPY . .
 
+# Build the application
 RUN yarn build
+
+# Production stage
+FROM node:20-alpine AS production
+
+WORKDIR /usr/src/app
+
+# Copy package files
+COPY package.json yarn.lock ./
+
+# Install only production dependencies
+RUN yarn install --frozen-lockfile --production && yarn cache clean
+
+# Copy built application from builder stage
+COPY --from=builder /usr/src/app/.next ./.next
+COPY --from=builder /usr/src/app/public ./public
+
+# Copy environment file if needed
+COPY .env.local ./
+
+# Create non-root user for security
+RUN addgroup -g 1001 -S nodejs
+RUN adduser -S nextjs -u 1001
+
+# Change ownership of the application files
+RUN chown -R nextjs:nodejs /usr/src/app
+
+USER nextjs
 
 EXPOSE 3001
 

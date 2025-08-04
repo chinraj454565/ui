@@ -167,10 +167,10 @@ const ProductHorizontalCardWithReview = ({
           <OImage
             src={product.thumbnail || ""}
             alt={product.title}
-            width={130}
-            height={130}
+            width={300}
+            height={300}
             className="w-[110px] h-[110px] object-cover rounded-tr-lg rounded-br-lg me-1"
-            fit="contain"
+            fit="fill"
             notModal
           />
           {/* <div className='absolute top-2 left-2'>

@@ -157,10 +157,10 @@ const ProductCard = ({
         <OImage
           src={product.thumbnail || ""}
           alt={product.title}
-          width={245}
-          height={245}
+          width={500}
+          height={500}
           className={`w-[245px] mx-auto ${heightClass} object-cover rounded-lg`}
-          fit="contain"
+          fit="fill"
           notModal
         />
         <div className="absolute top-2 left-2">
