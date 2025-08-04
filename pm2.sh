@@ -13,7 +13,7 @@ NC='\033[0m' # No Color
 
 # Configuration
 APP_NAME="beautybarn-ui"
-APP_DIR="/Volumes/Lexar/Projects/superlabs/beautybarn/ui"
+APP_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 LOG_DIR="$APP_DIR/logs"
 
 # Function to print colored output
@@ -69,6 +69,13 @@ start_app() {
     
     print_status "Starting BeautyBarn UI in $env mode..."
     cd "$APP_DIR"
+    
+    # Check if config file exists
+    if [ ! -f "$config_file" ]; then
+        print_error "Configuration file $config_file not found in $APP_DIR"
+        print_error "Please ensure the file exists or run this script from the correct directory"
+        exit 1
+    fi
     
     # Check if app is already running
     if pm2 list | grep -q "$APP_NAME"; then

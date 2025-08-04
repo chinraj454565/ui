@@ -4,7 +4,7 @@ module.exports = {
       name: 'beautybarn-ui-dev',
       script: 'yarn',
       args: 'dev',
-      cwd: '/Volumes/Lexar/Projects/superlabs/beautybarn/ui',
+      cwd: process.cwd(),
       
       // Development specific settings
       instances: 1, // Single instance for development

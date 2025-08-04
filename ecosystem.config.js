@@ -4,6 +4,7 @@ module.exports = {
       name: 'beautybarn-ui',
       script: 'yarn',
       args: 'start',
+      cwd: process.cwd(),
       
       // Instance configuration
     //   instances: 'max', // Use all available CPU cores
