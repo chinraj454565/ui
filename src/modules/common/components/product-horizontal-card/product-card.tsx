@@ -155,7 +155,7 @@ const ProductHorizontalCard = ({
             width={300}
             height={300}
             className="w-[110px] h-[110px] object-cover rounded-tr-lg rounded-br-lg me-1"
-            fit="fill"
+            fit="contain"
             notModal
           />
           {/* <div className='absolute top-2 left-2'>
