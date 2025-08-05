@@ -32,6 +32,8 @@ const TopBar: FC<TopBarProps> = () => {
       <button
         className='absolute right-5 top-1/2 -translate-y-1/2'
         onClick={() => setShow(!show)}
+        aria-label='Close banner'
+        
       >
         <FaTimes className='text-white w-5 h-5' />
       </button>

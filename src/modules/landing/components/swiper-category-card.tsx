@@ -21,7 +21,7 @@ const SwiperCategoryCard: FC<SwiperCategoryCardProps> = ({
     >
       <Image
         src={image}
-        alt={name}
+        alt={`Shop ${name} category`}
         width={240}
         height={240}
         className='w-full h-full object-cover rounded-t-lg'

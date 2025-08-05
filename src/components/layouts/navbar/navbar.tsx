@@ -39,7 +39,11 @@ const Navbar: FC = () => {
       <header className='bg-white sticky top-0 z-[99] md:mb-0 mb-[10px]'>
         <div className='container py-2 flex items-center justify-between gap-4 flex-wrap border-b-0 md:border-b-2'>
           <div className='flex items-center gap-3 flex-shrink-0'>
-            <button className='md:hidden' onClick={() => setSidebarOpen(true)}>
+            <button
+              className='md:hidden'
+              onClick={() => setSidebarOpen(true)}
+              aria-label='Open menu'
+            >
               <svg
                 className='w-6 h-6'
                 fill='none'
@@ -73,7 +77,7 @@ const Navbar: FC = () => {
             }}
             className='flex-1 bg-[#f4f4f4] h-10 px-3 rounded-md  items-center max-w-full hidden md:flex'
           >
-            <button type='submit'>
+            <button type='submit' aria-label='Search'>
               <LuSearch className='w-5 h-5 text-[#AEABAE]' />
             </button>
             <input
@@ -113,7 +117,7 @@ const Navbar: FC = () => {
             }}
             className='flex-1 bg-[#f4f4f4] h-10 px-3 rounded-md  items-center max-w-full md:hidden flex'
           >
-            <button type='submit'>
+            <button type='submit' aria-label='Search'>
               <LuSearch className='w-5 h-5 text-[#AEABAE]' />
             </button>
             <input

@@ -54,7 +54,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
               : "G"}
           </div>
         ) : (
-          <button className='px-2 py-5'>
+          <button className='px-2 py-5' aria-label='Open user menu'>
             <SolarUserLinear className='w-6 h-6' />
           </button>
         )}

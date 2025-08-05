@@ -12,10 +12,8 @@ interface CouponSliderProps {}
 const CouponSlider: FC<CouponSliderProps> = () => {
   const [isInitialized, setIsInitialized] = useState(false)
 
-  // Filter only active sliders with images and URLs
   const activeSliders = coupons
 
-  // Clone slides if fewer than 3 to prevent white gaps
   const adjustedSliders =
     activeSliders.length < 3
       ? [...activeSliders, ...activeSliders.slice(0, 3 - activeSliders.length)]
@@ -33,7 +31,7 @@ const CouponSlider: FC<CouponSliderProps> = () => {
   }
 
   return (
-    <div className='relative w-full my-[6px] container mx-auto pb-2 md:pb-8 hidden sm:block'>
+    <div className='relative w-full my-[6px] container mx-auto pb-2 md:pb-8 '>
       <Swiper
         modules={[Pagination, Autoplay]}
         // navigation

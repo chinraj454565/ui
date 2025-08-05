@@ -15,7 +15,7 @@ const BadgeCustom: FC<BadgeCustomProps> = ({
   return (
     <button
       className={cn(
-        "px-4 py-2 rounded-full font-semibold text-sm cursor-pointer whitespace-nowrap",
+        "px-2 md:px-4 md:py-2 py-1 rounded-full font-semibold text-xs md:text-sm cursor-pointer whitespace-nowrap",
         isActive ? "bg-primaryLight text-primary" : "border  text-gray-600"
       )}
       onClick={onClick}
