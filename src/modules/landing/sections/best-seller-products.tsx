@@ -3,9 +3,7 @@ import CustomSwiper from "@/modules/common/components/custom-swiper"
 import ProductHorizontalCard from "@/modules/common/components/product-horizontal-card/product-card"
 import ProductHorizontalCardLoader from "@/modules/common/components/product-horizontal-card/product-card-loader"
 import { useProducts } from "@/modules/product/queries/use-products"
-import Link from "next/link"
 import { FC, useState } from "react"
-import { LuChevronRight } from "react-icons/lu"
 import { default as DSwiper } from "swiper"
 import BadgeCustom from "../components/badge-custom"
 import SectionHeading from "../components/section-heading"
@@ -66,7 +64,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
       </div>
 
       <CustomSwiper
-        swiperSlideProps={{ className: "w-[340px] my-2" }}
+        swiperSlideProps={{ className: "w-[340px] my-1 md:my-2 " }}
         swiperOptions={{
           controller: {
             control: swiper,

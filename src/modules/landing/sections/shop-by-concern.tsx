@@ -1,7 +1,5 @@
 "use client"
-import Link from "next/link"
 import { FC } from "react"
-import { LuChevronRight } from "react-icons/lu"
 import ConcernCard from "../components/concern-card"
 import SectionHeading from "../components/section-heading"
 import { concerns } from "../data/concerns"

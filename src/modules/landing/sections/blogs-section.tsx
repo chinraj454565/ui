@@ -1,6 +1,5 @@
 "use client"
 import { WordpressPost } from "@/modules/types/posts"
-import { Anchor } from "@mantine/core"
 import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
 import CustomSwiper from "@/modules/common/components/custom-swiper"

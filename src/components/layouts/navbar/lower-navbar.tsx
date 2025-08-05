@@ -471,29 +471,6 @@ const LowerNavbar: FC = () => {
           </div>
         </div>
       </div>
-
-      {/* {pathname === "/" && (
-        <div className='sticky top-12 z-30 md:hidden bg-primary'>
-          <div className='hide-scrollbar touch-pan-x overflow-x-auto flex flex-nowrap items-center gap-2'>
-            <div className='flex container gap-2 py-2 pr-3'>
-              {menuItems.map((item) => (
-                <Button
-                  component={Link}
-                  radius='sm'
-                  size='compact-sm'
-                  variant='default'
-                  key={item.href}
-                  href={item.href}
-                  target={item.href.startsWith("https") ? "_blank" : undefined}
-                  className='w-full overflow-visible shadow-md whitespace-nowrap'
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )} */}
     </>
   )
 }

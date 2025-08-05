@@ -191,7 +191,7 @@ const Footer = () => {
               alt={title || "Beauty Barn"}
               width={160}
               height={60}
-              className='w-40 h-auto object-contain'
+              className='w-40 h-auto object-contain filter brightness-0 invert'
             />
             <p className='text-gray-300'>
               The #1 Korean Skincare Destination in India
