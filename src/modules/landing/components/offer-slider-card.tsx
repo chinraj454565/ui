@@ -15,12 +15,15 @@ const OfferSliderCard: FC<OfferSliderCardProps> = ({ image, url }) => {
       href={url}
       target='_blank'
       className='w-[360px] block bg-white relative shadow-xl rounded-lg'
+      prefetch={false}
     >
       <Image
         src={image}
         alt={`${image} image`}
         width={360}
         height={360}
+        loading='lazy'
+        quality={60}
         className='w-[360px] h-[360px] object-cover rounded-t-lg'
       />
 

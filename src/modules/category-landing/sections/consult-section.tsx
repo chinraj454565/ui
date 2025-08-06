@@ -37,7 +37,8 @@ const ConsultSection = () => {
               width={350}
               height={350}
               className='object-contain'
-              priority
+              loading='lazy'
+              quality={60}
             />
           </div>
         </div>
