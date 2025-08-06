@@ -24,9 +24,8 @@ const SwiperCategoryCard: FC<SwiperCategoryCardProps> = ({
         alt={`Shop ${name} category`}
         width={240}
         height={240}
-        fetchPriority='high'
         className='w-full h-full object-cover rounded-t-lg'
-        priority
+        
       />
       <p className='text-sm font-medium text-center p-3'>{name}</p>
     </Link>

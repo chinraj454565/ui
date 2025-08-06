@@ -11,7 +11,7 @@ interface FeatureItemProps {
 const FeatureItem: FC<FeatureItemProps> = ({ icon, title, description }) => {
   return (
     <div className='flex flex-col p-4 sm:p-6'>
-      <div className='mb-3 '>{icon}</div>
+      <div className='mb-3  '>{icon}</div>
       <h3 className='font-semibold mb-2 text-sm sm:text-base'>{title}</h3>
       <p className=' text-xs sm:text-sm leading-relaxed'>{description}</p>
     </div>

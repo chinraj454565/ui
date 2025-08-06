@@ -18,6 +18,8 @@ const BrandCard: FC<BrandCardProps> = ({ name, image, url }) => {
           width={100}
           height={100}
           className='w-[100px] h-[50px] object-contain group-hover:scale-105 transition-transform duration-300'
+          loading='lazy'
+          quality={60}
         />
       </div>
     </Link>

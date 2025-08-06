@@ -40,6 +40,8 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
             alt={item.title}
             width={1000}
             height={1000}
+            loading='lazy'
+            quality={60}
             className='w-full h-full object-cover rounded-lg mb-5 md:mb-0'
           />
         ))}

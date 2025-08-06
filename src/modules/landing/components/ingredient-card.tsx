@@ -33,6 +33,8 @@ const IngredientCard: FC<IngredientCardProps> = ({
         alt={name}
         width={150}
         height={150}
+        loading='lazy'
+        quality={60}
         className='w-[90px] lg:w-[150px] lg:h-[150px] absolute right-0 -top-[30px] lg:-top-[60px] h-[90px] md:w-[120px] md:h-[120px] object-contain'
       />
     </div>
