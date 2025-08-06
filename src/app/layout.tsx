@@ -128,12 +128,13 @@ export default async function RootLayout({
         {renderScriptTags(bodyStartElements, "body-start")}
         {renderStyleTags(bodyStartElements, "body-start")}
 
-        <BaseProvider>
-          <StoreSettingProvider settingsResponse={storeSettings.data || []}>
-            {children}
-          </StoreSettingProvider>
-        </BaseProvider>
-
+        <CSPostHogProvider>
+          <BaseProvider>
+            <StoreSettingProvider settingsResponse={storeSettings.data || []}>
+              {children}
+            </StoreSettingProvider>
+          </BaseProvider>
+        </CSPostHogProvider>
         <Script
           id='analytics'
           strategy='afterInteractive'

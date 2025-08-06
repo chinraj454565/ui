@@ -1,18 +1,19 @@
-import { ActivityLogClient } from "./clients/ActivityLogClient"
-import { AuthClient } from "./clients/AuthClient"
-import { BrandClient } from "./clients/BrandClient"
-import { CartClient } from "./clients/CartClient"
-import { CategoryClient } from "./clients/CategoryClient"
-import { CustomerClient } from "./clients/CustomerClient"
-import { OrderClient } from "./clients/OrderClient"
-import { ProductAttributeClient } from "./clients/ProductAttributeClient"
-import { ProductClient } from "./clients/ProductClient"
-import { ProductReviewClient } from "./clients/ProductReviewClient"
-import { StoreSettingClient } from "./clients/StoreSettingClient"
-import { WishListClient } from "./clients/WishListClient"
-import { StockNotificationClient } from "./clients/StockNotificationClient"
-import { PageClient } from "./clients/PageClient"
-import { SkinAnalysisClient } from "./clients/ManualSkinAnalysis"
+import { ActivityLogClient } from "./clients/ActivityLogClient";
+import { AuthClient } from "./clients/AuthClient";
+import { BrandClient } from "./clients/BrandClient";
+import { CartClient } from "./clients/CartClient";
+import { CategoryClient } from "./clients/CategoryClient";
+import { CustomerClient } from "./clients/CustomerClient";
+import { FacebookClient } from "./clients/FacebookClient";
+import { OrderClient } from "./clients/OrderClient";
+import { ProductAttributeClient } from "./clients/ProductAttributeClient";
+import { ProductClient } from "./clients/ProductClient";
+import { ProductReviewClient } from "./clients/ProductReviewClient";
+import { StoreSettingClient } from "./clients/StoreSettingClient";
+import { WishListClient } from "./clients/WishListClient";
+import { StockNotificationClient } from "./clients/StockNotificationClient";
+import { PageClient } from "./clients/PageClient";
+import { SkinAnalysisClient } from "./clients/ManualSkinAnalysis";
 
 export const api = {
   cart: new CartClient(),
@@ -30,4 +31,5 @@ export const api = {
   stockNotification: new StockNotificationClient(),
   page: new PageClient(),
   skinAnalysis: new SkinAnalysisClient(),
-}
+  facebook: new FacebookClient(),
+};

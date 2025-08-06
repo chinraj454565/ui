@@ -152,10 +152,14 @@ export const CartProvider = ({
     [
       addItemMutation,
       isAuthenticated,
-      setLocalStorageCartId,
       refetchCart,
       trackAddedToCart,
-      trackEvent,
+      cart?.data?.lineItems,
+      cart?.data?.subtotal,
+      cart?.data?.taxTotal,
+      cart?.data?.shippingTotal,
+      cart?.data?.total,
+      setLocalStorageCartId,
     ]
   );
 
