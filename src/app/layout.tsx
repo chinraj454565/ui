@@ -1,7 +1,6 @@
 import { kyApi } from "@/api/ky-api";
 import { ScriptPosition } from "@/modules/types/website-script";
 import BaseProvider from "@/providers/base-provider";
-import { CSPostHogProvider } from "@/providers/posthog-provider";
 import "@mantine/core/styles.css";
 import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";

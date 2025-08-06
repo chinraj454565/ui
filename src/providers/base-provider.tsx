@@ -9,7 +9,6 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar"
 import { Suspense, type FC, type ReactNode } from "react"
-import LoaderProvider from "./loader-provider"
 import { IdentifyCustomer } from "@/modules/klaviyo/components/identify-customer"
 
 interface BaseProviderProps {
