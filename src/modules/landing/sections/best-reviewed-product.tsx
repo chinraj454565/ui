@@ -6,6 +6,7 @@ import { useProducts } from "@/modules/product/queries/use-products"
 import { FC, useState } from "react"
 import { default as DSwiper } from "swiper"
 import SectionHeading from "../components/section-heading"
+import { buttonColors } from "@/components/data/bg-color"
 
 interface BestReviewedProductProps {}
 
@@ -17,15 +18,6 @@ const BestReviewedProduct: FC<BestReviewedProductProps> = () => {
     page: 1,
   })
 
-  const bgColors = [
-    "#FDF4DD",
-    "#FFF2F2",
-    "#FBEBE0",
-    "#FFD4DA",
-    "#E2F2FF",
-    "#F4FFCE",
-    "#DDFFFB",
-  ]
   return (
     <div className='container mt-10'>
       <SectionHeading title='Best Reviewed Products' />
@@ -49,7 +41,7 @@ const BestReviewedProduct: FC<BestReviewedProductProps> = () => {
               <ProductHorizontalCardWithReview
                 key={index}
                 product={product}
-                bgColor={bgColors[index % bgColors.length]}
+                bgColor={buttonColors[index % buttonColors.length]}
               />
             )) ?? []}
       </CustomSwiper>

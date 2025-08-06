@@ -34,6 +34,7 @@ const ShopByConcern = () => {
                 alt={item.title}
                 fill
                 className='object-cover group-hover:scale-105 transition duration-300'
+                priority
               />
               <div className='absolute inset-0 bg-black/40 group-hover:bg-black/50 transition' />
               <div className='absolute inset-0 flex items-center justify-center p-2 text-center'>

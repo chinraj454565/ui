@@ -1,3 +1,5 @@
+"use client"
+
 import { cn } from "@/libs/cn"
 import { FC, useId } from "react"
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu"
