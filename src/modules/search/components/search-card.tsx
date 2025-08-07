@@ -1,54 +1,54 @@
-import { cn } from "@/libs/cn"
-import { useSession } from "@/modules/auth/queries/use-session"
-import { useAuthModalStore } from "@/modules/auth/store"
-import { useCart } from "@/modules/cart/providers/CartProvider"
-import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import ProductImage from "@/modules/product/components/product-image"
-import { IProduct, IProductVariant } from "@/modules/types/product"
-import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list"
-import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list"
-import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list"
-import { ActionIcon, Badge, Button, Group, Rating } from "@mantine/core"
-import Link from "next/link"
-import type { FC } from "react"
-import { useCallback, useEffect, useMemo, useState } from "react"
-import { HiHeart, HiMinus, HiOutlineHeart, HiPlus } from "react-icons/hi2"
+import { cn } from "@/libs/cn";
+import { useSession } from "@/modules/auth/queries/use-session";
+import { useAuthModalStore } from "@/modules/auth/store";
+import { useCart } from "@/modules/cart/providers/CartProvider";
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
+import ProductImage from "@/modules/product/components/product-image";
+import { IProduct, IProductVariant } from "@/modules/types/product";
+import { useAddToWishList } from "@/modules/wish-list/mutations/use-add-to-wish-list";
+import { useRemoveFromWishList } from "@/modules/wish-list/mutations/use-remove-from-wish-list";
+import { useIsProductInWishList } from "@/modules/wish-list/queries/use-is-product-in-wish-list";
+import { ActionIcon, Badge, Button, Group, Rating } from "@mantine/core";
+import Link from "next/link";
+import type { FC } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { HiHeart, HiMinus, HiOutlineHeart, HiPlus } from "react-icons/hi2";
 
 const calculateDiscount = (
   currentPrice?: number,
   originalPrice?: number
 ): number | null => {
   if (!currentPrice || !originalPrice || currentPrice >= originalPrice)
-    return null
-  return Math.round(((originalPrice - currentPrice) / originalPrice) * 100)
-}
+    return null;
+  return Math.round(((originalPrice - currentPrice) / originalPrice) * 100);
+};
 
 interface SearchCardProps {
-  product: IProduct
+  product: IProduct;
 }
 
 const SearchCard: FC<SearchCardProps> = ({ product }) => {
-  const { isAuthenticated } = useSession()
-  const { setCurrentView } = useAuthModalStore()
-  const { addItemToCart, updateItemQuantity, removeItem, cart } = useCart()
-  const [showVariants, setShowVariants] = useState(false)
-  const [isAdded, setIsAdded] = useState(false)
-  const [isLoading, setIsLoading] = useState(false)
+  const { isAuthenticated } = useSession();
+  const { setCurrentView } = useAuthModalStore();
+  const { addItemToCart, updateItemQuantity, removeItem, cart } = useCart();
+  const [showVariants, setShowVariants] = useState(false);
+  const [isAdded, setIsAdded] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
   const [selectedVariantId, setSelectedVariantId] = useState<string | null>(
     null
-  )
+  );
 
   const { data: isProductInWishList } = useIsProductInWishList(
     product?.variants[0]?.id
-  )
+  );
 
   const { mutate: addToWishList, isPending: isAddingToWishList } =
-    useAddToWishList()
+    useAddToWishList();
 
   const { mutate: removeFromWishList, isPending: isRemovingFromWishList } =
-    useRemoveFromWishList()
+    useRemoveFromWishList();
 
-  const firstVariant = useMemo(() => product.variants[0], [product.variants])
+  const firstVariant = useMemo(() => product.variants[0], [product.variants]);
   const discountPercentage = useMemo(
     () =>
       calculateDiscount(
@@ -56,84 +56,84 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         firstVariant?.originalPrice
       ),
     [firstVariant?.currentPrice, firstVariant?.originalPrice]
-  )
+  );
 
   const priceRange = useMemo(() => {
-    if (product.variants.length === 1) return null
-    const prices = product.variants.map((v) => v.currentPrice || 0)
+    if (product.variants.length === 1) return null;
+    const prices = product.variants.map((v) => v.currentPrice || 0);
     return {
       min: Math.floor(Math.min(...prices)),
       max: Math.floor(Math.max(...prices)),
-    }
-  }, [product.variants])
+    };
+  }, [product.variants]);
 
   useEffect(() => {
     if (isAdded) {
       const timer = setTimeout(() => {
-        setIsAdded(false)
-      }, 1000)
-      return () => clearTimeout(timer)
+        setIsAdded(false);
+      }, 1000);
+      return () => clearTimeout(timer);
     }
-  }, [isAdded])
+  }, [isAdded]);
 
   const getVariantCartItem = useCallback(
     (variant: IProductVariant) => {
       return (
         cart?.lineItems?.find((item: any) => item.variantId === variant.id) ||
         null
-      )
+      );
     },
     [cart]
-  )
+  );
 
   const getVariantCartQuantity = useCallback(
     (variant: IProductVariant) => {
-      const cartItem = getVariantCartItem(variant)
-      return cartItem ? cartItem.quantity : 0
+      const cartItem = getVariantCartItem(variant);
+      return cartItem ? cartItem.quantity : 0;
     },
     [getVariantCartItem]
-  )
+  );
 
   const isVariantOutOfStock = useCallback(
     (variant: IProductVariant) => {
-      const variantInCart = getVariantCartItem(variant)
+      const variantInCart = getVariantCartItem(variant);
       return (
         variant.inventoryQuantity <= 0 ||
         (variantInCart && variantInCart.quantity >= variant.inventoryQuantity)
-      )
+      );
     },
     [getVariantCartItem]
-  )
+  );
 
   useEffect(() => {
     if (showVariants) {
       const firstAvailableVariant = product.variants.find(
         (v) => !isVariantOutOfStock(v)
-      )
-      setSelectedVariantId(firstAvailableVariant?.id || null)
+      );
+      setSelectedVariantId(firstAvailableVariant?.id || null);
     }
-  }, [showVariants, product.variants, isVariantOutOfStock])
+  }, [showVariants, product.variants, isVariantOutOfStock]);
 
   const handleHeartClick = (e: React.MouseEvent) => {
-    e.preventDefault()
-    e.stopPropagation()
+    e.preventDefault();
+    e.stopPropagation();
     if (!isAuthenticated) {
-      setCurrentView("sign-in-email")
-      return
+      setCurrentView("sign-in-email");
+      return;
     }
     if (isProductInWishList) {
-      removeFromWishList(product?.variants[0]?.id)
+      removeFromWishList(product?.variants[0]?.id);
     } else {
-      addToWishList(product?.variants[0]?.id)
+      addToWishList(product?.variants[0]?.id);
     }
-  }
+  };
 
-  const delay = (ms: number) => new Promise((res) => setTimeout(res, ms))
+  const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
   const handleAddToCart = async (variant: IProductVariant) => {
-    if (isVariantOutOfStock(variant)) return
+    if (isVariantOutOfStock(variant)) return;
 
-    setIsLoading(true)
+    setIsLoading(true);
     try {
       await addItemToCart({
         cartId: cart?.id || "",
@@ -142,75 +142,75 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         quantity: 1,
         type: "PRODUCT",
         product,
-      })
+      });
 
-      setShowVariants(false)
-      setIsAdded(true)
-      setSelectedVariantId(null)
+      setShowVariants(false);
+      setIsAdded(true);
+      setSelectedVariantId(null);
     } finally {
-      await delay(400)
-      setIsLoading(false)
+      await delay(400);
+      setIsLoading(false);
     }
-  }
+  };
 
   const handleIncreaseQuantity = async (variant: IProductVariant) => {
-    if (isVariantOutOfStock(variant)) return
+    if (isVariantOutOfStock(variant)) return;
 
-    const cartItem = getVariantCartItem(variant)
-    if (!cartItem) return
+    const cartItem = getVariantCartItem(variant);
+    if (!cartItem) return;
 
-    setIsLoading(true)
+    setIsLoading(true);
     try {
       await updateItemQuantity({
         cartId: cart?.id || "",
         itemId: cartItem.id,
         quantity: cartItem.quantity + 1,
         product,
-      })
+      });
     } finally {
-      await delay(400)
-      setIsLoading(false)
+      await delay(400);
+      setIsLoading(false);
     }
-  }
+  };
 
   const handleDecreaseQuantity = async (variant: IProductVariant) => {
-    const cartItem = getVariantCartItem(variant)
-    if (!cartItem) return
+    const cartItem = getVariantCartItem(variant);
+    if (!cartItem) return;
 
-    setIsLoading(true)
+    setIsLoading(true);
     try {
       if (cartItem.quantity === 1) {
         await removeItem({
           cartId: cart?.id || "",
           itemId: cartItem.id,
           product,
-        })
+        });
       } else {
         await updateItemQuantity({
           cartId: cart?.id || "",
           itemId: cartItem.id,
           quantity: cartItem.quantity - 1,
           product,
-        })
+        });
       }
     } finally {
-      await delay(400)
-      setIsLoading(false)
+      await delay(400);
+      setIsLoading(false);
     }
-  }
+  };
 
   const isSingleVariantOutOfStock =
-    product.variants.length === 1 && isVariantOutOfStock(product.variants[0])
-  const areAllVariantsOutOfStock = product.variants.every(isVariantOutOfStock)
+    product.variants.length === 1 && isVariantOutOfStock(product.variants[0]);
+  const areAllVariantsOutOfStock = product.variants.every(isVariantOutOfStock);
 
   return (
-    <div className='group relative shadow-custom-faint py-2 px-4 rounded-primary'>
+    <div className="group relative shadow-custom-faint py-2 px-4 rounded-primary">
       {discountPercentage && (
         <Badge
-          className='absolute top-3 left-3 z-10 text-black rounded-[4px]'
-          color='#ffffff'
+          className="absolute top-3 left-3 z-10 text-black rounded-[4px]"
+          color="#ffffff"
           style={{ backgroundColor: "#FFE121" }}
-          variant='filled'
+          variant="filled"
         >
           save {discountPercentage}% OFF
         </Badge>
@@ -218,36 +218,36 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 
       {/* Variants overlay */}
       {showVariants && (
-        <div className='absolute inset-0 bg-white z-20 rounded-lg shadow-sm border'>
-          <div className='h-full flex flex-col'>
-            <div className='p-4 flex-1'>
-              <div className='flex justify-between items-center mb-4'>
-                <h3 className='font-medium text-sm'>{product.title}</h3>
+        <div className="absolute inset-0 bg-white z-20 rounded-lg shadow-sm border">
+          <div className="h-full flex flex-col">
+            <div className="p-4 flex-1">
+              <div className="flex justify-between items-center mb-4">
+                <h3 className="font-medium text-sm">{product.title}</h3>
                 <Button
-                  variant='subtle'
-                  color='gray'
-                  size='xs'
+                  variant="subtle"
+                  color="gray"
+                  size="xs"
                   onClick={() => {
-                    setShowVariants(false)
-                    setSelectedVariantId(null)
+                    setShowVariants(false);
+                    setSelectedVariantId(null);
                   }}
                 >
                   ✕
                 </Button>
               </div>
-              <div className='h-[calc(100%-80px)] overflow-y-auto'>
-                <div className='grid grid-cols-3 gap-2'>
+              <div className="h-[calc(100%-80px)] overflow-y-auto">
+                <div className="grid grid-cols-3 gap-2">
                   {product.variants.map((variant) => {
-                    const isOutOfStock = isVariantOutOfStock(variant)
-                    const isSelected = selectedVariantId === variant.id
+                    const isOutOfStock = isVariantOutOfStock(variant);
+                    const isSelected = selectedVariantId === variant.id;
                     return (
-                      <div key={variant.id} className='relative'>
+                      <div key={variant.id} className="relative">
                         <button
                           onClick={() => {
                             if (!isOutOfStock && !isAdded) {
                               setSelectedVariantId(
                                 isSelected ? null : variant.id
-                              )
+                              );
                             }
                           }}
                           disabled={isOutOfStock || isAdded}
@@ -274,17 +274,17 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                             alt={variant.title}
                             width={100}
                             height={100}
-                            className='w-full h-full object-cover'
+                            className="w-full h-full object-cover"
                           />
                           {(isOutOfStock || isAdded) && (
-                            <div className='absolute inset-0 flex items-center justify-center bg-white/80'>
-                              <p className='text-xs font-medium text-gray-600'>
+                            <div className="absolute inset-0 flex items-center justify-center bg-white/80">
+                              <p className="text-xs font-medium text-gray-600">
                                 {isAdded ? "Added" : "Sold out"}
                               </p>
                             </div>
                           )}
                         </button>
-                        <p className='text-xs mt-1 line-clamp-2 font-medium text-center truncate'>
+                        <p className="text-xs mt-1 line-clamp-2 font-medium text-center truncate">
                           {variant.title}
                         </p>
                         {/* <Text
@@ -293,34 +293,34 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                         >
                           {variant.title}
                         </Text> */}
-                        <p className='text-xs text-center text-gray-600'>
+                        <p className="text-xs text-center text-gray-600">
                           Rs. {Math.floor(variant.currentPrice || 0)}
                         </p>
                       </div>
-                    )
+                    );
                   })}
                 </div>
               </div>
             </div>
-            <div className='border-t flex overflow-hidden'>
+            <div className="border-t flex overflow-hidden">
               <Button
-                variant='light'
-                color='gray'
+                variant="light"
+                color="gray"
                 fullWidth
-                size='xs'
-                className='rounded-none text-xs font-medium'
+                size="xs"
+                className="rounded-none text-xs font-medium"
                 onClick={() => {
-                  setShowVariants(false)
-                  setSelectedVariantId(null)
+                  setShowVariants(false);
+                  setSelectedVariantId(null);
                 }}
               >
                 Cancel
               </Button>
               <Button
-                color='pink'
+                color="pink"
                 fullWidth
-                size='xs'
-                className='rounded-none text-xs font-medium'
+                size="xs"
+                className="rounded-none text-xs font-medium"
                 onClick={() =>
                   selectedVariantId &&
                   handleAddToCart(
@@ -345,10 +345,10 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         </div>
       )}
 
-      <div className='relative h-[260.66px]'>
-        <Link href={`/product/${product?.handle}`} target='_blank'>
+      <div className="relative h-[260.66px]">
+        <Link href={`/product/${product?.handle}`} target="_blank">
           <ProductImage
-            className='w-full h-full'
+            className="w-full h-full"
             product={product}
             alt={product?.title as string}
             width={476}
@@ -357,62 +357,62 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         </Link>
 
         <ActionIcon
-          variant='subtle'
-          radius='xl'
+          variant="subtle"
+          radius="xl"
           loading={isAddingToWishList || isRemovingFromWishList}
           onClick={handleHeartClick}
-          className='absolute top-2 right-2 z-10 '
+          className="absolute top-2 right-2 z-10 "
         >
           {isProductInWishList ? <HiHeart /> : <HiOutlineHeart />}
         </ActionIcon>
       </div>
 
-      <Link href={`/product/${product?.handle}`} target='_blank'>
+      <Link href={`/product/${product?.handle}`} target="_blank">
         <p
-          className='text-sm group-hover:underline font-semibold line-clamp-2 leading-snug h-[40px]'
+          className="text-sm group-hover:underline font-semibold line-clamp-2 leading-snug h-[40px]"
           style={{ margin: "12px 0 10px 0" }}
         >
           {product?.title}
         </p>
         {/* <p className='text-sm'>{product?.variants?.length} variants</p> */}
-        <div className='flex items-center gap-1'>
+        <div className="flex items-center gap-1">
           <Rating
             readOnly
-            size='xs'
-            color='yellow'
+            size="xs"
+            color="yellow"
             value={Number(product?.averageRating || 0)}
             fractions={2}
           />
-          <p className='text-xs'>
+          <p className="text-xs">
             {product?.averageRating?.toFixed(1)}
             {product?.reviews?.length > 0 &&
               (product?.reviews?.length > 999 ? (
-                <span className='text-gray-500'>
+                <span className="text-gray-500">
                   {" "}
                   ({(product?.reviews?.length / 1000).toFixed(1)})K
                 </span>
               ) : (
-                <span className='text-gray-500'>
+                <span className="text-gray-500">
                   {" "}
                   ({product?.reviews?.length})
                 </span>
               ))}
           </p>
         </div>
-        <div className='flex items-center gap-2'>
+        <div className="flex items-center gap-2">
           {!priceRange ? (
             <>
-              <p className='font-bold'>
+              <p className="font-bold">
                 Rs. {Math.floor(firstVariant?.currentPrice || 0)}
               </p>
               {discountPercentage && firstVariant?.originalPrice && (
-                <p className='text-gray-500 line-through'>
+                <p className="text-gray-500 line-through">
                   Rs. {Math.floor(firstVariant.originalPrice)}
                 </p>
               )}
             </>
           ) : (
-            <p className='font-bold'>
+            <p className="font-bold">
               Rs. {priceRange.min} - Rs. {priceRange.max}
             </p>
           )}
@@ -523,40 +523,40 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         {product.variants.length === 1 ? (
           <>
             {getVariantCartQuantity(product.variants[0]) > 0 ? (
-              <Group className='w-[90%] mx-auto pointer-events-auto bg-white text-primary border border-primary rounded-[8px] flex justify-between items-center h-[36px]'>
+              <Group className="w-[90%] mx-auto pointer-events-auto bg-white text-primary border border-primary rounded-[8px] flex justify-between items-center h-[36px]">
                 <ActionIcon
-                  variant='transparent'
-                  color='primary'
-                  className='h-full aspect-square flex items-center justify-center'
+                  variant="transparent"
+                  color="primary"
+                  className="h-full aspect-square flex items-center justify-center"
                   onClick={(e) => {
-                    e.preventDefault()
-                    e.stopPropagation()
+                    e.preventDefault();
+                    e.stopPropagation();
                     if (!isLoading) {
-                      handleDecreaseQuantity(product.variants[0])
+                      handleDecreaseQuantity(product.variants[0]);
                     }
                   }}
                   loading={isLoading}
                   disabled={isLoading}
                 >
-                  <HiMinus className='w-4 h-4' />
+                  <HiMinus className="w-4 h-4" />
                 </ActionIcon>
 
-                <span className='text-black font-medium flex-1 text-center'>
+                <span className="text-black font-medium flex-1 text-center">
                   {getVariantCartQuantity(product.variants[0])}
                 </span>
 
                 <ActionIcon
-                  variant='transparent'
-                  color='primary'
-                  className='h-full aspect-square flex items-center justify-center'
+                  variant="transparent"
+                  color="primary"
+                  className="h-full aspect-square flex items-center justify-center"
                   onClick={(e) => {
-                    e.preventDefault()
-                    e.stopPropagation()
+                    e.preventDefault();
+                    e.stopPropagation();
                     if (
                       !isLoading &&
                       !isVariantOutOfStock(product.variants[0])
                     ) {
-                      handleIncreaseQuantity(product.variants[0])
+                      handleIncreaseQuantity(product.variants[0]);
                     }
                   }}
                   loading={isLoading}
@@ -565,12 +565,12 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                     Boolean(isVariantOutOfStock(product.variants[0]))
                   }
                 >
-                  <HiPlus className='w-4 h-4' />
+                  <HiPlus className="w-4 h-4" />
                 </ActionIcon>
               </Group>
             ) : (
               <Button
-                variant='outline'
+                variant="outline"
                 className={`w-[90%] mx-auto pointer-events-auto border   transition ${
                   isSingleVariantOutOfStock
                     ? "pointer-events-none bg-gray "
@@ -578,10 +578,10 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                 }`}
                 disabled={Boolean(isSingleVariantOutOfStock)}
                 onClick={(e) => {
-                  e.preventDefault()
-                  e.stopPropagation()
+                  e.preventDefault();
+                  e.stopPropagation();
                   if (!isLoading && !isSingleVariantOutOfStock) {
-                    handleAddToCart(product.variants[0])
+                    handleAddToCart(product.variants[0]);
                   }
                 }}
               >
@@ -592,20 +592,20 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         ) : areAllVariantsOutOfStock ? (
           <Button
             // color='gray'
-            variant='filled'
-            className='w-[90%] mx-auto pointer-events-auto'
+            variant="filled"
+            className="w-[90%] mx-auto pointer-events-auto"
             // disabled
           >
             Sold out
           </Button>
         ) : (
           <Button
-            color='white'
-            className='w-[90%] mx-auto pointer-events-auto'
+            color="white"
+            className="w-[90%] mx-auto pointer-events-auto"
             onClick={(e) => {
-              e.preventDefault()
-              e.stopPropagation()
-              setShowVariants(true)
+              e.preventDefault();
+              e.stopPropagation();
+              setShowVariants(true);
             }}
           >
             Preview Variants
@@ -613,7 +613,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         )}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default SearchCard
+export default SearchCard;
