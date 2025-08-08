@@ -1,7 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import { useRouter, usePathname } from "next/navigation"
+import { useRouter } from "next/navigation"
 import { Loader } from "@mantine/core"
 
 import Feedback from "@/components/layouts/footer/feedback"

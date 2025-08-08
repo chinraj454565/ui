@@ -1,15 +1,36 @@
 import { FC } from "react"
-import SaleBanner from "../sections/banner"
-import OffersSection from "../sections/top-picks"
-import ShopByDiscountSection from "../sections/shop-by-discount"
-import SaleBannerSection from "../sections/sale-banner"
-import LimitedTimeDealsSection from "../sections/limited-time-deals"
-import ShopByCategory from "../sections/shop-by-category"
-import LimitedTimeDeals2Section from "../sections/horizontal-limited-time-deals"
+import dynamic from "next/dynamic"
+
+// Static sections (memoized and SSR for performance)
+const SaleBanner = dynamic(() => import("../sections/banner"), { ssr: true })
+const SaleBannerSection = dynamic(() => import("../sections/sale-banner"), {
+  ssr: true,
+})
+const ShopByCategory = dynamic(() => import("../sections/shop-by-category"), {
+  ssr: true,
+})
+
+// Below-the-fold or heavier sections (lazy load for performance)
+const OffersSection = dynamic(() => import("../sections/top-picks"), {
+  ssr: false,
+  loading: () => null,
+})
+const ShopByDiscountSection = dynamic(
+  () => import("../sections/shop-by-discount"),
+  { ssr: false, loading: () => null }
+)
+const LimitedTimeDealsSection = dynamic(
+  () => import("../sections/limited-time-deals"),
+  { ssr: false, loading: () => null }
+)
+const LimitedTimeDeals2Section = dynamic(
+  () => import("../sections/horizontal-limited-time-deals"),
+  { ssr: false, loading: () => null }
+)
 
 interface SaleTemplateProps {}
 
-const SaleTemplate: FC<SaleTemplateProps> = async () => {
+const SaleTemplate: FC<SaleTemplateProps> = () => {
   return (
     <div className=''>
       <SaleBanner />
@@ -22,4 +43,5 @@ const SaleTemplate: FC<SaleTemplateProps> = async () => {
     </div>
   )
 }
+
 export default SaleTemplate

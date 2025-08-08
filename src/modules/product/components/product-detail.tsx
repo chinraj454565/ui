@@ -54,6 +54,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const [wishlistCount, setWishlistCount] = useState<number>(
     product?._count?.lists || 0
   )
+
+  console.log("Product:===", product)
   const { data: showStockQuantityData, isLoading: isShowStockQuantityLoading } =
     useSetting({
       key: "show_stock_quantity",
