@@ -340,3 +340,9 @@ select {
 .review-swiper .swiper-button-lock {
   @apply !hidden;
 }
+
+
+/* At the end of your main CSS */
+.custom-swiper-next {
+  right: 1rem !important; /* Override previous */
+}
