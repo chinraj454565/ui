@@ -227,7 +227,7 @@ const ProductCard = ({
                 color='primary'
                 className='h-full aspect-square flex items-center justify-center'
                 onClick={handleIncreaseQuantity}
-                disabled={isLoading}
+                disabled={isLoading || currentQuantity > 9}
               >
                 <HiPlus className='w-4 h-4' />
               </ActionIcon>
