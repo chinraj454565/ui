@@ -562,7 +562,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                   loading={isLoading}
                   disabled={
                     isLoading ||
-                    Boolean(isVariantOutOfStock(product.variants[0]))
+                    isVariantOutOfStock(product.variants[0]) ||
+                    getVariantCartQuantity(product.variants[0]) >= 9
                   }
                 >
                   <HiPlus className='w-4 h-4' />
