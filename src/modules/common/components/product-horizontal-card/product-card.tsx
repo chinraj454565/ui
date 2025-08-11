@@ -115,7 +115,7 @@ const ProductHorizontalCard = ({
       e.preventDefault();
       e.stopPropagation();
 
-      if (!cartItem || isLoading || currentQuantity <= 1) return;
+      if (!cartItem || isLoading || currentQuantity < 1) return;
 
       setIsLoading(true);
       try {
@@ -217,7 +217,7 @@ const ProductHorizontalCard = ({
                 color="primary"
                 className="h-full aspect-square flex items-center justify-center"
                 onClick={handleDecreaseQuantity}
-                disabled={isLoading || currentQuantity <= 1}
+                disabled={isLoading || currentQuantity < 1}
               >
                 <HiMinus className="w-4 h-4" />
               </ActionIcon>

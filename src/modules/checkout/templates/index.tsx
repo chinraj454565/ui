@@ -16,6 +16,7 @@ import PaymentMethod from "../sections/payment-method"
 import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
 import { useSession } from "@/modules/auth/queries/use-session"
+import DiscountFormCheckout from "@/modules/cart/forms/discount-form-checkout"
 
 const CheckoutTemplate: FC = () => {
   const { cart, isLoading } = useCartManager()
@@ -167,7 +168,7 @@ const CheckoutTemplate: FC = () => {
               {/* Coupon Code Section */}
               <Card withBorder className='space-y-2'>
                 <p className='text-sm'>Have a promo code?</p>
-                <DiscountForm />
+                <DiscountFormCheckout />
               </Card>
 
               {/* Reward Points Section */}
