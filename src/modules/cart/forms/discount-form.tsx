@@ -76,7 +76,7 @@ const DiscountForm = ({
 
   return (
     <>
-      <div className='space-y-2 p-3 w-full md:max-w-[50%] lg:max-w-[80%]'>
+      <div className='space-y-2  w-full '>
         <div className='flex items-center '>
           <h2 className='text-sm font-semibold whitespace-nowrap'>
             Coupon code
@@ -85,14 +85,14 @@ const DiscountForm = ({
         <form onSubmit={handleSubmit(onSubmit)} className='flex gap-2'>
           <TextInput
             {...register("code")}
-            placeholder='Enter coupon code'
+            placeholder='Coupon code'
             error={errors.code?.message}
             styles={{
               input: {
                 backgroundColor: "#F4F4F4",
               },
             }}
-            className='flex-1 max-w-[200px]'
+            className='flex-1'
           />
           <Button
             type='submit'
