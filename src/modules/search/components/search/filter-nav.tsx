@@ -74,7 +74,7 @@ const FilterNav: FC<FilterNavProps> = () => {
         <Button
           fullWidth
           onClick={() => handleOpen("sort")}
-          className='rounded-none text-sm border-none'
+          className='rounded-none text-xs md:text-sm border-none '
           variant='outline'
         >
           Sort By: {sortBy ? currentSortBy(sortBy) : "Relevance"}
@@ -83,7 +83,7 @@ const FilterNav: FC<FilterNavProps> = () => {
         <Button
           fullWidth
           onClick={() => handleOpen("filters")}
-          className='rounded-none text-sm border-none'
+          className='rounded-none text-xs md:text-sm border-none'
           variant='outline'
         >
           Filter By

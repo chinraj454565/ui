@@ -71,7 +71,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             showAdditionalForReward={true}
           />
         )}
-        <DiscountFormCheckout />
+        <DiscountForm />
         {customer && (
           <RewardPointManager
             autoApply={false}

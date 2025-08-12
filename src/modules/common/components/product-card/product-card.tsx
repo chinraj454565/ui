@@ -120,7 +120,7 @@ const ProductCard = ({
       e.preventDefault()
       e.stopPropagation()
 
-      if (!cartItem || isLoading || currentQuantity < 1) return
+      if (!cartItem || isLoading || currentQuantity === 0) return
 
       setIsLoading(true)
       try {

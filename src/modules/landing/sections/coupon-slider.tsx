@@ -31,7 +31,7 @@ const CouponSlider: FC<CouponSliderProps> = () => {
   }
 
   return (
-    <div className='relative w-full my-[6px] container mx-auto pb-2 md:pb-8 '>
+    <div className='relative w-full my-[6px] container mx-auto pb-2 md:pb-8  hidden md:block'>
       <Swiper
         modules={[Pagination, Autoplay]}
         // navigation
