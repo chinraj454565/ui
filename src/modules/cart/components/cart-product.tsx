@@ -34,6 +34,13 @@ const CartProduct: FC<CartProductProps> = (props) => {
     lineItem?.variantId
   )
 
+  const updateQuantityMutation = useMutation({
+    mutationFn: (newQuantity: number) =>
+      updateCartItemQuantity(lineItem.id, newQuantity, lineItem.product as any),
+  })
+
+  const isUpdating = updateQuantityMutation.isPending
+
   const renderOptionValues = (variant: IProductVariant | null) => {
     if (!variant) return null
 
@@ -128,7 +135,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
                           lineItem?.product as any
                         )
                       }}
-                      disabled={lineItem.quantity <= 1 || isOutOfStock}
+                      disabled={lineItem.quantity < 1 || isOutOfStock}
                       styles={{
                         root: {
                           backgroundColor: "transparent",
@@ -226,7 +233,6 @@ const CartProduct: FC<CartProductProps> = (props) => {
             )}
           </div>
         </div>
-
       </div>
     </div>
   )

@@ -164,7 +164,6 @@ const CheckoutTemplate: FC = () => {
 
               {/* Coupon Code Section */}
               <Card withBorder className='space-y-2'>
-                <p className='text-sm'>Have a promo code?</p>
                 <DiscountForm />
               </Card>
 

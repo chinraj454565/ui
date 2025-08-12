@@ -17,6 +17,7 @@ import PriceDetails from "./price-details"
 import DiscountLabel from "./discount-label"
 import DiscountForm from "../forms/discount-form"
 import RewardPointManager from "./reward-manager"
+import DiscountFormCheckout from "../forms/discount-form-checkout"
 
 interface CostSummaryProps {
   cart: ICart
@@ -70,7 +71,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
             showAdditionalForReward={true}
           />
         )}
-        <DiscountForm />
+        <DiscountFormCheckout />
         {customer && (
           <RewardPointManager
             autoApply={false}

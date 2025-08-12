@@ -93,7 +93,6 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
         <div className='xl:flex flex-col hidden gap-6 mb-5'>
           <CostSummary cart={cart as ICart} />
           <Card withBorder className='space-y-2'>
-            <p className='text-sm'>Have a promo code?</p>
             <DiscountForm />
           </Card>
         </div>
@@ -102,7 +101,6 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
       <div className='xl:hidden flex-col flex gap-6 mb-5'>
         <CostSummary cart={cart as ICart} />
         <Card withBorder className='space-y-2'>
-          <p className='text-sm'>Have a promo code?</p>
           <DiscountForm />
         </Card>
       </div>
