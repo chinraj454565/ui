@@ -76,7 +76,7 @@ const DiscountFormCheckout = ({
 
   return (
     <>
-      <div className='space-y-2 p-3 w-full md:max-w-[50%] lg:max-w-[80%]'>
+      <div className='space-y-2 lg:max-w-[90%]'>
         <div className='flex items-center '>
           <h2 className='text-sm font-semibold whitespace-nowrap'>
             Coupon code
@@ -86,25 +86,28 @@ const DiscountFormCheckout = ({
           onSubmit={handleSubmit(onSubmit)}
           className='flex gap-3 items-center'
         >
-          <TextInput
-            {...register("code")}
-            placeholder='Enter coupon code'
-            error={errors.code?.message}
-            styles={{
-              input: {
-                backgroundColor: "#F4F4F4",
-                padding: "10px",
-              },
-            }}
-            className='flex-1 max-w-[250px]'
-          />
-          <Button
-            type='submit'
-            loading={applyCouponMutation.isPending}
-            disabled={applyCouponMutation.isPending}
-          >
-            Apply
-          </Button>
+          <div className='flex'>
+            <TextInput
+              {...register("code")}
+              placeholder='Coupon code'
+              error={errors.code?.message}
+              styles={{
+                input: {
+                  backgroundColor: "#F4F4F4",
+                  padding: "10px",
+                },
+              }}
+              className='pr-2'
+            />
+            <Button
+              type='submit'
+              loading={applyCouponMutation.isPending}
+              disabled={applyCouponMutation.isPending}
+              className='w-[120px]'
+            >
+              Apply
+            </Button>
+          </div>
         </form>
 
         {cart?.cartDiscounts?.length ? (

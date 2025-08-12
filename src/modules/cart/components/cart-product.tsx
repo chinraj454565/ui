@@ -34,6 +34,13 @@ const CartProduct: FC<CartProductProps> = (props) => {
     lineItem?.variantId
   )
 
+  const updateQuantityMutation = useMutation({
+    mutationFn: (newQuantity: number) =>
+      updateCartItemQuantity(lineItem.id, newQuantity, lineItem.product as any),
+  })
+
+  const isUpdating = updateQuantityMutation.isPending
+
   const renderOptionValues = (variant: IProductVariant | null) => {
     if (!variant) return null
 
@@ -122,13 +129,12 @@ const CartProduct: FC<CartProductProps> = (props) => {
                       className='w-8 h-[42px] text-lg'
                       onClick={() => {
                         const newQuantity = Math.max(1, lineItem.quantity - 1)
-                        updateCartItemQuantity(
-                          lineItem.id,
-                          newQuantity,
-                          lineItem?.product as any
-                        )
+                        updateQuantityMutation.mutate(newQuantity) // use mutate so isUpdating works
                       }}
-                      disabled={lineItem.quantity <= 1 || isOutOfStock}
+                      disabled={
+                        isUpdating || lineItem.quantity === 0 || isOutOfStock
+                      }
+                      loading={isUpdating}
                       styles={{
                         root: {
                           backgroundColor: "transparent",
@@ -147,16 +153,12 @@ const CartProduct: FC<CartProductProps> = (props) => {
                       min={1}
                       max={100}
                       value={lineItem.quantity}
-                      disabled={isOutOfStock}
-                      className='w-12 h-[42px] text-center text-sm focus:outline-none border-gray-300'
+                      disabled={isOutOfStock || isUpdating}
+                      className='w-12 h-[42px] text-center text-sm focus:outline-none border-gray-300 appearance-none'
                       onChange={(e) => {
                         const newQuantity = parseInt(e.target.value, 10)
                         if (!isNaN(newQuantity)) {
-                          updateCartItemQuantity(
-                            lineItem.id,
-                            newQuantity,
-                            lineItem?.product as any
-                          )
+                          updateQuantityMutation.mutate(newQuantity)
                         }
                       }}
                     />
@@ -168,13 +170,12 @@ const CartProduct: FC<CartProductProps> = (props) => {
                       className='w-8 h-[42px] text-lg'
                       onClick={() => {
                         const newQuantity = Math.min(100, lineItem.quantity + 1)
-                        updateCartItemQuantity(
-                          lineItem.id,
-                          newQuantity,
-                          lineItem?.product as any
-                        )
+                        updateQuantityMutation.mutate(newQuantity)
                       }}
-                      disabled={lineItem.quantity >= 100 || isOutOfStock}
+                      disabled={
+                        isUpdating || lineItem.quantity >= 10 || isOutOfStock
+                      }
+                      loading={isUpdating}
                       styles={{
                         root: {
                           backgroundColor: "transparent",
@@ -226,7 +227,6 @@ const CartProduct: FC<CartProductProps> = (props) => {
             )}
           </div>
         </div>
-
       </div>
     </div>
   )

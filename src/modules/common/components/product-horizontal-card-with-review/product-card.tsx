@@ -119,7 +119,7 @@ const ProductHorizontalCardWithReview = ({
       e.preventDefault()
       e.stopPropagation()
 
-      if (!cartItem || isLoading || currentQuantity < 1) return
+      if (!cartItem || isLoading) return
 
       setIsLoading(true)
       try {
@@ -285,7 +285,8 @@ const ProductHorizontalCardWithReview = ({
                 color='primary'
                 className='h-full aspect-square flex items-center justify-center'
                 onClick={handleDecreaseQuantity}
-                disabled={isLoading || currentQuantity < 1}
+                loading={isLoading}
+                disabled={isLoading || currentQuantity === 0}
               >
                 <HiMinus className='w-4 h-4' />
               </ActionIcon>
@@ -297,6 +298,7 @@ const ProductHorizontalCardWithReview = ({
                 color='primary'
                 className='h-full aspect-square flex items-center justify-center'
                 onClick={handleIncreaseQuantity}
+                loading={isLoading}
                 disabled={isLoading || currentQuantity > 9}
               >
                 <HiPlus className='w-4 h-4' />
