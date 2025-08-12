@@ -165,13 +165,11 @@ const CheckoutTemplate: FC = () => {
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
               </Card>
 
-              {/* Coupon Code Section */}
               <Card withBorder className='space-y-2'>
                 <p className='text-sm'>Have a promo code?</p>
-                <DiscountFormCheckout />
+                <DiscountForm />
               </Card>
 
-              {/* Reward Points Section */}
               <div className='text-center'>
                 <RewardPointsDisplay
                   amount={cart?.subtotal ?? 0}
@@ -182,7 +180,6 @@ const CheckoutTemplate: FC = () => {
                 />
               </div>
 
-              {/* Please Note Section - Now directly below the reward points */}
               <div className='bg-yellow-50 border border-yellow-100 rounded px-4 py-3 text-[13px] text-yellow-900'>
                 <span className='font-semibold block mb-1'>Please Note</span>
                 <span>

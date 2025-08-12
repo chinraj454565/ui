@@ -76,7 +76,7 @@ const DiscountFormCheckout = ({
 
   return (
     <>
-      <div className='space-y-2 p-3 w-full md:max-w-[50%] lg:max-w-[80%]'>
+      <div className='space-y-2 w-full md:max-w-[50%] lg:max-w-[80%]'>
         <div className='flex items-center '>
           <h2 className='text-sm font-semibold whitespace-nowrap'>
             Coupon code
