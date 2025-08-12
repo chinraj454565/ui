@@ -285,6 +285,7 @@ const ProductHorizontalCardWithReview = ({
                 color='primary'
                 className='h-full aspect-square flex items-center justify-center'
                 onClick={handleDecreaseQuantity}
+                loading={isLoading}
                 disabled={isLoading || currentQuantity < 1}
               >
                 <HiMinus className='w-4 h-4' />
@@ -297,6 +298,7 @@ const ProductHorizontalCardWithReview = ({
                 color='primary'
                 className='h-full aspect-square flex items-center justify-center'
                 onClick={handleIncreaseQuantity}
+                loading={isLoading}
                 disabled={isLoading || currentQuantity > 9}
               >
                 <HiPlus className='w-4 h-4' />

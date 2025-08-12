@@ -165,9 +165,9 @@ const CheckoutTemplate: FC = () => {
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
               </Card>
 
-              <Card withBorder className='space-y-2'>
+              <Card withBorder className='pr-0'>
                 <p className='text-sm'>Have a promo code?</p>
-                <DiscountForm />
+                <DiscountFormCheckout />
               </Card>
 
               <div className='text-center'>
