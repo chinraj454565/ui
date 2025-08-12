@@ -66,18 +66,18 @@ export default function SignInEmailForm({
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
-      className='flex flex-col items-center gap-4 text-center px-6 py-4'
+      className='flex flex-col items-center gap-4 text-center md:px-6 px-2 md:py-4 py-1'
     >
       {/* Logo and title */}
       <Image
         src={logo || "/logo.png"}
         alt='Logo'
-        className='mx-auto h-auto mb-2'
+        className='mx-auto h-auto mb-0 md:mb-2'
         width={100}
         height={100}
       />
       <h2 className='text-lg font-semibold'>Login</h2>
-      <p className='text-sm text-gray-600 mb-2'>
+      <p className='text-sm text-gray-600 mb-0 md:mb-2'>
         Enter your details to continue.
       </p>
 
@@ -101,7 +101,7 @@ export default function SignInEmailForm({
       <div className='w-full flex items-center justify-between text-sm'>
         <label className='flex items-center gap-2'>
           <Checkbox size='xs' />
-          <span className='font-medium'>Remember me</span>
+          <span className='font-medium whitespace-nowrap'>Remember me</span>
           <Popover width={250} position='bottom' withArrow shadow='md'>
             <Popover.Target>
               <button type='button'>
@@ -124,7 +124,7 @@ export default function SignInEmailForm({
       </div>
 
       {/* Turnstile */}
-      <div className='w-full'>{TurnstileComponent}</div>
+      <div className=''>{TurnstileComponent}</div>
 
       {/* Submit */}
       <Button
