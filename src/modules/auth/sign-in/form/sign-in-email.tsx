@@ -25,6 +25,7 @@ import {
 import { FcGoogle } from "react-icons/fc"
 import { FaApple } from "react-icons/fa6"
 import Image from "next/image"
+import { useStoreSetting } from "@/providers/store-setting-provider"
 
 export default function SignInEmailForm({
   storeTitle,
@@ -33,6 +34,7 @@ export default function SignInEmailForm({
 }) {
   const { setCurrentView } = useAuthModalStore()
   const { TurnstileComponent, isVerified: isTurnstileVerified } = useTurnstile()
+  const { logo, title, description } = useStoreSetting()
 
   const form = useForm<SigninEmailFormSchema>({
     defaultValues: {
@@ -68,9 +70,9 @@ export default function SignInEmailForm({
     >
       {/* Logo and title */}
       <Image
-        src='/logo2.png'
+        src={logo || "/logo.png"}
         alt='Logo'
-        className='mx-auto h-auto  mb-2'
+        className='mx-auto h-auto mb-2'
         width={100}
         height={100}
       />
