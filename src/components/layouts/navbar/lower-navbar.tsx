@@ -461,7 +461,7 @@ const LowerNavbar: FC = () => {
 
   return (
     <>
-      <div className='hidden sticky  py-3 top-20 w-full md:flex items-center lg:top-[82px] bg-white  z-30'>
+      <div className='hidden sticky  py-3 top-18 w-full md:flex items-center lg:top-[75px] bg-white  z-30'>
         <div className='relative bg-white max-w-6xl mx-auto  rounded-lg flex items-center w-full text-black shadow-[0px_1px_17px_3px_rgba(139,139,139,0.25)]'>
           <div className='container mx-auto flex items-center justify-between p-0'>
             {/* Left: Top-level categories */}
@@ -471,29 +471,6 @@ const LowerNavbar: FC = () => {
           </div>
         </div>
       </div>
-
-      {/* {pathname === "/" && (
-        <div className='sticky top-12 z-30 md:hidden bg-primary'>
-          <div className='hide-scrollbar touch-pan-x overflow-x-auto flex flex-nowrap items-center gap-2'>
-            <div className='flex container gap-2 py-2 pr-3'>
-              {menuItems.map((item) => (
-                <Button
-                  component={Link}
-                  radius='sm'
-                  size='compact-sm'
-                  variant='default'
-                  key={item.href}
-                  href={item.href}
-                  target={item.href.startsWith("https") ? "_blank" : undefined}
-                  className='w-full overflow-visible shadow-md whitespace-nowrap'
-                >
-                  {item.label}
-                </Button>
-              ))}
-            </div>
-          </div>
-        </div>
-      )} */}
     </>
   )
 }

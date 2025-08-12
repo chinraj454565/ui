@@ -1,21 +1,33 @@
-import { LandingSliderClient } from "@/api/clients/LnadingSliderKyClient"
 import { WordpressPost } from "@/modules/types/posts"
+import dynamic from "next/dynamic"
+import { LandingSliderClient } from "@/api/clients/LnadingSliderKyClient"
+
+// Eager load above-the-fold components
 import Carousel from "../components/carousel"
-import BestReviewedProduct from "../sections/best-reviewed-product"
-import BestSellerProductsSection from "../sections/best-seller-products"
-import BrandsSection from "../sections/brands-section"
-import CouponSlider from "../sections/coupon-slider"
-import FeaturesSection from "../sections/features-section"
-import IngredientSection from "../sections/ingredient-section"
-import LoginSection from "../sections/login"
-import MustHaveSection from "../sections/must-have-section"
-import Offer2Slider from "../sections/offer-2-slider"
-import OfferSlider from "../sections/offer-slider"
-import OffersSection from "../sections/offers"
 import ShopByCategorySection from "../sections/shop-by-category"
-import ShopByConcernSection from "../sections/shop-by-concern"
-import ConsultSection from "../sections/consult-section"
-import BlogsSection from "../sections/blogs-section"
+import OffersSection from "../sections/offers"
+
+// Lazy load heavier sections
+const CouponSlider = dynamic(() => import("../sections/coupon-slider"))
+const LoginSection = dynamic(() => import("../sections/login"))
+const ShopByConcernSection = dynamic(
+  () => import("../sections/shop-by-concern")
+)
+const OfferSlider = dynamic(() => import("../sections/offer-slider"))
+const BestSellerProductsSection = dynamic(
+  () => import("../sections/best-seller-products")
+)
+const IngredientSection = dynamic(
+  () => import("../sections/ingredient-section")
+)
+const MustHaveSection = dynamic(() => import("../sections/must-have-section"))
+const BrandsSection = dynamic(() => import("../sections/brands-section"))
+const Offer2Slider = dynamic(() => import("../sections/offer-2-slider"))
+const BestReviewedProduct = dynamic(
+  () => import("../sections/best-reviewed-product")
+)
+const ConsultSection = dynamic(() => import("../sections/consult-section"))
+const BlogsSection = dynamic(() => import("../sections/blogs-section"))
 
 export default async function ModernLandingTemplate({
   posts,
@@ -24,11 +36,14 @@ export default async function ModernLandingTemplate({
 }) {
   const landingSliderClient = new LandingSliderClient()
   const { data: sliders } = await landingSliderClient.all()
+
   return (
     <div>
       <Carousel sliders={sliders || []} />
       <ShopByCategorySection />
       <OffersSection />
+
+      {/* Lazy loaded components below */}
       <CouponSlider />
       <LoginSection />
       <ShopByConcernSection />

@@ -30,10 +30,23 @@ const nextConfig = {
         hostname: "beautybarn-new.blr1.cdn.digitaloceanspaces.com",
       },
       {
-        hostname: "eu2.contabostorage.com"
-      }
+        hostname: "eu2.contabostorage.com",
+      },
     ],
   },
+  headers: async () => [
+    {
+      source: "/_next/static/(.*)",
+      headers: [
+        {
+          key: "Cache-Control",
+          value: "public, max-age=31536000, immutable",
+        },
+      ],
+    },
+  ],
+  productionBrowserSourceMaps: false,
+  swcMinify: true,
   rewrites: async () => {
     return [
       {

@@ -40,7 +40,12 @@ const ConcernCard: FC<ConcernCardProps> = ({
         <p className='text-sm text-gray-600 leading-relaxed mb-2'>
           {description}
         </p>
-        <Button className='!w-[60px] !py-2' radius='xl' size='xs'>
+        <Button
+          className='!w-[60px] !py-2'
+          radius='xl'
+          size='xs'
+          aria-label={`Read more about ${title}`}
+        >
           <LuArrowRight size={19} />
         </Button>
       </div>

@@ -1,8 +1,6 @@
 "use client"
 import CustomSwiper from "@/modules/common/components/custom-swiper"
-import Link from "next/link"
 import { FC, useState } from "react"
-import { LuChevronRight } from "react-icons/lu"
 import { default as DSwiper } from "swiper"
 import SectionHeading from "../components/section-heading"
 import SwiperCategoryCard from "../components/swiper-category-card"

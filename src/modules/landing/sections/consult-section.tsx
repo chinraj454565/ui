@@ -44,6 +44,8 @@ const ConsultSection = () => {
                 alt={item.title}
                 width={400}
                 height={400}
+                loading='lazy'
+                quality={60}
               />
             </div>
           ))}

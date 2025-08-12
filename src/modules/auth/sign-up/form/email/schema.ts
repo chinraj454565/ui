@@ -1,4 +1,3 @@
-import { isPossiblePhoneNumber } from "libphonenumber-js"
 import { z } from "zod"
 
 export const signUpEmailFormSchema = z.object({
@@ -14,13 +13,15 @@ export const signUpEmailFormSchema = z.object({
 
   phone: z.string().refine(
     (value) => {
+      const phoneRegex = /^[6-9]\d{9}$/
+
       if (value) {
-        const val = "+91" + value
-        if (!isPossiblePhoneNumber(val)) {
-          return false
-        }
+        const cleaned = value.replace(/\s|-/g, "")
+        const val = "+91" + cleaned
+
+        return phoneRegex.test(cleaned) && val.length === 13
       }
-      return true
+      return false
     },
     { message: "Phone number is invalid" }
   ),

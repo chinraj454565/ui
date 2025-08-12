@@ -149,8 +149,8 @@ const RewardPointManager = ({
     }
   }, [autoApply, maxApplicablePoints, applyPointsMutation])
 
-  if (isRewardModuleLoading) return <p>Loading reward system...</p>
   if (!isRewardModuleEnabled) return null
+  if (isRewardModuleLoading) return <p>Loading reward system...</p>
 
   const rewardPoints = cart?.rewardPointsApplied ?? 0
 
