@@ -458,7 +458,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               className='w-10 h-[42px] text-lg'
               onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
               disabled={
-                quantity <= 1 || isOutOfStock || isItemMoreThan100InCart
+                quantity == 0 || isOutOfStock || isItemMoreThan100InCart
               }
               styles={{
                 root: {

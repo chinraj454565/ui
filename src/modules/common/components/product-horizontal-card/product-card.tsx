@@ -218,7 +218,7 @@ const ProductHorizontalCard = ({
                 className='h-full aspect-square flex items-center justify-center'
                 onClick={handleDecreaseQuantity}
                 loading={isLoading}
-                disabled={isLoading}
+                disabled={currentQuantity < 1}
               >
                 <HiMinus className='w-4 h-4' />
               </ActionIcon>
