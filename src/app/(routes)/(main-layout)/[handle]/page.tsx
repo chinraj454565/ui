@@ -1,22 +1,30 @@
-import { PageClient } from "@/api/clients/PageKyClient"
-import ShadowDOMComponent from "@/modules/common/components/shadow-component"
-import { wsrvLoader } from "@/modules/core/lib/image-loader"
-import { Metadata } from "next"
-import { notFound } from "next/navigation"
+import { PageClient } from "@/api/clients/PageKyClient";
+import ShadowDOMComponent from "@/modules/common/components/shadow-component";
+import { wsrvLoader } from "@/modules/core/lib/image-loader";
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
 
 export const generateStaticParams = async () => {
-  const client = new PageClient()
-  const pages = await client.all()
-  return pages.data?.map((page) => ({ handle: page.handle })) ?? []
-}
+  try {
+    const client = new PageClient();
+    const pages = await client.all();
+    return pages.data?.map((page) => ({ handle: page.handle })) ?? [];
+  } catch (err) {
+    console.warn(
+      "generateStaticParams: failed to fetch pages, skipping pre-render",
+      err
+    );
+    return [];
+  }
+};
 
 export const generateMetadata = async ({
   params,
 }: {
-  params: { handle: string }
+  params: { handle: string };
 }): Promise<Metadata> => {
-  const client = new PageClient()
-  const page = await client.one(params.handle)
+  const client = new PageClient();
+  const page = await client.one(params.handle);
   return {
     title: page.data?.title,
     description: page.data?.metaDescription,
@@ -51,32 +59,32 @@ export const generateMetadata = async ({
       site: "https://www.beautybarn.in",
       creator: "@beautybarn",
     },
-  }
-}
+  };
+};
 
 export default async function Page({ params }: { params: { handle: string } }) {
-  const client = new PageClient()
-  const page = await client.one(params.handle)
+  const client = new PageClient();
+  const page = await client.one(params.handle);
   if (page.statusCode === 404) {
-    return notFound()
+    return notFound();
   }
-  const pageData = page?.data
+  const pageData = page?.data;
 
   return (
     <>
       {pageData?.template === "html" ? (
-        <div className=''>
+        <div className="">
           <ShadowDOMComponent
             htmlContent={pageData?.content ?? ""}
-            type='html'
+            type="html"
           />
         </div>
       ) : (
-        <article className='max-w-7xl mx-auto py-10 px-4'>
-          <div className='prose max-w-none'>
+        <article className="max-w-7xl mx-auto py-10 px-4">
+          <div className="prose max-w-none">
             <ShadowDOMComponent
               htmlContent={pageData?.content ?? ""}
-              type='markdown'
+              type="markdown"
             />
           </div>
         </article>
@@ -85,9 +93,9 @@ export default async function Page({ params }: { params: { handle: string } }) {
       {pageData?.schema && pageData?.schema !== "{}" && (
         <script
           dangerouslySetInnerHTML={{ __html: pageData.schema }}
-          type='application/ld+json'
+          type="application/ld+json"
         />
       )}
     </>
-  )
+  );
 }
