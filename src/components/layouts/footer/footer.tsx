@@ -122,7 +122,7 @@ const Footer = () => {
           <div className='flex justify-between text-white'>
             {/* Column 1: Logo */}
             <div className='space-y-2 pr-6'>
-              <OImage
+              <Image
                 src='/footer-logo.png'
                 alt={title || "Beauty Barn"}
                 width={160}
@@ -186,7 +186,7 @@ const Footer = () => {
         <div className=' px-4 py-10 space-y-10 block md:hidden '>
           {/* Logo and Tagline */}
           <div className='space-y-2'>
-            <OImage
+            <Image
               src='/footer-logo.png'
               alt={title || "Beauty Barn"}
               width={160}
