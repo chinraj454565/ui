@@ -286,7 +286,7 @@ const ProductHorizontalCardWithReview = ({
                 className='h-full aspect-square flex items-center justify-center'
                 onClick={handleDecreaseQuantity}
                 loading={isLoading}
-                disabled={isLoading || currentQuantity === 0}
+                disabled={isLoading || currentQuantity == 0}
               >
                 <HiMinus className='w-4 h-4' />
               </ActionIcon>
