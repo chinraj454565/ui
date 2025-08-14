@@ -222,7 +222,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               </div>
             ) : (
               <Tooltip label={product?.title} multiline withArrow>
-                <h1 className='text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help'>
+                <h1 className='text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help mt-4 lg:mt-0'>
                   {product?.title}
                 </h1>
               </Tooltip>
@@ -237,7 +237,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
               </div>
             ) : (
               <div
-                className='flex items-center gap-1 group'
+                className='flex items-center gap-1 group whitespace-nowrap '
                 onClick={() => {
                   const el = document.getElementById("related")
                   el?.scrollIntoView({ behavior: "smooth" })
@@ -256,7 +256,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     }}
                   />
                 </button>
-                <span className='mx-2 text-sm  cursor-pointer'>
+                <span className='mx-2 text-xs md:text-sm  cursor-pointer'>
                   {averageRatingData?.averageRating?.toFixed(1) || 0} / 5.0
                 </span>
                 <Divider orientation='vertical' />
@@ -267,7 +267,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     el?.scrollIntoView({ behavior: "smooth" })
                   }}
                 >
-                  <span className='text-sm  border-b-2 border-transparent group-hover:border-gray-400 transition'>
+                  <span className='text-xs md:text-sm border-b-2 border-transparent group-hover:border-gray-400 transition'>
                     {averageRatingData?.totalReviews || 0} ratings & &nbsp;
                     {reviews?.length} reviews
                   </span>
