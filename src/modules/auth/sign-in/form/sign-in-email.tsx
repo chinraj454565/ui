@@ -35,7 +35,8 @@ export default function SignInEmailForm({
 }) {
   const { setCurrentView } = useAuthModalStore()
   const { TurnstileComponent, isVerified: isTurnstileVerified } = useTurnstile()
-  const { logo, title, description } = useStoreSetting()
+
+  const { title, logo } = useStoreSetting()
 
   const form = useForm<SigninEmailFormSchema>({
     defaultValues: {
