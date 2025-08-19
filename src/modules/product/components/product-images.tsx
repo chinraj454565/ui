@@ -227,7 +227,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
               key={index}
               onClick={() => handleThumbnailClick(index + 1)}
               className={cn(
-                "w-[50px] h-[50px] md:w-[110px] md:h-[110px] flex-shrink-0 cursor-pointer border-2 p-1",
+                "w-[60px] h-[60px] md:w-[120px] md:h-[120px] flex-shrink-0 cursor-pointer border p-1",
                 currentImage === index + 1 ? "border-black" : "border-[#d9d9d9]"
               )}
             >
@@ -236,7 +236,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 height={50}
                 src={img.image}
                 alt={product?.title ?? ""}
-                className='w-full max-h-full object-cover'
+                className='w-[50px] h-[50px] md:w-[110px] md:h-[110px] object-cover rounded-none'
               />
             </div>
           ))}
