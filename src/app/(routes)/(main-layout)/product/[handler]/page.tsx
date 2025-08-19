@@ -93,7 +93,7 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
   }
 
   return (
-    <div className=' mb-10'>
+    <div className=' mb-6'>
       <ProductTemplate handler={handler} product={product?.data as IProduct} />
       <JsonLd code={productJsonLd} />
       <JsonLd code={breadcrumbJsonLd} />

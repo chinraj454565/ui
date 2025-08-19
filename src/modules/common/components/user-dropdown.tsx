@@ -27,7 +27,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
       setIsModalOpened(true)
       setShowOverlay(false)
       setIsTransitioning(false)
-    }, 900)
+    }, 300)
   }
 
   const handleSignOut = () => {
@@ -38,7 +38,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
       signOutMutation.mutate()
       setShowOverlay(false)
       setIsTransitioning(false)
-    }, 900)
+    }, 300)
   }
 
   return (

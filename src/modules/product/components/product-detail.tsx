@@ -263,7 +263,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                 <button
                   className='cursor-pointer ms-2'
                   onClick={() => {
-                    const el = document.getElementById("related")
+                    const el = document.getElementById("bought-together")
                     el?.scrollIntoView({ behavior: "smooth" })
                   }}
                 >

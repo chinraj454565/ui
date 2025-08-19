@@ -192,7 +192,7 @@ export default function ReviewSlider() {
   )
 
   return (
-    <div className='container mx-auto px-4 py-6'>
+    <div className='container mx-auto px-4 py-6 pb-0'>
       <div className='flex items-center justify-between mb-3'>
         <h2 className='text-xl font-bold'>Reviews</h2>
         <div className='flex items-center gap-2 text-sm text-gray-500'>

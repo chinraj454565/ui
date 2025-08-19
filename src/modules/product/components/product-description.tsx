@@ -21,7 +21,7 @@ const ProductDescription: FC<ProductDescriptionProps> = () => {
   ]
 
   return (
-    <div className='mt-2 p-2'>
+    <div className='mt-2 lg:mt-0 p-2 pt-2 lg:pt-0'>
       <Tabs
         style={{ "--tabs-list-border-width": "0px" } as React.CSSProperties}
         defaultValue={tabItems[0].title}

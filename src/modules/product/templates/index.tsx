@@ -90,7 +90,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         <SimilarProducts productId={product?.id} />
         <Divider className='my-4 block md:hidden' id='related' />
         {/* <Questions /> */}
-        <RelatedContent />
+        {/* <RelatedContent /> */}
         <Reviews handler={handler} />
         <Divider className='my-8 hidden lg:block' />
         {/* <RealCustomerMedia /> */}
