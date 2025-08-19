@@ -219,7 +219,7 @@ export default function ReviewSlider() {
           </div>
         </div>
       </div>
-      <Divider className='mb-5' />
+      <Divider />
 
       {isMobile ? (
         <>
