@@ -9,7 +9,7 @@ import Image from "next/image"
 import { Divider } from "@mantine/core"
 
 const Footer = () => {
-  const { logo, title, description } = useStoreSetting()
+  const { title } = useStoreSetting()
 
   return (
     <footer className='bg-[#1E1E1E] text-white text-sm '>
@@ -44,7 +44,7 @@ const Footer = () => {
             <h3 className='font-bold mb-4'>Help</h3>
             <ul className='space-y-2'>
               <li>
-                <Link href='/'>Customer Service</Link>
+                <Link href='/customer-service'>Customer Service</Link>
               </li>
               <li>
                 <Link href='/'>Wholesale Orders</Link>
@@ -60,11 +60,11 @@ const Footer = () => {
                 <Link href='/about-us'>About Us</Link>
               </li>
               <li>
-                <Link href='/contact-us'>Contact Us</Link>
+                <Link href='/customer-service'>Contact Us</Link>
               </li>
-              <li>
+              {/* <li>
                 <Link href='/store-locator'>Store Locator</Link>
-              </li>
+              </li> */}
               <li>
                 <Link href='/affiliate'>Affiliate</Link>
               </li>
@@ -122,8 +122,8 @@ const Footer = () => {
           <div className='flex justify-between text-white'>
             {/* Column 1: Logo */}
             <div className='space-y-2 pr-6'>
-              <OImage
-                src={logo}
+              <Image
+                src='/footer-logo.png'
                 alt={title || "Beauty Barn"}
                 width={160}
                 height={60}
@@ -186,8 +186,8 @@ const Footer = () => {
         <div className=' px-4 py-10 space-y-10 block md:hidden '>
           {/* Logo and Tagline */}
           <div className='space-y-2'>
-            <OImage
-              src={logo}
+            <Image
+              src='/footer-logo.png'
               alt={title || "Beauty Barn"}
               width={160}
               height={60}

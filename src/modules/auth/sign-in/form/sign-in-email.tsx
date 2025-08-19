@@ -12,7 +12,6 @@ import {
   Text,
 } from "@mantine/core"
 import { useMutation } from "@tanstack/react-query"
-import Link from "next/link"
 import { useForm } from "react-hook-form"
 import { PasswordInput, TextInput } from "react-hook-form-mantine"
 import { ImInfo } from "react-icons/im"
@@ -22,8 +21,7 @@ import {
   SigninEmailFormSchema,
   signinEmailFormSchema,
 } from "./schema/sign-in-email"
-import { FcGoogle } from "react-icons/fc"
-import { FaApple } from "react-icons/fa6"
+
 import Image from "next/image"
 import { useStoreSetting } from "@/providers/store-setting-provider"
 import OImage from "@/modules/common/components/o-image"

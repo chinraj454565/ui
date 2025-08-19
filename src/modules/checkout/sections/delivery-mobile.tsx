@@ -1,0 +1,96 @@
+"use client"
+
+import ProductImage from "@/modules/product/components/product-image"
+import { ICart } from "@/modules/types/cart"
+import { IProduct, IProductVariant } from "@/modules/types/product"
+import { Anchor, Card, Indicator } from "@mantine/core"
+import Link from "next/link"
+import type { FC } from "react"
+import OrderButton from "../components/order-button"
+import { OrderNote } from "./order-note"
+import { useStoreSetting } from "@/providers/store-setting-provider"
+
+interface DeliveryProps {
+  cart: ICart
+}
+
+const DeliveryMobile: FC<DeliveryProps> = ({ cart }) => {
+  const { title } = useStoreSetting()
+  const formatPrice = (amount: number) => {
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount)
+  }
+  return (
+    <div className='py-4 flex flex-col gap-4'>
+      <h2 className='text-lg md:text-xl font-bold'>Items and Delivery</h2>
+      {/* <Box
+        p='sm'
+        mt='lg'
+        className='rounded-sm bg-secondary border-l-8 border-primary gap-3 flex flex-col'
+      >
+        <div className='flex items-center gap-2'>
+          <HiInformationCircle className='w-7 h-7 text-gray-400' />
+          <p className='text-base font-bold'>
+            One Time Password required at time of delivery
+          </p>
+        </div>
+        <p className='text-sm'>
+          Please ensure someone will be available to receive this delivery.
+          <Anchor className='text-sm' href='/'>
+            Learn More.
+          </Anchor>
+        </p>
+      </Box> */}
+
+      {cart?.lineItems?.map((item) => (
+        <Card withBorder key={item.id}>
+          {/* <div>
+            <p className='text-green-600 font-semibold'>
+              Guaranteed Delivery: 29 Jan 2024
+            </p>
+            <p className='text-xs'>
+              If you order in the next 20 hours and 54 minutes (
+              <Anchor className='text-xs'>Details</Anchor>)
+            </p>
+          </div> */}
+          <div className='grid md:grid-cols-2 gap-4 mt-2'>
+            <div className='flex items-center gap-2'>
+              <div className='w-24 h-24'>
+                <Indicator
+                  inline
+                  size='22'
+                  label={item?.quantity}
+                  classNames={{
+                    indicator: "!z-[100]",
+                  }}
+                >
+                  <ProductImage
+                    product={item?.product as IProduct}
+                    currentVariant={item?.productVariant as IProductVariant}
+                    alt={item.title || ""}
+                    width={150}
+                    className='w-full aspect-square h-full object-cover'
+                    height={150}
+                  />
+                </Indicator>
+              </div>
+              <div className='flex flex-col gap-0.5 text-xs font-bold'>
+                <p>{item?.product?.title}</p>
+                {/* <p>Size: {item?.productVariant?.title}</p> */}
+                <p>₹{item?.productVariant?.currentPrice}</p>
+              </div>
+            </div>
+          </div>
+        </Card>
+      ))}
+
+      <OrderNote />
+    </div>
+  )
+}
+
+export default DeliveryMobile

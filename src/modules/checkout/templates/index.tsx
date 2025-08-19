@@ -17,6 +17,8 @@ import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
 import { useSession } from "@/modules/auth/queries/use-session"
 import DiscountFormCheckout from "@/modules/cart/forms/discount-form-checkout"
+import { PlaceOrder } from "../sections/place-order"
+import DeliveryMobile from "../sections/delivery-mobile"
 
 const CheckoutTemplate: FC = () => {
   const { cart, isLoading } = useCartManager()
@@ -170,10 +172,12 @@ const CheckoutTemplate: FC = () => {
             <h1 className='text-3xl font-serif'>Checkout</h1>
             <ShippingDetail cart={cart} />
             <PaymentMethod />
-            <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+            <div className='hidden lg:block'>
+              <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+            </div>
           </div>
 
-          <div className='lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6'>
+          <div className='lg:w-[295px] mb-36 mb-0 w-full p-6 px-6'>
             <div className='sticky top-4 space-y-4'>
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
@@ -202,6 +206,10 @@ const CheckoutTemplate: FC = () => {
                   deepest discounts yet! However, this can vary depending on the
                   terms and conditions of each specific sale or promotion.
                 </span>
+              </div>
+              <div className='block lg:hidden'>
+                <DeliveryMobile cart={cart} />
+                <PlaceOrder cart={cart} onPlaceOrder={handleNextStep} />
               </div>
             </div>
           </div>
