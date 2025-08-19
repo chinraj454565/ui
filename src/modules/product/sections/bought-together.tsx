@@ -22,8 +22,15 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
   const products = data?.data?.data || []
 
   return (
-    <div className='container'>
-      <h2 className='text-xl font-bold mt-5 '>Frequently Bought Together</h2>
+    <div className='container ' id='bought-together'>
+      {isLoading ? (
+        <div className='mt-5 h-6 w-64 bg-gray-200 rounded animate-pulse' />
+      ) : (
+        products &&
+        products.length > 0 && (
+          <h2 className='text-xl font-bold mt-5'>Frequently Bought Together</h2>
+        )
+      )}
 
       <CustomSwiper
         swiperSlideProps={{

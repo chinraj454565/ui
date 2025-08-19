@@ -24,6 +24,7 @@ import {
 
 import Image from "next/image"
 import { useStoreSetting } from "@/providers/store-setting-provider"
+import OImage from "@/modules/common/components/o-image"
 
 export default function SignInEmailForm({
   storeTitle,
@@ -32,7 +33,8 @@ export default function SignInEmailForm({
 }) {
   const { setCurrentView } = useAuthModalStore()
   const { TurnstileComponent, isVerified: isTurnstileVerified } = useTurnstile()
-  const { logo, title, description } = useStoreSetting()
+
+  const { title, logo } = useStoreSetting()
 
   const form = useForm<SigninEmailFormSchema>({
     defaultValues: {
@@ -67,11 +69,11 @@ export default function SignInEmailForm({
       className='flex flex-col items-center gap-4 text-center md:px-6 px-2 md:py-4 py-1'
     >
       {/* Logo and title */}
-      <Image
-        src={logo}
-        alt='Logo'
-        className='mx-auto h-auto mb-0 md:mb-2'
-        width={100}
+      <OImage
+        src={logo || "/logo.png"}
+        alt={title}
+        className='max-w-[120px] md:max-w-[200px] object-contain max-h-[50px]'
+        width={200}
         height={100}
       />
       <h2 className='text-lg font-semibold'>Login</h2>

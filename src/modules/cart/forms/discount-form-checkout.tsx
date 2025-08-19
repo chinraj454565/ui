@@ -76,8 +76,12 @@ const DiscountFormCheckout = ({
 
   return (
     <>
-      <div className='space-y-2 lg:max-w-[90%]'>
-        <div className='flex items-center '></div>
+      <div className='space-y-2 max-w-[90%]'>
+        <div className='flex items-center '>
+          <h2 className='text-sm font-semibold whitespace-nowrap'>
+            Coupon code
+          </h2>
+        </div>
         <form
           onSubmit={handleSubmit(onSubmit)}
           className='flex gap-3 items-center'

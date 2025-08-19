@@ -23,23 +23,23 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
     setTimeout(() => setIsTransitioning(true), 10);
 
     setTimeout(() => {
-      setCurrentView(view);
-      setIsModalOpened(true);
-      setShowOverlay(false);
-      setIsTransitioning(false);
-    }, 900);
-  };
+      setCurrentView(view)
+      setIsModalOpened(true)
+      setShowOverlay(false)
+      setIsTransitioning(false)
+    }, 300)
+  }
 
   const handleSignOut = () => {
     setShowOverlay(true);
     setTimeout(() => setIsTransitioning(true), 10);
 
     setTimeout(() => {
-      signOutMutation.mutate();
-      setShowOverlay(false);
-      setIsTransitioning(false);
-    }, 900);
-  };
+      signOutMutation.mutate()
+      setShowOverlay(false)
+      setIsTransitioning(false)
+    }, 300)
+  }
 
   return (
     <Menu

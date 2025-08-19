@@ -132,7 +132,7 @@ const CartProduct: FC<CartProductProps> = (props) => {
                         updateQuantityMutation.mutate(newQuantity) // use mutate so isUpdating works
                       }}
                       disabled={
-                        isUpdating || lineItem.quantity === 0 || isOutOfStock
+                        isUpdating || lineItem.quantity == 0 || isOutOfStock
                       }
                       loading={isUpdating}
                       styles={{

@@ -5,7 +5,7 @@ import { getInitialReferral } from "@/libs/referral-parser"
 import DiscountForm from "@/modules/cart/forms/discount-form"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import RewardPointsDisplay from "@/modules/common/components/reward-points-display"
-import { Card } from "@mantine/core"
+import { Card, Loader } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { FC, useEffect, useState } from "react"
@@ -25,9 +25,11 @@ const CheckoutTemplate: FC = () => {
   const { customer } = useSession()
   const router = useRouter()
 
-  if (!cart || !customer) {
-    router.push("/cart")
-  }
+  useEffect(() => {
+    if (!cart || !customer) {
+      router.push("/cart")
+    }
+  }, [cart, customer, router])
   const queryClient = useQueryClient()
   const [redirecting, setRedirecting] = useState(false)
   const {
@@ -131,7 +133,19 @@ const CheckoutTemplate: FC = () => {
   }, [cart, router])
 
   if (!cart || !cart.id || isLoading) {
-    return <div>Loading...</div>
+    return (
+      <div className='h-screen flex items-center justify-center bg-gradient-to-r from-blue-50 to-indigo-50'>
+        <div className='text-center'>
+          <Loader color='' size='lg' className='mx-auto mb-4' />
+          <h2 className='text-xl font-medium text-gray-700'>
+            Loading your cart...
+          </h2>
+          <p className='text-gray-500 mt-2'>
+            Please wait while we prepare your checkout.
+          </p>
+        </div>
+      </div>
+    )
   }
 
   if (redirecting) {

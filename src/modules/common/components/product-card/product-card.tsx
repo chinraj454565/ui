@@ -120,7 +120,7 @@ const ProductCard = ({
       e.preventDefault()
       e.stopPropagation()
 
-      if (!cartItem || isLoading || currentQuantity === 0) return
+      if (!cartItem || isLoading || currentQuantity == 0) return
 
       setIsLoading(true)
       try {
@@ -216,7 +216,7 @@ const ProductCard = ({
                 className='h-full aspect-square flex items-center justify-center '
                 onClick={handleDecreaseQuantity}
                 loading={isLoading}
-                disabled={isLoading || currentQuantity === 0}
+                disabled={isLoading || currentQuantity == 0}
               >
                 <HiMinus className='w-4 h-4' />
               </ActionIcon>
