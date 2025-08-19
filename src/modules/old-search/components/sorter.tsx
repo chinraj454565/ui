@@ -31,7 +31,7 @@ const Sorter: FC<SorterProps> = ({}) => {
           className='text-black font-normal'
           rightSection={<LuChevronDown size={12} />}
         >
-          Sort By:{" "}
+          Sort By:
           <strong>
             {sortByOptions.find((option) => option.value === sortBy)?.label ??
               "Relevance"}
