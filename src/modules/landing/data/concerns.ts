@@ -1,10 +1,14 @@
+const urlEncode = (str: string) => encodeURIComponent(str)
+
 export const concerns = [
   {
     id: 1,
     title: "Acne Prone Skin",
     description: "Acne prone skin refers to skin that is more susceptible",
     image: "/images/concerns/acne-prone.webp",
-    link: "/search?concern=acne-prone",
+    link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+      "Best Acne Spots Treatment"
+    )}"]}`,
     bg: "bg-[#EFF2EB]",
   },
   {
@@ -12,7 +16,7 @@ export const concerns = [
     title: "Anti Ageing",
     description: "Acne prone skin refers to skin that is more susceptible",
     image: "/images/concerns/anti-ageing.webp",
-    link: "/search?concern=anti-ageing",
+    link: "/search?q=anti+aging+wrinkles",
     bg: "bg-[#F5EDFF]",
   },
   {
@@ -20,7 +24,7 @@ export const concerns = [
     title: "Oily Skin",
     description: "Acne prone skin refers to skin that is more susceptible",
     image: "/images/concerns/oily-skin.webp",
-    link: "/search?concern=oily-skin",
+    link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Oily")}"]}`,
     bg: "bg-[#EFF3EB]",
   },
   {
@@ -28,7 +32,9 @@ export const concerns = [
     title: "Pigmentation",
     description: "Acne prone skin refers to skin that is more susceptible",
     image: "/images/concerns/pigmentation.webp",
-    link: "/search?concern=pigmentation",
+    link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+      "Pigmentation Skin Care Products"
+    )}"]}`,
     bg: "bg-[#F1F1F0]",
   },
   {
@@ -36,7 +42,7 @@ export const concerns = [
     title: "Dryness",
     description: "Acne prone skin refers to skin that is more susceptible",
     image: "/images/concerns/dryness.webp",
-    link: "/search?concern=dryness",
+    link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Dry")}"]}`,
     bg: "bg-[#F0F0F0]",
   },
   {
@@ -44,7 +50,7 @@ export const concerns = [
     title: "Dullness",
     description: "Acne prone skin refers to skin that is more susceptible",
     image: "/images/concerns/dullness.png",
-    link: "/search?concern=dullness",
+    link: `/search?attributes={"SKIN_CONCERN":["${urlEncode("Dullness")}"]}`,
     bg: "bg-[#F1F1F0]",
   },
   {
@@ -52,7 +58,9 @@ export const concerns = [
     title: "Sensitive",
     description: "Acne prone skin refers to skin that is more susceptible",
     image: "/images/concerns/sensitive.png",
-    link: "/search?concern=sensitive",
+    link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+      "Sensitive Skin Products"
+    )}"]}`,
     bg: "bg-[#F1F1F0]",
   },
 ]

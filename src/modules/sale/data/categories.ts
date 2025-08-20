@@ -1,3 +1,6 @@
+const urlEncode = (str: string) => {
+  return encodeURIComponent(str)
+}
 export const shopByCategories = [
   {
     id: 1,
@@ -17,7 +20,9 @@ export const shopByCategories = [
     id: 3,
     name: "Makeup And tools",
     image: "/category/makeupandtools.jpg",
-    url: "/search?q=makeup+tools",
+    url: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+      "Makeup and Tools"
+    )}"]}`,
     description: "Up to 35% Off on Lip & Eye Makeup",
   },
 ]

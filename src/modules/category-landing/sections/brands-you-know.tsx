@@ -31,7 +31,7 @@ const brands = [
     bgImage: "/brands/3.png",
     logo: "/brands/3-3.png",
     discount: "Up to 25% OFF on all Numbuzin products",
-    url: "/brands",
+    url: "/brands/numbuzin",
   },
   {
     id: 4,

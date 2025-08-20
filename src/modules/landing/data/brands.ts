@@ -16,7 +16,7 @@ export const brands: Brand[] = [
     id: 2,
     name: "Some By Mi",
     image: "/images/brands/some-by-mi.png",
-    url: "/brands/some-by-mi",
+    url: "/brands/somebymi",
   },
   {
     id: 3,
@@ -28,12 +28,12 @@ export const brands: Brand[] = [
     id: 4,
     name: "Klairs",
     image: "/images/brands/klairs.png",
-    url: "/brands/klairs",
+    url: "/brands/dear-klairs",
   },
   {
     id: 5,
     name: "COSRX",
     image: "/images/brands/i-m-from.png",
-    url: "/brands/i-m-from",
+    url: "/brands/im-from",
   },
 ]
