@@ -18,7 +18,7 @@ interface ShopByDiscountSectionProps {}
 
 const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
-  const [selectedDiscount, setSelectedDiscount] = useState(10)
+  const [selectedDiscount, setSelectedDiscount] = useState(15)
 
   const { products, isLoading } = useProducts({
     limit: 50,
@@ -35,18 +35,17 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
     return Math.round(((originalPrice - currentPrice) / originalPrice) * 100)
   }
 
-  const disountedData = products?.filter((product) => {
+  const discountedData = products?.filter((product) => {
     const firstVariant = product.variants?.[0]
     const discount = calculateDiscount(
       firstVariant?.currentPrice,
       firstVariant?.originalPrice
     )
-    // Show only if there's a discount
     return discount !== null && discount <= selectedDiscount
   })
 
   const productData =
-    disountedData && disountedData?.length >= 10 ? disountedData : products
+    discountedData && discountedData.length > 0 ? discountedData : []
   return (
     <div className='container pb-4 mb-14'>
       <div className='rounded-lg'>
@@ -57,18 +56,18 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
         </div>
         <div className='mt-4 flex flex-nowrap gap-2 overflow-x-auto'>
           <BadgeCustom
-            label='Upto 10% Off'
-            isActive={selectedDiscount === 10}
-            onClick={() => setSelectedDiscount(10)}
+            label='Upto 15% Off'
+            isActive={selectedDiscount == 15}
+            onClick={() => setSelectedDiscount(15)}
           />
           <BadgeCustom
             label='Upto 20% Off'
-            isActive={selectedDiscount === 20}
+            isActive={selectedDiscount == 20}
             onClick={() => setSelectedDiscount(20)}
           />
           <BadgeCustom
             label='Upto 30% Off'
-            isActive={selectedDiscount === 30}
+            isActive={selectedDiscount == 30}
             onClick={() => setSelectedDiscount(30)}
           />
         </div>
@@ -91,12 +90,11 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
               }}
             >
               {isLoading
-                ? Array.from({ length: 10 }).map((_, index) => {
-                    return <ProductCardLoader key={index} />
-                  })
-                : products?.map((product, index) => {
+                ? Array.from({ length: 10 }).map((_, index) => (
+                    <ProductCardLoader key={index} />
+                  ))
+                : productData.map((product, index) => {
                     const bgColor = buttonColors[index % buttonColors.length]
-
                     return (
                       <ProductCard
                         product={product}
@@ -105,7 +103,7 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
                         heightClass='h-[200px]'
                       />
                     )
-                  }) || []}
+                  })}
             </CustomSwiper>
           </div>
         </div>
