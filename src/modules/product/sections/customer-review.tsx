@@ -38,10 +38,11 @@ export default function ReviewSlider() {
   const [page, setPage] = useState(1)
   const [allReviews, setAllReviews] = useState<IProductReview[]>([])
   const [sort, setSort] = useState("-createdAt")
+  const [limit, setLimit] = useState(10)
 
   const params = {
     page,
-    limit: 10,
+    limit: limit,
     search: "",
     searchFields: "",
     sort,
@@ -60,21 +61,10 @@ export default function ReviewSlider() {
 
   if (!product) return null
 
-  // useEffect(() => {
-  //   if (reviews) {
-  //     setAllReviews((prev) => {
-  //       const existingIds = new Set(prev.map((r) => r.id))
-  //       const newReviews = reviews.filter(
-  //         (r: IProductReview) => !existingIds.has(r.id)
-  //       )
-  //       return [...prev, ...newReviews]
-  //     })
-  //   }
-  // }, [reviews])
-
   const loadMore = () => {
     if (meta && page < meta.lastPage) {
       setPage((prev) => prev + 1)
+      setLimit((prev) => prev + 10)
     }
   }
 
@@ -254,7 +244,6 @@ export default function ReviewSlider() {
           )}
         </>
       ) : (
-        
         <CustomSwiper
           swiperSlideProps={{
             className: "!w-[250px] sm:!w-[320px] !h-[230px] flex-shrink-0 my-6",
