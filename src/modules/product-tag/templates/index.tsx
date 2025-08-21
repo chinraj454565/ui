@@ -51,7 +51,7 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({
 
     // Handle special cases
     if (tagValue === "Bestsellers") return "Best sellers"
-    if (tagValue === "Travel+Kits+%26+Minis") return "Travel kits"
+    // if (tagValue === "Travel+Kits+%26+Minis") return "Travel kits"
 
     // Convert slug to title
     return tagValue.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
@@ -86,9 +86,8 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({
               fontSize: 24,
               marginBottom: 10,
             }}
-          >
-            {getTagTitle(tagSlug)}
-          </div>
+            dangerouslySetInnerHTML={{ __html: getTagTitle(tagSlug) }}
+          />
 
           {tag?.description && (
             <div

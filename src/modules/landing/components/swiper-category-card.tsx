@@ -15,7 +15,7 @@ const SwiperCategoryCard: FC<SwiperCategoryCardProps> = ({
 }) => {
   return (
     <Link
-      href='/categories'
+      href={url}
       target='_blank'
       className='w-[240px] block bg-white shadow-faint rounded-lg'
     >
@@ -25,7 +25,6 @@ const SwiperCategoryCard: FC<SwiperCategoryCardProps> = ({
         width={240}
         height={240}
         className='w-full h-full object-cover rounded-t-lg'
-        
       />
       <p className='text-sm font-medium text-center p-3'>{name}</p>
     </Link>
