@@ -167,7 +167,7 @@ const PaymentMethod: FC = () => {
     customerRewardPoints - (cart?.rewardPointsApplied || 0)
 
   return (
-    <div className='py-4'>
+    <div className='py-0 lg:py-4 mt-0'>
       <div className='flex justify-between items-center'>
         <h2 className='text-lg md:text-xl font-bold'>Payment</h2>
         <div className='flex items-center gap-2'>
@@ -198,7 +198,7 @@ const PaymentMethod: FC = () => {
         <p className='mt-2'>{getPaymentMethod(cart.paymentMethod)}</p>
       ) : (
         <>
-          <Card className=' my-3'>
+          <Card className='p-0'>
             <div>
               <div>
                 {(cart?.total ?? 0) === 0 && (
@@ -220,9 +220,9 @@ const PaymentMethod: FC = () => {
                   <Radio.Group
                     value={selectedPaymentMethod || undefined}
                     onChange={handlePaymentMethodChange}
-                    className='mt-6'
+                    className='mt-3'
                   >
-                    <div className='space-y-5  pb-5'>
+                    <div className='space-y-2'>
                       {paymentMethods.map((method) => (
                         <Card className='border' key={method.value}>
                           <Radio

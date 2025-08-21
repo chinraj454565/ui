@@ -52,7 +52,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
               },
               {
                 label: "Fine lines & wrinkles",
-                href: `/product-tag?tag=${urlEncode("wrinkles / Fine Lines")}`,
+                href: `/product-tag/ageing-routine/`,
               },
               {
                 label: "Dryness",
@@ -68,15 +68,13 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
               },
               {
                 label: "Brightening",
-                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
-                  "Brightening"
-                )}"]}`,
+                href: `/search?q=Brightening`,
               },
               {
                 label: "Dullness",
-                href: `/product-tag?tag=${urlEncode(
-                  "Dry / Dull / Tired / Dehydrated Skin Routine"
-                )}`,
+                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
+                  "Dullness"
+                )}"]}`,
               },
               {
                 label: "Visible Pores",
@@ -130,43 +128,43 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
               },
             ],
           },
-          {
-            label: "Shop by Ingredients",
-            href: "#",
-            row: 1,
-            subItems: [
-              {
-                label: "Vitamin C",
-                href: `/search?attributes={"INGREDIENTS":["${urlEncode(
-                  "Vitamin C"
-                )}"]}`,
-              },
-              {
-                label: "Salicylic Acid",
-                href: `/search?attributes={"INGREDIENTS":["${urlEncode(
-                  "Salicylic Acid"
-                )}"]}`,
-              },
-              {
-                label: "Retinol",
-                href: `/search?attributes={"INGREDIENTS":["${urlEncode(
-                  "Retinol"
-                )}"]}`,
-              },
-              {
-                label: "Ceramide",
-                href: `/search?attributes={"INGREDIENTS":["${urlEncode(
-                  "Ceramide"
-                )}"]}`,
-              },
-              {
-                label: "Niacinamide",
-                href: `/search?attributes={"INGREDIENTS":["${urlEncode(
-                  "Niacinamide"
-                )}"]}`,
-              },
-            ],
-          },
+          // {
+          //   label: "Shop by Ingredients",
+          //   href: "#",
+          //   row: 1,
+          //   subItems: [
+          //     {
+          //       label: "Vitamin C",
+          //       href: `/search?attributes={"INGREDIENTS":["${urlEncode(
+          //         "Vitamin C"
+          //       )}"]}`,
+          //     },
+          //     {
+          //       label: "Salicylic Acid",
+          //       href: `/search?attributes={"INGREDIENTS":["${urlEncode(
+          //         "Salicylic Acid"
+          //       )}"]}`,
+          //     },
+          //     {
+          //       label: "Retinol",
+          //       href: `/search?attributes={"INGREDIENTS":["${urlEncode(
+          //         "Retinol"
+          //       )}"]}`,
+          //     },
+          //     {
+          //       label: "Ceramide",
+          //       href: `/search?attributes={"INGREDIENTS":["${urlEncode(
+          //         "Ceramide"
+          //       )}"]}`,
+          //     },
+          //     {
+          //       label: "Niacinamide",
+          //       href: `/search?attributes={"INGREDIENTS":["${urlEncode(
+          //         "Niacinamide"
+          //       )}"]}`,
+          //     },
+          //   ],
+          // },
           {
             label: "Cleansers",
             href: "#",
@@ -174,15 +172,11 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
             subItems: [
               {
                 label: "Oil Cleansers & Balms",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Oil Cleansers & Balms"
-                )}"]}`,
+                href: `/search?q=cleanser+oil`,
               },
               {
                 label: "Face Wash",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Face Wash"
-                )}"]}`,
+                href: `/search?q=face+wash`,
               },
             ],
           },
@@ -219,7 +213,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
               {
                 label: "Spot Treatments",
                 href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Spot Treatments"
+                  "Best Acne Spots Treatment"
                 )}"]}`,
               },
             ],
@@ -244,15 +238,11 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
             subItems: [
               {
                 label: "Gels",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Gels"
-                )}"]}`,
+                href: `/search?q=gel`,
               },
               {
                 label: "Creams",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Creams"
-                )}"]}`,
+                href: `/search?q=creams`,
               },
             ],
           },
@@ -276,14 +266,12 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
             subItems: [
               {
                 label: "Sheet Masks",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Sheet Masks"
-                )}"]}`,
+                href: `/search?q=sheet+mask`,
               },
               {
                 label: "Wash off mask",
                 href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Wash off mask"
+                  "Sheet & Wash-Off Face Masks"
                 )}"]}`,
               },
             ],
@@ -303,19 +291,19 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
           },
           {
             label: "Exfoliators",
-            href: "#",
+            href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+              "Chemical & Physical Exfoliator"
+            )}"]}`,
             row: 4,
             subItems: [
               {
                 label: "Physical Scrub",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Physical Scrub"
-                )}"]}`,
+                href: `/search?q=scrub`,
               },
               {
                 label: "Chemical Exfoliators",
                 href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Chemical Exfoliators"
+                  "Chemical & Physical Exfoliator"
                 )}"]}`,
               },
             ],
@@ -328,7 +316,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
               {
                 label: "Essences",
                 href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Essences"
+                  "Essence Toner & serum"
                 )}"]}`,
               },
             ],
@@ -337,11 +325,13 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
       },
       {
         label: "Makeup",
-        href: '/search?attributes={"CATEGORY":["Makeup"]}',
+        href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+          "Makeup and Tools"
+        )}"]}`,
       },
       {
         label: "Men’s Skincare",
-        href: "/product-tag?tag=Men%27s+Skincare",
+        href: `/product-tag/mens-routine`,
       },
       {
         label: "Brands",
@@ -349,27 +339,27 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
       },
       {
         label: "Bestsellers",
-        href: "/product-tag?tag=Bestsellers",
+        href: "/product-tag/bestsellers",
       },
       {
         label: "Travel Kits & Minis",
-        href: "/product-tag?tag=Travel+Kits+%26+Minis",
+        href: "/product-tag/travel-kits-minis",
       },
       {
         label: "Bundles",
-        href: "/product-tag?tag=Bundles",
+        href: "/product-tag/bundles",
       },
       {
         label: "Clearance",
-        href: "/product-tag?tag=Clearance",
+        href: "/product-tag/last-chance-sale",
       },
       {
         label: "Sale",
-        href: "/product-tag?tag=Sale",
+        href: "/sale",
       },
       {
         label: "Offers",
-        href: "/product-tag?tag=Offers",
+        href: "/search?q=sale",
       },
     ],
     []

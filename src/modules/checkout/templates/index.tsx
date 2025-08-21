@@ -177,7 +177,7 @@ const CheckoutTemplate: FC = () => {
             </div>
           </div>
 
-          <div className='lg:w-[295px] mb-36 mb-0 w-full p-6 px-6'>
+          <div className='lg:w-[295px] mb-36 mb-0 w-full p-6 px-6 pt-0 lg:pt-6'>
             <div className='sticky top-4 space-y-4'>
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
