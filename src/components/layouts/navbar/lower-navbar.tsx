@@ -49,7 +49,7 @@ const LowerNavbar: FC = () => {
               },
               {
                 label: "Fine lines & wrinkles",
-                href: `/product-tag/${urlEncode("wrinkles / Fine Lines")}`,
+                href: `/product-tag/ageing-routine/`,
               },
               {
                 label: "Dryness",
@@ -268,7 +268,7 @@ const LowerNavbar: FC = () => {
               {
                 label: "Wash off mask",
                 href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Wash off mask"
+                  "Sheet & Wash-Off Face Masks"
                 )}"]}`,
               },
             ],
@@ -288,7 +288,9 @@ const LowerNavbar: FC = () => {
           },
           {
             label: "Exfoliators",
-            href: "#",
+            href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
+              "Chemical & Physical Exfoliator"
+            )}"]}`,
             row: 4,
             subItems: [
               {
@@ -334,19 +336,19 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Bestsellers",
-        href: "/product-tag/Bestsellers",
+        href: "/product-tag/bestsellers",
       },
       {
         label: "Travel Kits & Minis",
-        href: "/product-tag/Travel+Kits+%26+Minis",
+        href: "/product-tag/travel-kits-minis",
       },
       {
         label: "Bundles",
-        href: "/product-tag/Bundles",
+        href: "/product-tag/bundles",
       },
       {
         label: "Clearance",
-        href: "/product-tag/Clearance",
+        href: "/product-tag/last-chance-sale",
       },
       {
         label: "Sale",
@@ -354,7 +356,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Offers",
-        href: "/product-tag/Offers",
+        href: "/search?q=sale",
       },
     ],
     []

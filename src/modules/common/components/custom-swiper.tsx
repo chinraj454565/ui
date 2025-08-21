@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "@/libs/cn"
-import { FC, useId } from "react"
+import React, { FC, useId } from "react"
 import { LuChevronLeft, LuChevronRight } from "react-icons/lu"
 import { Controller, Navigation } from "swiper/modules"
 import {
@@ -13,7 +13,7 @@ import {
 } from "swiper/react"
 
 interface CustomSwiperProps {
-  children: React.ReactNode[]
+  children: React.ReactNode | React.ReactNode[]
   swiperSlideProps?: SwiperSlideProps & { control?: SwiperRef }
   swiperOptions?: SwiperProps
   id?: string
@@ -46,7 +46,7 @@ const CustomSwiper: FC<CustomSwiperProps> = ({
         spaceBetween={12}
         {...swiperOptions}
       >
-        {children.map((child, index) => (
+        {React.Children.map(children, (child, index) => (
           <SwiperSlide key={index} {...swiperSlideProps}>
             {child}
           </SwiperSlide>
