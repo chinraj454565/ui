@@ -18,7 +18,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
 }) => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
   const [swiper2, setSwiper2] = useState<DSwiper | null>(null)
-  const [searchTerm, setSearchTerm] = useState("acne")
+  const [searchTerm, setSearchTerm] = useState("toner")
   const { products, isLoading } = useProducts({
     limit: 10,
     sort: "ordersCount:desc",
@@ -28,7 +28,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
   })
   const { products: products2, isLoading: isLoading2 } = useProducts({
     limit: 10,
-    sort: "ordersCount:desc",
+    sort: "ordersCount:asc",
     page: 2,
     search: searchTerm,
   })

@@ -55,7 +55,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     product?._count?.lists || 0
   )
 
-  console.log("Product:===", product)
   const { data: showStockQuantityData, isLoading: isShowStockQuantityLoading } =
     useSetting({
       key: "show_stock_quantity",
