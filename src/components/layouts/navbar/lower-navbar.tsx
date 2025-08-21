@@ -295,7 +295,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Physical Scrub",
-                href: `/search?q=scrub}`,
+                href: `/search?q=scrub`,
               },
               {
                 label: "Chemical Exfoliators",
