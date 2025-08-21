@@ -145,7 +145,7 @@ const CurrentFilter: FC<CurrentFilterProps> = ({
   }
 
   return (
-    <div className='flex flex-nowrap lg:flex-wrap w-full items-center gap-2 overflow-x-auto pb-2 pr-2 hide-scrollbar touch-pan-x max-w-full'>
+    <div className='flex flex-nowrap lg:flex-wrap w-full items-center gap-2 overflow-x-auto pb-0 lg:pb-2 pr-2 hide-scrollbar touch-pan-x max-w-full'>
       {filtered
         .filter(([_, value]) => value !== "")
         .map(([key, value]) => {

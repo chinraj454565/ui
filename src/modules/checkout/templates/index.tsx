@@ -5,7 +5,7 @@ import { getInitialReferral } from "@/libs/referral-parser"
 import DiscountForm from "@/modules/cart/forms/discount-form"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
 import RewardPointsDisplay from "@/modules/common/components/reward-points-display"
-import { Card } from "@mantine/core"
+import { Card, Loader } from "@mantine/core"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { useRouter } from "next/navigation"
 import { FC, useEffect, useState } from "react"
@@ -17,15 +17,19 @@ import ShippingDetail from "../sections/shipping-detail"
 import { useCheckoutStore } from "../store/use-checkout-store"
 import { useSession } from "@/modules/auth/queries/use-session"
 import DiscountFormCheckout from "@/modules/cart/forms/discount-form-checkout"
+import { PlaceOrder } from "../sections/place-order"
+import DeliveryMobile from "../sections/delivery-mobile"
 
 const CheckoutTemplate: FC = () => {
   const { cart, isLoading } = useCartManager()
   const { customer } = useSession()
   const router = useRouter()
 
-  if (!cart || !customer) {
-    router.push("/cart")
-  }
+  useEffect(() => {
+    if (!cart || !customer) {
+      router.push("/cart")
+    }
+  }, [cart, customer, router])
   const queryClient = useQueryClient()
   const [redirecting, setRedirecting] = useState(false)
   const {
@@ -129,7 +133,19 @@ const CheckoutTemplate: FC = () => {
   }, [cart, router])
 
   if (!cart || !cart.id || isLoading) {
-    return <div>Loading...</div>
+    return (
+      <div className='h-screen flex items-center justify-center bg-gradient-to-r from-blue-50 to-indigo-50'>
+        <div className='text-center'>
+          <Loader color='' size='lg' className='mx-auto mb-4' />
+          <h2 className='text-xl font-medium text-gray-700'>
+            Loading your cart...
+          </h2>
+          <p className='text-gray-500 mt-2'>
+            Please wait while we prepare your checkout.
+          </p>
+        </div>
+      </div>
+    )
   }
 
   if (redirecting) {
@@ -156,10 +172,12 @@ const CheckoutTemplate: FC = () => {
             <h1 className='text-3xl font-serif'>Checkout</h1>
             <ShippingDetail cart={cart} />
             <PaymentMethod />
-            <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+            <div className='hidden lg:block'>
+              <Delivery cart={cart} onPlaceOrder={handlePlaceOrder} />
+            </div>
           </div>
 
-          <div className='lg:w-[295px] mb-36 lg:mb-0 w-full lg:p-6 lg:px-6'>
+          <div className='lg:w-[295px] mb-36 mb-0 w-full p-6 px-6 pt-0 lg:pt-6'>
             <div className='sticky top-4 space-y-4'>
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
@@ -188,6 +206,10 @@ const CheckoutTemplate: FC = () => {
                   deepest discounts yet! However, this can vary depending on the
                   terms and conditions of each specific sale or promotion.
                 </span>
+              </div>
+              <div className='block lg:hidden'>
+                <DeliveryMobile cart={cart} />
+                <PlaceOrder cart={cart} onPlaceOrder={handleNextStep} />
               </div>
             </div>
           </div>

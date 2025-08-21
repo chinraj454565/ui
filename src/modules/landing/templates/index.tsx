@@ -49,7 +49,7 @@ export default async function ModernLandingTemplate({
       <ShopByConcernSection />
       <OfferSlider />
       <BestSellerProductsSection />
-      <IngredientSection />
+      {/* <IngredientSection /> */}
       <MustHaveSection />
       <BrandsSection />
       <Offer2Slider />

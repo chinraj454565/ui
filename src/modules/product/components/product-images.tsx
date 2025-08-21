@@ -135,10 +135,10 @@ const ProductImages: FC<ProductImagesProps> = () => {
       </div>
 
       {/* Main Image + Tags */}
-      <div className='flex-1   lg:w-[415px] max-w-full max-h-[380px] mx-auto flex items-center justify-center relative'>
+      <div className='flex-1   lg:w-[415px] max-w-full max-h-[380px] mx-auto flex items-center justify-center relative '>
         {/* Main Image Swiper */}
         <Swiper
-          className='w-full max-h-[380px] flex items-center justify-center relative'
+          className='w-full max-h-[380px] flex items-center justify-center relative border border-[#C5C5C5] rounded-primary'
           modules={[Navigation]}
           navigation={false}
           onSwiper={(swiper) => setSwiperRef(swiper)}
@@ -146,27 +146,27 @@ const ProductImages: FC<ProductImagesProps> = () => {
           spaceBetween={10}
         >
           {currentVariant?.thumbnail ? (
-            <SwiperSlide className='w-full max-h-[380px] flex justify-center items-center'>
-              <div className='w-full max-h-[380px] aspect-square border border-[#C5C5C5] rounded-primary flex items-center justify-center bg-white'>
+            <SwiperSlide className='w-full max-h-[380px] flex justify-center items-center '>
+              <div className='w-full max-h-[380px] aspect-square  rounded-primary flex items-center justify-center bg-white overflow-hidden'>
                 <OImage
                   src={product?.thumbnail ?? "/no-image.jpg"}
                   width={500}
                   height={500}
                   alt={product?.title ?? ""}
-                  className='object-contain w-full h-full rounded-primary'
+                  className='object-contain w-full h-full p-2'
                 />
               </div>
             </SwiperSlide>
           ) : (
             product?.thumbnail && (
-              <SwiperSlide className='w-full flex justify-center items-center max-h-[380px]'>
-                <div className='w-full max-h-[380px] aspect-square border border-[#C5C5C5] rounded-primary flex items-center justify-center bg-white'>
+              <SwiperSlide className='w-full flex justify-center items-center max-h-[380px] border border-[#C5C5C5]'>
+                <div className='w-full max-h-[380px] aspect-square  rounded-primary flex items-center justify-center bg-white overflow-hidden'>
                   <OImage
                     src={product?.thumbnail ?? "/no-image.jpg"}
                     width={500}
                     height={500}
                     alt={product?.title ?? ""}
-                    className='object-contain w-full h-full rounded-primary'
+                    className='object-contain w-full max-h-[380px] rounded-primary'
                   />
                 </div>
               </SwiperSlide>
@@ -175,14 +175,14 @@ const ProductImages: FC<ProductImagesProps> = () => {
           {thumbnails.map((image) => (
             <SwiperSlide
               key={image.id}
-              className='w-full flex justify-center items-center'
+              className='w-full flex justify-center items-center max-h-[380px]'
             >
               <OImage
                 src={image.image}
                 width={500}
                 height={500}
                 alt={product?.title ?? ""}
-                className='border rounded border-[#C5C5C5] w-full   aspect-square object-cover'
+                className=' rounded  w-full   aspect-square object-cover overflow-hidden'
               />
             </SwiperSlide>
           ))}
@@ -227,7 +227,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
               key={index}
               onClick={() => handleThumbnailClick(index + 1)}
               className={cn(
-                "w-[50px] h-[50px] md:w-[110px] md:h-[110px] flex-shrink-0 cursor-pointer border-2 p-1",
+                "w-[60px] h-[60px] md:w-[120px] md:h-[120px] flex-shrink-0 cursor-pointer border p-1",
                 currentImage === index + 1 ? "border-black" : "border-[#d9d9d9]"
               )}
             >
@@ -236,7 +236,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 height={50}
                 src={img.image}
                 alt={product?.title ?? ""}
-                className='w-full max-h-full object-cover'
+                className='w-[50px] h-[50px] md:w-[110px] md:h-[110px] object-cover rounded-none'
               />
             </div>
           ))}

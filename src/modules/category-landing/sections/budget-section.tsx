@@ -4,7 +4,7 @@ import Link from "next/link"
 const budgetItems = [
   {
     title: "Pocket Friendly Essential",
-    price: "₹99",
+    price: "₹299",
     bg: "#FCE1D380",
     url: "/search?maxPrice=99",
   },

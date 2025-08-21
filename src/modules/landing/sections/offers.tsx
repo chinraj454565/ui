@@ -44,8 +44,8 @@ const OffersSection: FC<OffersSectionProps> = () => {
                 Deals
                 <br /> of <br /> the <br /> week
               </p>
-              <div className='p-3 mt-4 md:absolute md:bottom-10'>
-                <p className='font-medium text-xs text-left text-black'>
+              <div className='p-3 mt-3 md:absolute md:bottom-10'>
+                <p className='font-medium text-sm text-left text-black'>
                   Brands spotlight of the week
                 </p>
                 <Avatar.Group>
@@ -59,7 +59,7 @@ const OffersSection: FC<OffersSectionProps> = () => {
                         key={brand.id}
                         src={getAsset(brand.image || "")}
                         alt={brand.title}
-                        className='rounded-full'
+                        className='rounded-full w-14 h-14 sm:w-10 sm:h-10 mt-1'
                       />
                     </Link>
                   ))}

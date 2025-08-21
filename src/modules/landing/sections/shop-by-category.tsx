@@ -37,7 +37,7 @@ const ShopByCategorySection: FC<ShopByCategorySectionProps> = () => {
             key={index}
             image={category.image || ""}
             name={category.name || ""}
-            url={category.url || ""}
+            url={"/categories"}
           />
         ))}
       </CustomSwiper>

@@ -54,7 +54,7 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
         </div>
 
         <div className=''>
-          <div className='flex items-center gap-2 mb-3 w-full overflow-hidden'>
+          <div className='flex items-center gap-2 mb-0 lg:mb-3 w-full overflow-hidden'>
             <CurrentFilter>
               {({ removeAllFilters, filtered }) => (
                 <>

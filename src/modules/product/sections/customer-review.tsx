@@ -31,22 +31,18 @@ const sortOptions = [
 export default function ReviewSlider() {
   const { product } = useProduct()
   const { customer } = useSession()
-  const { isEnabled: isReviewModuleEnabled } = useIsReviewModuleEnabled()
-  const { data: hasReviewed } = useCheckReview(
-    product?.id as string,
-    customer?.id as string
-  )
-  const { averageRating } = useAverageRating(product?.id as string)
+
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
 
   const isMobile = useMediaQuery("(max-width: 639px)")
   const [page, setPage] = useState(1)
   const [allReviews, setAllReviews] = useState<IProductReview[]>([])
   const [sort, setSort] = useState("-createdAt")
+  const [limit, setLimit] = useState(10)
 
   const params = {
     page,
-    limit: 10,
+    limit: limit,
     search: "",
     searchFields: "",
     sort,
@@ -58,26 +54,17 @@ export default function ReviewSlider() {
     meta,
   } = useProductReviews(product?.id as string, params)
 
-  useEffect(() => {
-    if (reviews) {
-      setAllReviews((prev) => {
-        const existingIds = new Set(prev.map((r) => r.id))
-        const newReviews = reviews.filter(
-          (r: IProductReview) => !existingIds.has(r.id)
-        )
-        return [...prev, ...newReviews]
-      })
-    }
-  }, [reviews])
+  // useEffect(() => {
+  //   setPage(1)
+  //   setAllReviews([])
+  // }, [sort])
 
-  useEffect(() => {
-    setPage(1)
-    setAllReviews([])
-  }, [sort])
+  if (!product) return null
 
   const loadMore = () => {
     if (meta && page < meta.lastPage) {
       setPage((prev) => prev + 1)
+      setLimit((prev) => prev + 10)
     }
   }
 
@@ -192,7 +179,7 @@ export default function ReviewSlider() {
   )
 
   return (
-    <div className='container mx-auto px-4 py-6'>
+    <div className='container mx-auto px-4 py-6 pb-0'>
       <div className='flex items-center justify-between mb-3'>
         <h2 className='text-xl font-bold'>Reviews</h2>
         <div className='flex items-center gap-2 text-sm text-gray-500'>
@@ -219,7 +206,7 @@ export default function ReviewSlider() {
           </div>
         </div>
       </div>
-      <Divider className='mb-5' />
+      <Divider />
 
       {isMobile ? (
         <>
@@ -230,7 +217,7 @@ export default function ReviewSlider() {
               <ReviewCardSkeleton />
             </>
           )}
-          {allReviews.map((review) => (
+          {reviews?.map((review) => (
             <ReviewCardMobile key={review.id} review={review} />
           ))}
           {meta && page < meta.lastPage && (
@@ -276,7 +263,7 @@ export default function ReviewSlider() {
             ? Array.from({ length: 3 }).map((_, i) => (
                 <ReviewCardSkeleton key={`skeleton-${i}`} />
               ))
-            : allReviews.map((review) => (
+            : reviews?.map((review) => (
                 <ReviewCard key={review.id} review={review} />
               ))}
         </CustomSwiper>

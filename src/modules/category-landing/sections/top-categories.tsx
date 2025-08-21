@@ -16,12 +16,6 @@ const TopCategorySection: FC<TopCategorySectionProps> = () => {
     <div className='container'>
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Top Categories' />
-        <Link
-          href='/categories'
-          className='flex items-center gap-2 font-medium'
-        >
-          View all <LuChevronRight />
-        </Link>
       </div>
       <CustomSwiper
         swiperSlideProps={{ className: "w-[240px] mb-8 mt-4" }}
@@ -39,7 +33,11 @@ const TopCategorySection: FC<TopCategorySectionProps> = () => {
             key={index}
             image={category.image || ""}
             name={category.name || ""}
-            url={category.url || ""}
+            url={
+              index === 4
+                ? "/product-tag/travel-kits-minis"
+                : category.url || ""
+            }
           />
         ))}
       </CustomSwiper>
