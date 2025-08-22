@@ -22,7 +22,7 @@ const Brands: FC<BrandsProps> = () => {
         <Link
           href={`/brands/${brand?.handle}`}
           key={brand.id}
-          className='w-[190px] h-[220px] flex flex-col items-center bg-white shadow border rounded-md overflow-hidden'
+          className='w-[120px] sm:w-[190px] sm:h-[220px] h-[150px] flex flex-col items-center bg-white shadow border rounded-md overflow-hidden'
         >
           <OImage
             width={180}
@@ -30,10 +30,10 @@ const Brands: FC<BrandsProps> = () => {
             notCld={!brand.image}
             src={brand?.image ?? "/no-image.jpg"}
             alt={`${brand?.title} logo`}
-            className='w-full h-[180px] !rounded-b-none object-cover'
+            className='w-[120px] sm:w-[190px] sm:h-[180px] h-[115px] !rounded-b-none object-cover'
           />
           <div className='p-2 text-center flex-1 flex items-center justify-center'>
-            <p className='text-sm font-medium align-middle'>{brand?.title}</p>
+            <p className='text-xs sm:text-sm font-medium align-middle'>{brand?.title}</p>
           </div>
         </Link>
       ))}
