@@ -49,14 +49,13 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
         <p className='text-sm mb-2 font-medium text-gray-600'>
           From {averageRating?.totalReviews || 0} customers
         </p>
-        {!hasReviewed && isReviewModuleEnabled && (
-          <ProtectedLink
-            href={`/product/${product?.handle}/review`}
-            className='text-blue-500 text-sm'
-          >
-            Write a review
-          </ProtectedLink>
-        )}
+
+        <ProtectedLink
+          href={`/product/${product?.handle}/review`}
+          className='text-blue-500 text-sm'
+        >
+          Write a review
+        </ProtectedLink>
       </div>
 
       <div className='lg:mt-5 flex justify-center'>
