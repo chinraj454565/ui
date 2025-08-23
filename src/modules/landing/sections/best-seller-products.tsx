@@ -43,7 +43,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
     "#DDFFFB",
   ]
   return (
-    <div className='container mt-8 mb-6'>
+    <div className='container mt-4 sm:mt-8 mb-0 sm:mb-6'>
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Our Best seller products' />
       </div>

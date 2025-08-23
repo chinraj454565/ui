@@ -33,7 +33,7 @@ interface HandPickedForYouSectionProps {}
 const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
   const [selectedRange, setSelectedRange] = useState(pointRanges[0])
-  const [sortBy, setSortBy] = useState<string>("price-asc") // Default sort by price low to high
+  const [sortBy, setSortBy] = useState<string>("price-asc")
 
   const minPrice = selectedRange.min
   const maxPrice = selectedRange.max
@@ -41,13 +41,7 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
   const { products, isLoading } = useProducts({
     limit: 10,
     page: 1,
-    search:
-      "search?minPrice=" +
-      minPrice +
-      "&maxPrice=" +
-      maxPrice +
-      "&sortBy=" +
-      sortBy,
+    search: "search?minPrice=" + minPrice + "&maxPrice=" + maxPrice,
     sort: "price-asc",
   })
 

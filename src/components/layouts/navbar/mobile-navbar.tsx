@@ -8,6 +8,7 @@ import clsx from "clsx"
 import { urlEncode } from "@/libs/url-encode"
 import { AiOutlinePlus, AiOutlineMinus } from "react-icons/ai"
 import { Divider } from "@mantine/core"
+import { usePathname, useSearchParams } from "next/navigation"
 
 interface SidebarItem {
   label: string
@@ -30,7 +31,8 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
   isOpen,
   onClose,
 }) => {
-  // Updated sidebar items
+  const pathname = usePathname()
+  const searchParams = useSearchParams()
   const menuItems = useMemo<MenuItem[]>(
     () => [
       {
@@ -371,7 +373,6 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
     setExpandedPaths((prev) => {
       const newSet = new Set(prev)
       const isRootLevel = !path.includes("-")
-
       if (newSet.has(path)) {
         newSet.delete(path)
       } else {
@@ -389,18 +390,44 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
   const renderItems = (items: SidebarItem[], level = 0, parentPath = "") => (
     <ul className={clsx("space-y-1", level > 0 && "text-sm")}>
       {items.map((item, index) => {
-        const path = parentPath ? `${parentPath}-${index}` : `${index}`
-        const isActive = expandedPaths.has(path)
+        const fullPath =
+          pathname +
+          (searchParams.toString() ? `?${searchParams.toString()}` : "")
+        const isExpanded = expandedPaths.has(fullPath)
         const isLeaf = !item.subItems
 
+        const isActiveRoute = (() => {
+          if (!item.href) return false
+
+          const currentUrl = new URL(fullPath, "http://dummy")
+          const targetUrl = new URL(item.href, "http://dummy")
+
+          const currentAttrs = currentUrl.searchParams.get("attributes")
+          const targetAttrs = targetUrl.searchParams.get("attributes")
+
+          if (currentAttrs && targetAttrs) {
+            try {
+              return (
+                JSON.stringify(JSON.parse(decodeURIComponent(currentAttrs))) ===
+                JSON.stringify(JSON.parse(decodeURIComponent(targetAttrs)))
+              )
+            } catch {
+              return false
+            }
+          }
+
+          // fallback to direct path + query comparison
+          return fullPath === item.href
+        })()
+
         return (
-          <li key={item.label} className=''>
+          <li key={item.label}>
             {level === 0 && <Divider className='my-1' />}
             <div
               className='flex justify-between items-center py-2 transition-colors cursor-pointer'
               onClick={(e) => {
                 if (!(e.target as HTMLElement).closest("a")) {
-                  toggleExpand(path)
+                  toggleExpand(fullPath)
                 }
               }}
             >
@@ -409,8 +436,8 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
                   <span
                     className={clsx(
                       "font-medium inline-block",
-                      isActive
-                        ? "text-black border-b-2 border-red-500"
+                      isActiveRoute
+                        ? "text-black border-b-2 border-red-500" // ✅ underline only active route
                         : level > 1
                         ? "text-gray-400"
                         : "text-gray-800"
@@ -423,8 +450,8 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
                 <span
                   className={clsx(
                     "font-medium inline-block",
-                    isActive
-                      ? "text-black border-b-2 border-red-500"
+                    isExpanded
+                      ? "text-black"
                       : level > 1
                       ? "text-gray-400"
                       : "text-gray-800"
@@ -437,12 +464,12 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
               {item.subItems && (
                 <span className='p-1'>
                   {level === 0 ? (
-                    isActive ? (
+                    isExpanded ? (
                       <RxChevronUp className='w-4 h-4' />
                     ) : (
                       <RxChevronDown className='w-4 h-4' />
                     )
-                  ) : isActive ? (
+                  ) : isExpanded ? (
                     <AiOutlineMinus className='w-4 h-4' />
                   ) : (
                     <AiOutlinePlus className='w-4 h-4' />
@@ -455,10 +482,10 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
               <div
                 className={clsx(
                   "overflow-hidden transition-all duration-300 ease-in-out",
-                  isActive ? "max-h-[1000px]" : "max-h-0"
+                  isExpanded ? "max-h-[1000px]" : "max-h-0"
                 )}
               >
-                {renderItems(item.subItems, level + 1, path)}
+                {renderItems(item.subItems, level + 1, fullPath)}
               </div>
             )}
           </li>
@@ -489,8 +516,8 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className='flex justify-between items-center mb-4'>
-          <Link href={"/search?sortBy=new"} className=''>
-            What&apos;s New{" "}
+          <Link href={"/search?sortBy=new"} onClick={onClose}>
+            What&apos;s New
           </Link>
           <button onClick={onClose}>
             <IoClose className='w-6 h-6' />

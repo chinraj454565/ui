@@ -27,7 +27,7 @@ interface MustHaveSectionProps {}
 
 const MustHaveSection: FC<MustHaveSectionProps> = () => {
   return (
-    <div className='container mt-10'>
+    <div className='container mt-4 md:mt-10'>
       <div className='flex items-center justify-between'>
         <SectionHeading title='Must have' />
       </div>

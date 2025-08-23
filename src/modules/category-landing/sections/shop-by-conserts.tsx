@@ -13,7 +13,7 @@ const ShopByConcern = () => {
       <SectionHeading title='Shop by Concern' />
 
       <CustomSwiper
-        swiperSlideProps={{ className: "w-[150px] sm:w-[180px] mt-3" }}
+        swiperSlideProps={{ className: "w-[150px] sm:w-[180px] mt-1 sm:mt-3" }}
         swiperOptions={{
           spaceBetween: 16,
           breakpoints: {
