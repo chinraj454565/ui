@@ -11,14 +11,23 @@ import {
 } from "@mantine/core"
 import Link from "next/link"
 import { shopByCategories } from "../data/categories" // Assuming this data structure is correct
+import { LuChevronRight } from "react-icons/lu"
 
 export default function ShopByCategory() {
   return (
     <Box py='xl' px='md' className='container rounded-lg  space-y-4'>
       <div className='bg-[#F6E4E8] py-4 rounded-lg px-6'>
-        <Title order={2} mb='lg' className='ps-3'>
-          Shop By Category
-        </Title>
+        <div className='flex items-center  justify-between'>
+          <Title order={2} mb='lg' className='ps-3'>
+            Shop By Category
+          </Title>
+          <Link
+            href='/categories'
+            className='flex items-center gap-2 font-medium'
+          >
+            View all <LuChevronRight />
+          </Link>
+        </div>
         <Grid gutter='lg'>
           {shopByCategories.map((category, index) => (
             <Grid.Col span={{ base: 12, xs: 6, sm: 6, md: 4 }} key={index}>

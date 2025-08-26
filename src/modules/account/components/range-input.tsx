@@ -28,6 +28,10 @@ const rangeOptions = [
     value: "last-90-days",
   },
   {
+    label: "2025",
+    value: "2025",
+  },
+  {
     label: "2024",
     value: "2024",
   },

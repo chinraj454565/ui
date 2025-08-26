@@ -19,12 +19,12 @@ const SwiperSkinCareCard: FC<SwiperSkinCareCardProps> = ({
     <Link
       href={url}
       target='_blank'
-      className='w-[240px] block bg-white overflow-hidden'
+      className='w-[240px] h-[300px] block bg-white overflow-hidden shadow-faint rounded-lg'
     >
-      <div className='h-[200px] relative rounded-lg'>
+      <div className='h-[200px] relative '>
         <Image src={image} alt={name} fill className='object-contain p-4' />
         {/* Overlay */}
-        <div className='absolute inset-0 bg-black/25 rounded-lg'></div>
+        <div className='absolute inset-0 bg-black/25 '></div>
       </div>
       <div className='p-4 text-center'>
         <p className='text-xs '>{name}</p>

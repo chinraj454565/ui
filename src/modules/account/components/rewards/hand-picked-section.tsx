@@ -23,9 +23,9 @@ interface HandPickedForYouSectionProps {
 }
 
 const pointRanges = [
-  { label: "100 to 199", min: 100, max: 199 },
-  { label: "200 to 499", min: 200, max: 4900 },
-  { label: "500 +", min: 500, max: 399 },
+  { label: "100 to 199", min: 1000, max: 2000 },
+  { label: "200 to 499", min: 2000, max: 5000 },
+  { label: "500 +", min: 5000, max: 10000 },
 ]
 
 interface HandPickedForYouSectionProps {}
@@ -33,42 +33,18 @@ interface HandPickedForYouSectionProps {}
 const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
   const [selectedRange, setSelectedRange] = useState(pointRanges[0])
-  const [sortBy, setSortBy] = useState<string>("price-asc") // Default sort by price low to high
-  const [products, setProducts] = useState<IProduct[]>([])
+  const [sortBy, setSortBy] = useState<string>("price-asc")
 
-  const minPrice = selectedRange.min * 10
-  const maxPrice = selectedRange.max ? selectedRange.max * 10 : undefined
+  const minPrice = selectedRange.min
+  const maxPrice = selectedRange.max
 
-  // Fetch products using the search API with price range filter
-  const { data: searchResponse, isLoading } = useSearchProducts({
-    limit: String(20),
-    page: "1",
-    minPrice: String(minPrice),
-    maxPrice: maxPrice ? String(maxPrice) : undefined,
-    sortBy: sortBy,
+  const { products, isLoading } = useProducts({
+    limit: 10,
+    page: 1,
+    search: "search?minPrice=" + minPrice + "&maxPrice=" + maxPrice,
+    sort: "price-asc",
   })
 
-  useEffect(() => {
-    if (searchResponse?.pages[0]?.data?.data?.products) {
-      // Filter products by price range if needed
-      const filteredProducts =
-        searchResponse.pages[0].data.data.products.filter(
-          (product: IProduct) => {
-            // Get the price of the first variant or use priceStart
-            const productPrice =
-              product.variants[0]?.currentPrice || product.priceStart
-
-            // Check if the product price is within the range
-            return (
-              productPrice >= minPrice &&
-              (!maxPrice || productPrice <= maxPrice)
-            )
-          }
-        )
-
-      setProducts(filteredProducts)
-    }
-  }, [searchResponse, minPrice, maxPrice])
   return (
     <div className='!mt-10 !mb-32 '>
       <div className=''>
@@ -106,7 +82,7 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
             </CustomSwiper>
           </div>
         }
-        render={(data) => (
+        render={(products) => (
           <div className='flex flex-col md:flex-row  handpicked-section'>
             <div className='flex-1  bg-white  py-3 overflow-hidden '>
               <CustomSwiper
@@ -115,9 +91,9 @@ const HandPickedForYouSection: FC<HandPickedForYouSectionProps> = ({}) => {
                   className: "w-[245px] py-2 px-1 !mr-2 ",
                 }}
               >
-                {data.map((product, index) => {
+                {products?.map((product, index) => {
                   const productPrice =
-                    product.variants[0]?.currentPrice || product.priceStart
+                    product?.variants[0]?.currentPrice || product.priceStart
                   const requiredPoints = Math.ceil(productPrice / 10)
 
                   return (
