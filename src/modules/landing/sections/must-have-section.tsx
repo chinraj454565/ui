@@ -29,7 +29,7 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
   return (
     <div className='container mt-4 md:mt-10'>
       <div className='flex items-center justify-between'>
-        <SectionHeading title='Must have' />
+        <SectionHeading title={"Korea's Most Popular"} />
       </div>
 
       <div className='md:grid md:grid-cols-3 gap-6 mt-3'>

@@ -16,40 +16,7 @@ interface CategoryTemplateProps {
   banner?: IBanner
 }
 
-const filterOptionsForCategory = [
-  {
-    label: "New",
-    icon: "/cat-7.JPG",
-  },
-  {
-    label: "Bestsellers",
-    icon: "/cat-1.png",
-  },
-  {
-    label: "Sale",
-    icon: "/cat-8.jpg",
-  },
-  {
-    label: "Makeup",
-    icon: "/cat-1.png",
-  },
-  {
-    label: "Skincare",
-    icon: "/cat-4.jpg",
-  },
-  {
-    label: "Hair",
-    icon: "/cat-3.JPG",
-  },
-  {
-    label: "Tools",
-    icon: "/cat-2.png",
-  },
-  {
-    label: "Minis",
-    icon: "/cat-5.png",
-  },
-]
+
 
 export const browseProductsInfo = [
   "Vegan (1229)",

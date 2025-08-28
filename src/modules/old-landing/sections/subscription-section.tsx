@@ -11,13 +11,13 @@ const SubscriptionSection: FC<SubscriptionSectionProps> = () => {
         <div className='max-w-5xl mx-auto text-center'>
           {/* Heading */}
           <h2 className='text-lg sm:text-xl md:text-2xl font-semibold text-gray-800 mb-3'>
-            Be the first to know all about us
+            Don’t just shop skincare, experience it
           </h2>
 
           {/* Description */}
           <p className='text-sm sm:text-base text-gray-600 mb-6'>
-            Stay connected for exclusive offers and latest updates, delivered
-            straight to your inbox
+            Get insider deals, limited-time drops & members-only perks before
+            anyone else.
           </p>
 
           {/* Newsletter Form */}
