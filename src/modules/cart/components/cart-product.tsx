@@ -128,12 +128,30 @@ const CartProduct: FC<CartProductProps> = (props) => {
                       px={0}
                       className='w-8 h-[42px] text-lg'
                       onClick={() => {
-                        const newQuantity = Math.max(1, lineItem.quantity - 1)
-                        updateQuantityMutation.mutate(newQuantity) // use mutate so isUpdating works
+                        if (lineItem.quantity === 1) {
+                          // behave like delete icon
+                          modals.openConfirmModal({
+                            title: "Remove item from cart",
+                            children: (
+                              <Text>
+                                Are you sure you want to remove this item from
+                                your cart?
+                              </Text>
+                            ),
+                            labels: { confirm: "Remove", cancel: "Cancel" },
+                            onConfirm: () => {
+                              removeCartItem(
+                                lineItem?.id,
+                                lineItem?.product as any
+                              )
+                            },
+                          })
+                        } else {
+                          const newQuantity = lineItem.quantity - 1
+                          updateQuantityMutation.mutate(newQuantity)
+                        }
                       }}
-                      disabled={
-                        isUpdating || lineItem.quantity == 0 || isOutOfStock
-                      }
+                      disabled={isUpdating || isOutOfStock}
                       loading={isUpdating}
                       styles={{
                         root: {
