@@ -1,9 +1,11 @@
+'use client'
+
 import ResponseRender from "@/components/common/response-render"
 import { cn } from "@/libs/cn"
 import { Anchor } from "@mantine/core"
 import Link from "next/link"
 import { useQueryState } from "nuqs"
-import type { FC, ReactNode } from "react"
+import { useEffect, type FC, type ReactNode } from "react"
 import CurrentFilter from "../components/current-filter"
 import SearchCard from "../components/search-card"
 import SearchCardLoader from "../components/search-card-loader"
@@ -40,6 +42,12 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
   const [tag] = useQueryState("tag")
   const { products, brands, attributes, meta, loading, loadingMore } =
     useSearch()
+
+  useEffect(() => {
+    if (!loading) {
+      window.scrollTo({ top: 0, behavior: "smooth" })
+    }
+  }, [products, meta, loading])
 
   return (
     <div className='container mb-10'>
