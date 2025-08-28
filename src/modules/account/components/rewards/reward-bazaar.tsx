@@ -1,6 +1,13 @@
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
+import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
 import Image from "next/image"
 
 export const RewardBazaar = () => {
+  const customerRewardPoints = useCustomerRewardPoints()
+  const { cart } = useCartManager()
+
+  const availableBalance =
+    customerRewardPoints - (cart?.rewardPointsApplied || 0)
   return (
     <div className='bg-[#942F3E] text-white rounded-xl p-6 flex justify-between items-center  relative my-4'>
       <div className=''>
@@ -9,7 +16,11 @@ export const RewardBazaar = () => {
           Get rewards on each purchase & use across all products on BeautyBarn!
         </p>
         <p className='mt-4 text:xs md:text-sm '>
-          Your points: <span className='font-bold'>495</span>
+          Your points:{" "}
+          <span className='font-bold'>
+            {" "}
+            {parseInt(Math.max(0, availableBalance).toString())}{" "}
+          </span>
         </p>
       </div>
 

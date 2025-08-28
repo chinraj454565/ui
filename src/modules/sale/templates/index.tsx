@@ -36,7 +36,7 @@ const SaleTemplate: FC<SaleTemplateProps> = () => {
       <SaleBanner />
       <OffersSection />
       <ShopByDiscountSection />
-      <SaleBannerSection />
+      {/* <SaleBannerSection /> */}
       <LimitedTimeDealsSection />
       <ShopByCategory />
       <LimitedTimeDeals2Section />

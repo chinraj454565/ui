@@ -20,11 +20,11 @@ const menuItems = [
   },
   { href: "/account/rewards", label: "Rewards", icon: "/svg/menu4.svg" },
   { href: "/wish-list", label: "Wishlist", icon: "/svg/menu5.svg" },
-  {
-    href: "/ai-skin-analysis",
-    label: "AI Skin Analysis",
-    icon: "/svg/menu6.svg",
-  },
+  // {
+  //   href: "/ai-skin-analysis",
+  //   label: "AI Skin Analysis",
+  //   icon: "/svg/menu6.svg",
+  // },
   {
     href: "/account/skin-analysis",
     label: "Skin Analysis",
