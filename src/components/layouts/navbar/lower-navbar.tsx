@@ -85,6 +85,10 @@ const LowerNavbar: FC = () => {
                   "Facial Redness Reducing Products"
                 )}"]}`,
               },
+              {
+                label: "Hydration & Barrier Care",
+                href: `/search?q=Brightening`,
+              },
             ],
           },
           {
