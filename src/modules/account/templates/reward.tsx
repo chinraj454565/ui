@@ -26,7 +26,7 @@ const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
           <CustomerRewardTransactionsTable />
         </div>
 
-        <section className='py-4'>
+        {/* <section className='py-4'>
           <h2 className='text-xl font-semibold mb-4'>
             Discover our special offers
           </h2>
@@ -44,10 +44,10 @@ const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
               </p>
             </div>
           </div>
-        </section>
+        </section> */}
 
-        <MoreYouSaveSection />
-        <HandPickedForYouSection />
+        {/* <MoreYouSaveSection /> */}
+        {/* <HandPickedForYouSection /> */}
       </div>
     </div>
   )
