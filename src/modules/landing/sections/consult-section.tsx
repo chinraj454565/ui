@@ -22,7 +22,6 @@ const ConsultSection = () => {
                 src={src}
                 alt={`consult-${index}`}
                 fill
-                className='object-cover'
                 loading='lazy'
                 quality={70}
               />
