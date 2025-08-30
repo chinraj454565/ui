@@ -15,6 +15,7 @@ export interface ILandingSlider {
   createdById?: string | null
   bgColor?: string
   textColor?: string
+  platform?: "mobile" | "web"
   status: LandingSliderStatusEnum
 }
 

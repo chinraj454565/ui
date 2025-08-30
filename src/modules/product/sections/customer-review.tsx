@@ -22,10 +22,10 @@ import CustomSwiper from "@/modules/common/components/custom-swiper"
 import { default as DSwiper } from "swiper"
 
 const sortOptions = [
-  { value: "-createdAt", label: "Latest" },
-  { value: "createdAt", label: "Oldest" },
-  { value: "-rating", label: "Highest Rated" },
-  { value: "rating", label: "Lowest Rated" },
+  { value: "createdAt:desc", label: "Latest" },
+  { value: "createdAt:asc", label: "Oldest" },
+  { value: "rating:desc", label: "Highest Rated" },
+  { value: "rating:asc", label: "Lowest Rated" },
 ]
 
 export default function ReviewSlider() {
@@ -37,7 +37,7 @@ export default function ReviewSlider() {
   const isMobile = useMediaQuery("(max-width: 639px)")
   const [page, setPage] = useState(1)
   const [allReviews, setAllReviews] = useState<IProductReview[]>([])
-  const [sort, setSort] = useState("-createdAt")
+  const [sort, setSort] = useState("createdAt:asc")
   const [limit, setLimit] = useState(10)
 
   const params = {
@@ -188,7 +188,7 @@ export default function ReviewSlider() {
             <Select
               data={sortOptions}
               value={sort}
-              onChange={(value) => setSort(value || "-createdAt")}
+              onChange={(value) => setSort(value || "createdAt:asc")}
               variant='unstyled'
               size='xs'
               withCheckIcon={false}
