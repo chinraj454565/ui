@@ -32,11 +32,11 @@ const FeaturesSection: FC<FeaturesSectionProps> = () => {
       title: "Free Shipping",
       description: "On all orders above ₹1499",
     },
-    {
-      icon: <CiMedicalCross size={32} />,
-      title: "Certified Doctor",
-      description: "Get expert consultation",
-    },
+    // {
+    //   icon: <CiMedicalCross size={32} />,
+    //   title: "Certified Doctor",
+    //   description: "Get expert consultation",
+    // },
     {
       icon: <MdRefresh size={32} />,
       title: "Easy returns",
@@ -50,7 +50,7 @@ const FeaturesSection: FC<FeaturesSectionProps> = () => {
         className='bg-[#FCF1EE] rounded-lg p-6 sm:p-8 '
         style={{ backgroundColor: "#FCF1EE" }}
       >
-        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6'>
+        <div className='grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-3 gap-4 sm:gap-6'>
           {features.map((feature, index) => (
             <FeatureItem
               key={index}

@@ -4,7 +4,7 @@ export const concerns = [
   {
     id: 1,
     title: "Acne Prone Skin",
-    description: "Acne prone skin refers to skin that is more susceptible",
+    description: "Breakouts, clogged pores, and spots that just won’t go away.",
     image: "/images/concerns/acne-prone.webp",
     link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
       "Best Acne Spots Treatment"
@@ -14,7 +14,7 @@ export const concerns = [
   {
     id: 2,
     title: "Anti Ageing",
-    description: "Acne prone skin refers to skin that is more susceptible",
+    description: "Early signs of aging, loss of bounce, and visible creases",
     image: "/images/concerns/anti-ageing.webp",
     link: "/search?q=anti+aging+wrinkles",
     bg: "bg-[#F5EDFF]",
@@ -30,7 +30,7 @@ export const concerns = [
   {
     id: 4,
     title: "Pigmentation",
-    description: "Acne prone skin refers to skin that is more susceptible",
+    description: "Dark spots, uneven skin tone, and stubborn marks.",
     image: "/images/concerns/pigmentation.webp",
     link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
       "Pigmentation Skin Care Products"
@@ -40,7 +40,7 @@ export const concerns = [
   {
     id: 5,
     title: "Dryness",
-    description: "Acne prone skin refers to skin that is more susceptible",
+    description: "Flaky, tight, or rough skin that craves lasting moisture.",
     image: "/images/concerns/dryness.webp",
     link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Dry")}"]}`,
     bg: "bg-[#F0F0F0]",
@@ -48,7 +48,7 @@ export const concerns = [
   {
     id: 6,
     title: "Dullness",
-    description: "Acne prone skin refers to skin that is more susceptible",
+    description: "Tired-looking skin lacking freshness and life.",
     image: "/images/concerns/dullness.webp",
     link: `/search?attributes={"SKIN_CONCERN":["${urlEncode("Dullness")}"]}`,
     bg: "bg-[#F1F1F0]",
@@ -56,7 +56,8 @@ export const concerns = [
   {
     id: 7,
     title: "Sensitive",
-    description: "Acne prone skin refers to skin that is more susceptible",
+    description:
+      "Irritation, sensitivity, or flushed skin that needs calming.",
     image: "/images/concerns/sensitive.webp",
     link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
       "Sensitive Skin Products"

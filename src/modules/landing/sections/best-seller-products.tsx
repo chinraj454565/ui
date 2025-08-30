@@ -47,11 +47,22 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Our Best seller products' />
       </div>
-      <div className='mt-4 flex flex-nowrap gap-3 overflow-x-auto'>
+      <div className='mt-4 flex flex-nowrap gap-3 overflow-x-auto pb-2'>
         {[
-          { label: "Toner", value: "toner" },
-          { label: "Serum", value: "serum" },
-          { label: "Moisturizer", value: "moisturizer" },
+          { label: "Oil Cleansers & Balms", value: "oil-cleansers-balms" },
+          { label: "Face Wash", value: "face-wash" },
+          { label: "Toners", value: "toners" },
+          { label: "Essences", value: "essences" },
+          { label: "Mist", value: "mist" },
+          { label: "Serums & Ampoules", value: "serums-ampoules" },
+          { label: "Spot Treatments", value: "spot-treatments" },
+          { label: "Sunscreens", value: "sunscreens" },
+          { label: "Moisturizers", value: "moisturizers" },
+          { label: "Eye Cream", value: "eye-cream" },
+          { label: "Sheet Mask", value: "sheet-mask" },
+          { label: "Wash Off Masks", value: "wash-off-masks" },
+          { label: "Makeup & Tools", value: "makeup-tools" },
+          { label: "Exfoliators", value: "exfoliators" },
           { label: "Sunscreen", value: "sunscreen" },
         ].map(({ label, value }) => (
           <BadgeCustom

@@ -28,7 +28,7 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
       ) : (
         products &&
         products.length > 0 && (
-          <h2 className='text-xl font-bold mt-5'>Frequently Bought Together</h2>
+          <h2 className='text-xl font-bold mt-5'>Similar Products</h2>
         )
       )}
 

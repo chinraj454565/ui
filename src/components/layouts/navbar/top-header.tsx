@@ -17,23 +17,18 @@ const TopBar: FC<TopBarProps> = () => {
         >
           {/* Always shown (mobile and desktop) */}
           <span className='text-center w-full md:w-auto'>
-            Free shipping over Rs. 1499 Returns are always on us!
+            Free Shipping Above INR 1499
           </span>
 
           {/* Only shown on desktop */}
-          <span className='hidden md:inline'>
-            Mother day offers flat 20% off on selected products
-          </span>
-          <span className='hidden md:inline'>
-            Free shipping over Rs. 1499 Returns are always on us!
-          </span>
+          <span className='hidden md:inline'>Pay Day Hot Deals</span>
+          <span className='hidden md:inline'>Free Shipping Above INR 1499</span>
         </Link>
       </div>
       <button
         className='absolute right-5 top-1/2 -translate-y-1/2'
         onClick={() => setShow(!show)}
         aria-label='Close banner'
-        
       >
         <FaTimes className='text-white w-5 h-5' />
       </button>

@@ -22,7 +22,7 @@ const BlogsSection: FC<BlogsSectionProps> = ({ posts }) => {
     <div className='container pt-8'>
       <div className='mb-2'>
         <div className='flex justify-between items-center'>
-          <SectionHeading title='Learn more about your skin' />
+          <SectionHeading title='Glow Guide: Tips, Trends & Truths' />
         </div>
       </div>
 
