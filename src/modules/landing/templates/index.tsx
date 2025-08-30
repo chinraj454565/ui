@@ -35,7 +35,7 @@ export default async function ModernLandingTemplate({
   posts: WordpressPost[]
 }) {
   const landingSliderClient = new LandingSliderClient()
-  const { data: sliders } = await landingSliderClient.all()
+  const { data: sliders } = await landingSliderClient.web()
 
   return (
     <div>

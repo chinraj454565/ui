@@ -3,6 +3,11 @@ export enum LandingSliderStatusEnum {
   INACTIVE = "INACTIVE",
 }
 
+export enum LandingSliderPlatformEnum {
+  MOBILE = "MOBILE",
+  WEB = "WEB",
+}
+
 export interface ILandingSlider {
   id: string
   title: string
@@ -15,8 +20,8 @@ export interface ILandingSlider {
   createdById?: string | null
   bgColor?: string
   textColor?: string
-  platform?: "mobile" | "web"
   status: LandingSliderStatusEnum
+  platform?: LandingSliderPlatformEnum
 }
 
 export interface ILandingSliderResponse {

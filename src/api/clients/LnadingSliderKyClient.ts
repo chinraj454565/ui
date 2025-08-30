@@ -17,6 +17,16 @@ export class LandingSliderClient extends KyCrudClient<ILandingSlider> {
     })
   }
 
+  async web(): Promise<IApiResponse<ILandingSlider[]>> {
+    return this.get<ILandingSlider[]>("?platform=WEB", {
+      cache: "default",
+      next: {
+        tags: ["landing-sliders"],
+        revalidate: 3600,
+      },
+    })
+  }
+
   async one(id: string): Promise<IApiResponse<ILandingSlider>> {
     return this.get<ILandingSlider>(`/${id}`, {
       cache: "default",
