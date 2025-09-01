@@ -17,13 +17,13 @@ const SwiperCategoryCard: FC<SwiperCategoryCardProps> = ({
     <Link
       href={url}
       target='_blank'
-      className='w-[240px] block bg-white shadow-faint rounded-lg'
+      className='w-[220px] block bg-white shadow-faint rounded-lg'
     >
       <Image
         src={image}
         alt={`Shop ${name} category`}
-        width={240}
-        height={240}
+        width={220}
+        height={220}
         className='w-full h-full object-cover rounded-t-lg'
       />
       <p className='text-sm font-medium text-center p-3'>{name}</p>
