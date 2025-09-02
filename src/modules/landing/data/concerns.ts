@@ -41,7 +41,7 @@ export const concerns = [
     id: 5,
     title: "Dryness",
     description: "Flaky, tight, or rough skin that craves lasting moisture.",
-    image: "/images/concerns/Dryness.webp",
+    image: "/concern/Dryness.jpg",
     link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Dry")}"]}`,
     bg: "bg-[#F0F0F0]",
   },
