@@ -41,7 +41,7 @@ const LimitedTimeDeals2Section: FC<LimitedTimeDeals2SectionProps> = ({
   return (
     <div className='container  mt-2'>
       <div className='flex items-center  justify-between'>
-        <SectionHeading title='Limited Time Deals' />
+        <SectionHeading title='Best Value Bundles' />
       </div>
 
       <CustomSwiper
