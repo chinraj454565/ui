@@ -1,11 +1,14 @@
-import { getBanner } from "@/modules/banners/queries/get-banner"
+// src/app/product-tag/[slug]/page.tsx
+
 import ProductTagTemplate from "@/modules/product-tag/templates"
-import { BannerEntity } from "@/modules/types/banner"
 import { kyApi } from "@/api/ky-api"
 import { createMetadata } from "@/modules/seo/metadata"
 import { Metadata } from "next"
 import { notFound } from "next/navigation"
 import type { FC } from "react"
+import { Container, Title, Text, Button, Center } from "@mantine/core"
+import { AiOutlineSearch } from "react-icons/ai"
+import Link from "next/link"
 
 interface ProductTagPageProps {
   params: Promise<{
@@ -19,7 +22,6 @@ export const generateMetadata = async ({
   const { slug } = await params
 
   try {
-    // Try to fetch tag details for better metadata
     const tagResponse = await kyApi.tag.findBySlug(slug)
     const tag = tagResponse?.data
 
@@ -33,8 +35,7 @@ export const generateMetadata = async ({
     })
   } catch (error) {
     const title = slug
-      .replace(/-/g, " ")
-      .replace(/\b\w/g, (l) => l.toUpperCase())
+      .replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
     return createMetadata({
       title: `${title} - Products`,
       description: `Browse products tagged with ${title}`,
@@ -45,31 +46,46 @@ export const generateMetadata = async ({
 const ProductTagPage: FC<ProductTagPageProps> = async ({ params }) => {
   const { slug } = await params
 
-  console.log("Tag Slug", slug)
-
   try {
-    // Fetch tag and banner data
-    // const [tagResponse, bannerResponse] = await Promise.allSettled([
-    //   kyApi.tag.findBySlug(slug),
-    //   getBanner(BannerEntity.TAG, slug),
-    // ])
     const tagResponse = await kyApi.tag.findBySlug(slug)
     const tag = tagResponse?.data
 
-    console.log(tag, tag?.banners?.[0])
 
-    if (!tag) {
-      return notFound()
-    }
+
+    const tagTitle = tag &&  tag.title || slug.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
 
     return (
       <>
-        {/* {banner && <TagBanner banner={banner} />} */}
-        <ProductTagTemplate
-          tagSlug={slug}
-          tag={tag}
-          banner={tag?.banners?.[0] || undefined}
-        />
+        {tag ? (
+          <ProductTagTemplate
+            tagSlug={slug}
+            tag={tag}
+            banner={tag?.banners?.[0] || undefined}
+          />
+        ) : (
+          <Container size="sm" style={{ textAlign: 'center', marginTop: '3rem' }}>
+            <Center mb="md">
+              <AiOutlineSearch size={80} color="#adb5bd" />
+            </Center>
+            <Title order={2} style={{ fontWeight: 700 }}>
+              No products found
+            </Title>
+            <Text c="dimmed" size="lg" mt="sm">
+              Sorry, there are no products currently available for your match
+            </Text>
+            <Text c="dimmed" size="md" mt="xs">
+              Please check back later or explore other options.
+            </Text>
+            <Button
+              component={Link}
+              href="/search"
+              mt="lg"
+              variant="light"
+            >
+              Browse All Products
+            </Button>
+          </Container>
+        )}
       </>
     )
   } catch (error) {

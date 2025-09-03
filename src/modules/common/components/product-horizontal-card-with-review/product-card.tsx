@@ -160,7 +160,7 @@ const ProductHorizontalCardWithReview = ({
     <Link
       href={`/product/${product.handle}`}
       target='_blank'
-      className='py-3 block '
+      className='py-3 px-1 block '
     >
       <div className='border-2 w-full border-gray-200 rounded-md shadow-[0_0_20px_rgba(0,0,0,0.1)]'>
         <div className='w-full  bg-white flex flex-row items-center rounded-t-md relative  '>
@@ -169,7 +169,7 @@ const ProductHorizontalCardWithReview = ({
             alt={product.title}
             width={300}
             height={300}
-            className='w-[110px] h-[110px] object-cover rounded-tr-lg rounded-br-lg me-1'
+            className='w-[110px] h-[130px] object-cover rounded-tr-lg rounded-br-lg me-1'
             fit='fill'
             notModal
           />

@@ -23,7 +23,7 @@ const BestReviewedProduct: FC<BestReviewedProductProps> = () => {
       <SectionHeading title='Top Customer Reviews' />
       <CustomSwiper
         swiperSlideProps={{
-          className: "w-[295px] md:[340px] mt-0 sm:mt-6 pr-1 ",
+          className: "w-[295px] md:w-[340px] mt-0 sm:mt-6 pr-1 ",
         }}
         swiperOptions={{
           controller: {
