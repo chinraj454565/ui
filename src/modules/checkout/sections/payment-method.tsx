@@ -79,7 +79,8 @@ const PaymentMethod: FC = () => {
   )
 
   const handleUsePaymentMethod = useCallback(() => {
-    if (selectedPaymentMethod && cart?.id) {
+
+    if (selectedPaymentMethod && cart?.id && cart?.total !== 0) {
       console.log(
         "Attempting to update payment method for cart:",
         cart.id,
