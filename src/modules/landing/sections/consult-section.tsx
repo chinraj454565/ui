@@ -12,11 +12,11 @@ const ConsultSection = () => {
           title='We are here to help you with your skincare'
           className='px-2'
         />
-        <div className='grid grid-cols-1 sm:grid-cols-2 gap-4 mt-4 bg-primaryLight px-4 md:px-0 py-10 md:py-0'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 gap-6 mt-4 bg-primaryLight px-4 md:px-0 py-10 md:py-0'>
           {images.map((src, index) => (
             <div
               key={index}
-              className='bg-white h-[152px] sm:h-[200px] md:h-[200px] lg:h-[300px] relative rounded-primary overflow-hidden'
+              className='bg-white h-[152px] sm:h-[200px] md:h-[200px] lg:h-[323px] relative rounded-primary overflow-hidden'
             >
               <Image
                 src={src}
@@ -24,7 +24,7 @@ const ConsultSection = () => {
                 fill
                 loading='lazy'
                 quality={70}
-                className='object-contain sm:object-cover'
+                // className='object-contain sm:object-cover'
               />
             </div>
           ))}
