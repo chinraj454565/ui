@@ -18,7 +18,7 @@ interface ShopByDiscountSectionProps {}
 
 const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
-  const [selectedDiscount, setSelectedDiscount] = useState(15)
+  const [selectedDiscount, setSelectedDiscount] = useState(10)
 
   const { products, isLoading } = useProducts({
     limit: 50,
@@ -55,6 +55,11 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
           </div>
         </div>
         <div className='mt-4 flex flex-nowrap gap-2 overflow-x-auto'>
+                    <BadgeCustom
+            label='Upto 10% Off'
+            isActive={selectedDiscount == 10}
+            onClick={() => setSelectedDiscount(10)}
+          />
           <BadgeCustom
             label='Upto 15% Off'
             isActive={selectedDiscount == 15}
@@ -65,10 +70,20 @@ const ShopByDiscountSection: FC<ShopByDiscountSectionProps> = () => {
             isActive={selectedDiscount == 20}
             onClick={() => setSelectedDiscount(20)}
           />
+                    <BadgeCustom
+            label='Upto 25% Off'
+            isActive={selectedDiscount == 25}
+            onClick={() => setSelectedDiscount(25)}
+          />
           <BadgeCustom
             label='Upto 30% Off'
             isActive={selectedDiscount == 30}
             onClick={() => setSelectedDiscount(30)}
+          />
+                    <BadgeCustom
+            label='Upto 40% Off'
+            isActive={selectedDiscount == 40}
+            onClick={() => setSelectedDiscount(40)}
           />
         </div>
         <div className='flex flex-col md:flex-row h-auto md:h-[410px]'>
