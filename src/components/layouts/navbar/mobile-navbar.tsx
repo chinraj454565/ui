@@ -332,6 +332,10 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
         )}"]}`,
       },
       {
+        label: "Hair",
+        href: "/search?q=hair",
+      },
+      {
         label: "Men’s Skincare",
         href: `/product-tag/mens-routine`,
       },

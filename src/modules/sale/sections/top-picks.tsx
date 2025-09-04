@@ -27,7 +27,7 @@ const TopPicksSection: FC<TopPicksSectionProps> = () => {
     <div className='container pb-4 my-10'>
       <div className='rounded-lg'>
         <div className='flex justify-between items-center'>
-          <SectionHeading title='Top Picks on Sale' />
+          <SectionHeading title='Top Offers on Sale' />
         </div>
 
         <div className='flex flex-col md:flex-row h-auto md:h-[410px]'>

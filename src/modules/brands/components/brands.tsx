@@ -4,6 +4,7 @@ import Link from "next/link"
 import { useRouter } from "next/navigation"
 import type { FC } from "react"
 import { useBrands } from "../queries/use-brands"
+import SectionHeading from "@/modules/landing/components/section-heading"
 
 interface BrandsProps {}
 
@@ -17,7 +18,11 @@ const Brands: FC<BrandsProps> = () => {
   if (isLoading) return <div>Loading...</div>
 
   return (
+    <div className="container">
+      <SectionHeading title='Top Customer Reviews' className="px-4"/>
+
     <div className='grid lg:grid-cols-5 md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-4 p-4'>
+      
       {brands?.map((brand) => (
         <Link
           href={`/brands/${brand?.handle}`}
@@ -38,6 +43,8 @@ const Brands: FC<BrandsProps> = () => {
         </Link>
       ))}
     </div>
+    </div>
+
   )
 }
 
