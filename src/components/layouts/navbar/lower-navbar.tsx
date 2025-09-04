@@ -331,6 +331,10 @@ const LowerNavbar: FC = () => {
         )}"]}`,
       },
       {
+        label: "Hair",
+        href: "/search?q=hair",
+      },
+      {
         label: "Men’s Skincare",
         href: `/product-tag/mens-routine`,
       },
