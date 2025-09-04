@@ -19,7 +19,7 @@ const Brands: FC<BrandsProps> = () => {
 
   return (
     <div className="container">
-      <SectionHeading title='Top Customer Reviews' className="px-4"/>
+      <SectionHeading title='Explore All Brands' className="px-4"/>
 
     <div className='grid lg:grid-cols-5 md:grid-cols-4 sm:grid-cols-3 grid-cols-2 gap-4 p-4'>
       
