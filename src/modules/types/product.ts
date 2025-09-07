@@ -32,9 +32,8 @@ export interface IProduct {
   updatedAt: string
   status: "ACTIVE" | "INACTIVE" // Assuming other statuses are possible
   userId: string | null
-  productCategoryId: string | null
   productImages: IProductImages[]
-  productCategory: IProductCategory | null
+  productCategories: Array<{ category: IProductCategory }>
   productCollections: IProductCollection[]
 
   productValuesForAttribute: {

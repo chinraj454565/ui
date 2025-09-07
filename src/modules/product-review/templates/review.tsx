@@ -143,8 +143,8 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
                 <Skeleton height={10} width={200} />
               )}
             </p>
-            {product?.productCategory && (
-              <Badge>{product?.productCategory?.name}</Badge>
+            {product?.productCategories?.[0]?.category && (
+              <Badge>{product?.productCategories?.[0]?.category?.name}</Badge>
             )}
 
             <div className='my-3'>

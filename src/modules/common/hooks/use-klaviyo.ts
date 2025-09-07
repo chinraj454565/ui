@@ -70,7 +70,7 @@ interface ProductTrackingData {
   Price?: number;
   CompareAtPrice?: number;
   ProductType?: string | null;
-  ProductCategory?: string | null;
+  ProductCategories?: string[];
   ProductTags?: string;
   ProductDescription?: string | null;
   ProductURL?: string;
@@ -81,7 +81,12 @@ interface ProductTrackingData {
 const convertProductAttributesToCategories = (product: IProduct): string[] => {
   const categories: string[] = [];
 
-  // Add breadcrumb categories if available
+  // For Klaviyo, use brand name as primary category as requested
+  if (product.brand?.title) {
+    categories.push(product.brand.title);
+  }
+
+  // Add breadcrumb categories if available (from productCategories)
   if (product.breadCrumbs && product.breadCrumbs.length > 0) {
     categories.push(
       ...product.breadCrumbs.map((breadcrumb) => breadcrumb.label)
@@ -99,12 +104,13 @@ const convertProductAttributesToCategories = (product: IProduct): string[] => {
     categories.push(...attributeCategories);
   }
 
-  // Add product category if available and not already included
-  if (
-    product.productCategory?.name &&
-    !categories.includes(product.productCategory.name)
-  ) {
-    categories.push(product.productCategory.name);
+  // Add product categories if available and not already included
+  if (product.productCategories && product.productCategories.length > 0) {
+    product.productCategories.forEach((pc) => {
+      if (pc.category?.name && !categories.includes(pc.category.name)) {
+        categories.push(pc.category.name);
+      }
+    });
   }
 
   // Remove duplicates and return
