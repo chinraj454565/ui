@@ -45,7 +45,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
   return (
     <div className='container mt-4 sm:mt-8 mb-0 sm:mb-6'>
       <div className='flex items-center  justify-between'>
-        <SectionHeading title='Our Best seller products' />
+        <SectionHeading title='Our Bestsellers products' />
       </div>
       <div className='mt-4 flex flex-nowrap gap-3 overflow-x-auto pb-2'>
         {[
