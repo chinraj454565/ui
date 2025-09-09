@@ -169,7 +169,7 @@ const ProductHorizontalCardWithReview = ({
             alt={product.title}
             width={300}
             height={300}
-            className='w-[110px] h-[130px] object-cover rounded-tr-lg rounded-br-lg me-1'
+            className='w-[110px] h-[110px] object-cover rounded-tr-lg rounded-br-lg me-1'
             fit='fill'
             notModal
           />
