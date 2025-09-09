@@ -149,27 +149,27 @@ const ProductImages: FC<ProductImagesProps> = () => {
             <SwiperSlide className='w-full max-h-[380px] flex justify-center items-center '>
               <div className='w-full max-h-[380px] aspect-square  rounded-primary flex items-center justify-center bg-white overflow-hidden'>
                 <OImage
-                  src={product?.thumbnail ?? "/no-image.jpg"}
+                  src={currentVariant?.thumbnail ?? "/no-image.jpg"}
                   width={500}
                   height={500}
                   alt={product?.title ?? ""}
-                  className='object-contain w-full h-full p-2'
+                  className='max-h-[380px] object-contain w-full h-full '
                 />
               </div>
             </SwiperSlide>
           ) : (
             product?.thumbnail && (
-              <SwiperSlide className='w-full flex justify-center items-center max-h-[380px] border border-[#C5C5C5]'>
-                <div className='w-full max-h-[380px] aspect-square  rounded-primary flex items-center justify-center bg-white overflow-hidden'>
-                  <OImage
-                    src={product?.thumbnail ?? "/no-image.jpg"}
-                    width={500}
-                    height={500}
-                    alt={product?.title ?? ""}
-                    className='object-contain w-full max-h-[380px] rounded-primary'
-                  />
-                </div>
-              </SwiperSlide>
+            <SwiperSlide className='w-full max-h-[380px] flex justify-center items-center '>
+              <div className='w-full max-h-[380px] aspect-square  rounded-primary flex items-center justify-center bg-white overflow-hidden'>
+                <OImage
+                  src={product?.thumbnail ?? "/no-image.jpg"}
+                  width={500}
+                  height={500}
+                  alt={product?.title ?? ""}
+                  className='max-h-[380px] object-contain w-full h-full '
+                />
+              </div>
+            </SwiperSlide>
             )
           )}
           {thumbnails.map((image) => (
@@ -182,7 +182,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 width={500}
                 height={500}
                 alt={product?.title ?? ""}
-                className=' rounded  w-full   aspect-square object-cover overflow-hidden'
+                className='max-h-[380px] object-contain w-full h-full '
               />
             </SwiperSlide>
           ))}
