@@ -6,7 +6,9 @@ import { LandingSliderClient } from "@/api/clients/LnadingSliderKyClient"
 import Carousel from "../components/carousel"
 import ShopByCategorySection from "../sections/shop-by-category"
 import OffersSection from "../sections/offers"
-
+const CarouselWrapper = dynamic(() => import("../components/carousel-wrapper"), {
+  ssr: false,
+})
 // Lazy load heavier sections
 const CouponSlider = dynamic(() => import("../sections/coupon-slider"))
 const LoginSection = dynamic(() => import("../sections/login"))
@@ -35,11 +37,12 @@ export default async function ModernLandingTemplate({
   posts: WordpressPost[]
 }) {
   const landingSliderClient = new LandingSliderClient()
-  const { data: sliders } = await landingSliderClient.web()
+const { data: sliders = [] } = await landingSliderClient.all()
+
 
   return (
     <div>
-      <Carousel sliders={sliders || []} />
+      <CarouselWrapper sliders={sliders || []} />
       <ShopByCategorySection />
       <OffersSection />
 
