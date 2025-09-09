@@ -6,7 +6,7 @@ import {
   ILandingSlider,
   LandingSliderStatusEnum,
 } from "@/modules/types/landing-slider"
-import { Navigation, Autoplay, Pagination } from "swiper/modules"
+import {  Autoplay, Pagination } from "swiper/modules"
 import { Swiper, SwiperSlide } from "swiper/react"
 import CarouselCard from "./carousel-card"
 
