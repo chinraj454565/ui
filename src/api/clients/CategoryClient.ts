@@ -5,4 +5,10 @@ export class CategoryClient extends CrudClient<ICategory> {
 	constructor() {
 		super('store/product-category');
 	}
+
+	async getParentCategories(params?: any) {
+		return await this.get<ICategory>("/parents", { params })
+	}
+
+
 }
