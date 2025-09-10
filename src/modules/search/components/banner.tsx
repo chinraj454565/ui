@@ -90,7 +90,7 @@ const Banner: FC<BannerProps> = ({ attributes, brands, categories }) => {
 
   return (
     <Box>
-      <Image
+      <OImage
         src={selectedBanner.image}
         alt={"Featured Banner"}
         width={1000}
