@@ -1,50 +1,48 @@
-"use client"
-import { useEffect, useState, type FC } from "react"
+"use client";
+import { useEffect, useState, type FC } from "react";
 
-import { cn } from "@/libs/cn"
+import { cn } from "@/libs/cn";
 import {
   ILandingSlider,
   LandingSliderStatusEnum,
-} from "@/modules/types/landing-slider"
-import {  Autoplay, Pagination } from "swiper/modules"
-import { Swiper, SwiperSlide } from "swiper/react"
-import CarouselCard from "./carousel-card"
+} from "@/modules/types/landing-slider";
+import { Autoplay, Pagination } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import CarouselCard from "./carousel-card";
 
 interface CarouselProps {
-  sliders: Partial<ILandingSlider>[]
+  sliders: Partial<ILandingSlider>[];
   sliderClassName?: string;
 }
 
-const Carousel: FC<CarouselProps> = ({ sliders, sliderClassName = 'w-full h-[200px] md:h-[350px] lg:h-[467px]'}) => {
-  const [isInitialized, setIsInitialized] = useState(false)
+const Carousel: FC<CarouselProps> = ({
+  sliders,
+  sliderClassName = "w-full h-[200px] md:h-[350px] lg:h-[467px]",
+}) => {
+  const [isInitialized, setIsInitialized] = useState(false);
 
   // Filter only active sliders with images and URLs
-  const activeSliders = sliders.filter(
-    (slider) =>
-      slider.status === LandingSliderStatusEnum.ACTIVE &&
-      slider.image &&
-      slider.url
-  )
+  const activeSliders = sliders;
 
   // Clone slides if fewer than 3 to prevent white gaps
   const adjustedSliders =
     activeSliders.length < 3
       ? [...activeSliders, ...activeSliders.slice(0, 3 - activeSliders.length)]
-      : activeSliders
+      : activeSliders;
 
   useEffect(() => {
     const timer = setTimeout(() => {
-      setIsInitialized(true)
-    }, 100)
-    return () => clearTimeout(timer)
-  }, [])
+      setIsInitialized(true);
+    }, 100);
+    return () => clearTimeout(timer);
+  }, []);
 
   if (adjustedSliders.length === 0) {
-    return null
+    return null;
   }
 
   return (
-    <div className='relative w-full my-[6px] container mx-auto pb-8'>
+    <div className="relative w-full my-[6px] container mx-auto pb-8">
       <Swiper
         modules={[Pagination, Autoplay]}
         // navigation
@@ -76,13 +74,13 @@ const Carousel: FC<CarouselProps> = ({ sliders, sliderClassName = 'w-full h-[200
             <CarouselCard
               image={slider.image!}
               link={slider.url!}
-              alt={slider?.title ?? "alt"} 
+              alt={slider?.title ?? "alt"}
             />
           </SwiperSlide>
         ))}
       </Swiper>
     </div>
-  )
-}
+  );
+};
 
-export default Carousel
+export default Carousel;

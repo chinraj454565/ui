@@ -1,18 +1,18 @@
-import { useCartEligibility } from "@/modules/cart/hooks/use-cart-eligibility"
-import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations"
-import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import { useCartStockStatus } from "@/modules/cart/queries/use-cart-stock-status"
-import { IAddress } from "@/modules/types/address"
-import { ICart } from "@/modules/types/cart"
-import { Button, ButtonProps } from "@mantine/core"
-import type { FC } from "react"
-import { toast } from "react-toastify"
-import { useCheckout } from "../providers/checkout-provider"
-import { useCheckoutStore } from "../store/use-checkout-store"
+import { useCartEligibility } from "@/modules/cart/hooks/use-cart-eligibility";
+import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations";
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
+import { useCartStockStatus } from "@/modules/cart/queries/use-cart-stock-status";
+import { IAddress } from "@/modules/types/address";
+import { ICart } from "@/modules/types/cart";
+import { Button, ButtonProps } from "@mantine/core";
+import type { FC } from "react";
+import { toast } from "react-toastify";
+import { useCheckout } from "../providers/checkout-provider";
+import { useCheckoutStore } from "../store/use-checkout-store";
 
 interface OrderButtonProps extends ButtonProps {
-  cart: ICart
-  onPlaceOrder: () => void
+  cart: ICart;
+  onPlaceOrder: () => void;
 }
 
 const OrderButton: FC<OrderButtonProps> = ({
@@ -20,14 +20,14 @@ const OrderButton: FC<OrderButtonProps> = ({
   onPlaceOrder,
   ...props
 }) => {
-  console.log("[OrderButton] Rendering with cart:", cart)
+  console.log("[OrderButton] Rendering with cart:", cart);
 
-  const { isEligibleForCheckout } = useCartEligibility()
+  const { isEligibleForCheckout } = useCartEligibility();
   const { data: stockStatus, isLoading: stockStatusLoading } =
-    useCartStockStatus({ cartId: cart.id })
-  const { handleAddressSelection } = useCartManager()
-  const { updatePaymentMethodMutation } = useCartMutations(cart?.id)
-  const { setPaymentMethodSelected } = useCheckout()
+    useCartStockStatus({ cartId: cart.id });
+  const { handleAddressSelection } = useCartManager();
+  const { updatePaymentMethodMutation } = useCartMutations(cart?.id);
+  const { setPaymentMethodSelected, isPaymentMethodValid } = useCheckout();
   const {
     currentStep,
     selectedAddress,
@@ -41,7 +41,7 @@ const OrderButton: FC<OrderButtonProps> = ({
     setEditingPaymentMethod,
     setShowAddressList,
     internallyEditingAddress,
-  } = useCheckoutStore()
+  } = useCheckoutStore();
 
   console.log("[OrderButton] Current state:", {
     currentStep,
@@ -53,7 +53,7 @@ const OrderButton: FC<OrderButtonProps> = ({
     tempSelectedId,
     internallyEditingAddress,
     isEligibleForCheckout,
-  })
+  });
 
   const getButtonText = () => {
     console.log("[OrderButton] Getting button text with state:", {
@@ -63,38 +63,38 @@ const OrderButton: FC<OrderButtonProps> = ({
       editingPaymentMethod,
       isEligibleForCheckout,
       selectedAddress,
-    })
+    });
 
     if (editingAddress) {
-      return tempSelectedId ? "Use this address" : "Select an address"
+      return tempSelectedId ? "Use this address" : "Select an address";
     }
 
     if (currentStep === "payment" && selectedPaymentMethod) {
-      return "Use this payment method"
+      return "Use this payment method";
     }
 
     if (editingPaymentMethod) {
       return selectedPaymentMethod
         ? "Use this payment method"
-        : "Select payment method"
+        : "Select payment method";
     }
 
     if (currentStep === "review" && isEligibleForCheckout) {
-      return "Place your order"
+      return "Place your order";
     }
 
     if (currentStep === "shipping") {
-      return selectedAddress ? "Continue to payment" : "Select address"
+      return selectedAddress ? "Continue to payment" : "Select address";
     }
 
     if (currentStep === "payment") {
       return selectedPaymentMethod
         ? "Continue to review"
-        : "Select payment method"
+        : "Select payment method";
     }
 
-    return "Proceed to checkout"
-  }
+    return "Proceed to checkout";
+  };
 
   const handleButtonClick = async () => {
     console.log("[OrderButton] Button clicked with state:", {
@@ -104,26 +104,29 @@ const OrderButton: FC<OrderButtonProps> = ({
       selectedPaymentMethod,
       isEligibleForCheckout,
       selectedAddress,
-    })
+    });
 
     if (editingAddress) {
-      if (!tempSelectedId) return
+      if (!tempSelectedId) return;
 
       try {
         console.log(
           "[OrderButton] Updating shipping address with id:",
           tempSelectedId
-        )
-        await handleAddressSelection({ id: tempSelectedId } as IAddress)
-        setEditingAddress(false)
-        setShowAddressList(false)
-        setCurrentStep(cart?.paymentMethod ? "review" : "payment")
-        console.log("[OrderButton] Successfully updated shipping address")
+        );
+        await handleAddressSelection({ id: tempSelectedId } as IAddress);
+        setEditingAddress(false);
+        setShowAddressList(false);
+        setCurrentStep(cart?.paymentMethod ? "review" : "payment");
+        console.log("[OrderButton] Successfully updated shipping address");
       } catch (error) {
-        console.error("[OrderButton] Failed to update shipping address:", error)
-        toast.error("Failed to update shipping address")
+        console.error(
+          "[OrderButton] Failed to update shipping address:",
+          error
+        );
+        toast.error("Failed to update shipping address");
       }
-      return
+      return;
     }
 
     if (currentStep === "payment" && selectedPaymentMethod) {
@@ -131,64 +134,64 @@ const OrderButton: FC<OrderButtonProps> = ({
         console.log(
           "[OrderButton] Updating payment method:",
           selectedPaymentMethod
-        )
-        await updatePaymentMethodMutation.mutateAsync(selectedPaymentMethod)
-        setPaymentMethodSelected(selectedPaymentMethod)
-        setEditingPaymentMethod(false)
-        setCurrentStep("review")
-        console.log("[OrderButton] Successfully updated payment method")
+        );
+        await updatePaymentMethodMutation.mutateAsync(selectedPaymentMethod);
+        setPaymentMethodSelected(selectedPaymentMethod);
+        setEditingPaymentMethod(false);
+        setCurrentStep("review");
+        console.log("[OrderButton] Successfully updated payment method");
       } catch (error) {
-        console.error("[OrderButton] Failed to update payment method:", error)
-        toast.error("Failed to update payment method")
+        console.error("[OrderButton] Failed to update payment method:", error);
+        toast.error("Failed to update payment method");
       }
-      return
+      return;
     }
 
     if (currentStep === "review" && isEligibleForCheckout) {
-      console.log("[OrderButton] Placing order")
-      onPlaceOrder()
-      return
+      console.log("[OrderButton] Placing order");
+      onPlaceOrder();
+      return;
     }
 
     if (currentStep === "shipping" && selectedAddress) {
-      console.log("[OrderButton] Moving to payment step")
-      setCurrentStep("payment")
-      return
+      console.log("[OrderButton] Moving to payment step");
+      setCurrentStep("payment");
+      return;
     }
 
     if (currentStep === "payment" && selectedPaymentMethod) {
-      console.log("[OrderButton] Moving to review step")
-      setCurrentStep("review")
-      return
+      console.log("[OrderButton] Moving to review step");
+      setCurrentStep("review");
+      return;
     }
-  }
+  };
 
   const isButtonDisabled = () => {
     const disabled = (() => {
       if (editingAddress) {
-        return !tempSelectedId
+        return !tempSelectedId;
       }
 
       if (editingPaymentMethod) {
-        return !selectedPaymentMethod
+        return !selectedPaymentMethod;
       }
 
       if (currentStep === "payment") {
-        return !selectedPaymentMethod
+        return !selectedPaymentMethod;
       }
 
       if (currentStep === "shipping") {
-        return !selectedAddress && !tempSelectedId
+        return !selectedAddress && !tempSelectedId;
       }
 
       if (currentStep === "review") {
         return (
-          !isEligibleForCheckout || !selectedAddress || !selectedPaymentMethod
-        )
+          !isEligibleForCheckout || !selectedAddress || !isPaymentMethodValid
+        );
       }
 
-      return true
-    })()
+      return true;
+    })();
 
     console.log("[OrderButton] Button disabled state:", {
       disabled,
@@ -199,23 +202,23 @@ const OrderButton: FC<OrderButtonProps> = ({
       selectedAddress,
       tempSelectedId,
       isEligibleForCheckout,
-    })
+    });
 
-    return disabled
-  }
+    return disabled;
+  };
 
   if (isCreatingAddress || internallyEditingAddress) {
-    console.log("[OrderButton] Rendering null due to address creation/editing")
-    return null
+    console.log("[OrderButton] Rendering null due to address creation/editing");
+    return null;
   }
 
-  const buttonText = getButtonText()
-  const buttonDisabled = isButtonDisabled()
+  const buttonText = getButtonText();
+  const buttonDisabled = isButtonDisabled();
 
   console.log("[OrderButton] Final render state:", {
     buttonText,
     buttonDisabled,
-  })
+  });
 
   return (
     <Button
@@ -227,7 +230,7 @@ const OrderButton: FC<OrderButtonProps> = ({
         ? "Some items are Sold out"
         : buttonText}
     </Button>
-  )
-}
+  );
+};
 
-export default OrderButton
+export default OrderButton;
