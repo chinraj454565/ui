@@ -2,25 +2,26 @@ import Image from "next/image"
 import Link from "next/link"
 import { FC } from "react"
 import SectionHeading from "../components/section-heading"
+import OImage from "@/modules/common/components/o-image"
 
 const mustHave = [
   {
     id: 1,
-    image: "/images/must-have/mh-1.png",
+    image: "/static-assets/must-have/1.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/product/isntree-hyaluronic-acid-watery-sun-gel-spf-50-pa-50ml",
   },
   {
     id: 2,
-    image: "/images/must-have/mh-2.png",
+    image: "/static-assets/must-have/2.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/search?q=&sortBy=new",
   },
   {
     id: 3,
-    image: "/images/must-have/mh-3.png",
+    image: "/static-assets/must-have/3.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/product/brightening-trio",
@@ -44,12 +45,11 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Image
+            <OImage
               src={item.image}
               alt={item.title}
               width={1000}
               height={1000}
-              loading="lazy"
               quality={60}
               className="w-full h-full object-cover rounded-lg mb-5 md:mb-0 cursor-pointer"
             />

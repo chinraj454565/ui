@@ -1,3 +1,4 @@
+import OImage from "@/modules/common/components/o-image";
 import Image from "next/image";
 import Link from "next/link";
 import type { FC } from "react";
@@ -15,11 +16,11 @@ const CarouselCard: FC<CarouselCardProps> = ({ image, link, alt }) => {
       target="_blank"
       className="block w-full h-full rounded-lg overflow-hidden transition-all duration-300 "
     >
-      <Image
+      <OImage
         src={image}
         alt={alt}
-        width={1911}
-        height={672}
+        width={1240}
+        height={296}
         className="w-full h-full  rounded-lg"
       />
     </Link>

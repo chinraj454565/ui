@@ -1,3 +1,4 @@
+import OImage from "@/modules/common/components/o-image"
 import Image from "next/image"
 import Link from "next/link"
 import { FC } from "react"
@@ -22,7 +23,7 @@ const SwiperSkinCareCard: FC<SwiperSkinCareCardProps> = ({
       className='w-[240px] h-[300px] block bg-white overflow-hidden shadow-faint rounded-lg'
     >
       <div className='h-[200px] relative '>
-        <Image src={image} alt={name} fill className='object-contain p-4' />
+        <OImage src={image} alt={name} width={240} height={200} className='object-contain p-4' />
         {/* Overlay */}
         <div className='absolute inset-0 bg-black/25 '></div>
       </div>

@@ -63,7 +63,7 @@ const Carousel: FC<CarouselProps> = ({ sliders }) => {
           <SwiperSlide
             key={`${slider.id}-${index}`}
             className={cn(
-              "w-full h-[200px] md:h-[350px] lg:h-[467px]",
+              "w-full aspect-[1240/296]",
               isInitialized ? "transition-all duration-300" : ""
             )}
           >

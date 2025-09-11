@@ -11,17 +11,17 @@ import ShopByConcern from "../sections/shop-by-conserts"
 import BrandsToKnow from "../sections/brands-you-know"
 import ConsultSection from "../sections/consult-section"
 import NotSeeingResults from "../sections/quiz-section"
+import {categorySliders} from '../data/sliders'
 
 interface CategoryTemplateProps {}
 
 const CategoryTemplate: FC<CategoryTemplateProps> = async () => {
-  const landingSliderClient = new LandingSliderClient()
-  const { data: sliders } = await landingSliderClient.all()
+
 
   return (
     <div className='container'>
       <CategoryIntro />
-      <Carousel sliders={sliders || []} />
+      <Carousel sliderClassName="w-full aspect-[1240/467]" sliders={categorySliders || []} />
       <TopCategorySection />
       <TrendingOffersSection />
       <SkinCareIconsSection />

@@ -11,10 +11,11 @@ import { Swiper, SwiperSlide } from "swiper/react"
 import CarouselCard from "./carousel-card"
 
 interface CarouselProps {
-  sliders: ILandingSlider[]
+  sliders: Partial<ILandingSlider>[]
+  sliderClassName?: string;
 }
 
-const Carousel: FC<CarouselProps> = ({ sliders }) => {
+const Carousel: FC<CarouselProps> = ({ sliders, sliderClassName = 'w-full h-[200px] md:h-[350px] lg:h-[467px]'}) => {
   const [isInitialized, setIsInitialized] = useState(false)
 
   // Filter only active sliders with images and URLs
@@ -68,14 +69,14 @@ const Carousel: FC<CarouselProps> = ({ sliders }) => {
           <SwiperSlide
             key={`${slider.id}-${index}`}
             className={cn(
-              "w-full h-[200px] md:h-[350px] lg:h-[467px]",
+              sliderClassName,
               isInitialized ? "transition-all duration-300" : ""
             )}
           >
             <CarouselCard
               image={slider.image!}
               link={slider.url!}
-              alt={slider.title}
+              alt={slider?.title ?? "alt"} 
             />
           </SwiperSlide>
         ))}

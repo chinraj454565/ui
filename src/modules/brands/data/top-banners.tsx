@@ -8,27 +8,27 @@ export interface BrandBanner {
 export const brandBanners: BrandBanner[] = [
   {
     id: "brand-banner1",
-    image: "/brands/banner1.png",
-    link: "/brands/ilimi",
+    image: "/static-assets/brands-banners/1.jpg",
+    link: "/brands",
   },
   {
     id: "brand-banner2",
-    image: "/brands/banner2.png",
-    link: "/brands/isntree",
+    image: "/static-assets/brands-banners/2.jpg",
+    link: "/brands",
   },
   {
     id: "brand-banner3",
-    image: "/brands/banner3.png",
-    link: "/brands/dear-klairs",
+    image: "/static-assets/brands-banners/3.jpg",
+    link: "/brands",
   },
   {
     id: "brand-banner4",
-    image: "/brands/banner4.png",
-    link: "/brands/medicube",
+    image: "/static-assets/brands-banners/4.jpg",
+    link: "/brands",
   },
   {
     id: "brand-banner5",
-    image: "/brands/banner5.png",
-    link: "/brands/numbuzin",
+    image: "/static-assets/brands-banners/5.jpg",
+    link: "/brands",
   },
 ]

@@ -6,9 +6,7 @@ export const concerns = [
     title: "Acne Prone Skin",
     description: "Breakouts, clogged pores, and spots that just won’t go away.",
     image: "/concern/acne.jpg",
-    link: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-      "Best Acne Spots Treatment"
-    )}"]}`,
+    link: `/product-category/acne`,
     bg: "bg-[#EFF2EB]",
   },
   {

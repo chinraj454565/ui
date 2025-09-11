@@ -18,12 +18,12 @@ const SkinCareIconsSection: FC<SkinCareIconsSectionProps> = () => {
     <div className='container'>
       <div className='flex items-center  justify-between'>
         <SectionHeading title='Skincare Icons of Beauty Barn' />
-        <Link
+        {/* <Link
           href='/categories'
           className='flex items-center gap-2 font-medium'
         >
           View all <LuChevronRight />
-        </Link>
+        </Link> */}
       </div>
       <CustomSwiper
         swiperSlideProps={{ className: "w-[240px] mb-8 mt-4" }}

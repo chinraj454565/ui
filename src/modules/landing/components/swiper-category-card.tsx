@@ -1,3 +1,4 @@
+import OImage from "@/modules/common/components/o-image"
 import Image from "next/image"
 import Link from "next/link"
 import { FC } from "react"
@@ -19,7 +20,7 @@ const SwiperCategoryCard: FC<SwiperCategoryCardProps> = ({
       target='_blank'
       className='w-[220px] h-[220px] block bg-white shadow-faint rounded-lg'
     >
-      <Image
+      <OImage
         src={image}
         alt={`Shop ${name} category`}
         width={220}
