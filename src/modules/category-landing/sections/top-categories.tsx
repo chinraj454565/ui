@@ -1,10 +1,10 @@
 "use client"
 import CustomSwiper from "@/modules/common/components/custom-swiper"
 import SectionHeading from "@/modules/landing/components/section-heading"
-import SwiperCategoryCard from "@/modules/landing/components/swiper-category-card"
 import { FC, useState } from "react"
 import { default as DSwiper } from "swiper"
 import { useParentCategory } from "../queries/use-parent-categories"
+import SwiperCategoryCard from "../components/swiper-category-card"
 
 interface TopCategorySectionProps { }
 

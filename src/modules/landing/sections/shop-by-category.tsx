@@ -41,7 +41,7 @@ const ShopByCategorySection: FC<ShopByCategorySectionProps> = () => {
             name={category.name || ""}
             url={
               index === 4
-                ? "/product-tag/travel-kits-minis"
+                ? "/product-tag/trending-now"
                 : category.url || ""
             }
           />
