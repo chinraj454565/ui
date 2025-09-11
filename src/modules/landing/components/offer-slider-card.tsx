@@ -1,43 +1,43 @@
-import { Button } from "@mantine/core"
-import Image from "next/image"
-import Link from "next/link"
-import { FC } from "react"
-import { LuArrowRight } from "react-icons/lu"
+import OImage from "@/modules/common/components/o-image";
+import { Button } from "@mantine/core";
+import Image from "next/image";
+import Link from "next/link";
+import { FC } from "react";
+import { LuArrowRight } from "react-icons/lu";
 
 interface OfferSliderCardProps {
-  image: string
-  url: string
+  image: string;
+  url: string;
 }
 
 const OfferSliderCard: FC<OfferSliderCardProps> = ({ image, url }) => {
   return (
     <Link
       href={url}
-      target='_blank'
-      className='w-[360px] block bg-white relative shadow-xl rounded-lg'
+      target="_blank"
+      className="w-[360px] block bg-white relative shadow-xl rounded-lg"
       prefetch={false}
     >
-      <Image
+      <OImage
         src={image}
         alt={`${image} image`}
         width={360}
         height={360}
-        loading='lazy'
         quality={60}
-        className='w-[360px] h-[360px] object-cover rounded-t-lg'
+        className="w-[360px] h-[360px] object-cover rounded-t-lg"
       />
 
       <Button
-        className='!w-[60px] !py-2'
-        radius='xl'
-        size='xs'
-        aria-label='Go to offer page'
+        className="!w-[60px] !py-2"
+        radius="xl"
+        size="xs"
+        aria-label="Go to offer page"
         style={{ position: "absolute", bottom: "12px", left: "12px" }}
       >
         <LuArrowRight size={19} strokeWidth={3} />
       </Button>
     </Link>
-  )
-}
+  );
+};
 
-export default OfferSliderCard
+export default OfferSliderCard;
