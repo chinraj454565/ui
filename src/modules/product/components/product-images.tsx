@@ -138,7 +138,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
       <div className='flex-1   lg:w-[415px] max-w-full max-h-[380px] mx-auto flex items-center justify-center relative '>
         {/* Main Image Swiper */}
         <Swiper
-          className='w-full max-h-[380px] flex items-center justify-center relative border border-[#C5C5C5] rounded-primary'
+          className='w-full max-h-[368px] flex items-center justify-center relative border border-[#C5C5C5] rounded-primary'
           modules={[Navigation]}
           navigation={false}
           onSwiper={(swiper) => setSwiperRef(swiper)}
