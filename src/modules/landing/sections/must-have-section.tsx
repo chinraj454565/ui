@@ -1,32 +1,32 @@
-import Image from "next/image"
-import Link from "next/link"
-import { FC } from "react"
-import SectionHeading from "../components/section-heading"
-import OImage from "@/modules/common/components/o-image"
+import Image from "next/image";
+import Link from "next/link";
+import { FC } from "react";
+import SectionHeading from "../components/section-heading";
+import OImage from "@/modules/common/components/o-image";
 
 const mustHave = [
   {
     id: 1,
-    image: "/static-assets/must-have/1.jpg",
+    image: "/static/must-have/1.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/product/isntree-hyaluronic-acid-watery-sun-gel-spf-50-pa-50ml",
   },
   {
     id: 2,
-    image: "/static-assets/must-have/2.jpg",
+    image: "/static/must-have/2.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/search?q=&sortBy=new",
   },
   {
     id: 3,
-    image: "/static-assets/must-have/3.jpg",
+    image: "/static/must-have/3.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/product/brightening-trio",
   },
-]
+];
 
 interface MustHaveSectionProps {}
 
@@ -57,7 +57,7 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default MustHaveSection
+export default MustHaveSection;

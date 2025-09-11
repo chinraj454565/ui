@@ -58,7 +58,9 @@ const OImage: FC<OImageProps> = ({
           }}
           className={cn("w-full h-full rounded-md", className)}
           height={height}
-          loader={({ src, width, quality }) => src}
+          loader={({ src, width, quality }) =>
+            wsrvLoader({ src, width, quality, height, fit, a, blur, output })
+          }
           onError={(e) => {
             console.log(e);
             setHasError(true);
