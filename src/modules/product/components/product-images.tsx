@@ -74,7 +74,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
           onSlideChange={(swiper) => setCurrentImage(swiper.activeIndex)}
           spaceBetween={5}
           direction='vertical'
-          className='h-[380px]'
+          className='h-[368px]'
         >
           {currentVariant?.thumbnail ? (
             <SwiperSlide className='w-[80px] h-[80px] hover:cursor-pointer'>
