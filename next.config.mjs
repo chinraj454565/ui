@@ -1,8 +1,8 @@
-import bundleAnalyzer from "@next/bundle-analyzer"
+import bundleAnalyzer from "@next/bundle-analyzer";
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
-})
+});
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -32,6 +32,9 @@ const nextConfig = {
       {
         hostname: "eu2.contabostorage.com",
       },
+      {
+        hostname: "beautybarn.blr1.digitaloceanspaces.com",
+      },
     ],
   },
   headers: async () => [
@@ -48,18 +51,20 @@ const nextConfig = {
   productionBrowserSourceMaps: false,
   swcMinify: true,
   rewrites: async () => {
-    console.log('NEXT_PUBLIC_API_URL:', process.env.NEXT_PUBLIC_API_URL);
+    console.log("NEXT_PUBLIC_API_URL:", process.env.NEXT_PUBLIC_API_URL);
     return [
       {
         source: "/api/v1/:path*",
-        destination: `${process.env.NEXT_PUBLIC_API_URL || 'http://localhost:4321'}/:path*`,
+        destination: `${
+          process.env.NEXT_PUBLIC_API_URL || "http://localhost:4321"
+        }/:path*`,
       },
       {
         source: "/klaviyo/js/:klaviyoPublicKey",
         destination:
           "https://static.klaviyo.com/onsite/js/:klaviyoPublicKey/klaviyo.js",
       },
-    ]
+    ];
   },
   experimental: {
     optimizePackageImports: ["@mantine/core", "@mantine/hooks"],
@@ -71,6 +76,6 @@ const nextConfig = {
       ],
     },
   },
-}
+};
 
-export default withBundleAnalyzer(nextConfig)
+export default withBundleAnalyzer(nextConfig);
