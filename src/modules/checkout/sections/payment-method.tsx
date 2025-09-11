@@ -79,8 +79,17 @@ const PaymentMethod: FC = () => {
   )
 
   const handleUsePaymentMethod = useCallback(() => {
+    // If cart total is 0, no payment method is needed - proceed directly to review
+    if (cart?.total === 0) {
+      console.log("Cart total is 0, proceeding to review without payment method")
+      setCurrentStep("review")
+      setEditingPaymentMethod(false)
+      toast.success("Proceeding to review")
+      return
+    }
 
-    if (selectedPaymentMethod && cart?.id && cart?.total !== 0) {
+    // For non-zero totals, payment method is required
+    if (selectedPaymentMethod && cart?.id) {
       console.log(
         "Attempting to update payment method for cart:",
         cart.id,
@@ -108,6 +117,7 @@ const PaymentMethod: FC = () => {
         {
           cartId: cart?.id,
           selectedPaymentMethod,
+          cartTotal: cart?.total,
         }
       )
       toast.error("Cannot update payment method: cart information is missing")
@@ -115,6 +125,7 @@ const PaymentMethod: FC = () => {
   }, [
     selectedPaymentMethod,
     cart?.id,
+    cart?.total,
     updatePaymentMethodMutation,
     setCurrentStep,
     setEditingPaymentMethod,

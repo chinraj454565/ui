@@ -79,12 +79,12 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
       <div className='container hidden lg:block'>
         <div className='flex flex-col lg:flex-row gap-6 items-start'>
           {/* LEFT COLUMN - sticky */}
-          <div className='lg:w-1/2 lg:sticky lg:top-40 self-start'>
+          <div className='lg:w-1/2 xl:w-[42%] lg:sticky lg:top-40 self-start'>
             <ProductImages />
           </div>
 
           {/* RIGHT COLUMN - scrollable */}
-          <div className='lg:w-1/2'>
+          <div className='lg:w-1/2 xl:w-[58%]'>
             <ProductDetail />
             <div className='mt-6'>
               <ProductDescription />
