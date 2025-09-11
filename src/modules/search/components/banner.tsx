@@ -1,3 +1,4 @@
+import OImage from "@/modules/common/components/o-image"
 import { BannerEntity } from "@/modules/types/banner"
 import { Box } from "@mantine/core"
 import Image from "next/image"
