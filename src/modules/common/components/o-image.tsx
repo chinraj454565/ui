@@ -46,7 +46,8 @@ const OImage: FC<OImageProps> = ({
   return (
     <>
       <Box className={cn("relative", className)}>
-        <NextImage
+        <Image
+          component={NextImage}
           src={url}
           ref={ref}
           width={width}
@@ -57,9 +58,7 @@ const OImage: FC<OImageProps> = ({
           }}
           className={cn("w-full h-full rounded-md", className)}
           height={height}
-          // loader={({ src, width, quality }) =>
-          //   wsrvLoader({ src, width, quality, height, fit, a, blur, output })
-          // }
+          loader={({ src, width, quality }) => src}
           onError={(e) => {
             console.log(e);
             setHasError(true);
