@@ -15,7 +15,7 @@ export const shopByCategories = [
   },
   {
     id: 3,
-    name: "Wedding Glow Kits",
+    name: "Bridal Glow Kits",
     image: "/images/shop-by-category/3.jpg",
     url: "/product-tag/bridal-glow-kits",
   },

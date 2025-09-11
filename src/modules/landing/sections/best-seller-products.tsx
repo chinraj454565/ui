@@ -45,7 +45,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
   return (
     <div className='container mt-4 sm:mt-8 mb-0 sm:mb-6'>
       <div className='flex items-center  justify-between'>
-        <SectionHeading title='Our Bestsellers' />
+        <SectionHeading title='K-Beauty Bestsellers' />
       </div>
       <div className='mt-4 flex flex-nowrap gap-3 overflow-x-auto pb-2'>
         {[
@@ -64,6 +64,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
           { label: "Makeup & Tools", value: "makeup-tools" },
           { label: "Exfoliators", value: "exfoliators" },
           { label: "Sunscreen", value: "sunscreen" },
+          { label: "All", value: "all" },
         ].map(({ label, value }) => (
           <BadgeCustom
             key={value}

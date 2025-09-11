@@ -1,4 +1,5 @@
 import Image from "next/image"
+import Link from "next/link"
 import { FC } from "react"
 import SectionHeading from "../components/section-heading"
 
@@ -8,18 +9,21 @@ const mustHave = [
     image: "/images/must-have/mh-1.png",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
+    url: "/product/isntree-hyaluronic-acid-watery-sun-gel-spf-50-pa-50ml",
   },
   {
     id: 2,
     image: "/images/must-have/mh-2.png",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
+    url: "/search?q=&sortBy=new",
   },
   {
     id: 3,
     image: "/images/must-have/mh-3.png",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
+    url: "/product/brightening-trio",
   },
 ]
 
@@ -27,23 +31,29 @@ interface MustHaveSectionProps {}
 
 const MustHaveSection: FC<MustHaveSectionProps> = () => {
   return (
-    <div className='container mt-4 md:mt-10'>
-      <div className='flex items-center justify-between'>
+    <div className="container mt-4 md:mt-10">
+      <div className="flex items-center justify-between">
         <SectionHeading title={"Korea's Most Popular"} />
       </div>
 
-      <div className='md:grid md:grid-cols-3 gap-6 lg:gap-8 mt-3'>
+      <div className="md:grid md:grid-cols-3 gap-6 lg:gap-8 mt-3">
         {mustHave.map((item) => (
-          <Image
+          <Link
             key={item.id}
-            src={item.image}
-            alt={item.title}
-            width={1000}
-            height={1000}
-            loading='lazy'
-            quality={60}
-            className='w-full h-full object-cover rounded-lg mb-5 md:mb-0'
-          />
+            href={item.url}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Image
+              src={item.image}
+              alt={item.title}
+              width={1000}
+              height={1000}
+              loading="lazy"
+              quality={60}
+              className="w-full h-full object-cover rounded-lg mb-5 md:mb-0 cursor-pointer"
+            />
+          </Link>
         ))}
       </div>
     </div>

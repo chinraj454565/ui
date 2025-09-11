@@ -3,28 +3,28 @@ import Link from "next/link"
 
 const budgetItems = [
   {
-    title: "Pocket Friendly Essential",
-    price: "₹299",
+    title: "Pocket Friendly Essential 99",
+    price: "₹99",
     bg: "#FCE1D380",
-    url: "/search?maxPrice=299",
+    url: "/product-tag/budget-glow-99-999/",
   },
   {
-    title: "Everyday Beauty Steals",
-    price: "₹499",
-    bg: "#F6E4E8",
-    url: "/search?maxPrice=499",
-  },
-  {
-    title: "K-Beauty Bestsellers",
+    title: "Everyday Beauty Steals 999",
     price: "₹999",
-    bg: "#FCE1D380",
-    url: "/search?maxPrice=999",
+    bg: "#F6E4E8",
+    url: "/sproduct-tag/bestselling-skincare-under-999",
   },
   {
-    title: "Glow Routine  Picks",
+    title: "K-Beauty Bestsellers 1999",
     price: "₹1999",
+    bg: "#FCE1D380",
+    url: "/product-tag/bestseller",
+  },
+  {
+    title: "Glow Routine Picks 2999",
+    price: "₹2999",
     bg: "#F6E4E8",
-    url: "/search?maxPrice=1999",
+    url: "/sproduct-tag/bundles",
   },
 ]
 

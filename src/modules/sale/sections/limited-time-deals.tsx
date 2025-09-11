@@ -6,6 +6,7 @@ import CustomSwiper from "@/modules/common/components/custom-swiper"
 import ProductCard from "@/modules/common/components/product-card/product-card"
 import ProductCardLoader from "@/modules/common/components/product-card/product-card-loader"
 import SectionHeading from "@/modules/landing/components/section-heading"
+import { useSearchProducts } from "@/modules/old-search/queries/use-search"
 import { useProducts } from "@/modules/product/queries/use-products"
 import SearchCard from "@/modules/search/components/search-card"
 import { Avatar } from "@mantine/core"
@@ -16,13 +17,11 @@ import { default as DSwiper } from "swiper"
 interface LimitedTimeDealsSectionProps {}
 
 const LimitedTimeDealsSection: FC<LimitedTimeDealsSectionProps> = () => {
-  const { products, isLoading } = useProducts({
-    limit: 10,
-    search: "",
-    searchFields: "",
-    sort: "relevance",
+  const { data: products, isLoading } = useSearchProducts({
+    limit: "10",
+    page: "1",
+    tag: "limited-time-freebies",
   })
-
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
 
   return (
@@ -54,7 +53,7 @@ const LimitedTimeDealsSection: FC<LimitedTimeDealsSectionProps> = () => {
                 ? Array.from({ length: 10 }).map((_, index) => {
                     return <ProductCardLoader key={index} />
                   })
-                : products?.map((product, index) => {
+                : products?.pages[0].data?.data?.products?.map((product, index) => {
                     const bgColor = buttonColors[index % buttonColors.length]
 
                     return (

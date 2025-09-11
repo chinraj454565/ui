@@ -5,6 +5,8 @@ import CustomSwiper from "@/modules/common/components/custom-swiper"
 import ProductCard from "@/modules/common/components/product-card/product-card"
 import ProductCardLoader from "@/modules/common/components/product-card/product-card-loader"
 import { useProducts } from "@/modules/product/queries/use-products"
+import { useSearchProducts } from "@/modules/search/queries/use-search"
+import { IProduct } from "@/modules/types/product"
 import { Avatar } from "@mantine/core"
 import Link from "next/link"
 import { FC, useState } from "react"
@@ -13,16 +15,15 @@ import { default as DSwiper } from "swiper"
 interface OffersSectionProps {}
 
 const OffersSection: FC<OffersSectionProps> = () => {
-  const { products, isLoading } = useProducts({
-    limit: 10,
-    search: "axis",
-    searchFields: "title",
-    sort: "reviewsCount:desc",
+  const { data: products, isLoading } = useSearchProducts({
+    limit: "10",
+    page: "1",
+    tag: "hot-deals",
   })
 
   const { data: brands } = useBrands({
-    limit: 3,
-    page: 2,
+    limit: 10,
+    page: 1,
   })
 
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
@@ -38,7 +39,7 @@ const OffersSection: FC<OffersSectionProps> = () => {
             </h2>
             <div className='relative h-full'>
               <p className='text-4xl p-3 font-semibold text-left text-black block md:hidden'>
-                Deals of the week
+                Deals of the Week
               </p>
               <p className='text-4xl p-3 font-semibold text-left text-black hidden md:block'>
                 Deals
@@ -90,7 +91,7 @@ const OffersSection: FC<OffersSectionProps> = () => {
                 ? Array.from({ length: 10 }).map((_, index) => (
                     <ProductCardLoader key={index} />
                   ))
-                : products?.map((product) => (
+                : products?.pages[0].data?.data?.products.map((product:IProduct) => (
                     <ProductCard key={product.id} product={product} />
                   )) || []}
             </CustomSwiper>

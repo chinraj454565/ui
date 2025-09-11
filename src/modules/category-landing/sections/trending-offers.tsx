@@ -4,6 +4,7 @@ import ProductHorizontalCard from "@/modules/common/components/product-horizonta
 import ProductHorizontalCardLoader from "@/modules/common/components/product-horizontal-card/product-card-loader"
 import SectionHeading from "@/modules/landing/components/section-heading"
 import { useProducts } from "@/modules/product/queries/use-products"
+import { useSearchProducts } from "@/modules/search/queries/use-search"
 import { IProduct } from "@/modules/types/product"
 import Link from "next/link"
 import { FC, useState } from "react"
@@ -15,11 +16,10 @@ interface TrendingOffersSectionProps {}
 const TrendingOffersSection: FC<TrendingOffersSectionProps> = () => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
 
-  const { products, isLoading } = useProducts({
-    limit: 10,
-    page: 1,
-    search: "?tag=Offers",
-    sort: "relevance",
+  const { data: products, isLoading } = useSearchProducts({
+    limit: "10",
+    page: "1",
+    tag: "trending-now",
   })
 
   const bgColors = [
@@ -56,7 +56,7 @@ const TrendingOffersSection: FC<TrendingOffersSectionProps> = () => {
           ? Array.from({ length: 10 }).map((_, index) => (
               <ProductHorizontalCardLoader key={index} />
             ))
-          : products?.map((product: IProduct, index: number) => (
+                : products?.pages[0].data?.data?.products.map((product:IProduct,index:number) => (
               <ProductHorizontalCard
                 key={index}
                 product={product}
