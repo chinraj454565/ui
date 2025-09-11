@@ -46,8 +46,7 @@ const OImage: FC<OImageProps> = ({
   return (
     <>
       <Box className={cn("relative", className)}>
-        <Image
-          component={NextImage}
+        <NextImage
           src={url}
           ref={ref}
           width={width}
