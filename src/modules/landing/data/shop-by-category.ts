@@ -28,7 +28,7 @@ export const shopByCategories = [
   {
     id: 5,
     name: "Trending Now",
-    image: "static-images/top-categories/5.jpgg",
+    image: "static-images/top-categories/5.jpg",
     href: "/product-tag/trending-now",
   },
 ];
