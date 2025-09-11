@@ -59,9 +59,11 @@ const ProductImages: FC<ProductImagesProps> = () => {
     }
   }
 
-  const thumbnails = currentVariant?.images?.length
-    ? currentVariant.images
-    : product?.productImages || []
+  // const thumbnails = currentVariant?.images?.length
+  //   ? currentVariant.images
+  //   : product?.productImages || []
+
+  const thumbnails = product?.productImages || []
 
   return (
     <div className='flex flex-col lg:flex-row gap-4'>
@@ -145,7 +147,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
           slidesPerView={1}
           spaceBetween={10}
         >
-          {currentVariant?.thumbnail ? (
+          {/* {currentVariant?.thumbnail ? (
             <SwiperSlide className='w-full max-h-[368px] flex justify-center items-center '>
               <div className='w-full max-h-[368px] aspect-square  rounded-primary flex items-center justify-center bg-white overflow-hidden'>
                 <OImage
@@ -158,7 +160,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
               </div>
             </SwiperSlide>
           ) : (
-            product?.thumbnail && (
+            product?.thumbnail && ( */}
             <SwiperSlide className='w-full max-h-[368px] flex justify-center items-center '>
               <div className='w-full max-h-[368px] aspect-square  rounded-primary flex items-center justify-center bg-white overflow-hidden'>
                 <OImage
@@ -170,8 +172,8 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 />
               </div>
             </SwiperSlide>
-            )
-          )}
+            {/* )
+          )} */}
           {thumbnails.map((image) => (
             <SwiperSlide
               key={image.id}
