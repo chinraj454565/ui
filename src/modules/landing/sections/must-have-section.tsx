@@ -7,21 +7,21 @@ import OImage from "@/modules/common/components/o-image";
 const mustHave = [
   {
     id: 1,
-    image: "/static/must-have/1.jpg",
+    image: "static-images/must-have/1.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/product/isntree-hyaluronic-acid-watery-sun-gel-spf-50-pa-50ml",
   },
   {
     id: 2,
-    image: "/static/must-have/2.jpg",
+    image: "static-images/must-have/2.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/search?q=&sortBy=new",
   },
   {
     id: 3,
-    image: "/static/must-have/3.jpg",
+    image: "static-images/must-have/3.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
     url: "/product/brightening-trio",
