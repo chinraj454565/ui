@@ -47,12 +47,7 @@ const AVAILABLE_PAYMENT_METHODS: {
   {
     value: "phonepe",
     label: (
-      <Image
-        src="/payments/upi.png"
-        alt="PhonePe UPI"
-        width={100}
-        height={20}
-      />
+      <Image src="/payments/upi.png" alt="PhonePe UPI" width={80} height={20} />
     ),
     description: "Pay using UPI via PhonePe",
   },
