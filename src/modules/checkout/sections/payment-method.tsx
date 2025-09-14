@@ -168,14 +168,22 @@ const PaymentMethod: FC = () => {
   }, [cart, selectedPaymentMethod, setSelectedPaymentMethod]);
 
   // Handle step progression - allow proceeding when payment method is selected OR total is 0
+  // Only auto-advance if not currently editing payment method
   useEffect(() => {
     if (
       (cart?.paymentMethod || (cart?.total ?? 0) === 0) &&
-      currentStep !== "review"
+      currentStep !== "review" &&
+      !editingPaymentMethod
     ) {
       setCurrentStep("review");
     }
-  }, [cart?.paymentMethod, cart?.total, currentStep, setCurrentStep]);
+  }, [
+    cart?.paymentMethod,
+    cart?.total,
+    currentStep,
+    setCurrentStep,
+    editingPaymentMethod,
+  ]);
 
   const customerRewardPoints = useCustomerRewardPoints();
 
@@ -196,11 +204,13 @@ const PaymentMethod: FC = () => {
               onClick={() => {
                 setEditingPaymentMethod(!editingPaymentMethod);
                 if (!editingPaymentMethod) {
-                  // When starting to edit, set the current payment method
+                  // When starting to edit, set the current payment method and go back to payment step
                   setSelectedPaymentMethod(cart.paymentMethod);
+                  setCurrentStep("payment");
                 } else {
-                  // When canceling, reset to cart's payment method
+                  // When canceling, reset to cart's payment method and go back to review
                   setSelectedPaymentMethod(cart.paymentMethod);
+                  setCurrentStep("review");
                 }
               }}
             >
