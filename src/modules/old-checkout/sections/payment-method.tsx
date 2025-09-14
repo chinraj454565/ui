@@ -168,11 +168,12 @@ const PaymentMethod: FC = () => {
   }, [cart, selectedPaymentMethod, setSelectedPaymentMethod]);
 
   // Handle step progression - allow proceeding when payment method is selected OR total is 0
-  // Only auto-advance if not currently editing payment method
+  // Only auto-advance if not currently editing payment method AND not on payment step
   useEffect(() => {
     if (
       (cart?.paymentMethod || (cart?.total ?? 0) === 0) &&
       currentStep !== "review" &&
+      currentStep !== "payment" &&
       !editingPaymentMethod
     ) {
       setCurrentStep("review");
