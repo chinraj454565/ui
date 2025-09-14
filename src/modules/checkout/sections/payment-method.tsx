@@ -161,11 +161,20 @@ const PaymentMethod: FC = () => {
   useEffect(() => {
     if (!cart) return;
 
-    // Only sync with cart's payment method if it exists
-    if (cart.paymentMethod && selectedPaymentMethod !== cart.paymentMethod) {
+    // Only sync with cart's payment method if it exists AND we're not currently editing
+    if (
+      cart.paymentMethod &&
+      selectedPaymentMethod !== cart.paymentMethod &&
+      !editingPaymentMethod
+    ) {
       setSelectedPaymentMethod(cart.paymentMethod);
     }
-  }, [cart, selectedPaymentMethod, setSelectedPaymentMethod]);
+  }, [
+    cart,
+    selectedPaymentMethod,
+    setSelectedPaymentMethod,
+    editingPaymentMethod,
+  ]);
 
   // Handle step progression - allow proceeding when payment method is selected OR total is 0
   // Only auto-advance if not currently editing payment method AND not on payment step
