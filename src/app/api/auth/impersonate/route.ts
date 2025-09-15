@@ -18,7 +18,6 @@ export async function GET(request: NextRequest) {
     path: "/",
   });
 
-  // Get the origin from the request URL to maintain the same domain
-  const origin = process.env.NEXT_PUBLIC_BASE_URL;
-  return NextResponse.redirect(new URL("", origin));
+  // Redirect to the same origin where the request came from
+  return NextResponse.redirect(new URL("/", request.url));
 }
