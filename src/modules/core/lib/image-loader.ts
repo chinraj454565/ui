@@ -21,6 +21,8 @@ export interface ImageLoaderProps {
   output?: "webp" | "jpeg" | "png" | "json" | "gif" | "tiff";
 }
 
+const hash_version = process.env.NEXT_PUBLIC_HASH_VERSION;
+
 export function wsrvLoader({
   src,
   width,
@@ -37,6 +39,7 @@ export function wsrvLoader({
     const url = "//wsrv.nl";
     const params = new URLSearchParams();
     params.set("url", src);
+    params.set("v", hash_version || "1");
     params.set("output", "gif");
     return `${url}?${params.toString()}`;
   }
@@ -45,7 +48,8 @@ export function wsrvLoader({
   const params = new URLSearchParams();
   params.set("url", src);
   params.set("width", width.toString());
-  params.set("quality", (quality || 75).toString());
+  params.set("quality", (quality || 100).toString());
+  params.set("v", hash_version || "1");
 
   height && params.set("height", height.toString());
   fit && params.set("fit", fit);
