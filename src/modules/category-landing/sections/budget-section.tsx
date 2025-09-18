@@ -1,5 +1,5 @@
-import SectionHeading from "@/modules/landing/components/section-heading"
-import Link from "next/link"
+import SectionHeading from "@/modules/landing/components/section-heading";
+import Link from "next/link";
 
 const budgetItems = [
   {
@@ -12,7 +12,7 @@ const budgetItems = [
     title: "Everyday Beauty Steals 999",
     price: "₹999",
     bg: "#F6E4E8",
-    url: "/sproduct-tag/bestselling-skincare-under-999",
+    url: "/product-tag/bestselling-skincare-under-999",
   },
   {
     title: "K-Beauty Bestsellers 1999",
@@ -26,33 +26,33 @@ const budgetItems = [
     bg: "#F6E4E8",
     url: "/sproduct-tag/bundles",
   },
-]
+];
 
 const BudgetFriendlySection = () => {
   return (
-    <div className='container mx-auto space-y-4'>
-      <SectionHeading title='Budget Friendly Buys' />
+    <div className="container mx-auto space-y-4">
+      <SectionHeading title="Budget Friendly Buys" />
 
-      <div className='grid grid-cols-2 sm:grid-cols-4 gap-4'>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {budgetItems.map((item, index) => (
           <Link
             href={item.url}
-            target='_blank'
+            target="_blank"
             key={index}
-            className='border border-primary rounded-md px-4 py-3 text-center hover:shadow transition'
+            className="border border-primary rounded-md px-4 py-3 text-center hover:shadow transition"
             style={{ backgroundColor: item.bg }}
           >
-            <div className='min-h-[100px] flex items-start justify-center'>
-              <p className='text-2xl font-medium leading-tight text-center break-words whitespace-pre-wrap w-[125px]'>
+            <div className="min-h-[100px] flex items-start justify-center">
+              <p className="text-2xl font-medium leading-tight text-center break-words whitespace-pre-wrap w-[125px]">
                 {item.title}
               </p>
             </div>
-            <p className='text-2xl font-semibold mt-2 mb-3'>{item.price}</p>
+            <p className="text-2xl font-semibold mt-2 mb-3">{item.price}</p>
           </Link>
         ))}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default BudgetFriendlySection
+export default BudgetFriendlySection;

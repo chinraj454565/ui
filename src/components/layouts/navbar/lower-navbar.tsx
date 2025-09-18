@@ -1,28 +1,28 @@
-"use client"
+"use client";
 
-import { Anchor, Button, Divider } from "@mantine/core"
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { FC, useMemo } from "react"
-import Menu from "../../ui/menu"
-import HeaderSocialBar from "./socialMedia-header"
+import { Anchor, Button, Divider } from "@mantine/core";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FC, useMemo } from "react";
+import Menu from "../../ui/menu";
+import HeaderSocialBar from "./socialMedia-header";
 
 interface MenuItem {
-  label: string
-  href: string
-  subItems?: MenuItem[]
-  row?: number
-  isNewSection?: boolean // 💡 start a new visual column
-  hasDivider?: boolean // 💡 draw a border below this group
+  label: string;
+  href: string;
+  subItems?: MenuItem[];
+  row?: number;
+  isNewSection?: boolean; // 💡 start a new visual column
+  hasDivider?: boolean; // 💡 draw a border below this group
 }
 
 const urlEncode = (str: string) => {
-  return encodeURIComponent(str)
-}
+  return encodeURIComponent(str);
+};
 
 const LowerNavbar: FC = () => {
-  const pathname = usePathname()
+  const pathname = usePathname();
 
   const menuItems = useMemo<MenuItem[]>(
     () => [
@@ -43,9 +43,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Acne",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Best Acne Spots Treatment"
-                )}"]}`,
+                href: `/product-category/acne`,
               },
               {
                 label: "Fine lines & wrinkles",
@@ -53,41 +51,31 @@ const LowerNavbar: FC = () => {
               },
               {
                 label: "Dryness",
-                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
-                  "Dry"
-                )}"]}`,
+                href: `/product-category/dry`,
               },
               {
                 label: "Pigmentation",
-                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
-                  "Pigmentation Skin Care Products"
-                )}"]}`,
+                href: `/product-category/pigmentation`,
               },
               {
                 label: "Brightening",
-                href: `/search?q=Brightening`,
+                href: `/product-category/pigmentation`,
               },
               {
                 label: "Dullness",
-                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
-                  "Dullness"
-                )}"]}`,
+                href: `/product-tag/dryness-routine`,
               },
               {
                 label: "Visible Pores",
-                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
-                  "Open Pores / Oil Control Skin Care Products"
-                )}"]}`,
+                href: `/product-category/oil-control-pores`,
               },
               {
                 label: "Redness",
-                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
-                  "Facial Redness Reducing Products"
-                )}"]}`,
+                href: `/product-category/redness`,
               },
               {
                 label: "Hydration & Barrier Care",
-                href: `/search?q=Brightening`,
+                href: `/product-category/dryness`,
               },
             ],
           },
@@ -99,33 +87,23 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Oily Skin",
-                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
-                  "Oily"
-                )}"]}`,
+                href: `/product-category/oily`,
               },
               {
                 label: "Dry Skin",
-                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
-                  "Dry"
-                )}"]}`,
+                href: `/product-category/dry`,
               },
               {
                 label: "Normal Skin",
-                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
-                  "Normal"
-                )}"]}`,
+                href: `/product-category/normal`,
               },
               {
                 label: "Combination Skin",
-                href: `/search?attributes={"SKIN_TYPE":["${urlEncode(
-                  "Combination"
-                )}"]}`,
+                href: `/product-category/combination`,
               },
               {
                 label: "Sensitive Skin",
-                href: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
-                  "Sensitive Skin Products"
-                )}"]}`,
+                href: `/product-category/sensitive`,
               },
             ],
           },
@@ -173,11 +151,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Oil Cleansers & Balms",
-                href: `/search?q=cleanser+oil`,
+                href: `/product-category/double-cleanse`,
               },
               {
                 label: "Face Wash",
-                href: `/search?q=face+wash`,
+                href: `/product-category/double-cleanse`,
               },
             ],
           },
@@ -188,15 +166,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Face Toners",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Facial Mists & Toners"
-                )}"]}`,
+                href: `/product-category/toner`,
               },
               {
                 label: "Mist",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Facial Mists & Toners"
-                )}"]}`,
+                href: `/product/medicube-pdrn-pink-glutathione-serum-mist/`,
               },
             ],
           },
@@ -207,15 +181,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Serums & Ampoule",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Face Serum & Ampoule"
-                )}"]}`,
+                href: `/product-category/serum-ampoule`,
               },
               {
                 label: "Spot Treatments",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Best Acne Spots Treatment"
-                )}"]}`,
+                href: `/product-category/spot-treatment`,
               },
             ],
           },
@@ -226,9 +196,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Sunscreen",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Sunscreen"
-                )}"]}`,
+                href: `/product-category/sunscreen`,
               },
             ],
           },
@@ -239,11 +207,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Gels",
-                href: `/search?q=gel`,
+                href: `/product-category/moisturizer`,
               },
               {
                 label: "Creams",
-                href: `/search?q=creams`,
+                href: `/product-category/moisturizer`,
               },
             ],
           },
@@ -254,9 +222,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Eye Cream",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Eye Creams & Serums"
-                )}"]}`,
+                href: `/product-category/eye-care`,
               },
             ],
           },
@@ -267,13 +233,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Sheet Masks",
-                href: `/search?q=sheet+mask`,
+                href: `/product-category/mask`,
               },
               {
                 label: "Wash off mask",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Sheet & Wash-Off Face Masks"
-                )}"]}`,
+                href: `/product-category/mask`,
               },
             ],
           },
@@ -284,28 +248,22 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Makeup and Tools",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Makeup and Tools"
-                )}"]}`,
+                href: `/product-category/makeup-tools`,
               },
             ],
           },
           {
             label: "Exfoliators",
-            href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-              "Chemical & Physical Exfoliator"
-            )}"]}`,
+            href: `#`,
             row: 4,
             subItems: [
               {
                 label: "Physical Scrub",
-                href: `/search?q=scrub`,
+                href: `/product-category/exfoliator`,
               },
               {
                 label: "Chemical Exfoliators",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Chemical & Physical Exfoliator"
-                )}"]}`,
+                href: `/product-category/exfoliator`,
               },
             ],
           },
@@ -316,9 +274,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Essences",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Essence Toner & serum"
-                )}"]}`,
+                href: `/product-category/essence`,
               },
             ],
           },
@@ -326,13 +282,15 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Makeup",
-        href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-          "Makeup and Tools"
-        )}"]}`,
+        href: `/product-category/makeup-tools`,
       },
       {
         label: "Hair",
-        href: "/search?q=hair",
+        href: "/product-category/hair-care",
+      },
+      {
+        label: "Body Care",
+        href: "/product-category/body-care",
       },
       {
         label: "Men’s Skincare",
@@ -362,61 +320,57 @@ const LowerNavbar: FC = () => {
         label: "Sale",
         href: "/sale",
       },
-      {
-        label: "Offers",
-        href: "/search?q=sale",
-      },
     ],
     []
-  )
+  );
 
   const renderSubItems = (subItems: MenuItem[], onClose: () => void) => {
-    const groupedByRow: Record<number, MenuItem[]> = {}
+    const groupedByRow: Record<number, MenuItem[]> = {};
 
     subItems.forEach((item) => {
-      const row = item.row ?? 0
-      if (!groupedByRow[row]) groupedByRow[row] = []
-      groupedByRow[row].push(item)
-    })
+      const row = item.row ?? 0;
+      if (!groupedByRow[row]) groupedByRow[row] = [];
+      groupedByRow[row].push(item);
+    });
 
     return (
-      <div className='container mx-auto py-6 px-4 overflow-x-auto'>
-        <div className='flex gap-10'>
+      <div className="container mx-auto py-6 px-4 overflow-x-auto">
+        <div className="flex gap-10">
           {Object.values(groupedByRow).map((group, idx) => (
-            <div key={idx} className='space-y-6 min-w-[180px] '>
+            <div key={idx} className="space-y-6 min-w-[180px] ">
               {group.map((subItem, i) => (
-                <div key={i} className='space-y-3'>
+                <div key={i} className="space-y-3">
                   {subItem.label && (
-                    <h3 className='text-sm font-bold uppercase tracking-wide text-gray-800 mb-3'>
+                    <h3 className="text-sm font-bold uppercase tracking-wide text-gray-800 mb-3">
                       {subItem.label}
                     </h3>
                   )}
 
                   {subItem.subItems && (
-                    <ul className='space-y-2'>
+                    <ul className="space-y-2">
                       {subItem.subItems.map((item) => (
                         <li key={item.href}>
                           <Anchor
                             component={Link}
                             href={item.href}
                             onClick={onClose}
-                            underline='hover'
-                            className='text-sm text-gray-600 hover:text-black whitespace-nowrap'
+                            underline="hover"
+                            className="text-sm text-gray-600 hover:text-black whitespace-nowrap"
                             target={
                               item.href.startsWith("https")
                                 ? "_blank"
                                 : undefined
                             }
                           >
-                            <span className='flex items-center gap-2 mb-3'>
+                            <span className="flex items-center gap-2 mb-3">
                               {item.label}
                               {item.label === "Salicylic Acid" && (
-                                <span className='bg-[#FFE121] text-[10px] font-semibold px-1.5 py-0.5 rounded text-gray-800 no-underline hover:no-underline'>
+                                <span className="bg-[#FFE121] text-[10px] font-semibold px-1.5 py-0.5 rounded text-gray-800 no-underline hover:no-underline">
                                   Trending
                                 </span>
                               )}
                               {item.label === "Sheet Masks" && (
-                                <span className='bg-[#E2F2FF] text-[10px] font-medium px-1.5 py-0.5 rounded border border-gray-300 text-gray-600 no-underline hover:no-underline'>
+                                <span className="bg-[#E2F2FF] text-[10px] font-medium px-1.5 py-0.5 rounded border border-gray-300 text-gray-600 no-underline hover:no-underline">
                                   Most Searched
                                 </span>
                               )}
@@ -433,8 +387,8 @@ const LowerNavbar: FC = () => {
           ))}
         </div>
       </div>
-    )
-  }
+    );
+  };
 
   const renderTopLevelCategories = () => {
     return menuItems.map((item) => (
@@ -448,7 +402,7 @@ const LowerNavbar: FC = () => {
         {({ onClose }) =>
           item.subItems && (
             <div
-              className='absolute left-0 right-0 bg-white shadow-lg border-t '
+              className="absolute left-0 right-0 bg-white shadow-lg border-t "
               style={{ zIndex: "99" }}
             >
               {renderSubItems(item.subItems, onClose)}
@@ -456,23 +410,23 @@ const LowerNavbar: FC = () => {
           )
         }
       </Menu>
-    ))
-  }
+    ));
+  };
 
   return (
     <>
-      <div className='hidden sticky  py-3 top-18 w-full md:flex items-center lg:top-[75px] bg-white  z-30'>
-        <div className='relative bg-white max-w-6xl mx-auto  rounded-lg flex items-center w-full text-black shadow-[0px_1px_17px_3px_rgba(139,139,139,0.25)]'>
-          <div className='container mx-auto flex items-center justify-between p-0'>
+      <div className="hidden sticky  py-3 top-18 w-full md:flex items-center lg:top-[75px] bg-white  z-30">
+        <div className="relative bg-white max-w-6xl mx-auto  rounded-lg flex items-center w-full text-black shadow-[0px_1px_17px_3px_rgba(139,139,139,0.25)]">
+          <div className="container mx-auto flex items-center justify-between p-0">
             {/* Left: Top-level categories */}
-            <div className='flex justify-between  w-full justify-center lg:items-center  text-sm flex-nowrap hide-scrollbar touch-pan-x'>
+            <div className="flex justify-between  w-full justify-center lg:items-center  text-sm flex-nowrap hide-scrollbar touch-pan-x">
               {renderTopLevelCategories()}
             </div>
           </div>
         </div>
       </div>
     </>
-  )
-}
+  );
+};
 
-export default LowerNavbar
+export default LowerNavbar;

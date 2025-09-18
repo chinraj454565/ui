@@ -4,7 +4,7 @@ export const concerns = [
     title: "Acne",
     description: "Breakouts, clogged pores, and spots that just won’t go away.",
     image: "/concern/acne.jpg",
-    link: "/product-category/skin-concern/acne/",
+    link: "/product-category/acne/",
     bg: "bg-[#EFF2EB]",
   },
   {
@@ -12,7 +12,7 @@ export const concerns = [
     title: "Brightening",
     description: "Radiance-boosting care for dull and uneven skin tone.",
     image: "/concern/brightning.jpg",
-    link: "/product-category/skin-concern/anti-aging-wrinkles",
+    link: "/product-tag/dryness-routine",
     bg: "bg-[#F5EDFF]",
   },
   {
@@ -20,7 +20,7 @@ export const concerns = [
     title: "Dryness",
     description: "Flaky, tight, or rough skin that craves lasting moisture.",
     image: "/concern/Dryness.jpg",
-    link: "/product-tag/skin-barrier-repair",
+    link: "/product-category/dryness",
     bg: "bg-[#F0F0F0]",
   },
   {
@@ -28,15 +28,16 @@ export const concerns = [
     title: "Dullness",
     description: "Tired-looking skin lacking freshness and life.",
     image: "/concern/Dullness.jpg",
-    link: "/product-category/skin-concern/redness",
+    link: "/product-tag/dryness-routine",
     bg: "bg-[#F1F1F0]",
   },
   {
     id: 5,
     title: "Hydration & Barrier Care",
-    description: "Strengthen skin’s barrier and lock in long-lasting hydration.",
+    description:
+      "Strengthen skin’s barrier and lock in long-lasting hydration.",
     image: "/concern/Hydration.jpg",
-    link: "/product-category/skin-concern/dryness",
+    link: "/product-category/dryness",
     bg: "bg-[#EFF3EB]",
   },
   {
@@ -52,7 +53,7 @@ export const concerns = [
     title: "Redness",
     description: "Calm irritation and soothe flushed, sensitive skin.",
     image: "/concern/Redness.jpg",
-    link: "/product-category/skin-concern/redness",
+    link: "/product-category/redness",
     bg: "bg-[#F1F1F0]",
   },
   {
@@ -60,15 +61,15 @@ export const concerns = [
     title: "Visible Pores",
     description: "Minimize enlarged pores for a smoother-looking complexion.",
     image: "/concern/Visible-pores.jpg",
-    link: "/product-category/skin-concern/oil-control-pores",
+    link: "/product-category/oil-control-pores",
     bg: "bg-[#F1F1F0]",
   },
   {
     id: 9,
-    title: "Wrinkles",
+    title: "Fine lines & wrinkles ",
     description: "Reduce fine lines and creases for firmer, youthful skin.",
     image: "/concern/Wrinkles.jpg",
-    link: "/product-tag/best-brightening-solutions",
+    link: "/product-tag/ageing-routines",
     bg: "bg-[#F1F1F0]",
   },
-]
+];

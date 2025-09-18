@@ -1,4 +1,4 @@
-const urlEncode = (str: string) => encodeURIComponent(str)
+const urlEncode = (str: string) => encodeURIComponent(str);
 
 export const concerns = [
   {
@@ -14,7 +14,7 @@ export const concerns = [
     title: "Fine Lines & Wrinkles",
     description: "Early signs of aging, loss of bounce, and visible creases.",
     image: "/concern/Wrinkles.jpg",
-    link: "/search?q=anti+aging+wrinkles",
+    link: "/product-category/anti-aging-wrinkles",
     bg: "bg-[#F5EDFF]",
   },
   {
@@ -22,7 +22,7 @@ export const concerns = [
     title: "Hydration & Barrier Care",
     description: "Weakened skin barrier, dehydration, or sensitivity.",
     image: "/concern/Hydration.jpg",
-    link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Oily")}"]}`,
+    link: `/product-tag/skin-barrier-repair`,
     bg: "bg-[#EFF3EB]",
   },
   {
@@ -30,9 +30,7 @@ export const concerns = [
     title: "Pigmentation",
     description: "Dark spots, uneven skin tone, and stubborn marks",
     image: "/concern/Pigmentation.jpg",
-    link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
-      "Pigmentation Skin Care Products"
-    )}"]}`,
+    link: `/product-category/redness`,
     bg: "bg-[#F1F1F0]",
   },
   {
@@ -40,7 +38,7 @@ export const concerns = [
     title: "Dryness",
     description: "Flaky, tight, or rough skin that craves lasting moisture.",
     image: "/concern/Dryness.jpg",
-    link: `/search?attributes={"SKIN_TYPE":["${urlEncode("Dry")}"]}`,
+    link: `product-category/dryness`,
     bg: "bg-[#F0F0F0]",
   },
   {
@@ -48,7 +46,7 @@ export const concerns = [
     title: "Dullness",
     description: "Tired-looking skin lacking freshness and life.",
     image: "/concern/Dullness.jpg",
-    link: `/search?attributes={"SKIN_CONCERN":["${urlEncode("Dullness")}"]}`,
+    link: `/product-tag/dryness-routine`,
     bg: "bg-[#F1F1F0]",
   },
   {
@@ -56,9 +54,7 @@ export const concerns = [
     title: "Redness",
     description: "Irritation, sensitivity, or flushed skin that needs calming.",
     image: "/concern/Redness.jpg",
-    link: `/search?attributes={"SKIN_CONCERN":["${urlEncode(
-      "Sensitive Skin Products"
-    )}"]}`,
+    link: `/product-category/redness`,
     bg: "bg-[#F1F1F0]",
   },
-]
+];

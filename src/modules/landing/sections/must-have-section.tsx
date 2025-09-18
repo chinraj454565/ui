@@ -10,21 +10,21 @@ const mustHave = [
     image: "static-images/must-have/1.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
-    url: "/product/isntree-hyaluronic-acid-watery-sun-gel-spf-50-pa-50ml",
+    url: "/sale",
   },
   {
     id: 2,
     image: "static-images/must-have/2.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
-    url: "/search?q=&sortBy=new",
+    url: "/product-tag/new-arrivals",
   },
   {
     id: 3,
     image: "static-images/must-have/3.jpg",
     title: "Vitamin C Serum",
     description: "Boosts collagen & smooths fine lines.",
-    url: "/product/brightening-trio",
+    url: "/product-tag/k-beauty-best-power-duos",
   },
 ];
 

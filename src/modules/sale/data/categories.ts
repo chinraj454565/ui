@@ -1,28 +1,26 @@
 const urlEncode = (str: string) => {
-  return encodeURIComponent(str)
-}
+  return encodeURIComponent(str);
+};
 export const shopByCategories = [
   {
     id: 1,
-    name: "Skin Care",
-    image: "/category/skincare.jpg",
-    url: "/search?q=skin+care",
-    description: "Up to 40% Off on Glow-Boosting Serums",
+    name: "Hair Care",
+    image: "/static-images/sale-categories/Hair-Care.jpg",
+    url: "/product-category/hair-care",
+    description: "Repair. Protect. Transform.",
   },
   {
     id: 2,
-    name: "Hair Care",
-    image: "/category/haircare.jpg",
-    url: "/search?q=hair+care",
-    description: "Flat 15% Off on Shampoos & Conditioners",
+    name: "Body Care",
+    image: "/static-images/sale-categories/Body-Care.jpg",
+    url: "/product-category/body-care",
+    description: "Hydrate. Smooth. Glow.",
   },
   {
     id: 3,
-    name: "Makeup And tools",
-    image: "/category/makeupandtools.jpg",
-    url: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-      "Makeup and Tools"
-    )}"]}`,
-    description: "Up to 35% Off on Lip & Eye Makeup",
+    name: "Men's Skincare",
+    image: "/static-images/sale-categories/Mens-Skincare.jpg",
+    url: `/product-tag/mens-routine`,
+    description: "Simple. Effective. No extra steps.",
   },
-]
+];
