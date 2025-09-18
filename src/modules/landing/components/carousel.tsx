@@ -59,7 +59,7 @@ const Carousel: FC<CarouselProps> = ({
         centeredSlides={true}
         speed={800}
         spaceBetween={10}
-        slidesPerView={1}
+        slidesPerView={1.3}
         onInit={() => setTimeout(() => setIsInitialized(true), 50)}
         className={`landing-carousel ${!isInitialized ? "initializing" : ""}`}
       >
