@@ -29,7 +29,7 @@ const NotSeeingResults: React.FC = () => {
     // </section>
     <OImage
       alt="Consultation Doctor"
-      src="/static-images/categories-page/quiz.jpg"
+      src="static-images/categories-page/quiz.jpg"
       width={1247}
       height={279}
       className="aspect-[1247/279]"

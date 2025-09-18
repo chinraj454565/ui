@@ -15,28 +15,28 @@ import Link from "next/link";
 const brands = [
   {
     id: 1,
-    bgImage: "/static-images/categories-brands-to-know/COSRX.png",
+    bgImage: "static-images/categories-brands-to-know/COSRX.png",
     logo: "/brands/1-1.png",
     discount: "Up to 15% OFF on Viral COSRX products",
     url: "/brands/cosrx",
   },
   {
     id: 2,
-    bgImage: "/static-images/categories-brands-to-know/Axis-Y.png",
+    bgImage: "static-images/categories-brands-to-know/Axis-Y.png",
     logo: "/brands/2-2.png",
     discount: "Up to 35% OFF on Axis-Y Bestsellers ",
     url: "/brands/axis-y",
   },
   {
     id: 3,
-    bgImage: "/static-images/categories-brands-to-know/Numbuzin.png",
+    bgImage: "static-images/categories-brands-to-know/Numbuzin.png",
     logo: "/brands/3-3.png",
     discount: "Top Deals on Numbuzin brightening products ",
     url: "/brands/numbuzin",
   },
   {
     id: 4,
-    bgImage: "/static-images/categories-brands-to-know/Im From.png",
+    bgImage: "static-images/categories-brands-to-know/Im From.png",
     logo: "/brands/4-4.png",
     discount: "Up to 40% on Rice, Mugwort, Ginseng skincare",
     url: "/brands/im-from",
