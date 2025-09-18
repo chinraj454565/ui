@@ -57,8 +57,8 @@ const Carousel: FC<CarouselProps> = ({
           delay: 4000,
           disableOnInteraction: false,
         }}
-        loop={isMobile}
         centeredSlides={true}
+        centeredSlidesBounds={true}
         speed={800}
         spaceBetween={isMobile ? 15 : 10}
         slidesPerView={isMobile ? 1.4 : 1}
