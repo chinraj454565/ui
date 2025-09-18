@@ -1,4 +1,5 @@
 import OImage from "@/modules/common/components/o-image";
+import { useMediaQuery } from "@mantine/hooks";
 import Link from "next/link";
 import type { FC } from "react";
 
@@ -9,6 +10,11 @@ interface CarouselCardProps {
 }
 
 const CarouselCard: FC<CarouselCardProps> = ({ image, link, alt }) => {
+  const isMobile = useMediaQuery("(max-width: 768px)");
+
+  const imageWidth = isMobile ? 1911 : 1784;
+  const imageHeight = isMobile ? 672 : 672;
+
   return (
     <Link
       href={link}
@@ -18,9 +24,9 @@ const CarouselCard: FC<CarouselCardProps> = ({ image, link, alt }) => {
       <OImage
         src={image}
         alt={alt}
-        width={1911}
-        height={672}
-        className="w-full h-full  rounded-lg"
+        width={imageWidth}
+        height={imageHeight}
+        className="w-full h-full  aspect-[1/1] md:aspect-[1784/672] rounded-lg"
         notModal
       />
     </Link>
