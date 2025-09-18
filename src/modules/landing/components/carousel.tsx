@@ -19,6 +19,7 @@ const Carousel: FC<CarouselProps> = ({
   sliders,
   sliderClassName = "w-full h-[200px] md:h-[350px] lg:h-[467px]",
 }) => {
+  const isMobile = useMediaQuery("(max-width: 768px)");
   const [isInitialized, setIsInitialized] = useState(false);
 
   // Filter only active sliders with images and URLs
@@ -55,11 +56,11 @@ const Carousel: FC<CarouselProps> = ({
           delay: 4000,
           disableOnInteraction: false,
         }}
-        loop={adjustedSliders.length > 1}
+        loop={isMobile}
         centeredSlides={true}
         speed={800}
         spaceBetween={10}
-        slidesPerView={1.3}
+        slidesPerView={isMobile ? 1.3 : 1}
         onInit={() => setTimeout(() => setIsInitialized(true), 50)}
         className={`landing-carousel ${!isInitialized ? "initializing" : ""}`}
       >
