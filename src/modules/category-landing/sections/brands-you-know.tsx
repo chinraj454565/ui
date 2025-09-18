@@ -36,7 +36,7 @@ const brands = [
   },
   {
     id: 4,
-    bgImage: "static-images/categories-brands-to-know/Im From.png",
+    bgImage: "static-images/categories-brands-to-know/Im-From.png",
     logo: "/brands/4-4.png",
     discount: "Up to 40% on Rice, Mugwort, Ginseng skincare",
     url: "/brands/im-from",
