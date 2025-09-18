@@ -25,11 +25,11 @@ const CheckoutTemplate: FC = () => {
   const { customer } = useSession();
   const router = useRouter();
 
-  useEffect(() => {
-    if (!cart || !customer) {
-      router.push("/cart");
-    }
-  }, [cart, customer, router]);
+  // useEffect(() => {
+  //   if (!cart || !customer) {
+  //     router.push("/cart");
+  //   }
+  // }, [cart, customer, router]);
   const queryClient = useQueryClient();
   const [redirecting, setRedirecting] = useState(false);
   const {
