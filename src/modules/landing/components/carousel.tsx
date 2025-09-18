@@ -9,6 +9,7 @@ import {
 import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
 import CarouselCard from "./carousel-card";
+import { useMediaQuery } from "@mantine/hooks";
 
 interface CarouselProps {
   sliders: Partial<ILandingSlider>[];
@@ -59,8 +60,8 @@ const Carousel: FC<CarouselProps> = ({
         loop={isMobile}
         centeredSlides={true}
         speed={800}
-        spaceBetween={10}
-        slidesPerView={isMobile ? 1.3 : 1}
+        spaceBetween={isMobile ? 15 : 10}
+        slidesPerView={isMobile ? 1.4 : 1}
         onInit={() => setTimeout(() => setIsInitialized(true), 50)}
         className={`landing-carousel ${!isInitialized ? "initializing" : ""}`}
       >
