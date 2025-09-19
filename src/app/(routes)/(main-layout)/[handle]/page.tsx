@@ -1,8 +1,9 @@
 import { PageClient } from "@/api/clients/PageKyClient";
+import { RedirectionClient } from "@/api/clients/RedirectionKyClient";
 import ShadowDOMComponent from "@/modules/common/components/shadow-component";
 import { wsrvLoader } from "@/modules/core/lib/image-loader";
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 
 export const generateStaticParams = async () => {
   try {
@@ -66,8 +67,20 @@ export default async function Page({ params }: { params: { handle: string } }) {
   const client = new PageClient();
   const page = await client.one(params.handle);
   if (page.statusCode === 404) {
+    const redirectClient = new RedirectionClient();
+    const redirectRule = await redirectClient.getByPath(params.handle);
+    const target = redirectRule?.data?.redirectTo;
+
+    if (target && target !== `/${params.handle}` && target !== params.handle) {
+      const normalizedTarget =
+        target.startsWith("/") || target.startsWith("http")
+          ? target
+          : `/${target}`;
+      redirect(normalizedTarget);
+    }
     return notFound();
   }
+
   const pageData = page?.data;
 
   return (
