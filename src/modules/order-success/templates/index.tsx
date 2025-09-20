@@ -1,9 +1,9 @@
-"use client"
+"use client";
 
-import { getPaymentMethod } from "@/modules/core/lib/payment"
-import ProductImage from "@/modules/product/components/product-image"
-import useSetting from "@/modules/store-settings/queries/use-settings"
-import { PaymentStatus } from "@/modules/types/order"
+import { getPaymentMethod } from "@/modules/core/lib/payment";
+import ProductImage from "@/modules/product/components/product-image";
+import useSetting from "@/modules/store-settings/queries/use-settings";
+import { PaymentStatus } from "@/modules/types/order";
 import {
   Button,
   Card,
@@ -13,128 +13,192 @@ import {
   TableTbody,
   TableTd,
   TableTr,
-} from "@mantine/core"
-import Image from "next/image"
-import Link from "next/link"
-import { useMemo, type FC } from "react"
-import { FaChevronRight } from "react-icons/fa"
-import { GoCheckCircle } from "react-icons/go"
-import useOrder from "../queries/use-order"
+} from "@mantine/core";
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useMemo, type FC } from "react";
+import { FaChevronRight } from "react-icons/fa";
+import { GoCheckCircle } from "react-icons/go";
+import useOrder from "../queries/use-order";
+import { usePixel } from "@/modules/pixel/hooks/use-pixel";
+import { useGTM } from "@/modules/gtm/use-gtm";
 
 interface OrderSuccessTemplateProps {
-  id: string
+  id: string;
 }
 
 const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
-  const { data: orderRes, isLoading } = useOrder(id)
+  const { data: orderRes, isLoading } = useOrder(id);
+
+  const { trackPurchase } = usePixel();
+  const { trackPurchase: trackGTMPurchase } = useGTM();
 
   const { data: showRewardPoint } = useSetting({
     key: "reward_product_purchase_reward_amount",
-  })
+  });
 
   const { data: moduleEnabled } = useSetting({
     key: "rewarding_module_enable",
-  })
+  });
 
-  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
-  const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true"
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0;
+  const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true";
 
   const rewardPoint = useMemo(() => {
-    if (!orderRes?.data?.data?.subTotal || !isRewardModuleEnabled) return 0
-    return Math.floor((orderRes?.data?.data?.subTotal / 100) * rewardPercent)
-  }, [orderRes?.data?.data?.subTotal, rewardPercent, isRewardModuleEnabled])
+    if (!orderRes?.data?.data?.subTotal || !isRewardModuleEnabled) return 0;
+    return Math.floor((orderRes?.data?.data?.subTotal / 100) * rewardPercent);
+  }, [orderRes?.data?.data?.subTotal, rewardPercent, isRewardModuleEnabled]);
+
+  useEffect(() => {
+    const order = orderRes?.data?.data;
+    if (order && order.payments?.status === PaymentStatus.PAID) {
+      trackPurchase({
+        orderId: order.id,
+        value: order.total,
+        currency: "INR",
+        content_ids: order.orderItems.map((item) => item.product?.id),
+        content_names: order.orderItems.map((item) => item.product?.title),
+        num_items: order.orderItems.length,
+        brands: Array.from(
+          new Set(
+            order.orderItems
+              .map((item) => item.product?.brand?.title)
+              .filter(Boolean)
+          )
+        ),
+        product_categories: Array.from(
+          new Set(
+            order.orderItems
+              .flatMap(
+                (item) =>
+                  item.product?.productCategories?.map(
+                    (pc) => pc.category?.name
+                  ) || []
+              )
+              .filter(Boolean)
+          )
+        ),
+        has_discount: !!(order.discountTotal && order.discountTotal > 0),
+        discount_amt: order.discountTotal || 0,
+        free_gift: !!order.orderItems.find((item) => item.unitPrice === 0),
+        content_type: "product",
+        contents: order.orderItems.map((item) => ({
+          id: item.product?.id,
+          quantity: item.quantity,
+          item_price: item.unitPrice,
+        })),
+      });
+    }
+  }, [orderRes?.data?.data, trackPurchase]);
+
+  useEffect(() => {
+    const order = orderRes?.data?.data;
+    if (order && order.payments?.status === PaymentStatus.PAID) {
+      trackGTMPurchase({
+        transaction_id: order.id,
+        value: order.total,
+        currency: "INR",
+        items: order.orderItems.map((item) => ({
+          item_id: item.product?.id ?? "",
+          item_name: item.product?.title ?? "",
+          quantity: item.quantity,
+          price: item.unitPrice,
+        })),
+      });
+    }
+  }, [orderRes?.data?.data, trackGTMPurchase]);
 
   if (isLoading)
     return (
-      <div className='container mx-auto min-h-[400px] flex items-center justify-center'>
-        <div className='flex flex-col items-center gap-4'>
-          <div className='w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin' />
-          <p className='text-lg font-medium text-gray-600'>
+      <div className="container mx-auto min-h-[400px] flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-16 h-16 border-4 border-primary border-t-transparent rounded-full animate-spin" />
+          <p className="text-lg font-medium text-gray-600">
             Loading details...
           </p>
         </div>
       </div>
-    )
+    );
 
-  const order = orderRes?.data?.data
+  const order = orderRes?.data?.data;
 
   const formatPrice = (amount: number) => {
-    if (amount < 1) return "0"
+    if (amount < 1) return "0";
     return new Intl.NumberFormat("en-IN", {
       style: "currency",
       currency: "INR",
       minimumFractionDigits: 0,
       maximumFractionDigits: 0,
-    }).format(amount)
-  }
+    }).format(amount);
+  };
 
   if (!isLoading && order?.payments?.status == PaymentStatus.FAILED) {
     return (
-      <div className='container mx-auto min-h-[400px] flex items-center justify-center'>
-        <div className='flex flex-col items-center gap-6 max-w-lg text-center'>
-          <div className='w-24 h-24 rounded-full bg-red-100 flex items-center justify-center'>
+      <div className="container mx-auto min-h-[400px] flex items-center justify-center">
+        <div className="flex flex-col items-center gap-6 max-w-lg text-center">
+          <div className="w-24 h-24 rounded-full bg-red-100 flex items-center justify-center">
             <svg
-              className='w-12 h-12 text-red-500'
-              fill='none'
-              stroke='currentColor'
-              viewBox='0 0 24 24'
+              className="w-12 h-12 text-red-500"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
             >
               <path
-                strokeLinecap='round'
-                strokeLinejoin='round'
+                strokeLinecap="round"
+                strokeLinejoin="round"
                 strokeWidth={2}
-                d='M6 18L18 6M6 6l12 12'
+                d="M6 18L18 6M6 6l12 12"
               />
             </svg>
           </div>
           <div>
-            <h2 className='text-2xl font-bold text-gray-900 mb-2'>
+            <h2 className="text-2xl font-bold text-gray-900 mb-2">
               Payment Failed
             </h2>
-            <p className='text-gray-600 mb-6'>
+            <p className="text-gray-600 mb-6">
               We were unable to process your payment. Please try again or
               contact support if the issue persists.
             </p>
-            <Link href='/checkout' className='inline-block'>
-              <Button size='lg' color='red'>
+            <Link href="/checkout" className="inline-block">
+              <Button size="lg" color="red">
                 Try Payment Again
               </Button>
             </Link>
           </div>
         </div>
       </div>
-    )
+    );
   }
 
   return (
-    <div className='container'>
-      <div className='bg-secondary p-4 rounded-md'>
+    <div className="container">
+      <div className="bg-secondary p-4 rounded-md">
         {(order?.payments?.status === PaymentStatus.PAID ||
           order?.total === 0) && (
-          <div className='mb-4'>
-            <div className='flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-md'>
-              <div className='w-12 h-12 rounded-full bg-green-100 flex items-center justify-center'>
+          <div className="mb-4">
+            <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-md">
+              <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
                 <svg
-                  className='w-6 h-6 text-green-600'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
+                  className="w-6 h-6 text-green-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
                 >
                   <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     strokeWidth={2}
-                    d='M5 13l4 4L19 7'
+                    d="M5 13l4 4L19 7"
                   />
                 </svg>
               </div>
               <div>
-                <h3 className='font-medium text-green-800'>
+                <h3 className="font-medium text-green-800">
                   {order?.total === 0
                     ? "Order Completed Successfully"
                     : "Payment Successful"}
                 </h3>
-                <p className='text-sm text-green-600'>
+                <p className="text-sm text-green-600">
                   {order?.total === 0
                     ? "Your order was completed using reward points and discounts"
                     : `Your payment of ${formatPrice(
@@ -147,28 +211,28 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
         )}
 
         {rewardPoint > 0 && (
-          <div className='mb-4'>
-            <div className='flex items-center gap-3 p-4 bg-blue-50 border border-blue-200 rounded-md'>
-              <div className='w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center'>
+          <div className="mb-4">
+            <div className="flex items-center gap-3 p-4 bg-blue-50 border border-blue-200 rounded-md">
+              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center">
                 <svg
-                  className='w-6 h-6 text-blue-600'
-                  fill='none'
-                  stroke='currentColor'
-                  viewBox='0 0 24 24'
+                  className="w-6 h-6 text-blue-600"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
                 >
                   <path
-                    strokeLinecap='round'
-                    strokeLinejoin='round'
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     strokeWidth={2}
-                    d='M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z'
+                    d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                   />
                 </svg>
               </div>
               <div>
-                <h3 className='font-medium text-blue-800'>
+                <h3 className="font-medium text-blue-800">
                   Reward Points Coming Soon
                 </h3>
-                <p className='text-sm text-blue-600'>
+                <p className="text-sm text-blue-600">
                   You&apos;ll be credited {rewardPoint} reward points (₹
                   {Math.floor(rewardPoint / 10)}) to your account, after the
                   order is completed.
@@ -177,22 +241,22 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
             </div>
           </div>
         )}
-        <div className='bg-white rounded-md p-4'>
-          <div className='grid md:grid-cols-[1fr_400px] grid-cols-1 gap-4'>
-            <div className=''>
-              <div className='flex flex-col gap-2'>
-                <div className='flex gap-2 items-center'>
-                  <GoCheckCircle className='text-3xl bg-green-600 text-white drop-shadow-xl rounded-full' />
-                  <p className='text-lg font-medium text-green-600'>
+        <div className="bg-white rounded-md p-4">
+          <div className="grid md:grid-cols-[1fr_400px] grid-cols-1 gap-4">
+            <div className="">
+              <div className="flex flex-col gap-2">
+                <div className="flex gap-2 items-center">
+                  <GoCheckCircle className="text-3xl bg-green-600 text-white drop-shadow-xl rounded-full" />
+                  <p className="text-lg font-medium text-green-600">
                     Order Placed, Thank You
                   </p>
                 </div>
-                <div className='space-y-1'>
-                  <p className='text-xs font-medium'>
+                <div className="space-y-1">
+                  <p className="text-xs font-medium">
                     Confirmation will be sent to your email: {order?.email}
                   </p>
-                  <p className='text-xs font-medium'>Order ID: {order?.id}</p>
-                  <p className='text-xs font-medium'>
+                  <p className="text-xs font-medium">Order ID: {order?.id}</p>
+                  <p className="text-xs font-medium">
                     Order Date:{" "}
                     {order?.createdAt
                       ? new Date(order?.createdAt).toLocaleDateString("en-IN", {
@@ -205,12 +269,12 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                 </div>
 
                 {/* Shipping Information */}
-                <Card withBorder className='mt-4'>
-                  <h3 className='text-sm font-semibold mb-2'>
+                <Card withBorder className="mt-4">
+                  <h3 className="text-sm font-semibold mb-2">
                     Shipping Details
                   </h3>
-                  <div className='text-xs space-y-1'>
-                    <p className='font-medium'>
+                  <div className="text-xs space-y-1">
+                    <p className="font-medium">
                       {order?.shippingAddress?.firstName}{" "}
                       {order?.shippingAddress?.lastName}
                     </p>
@@ -226,10 +290,10 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
 
                 {/* Payment Information */}
                 <Card withBorder>
-                  <h3 className='text-sm font-semibold mb-2'>
+                  <h3 className="text-sm font-semibold mb-2">
                     Payment Information
                   </h3>
-                  <div className='text-xs space-y-1'>
+                  <div className="text-xs space-y-1">
                     <p>
                       Method:{" "}
                       {order?.total === 0
@@ -237,7 +301,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                         : getPaymentMethod(order?.payments?.method)}
                     </p>
                     {order?.total === 0 && (
-                      <p className='text-green-600'>
+                      <p className="text-green-600">
                         No payment required - covered by reward points and
                         discounts
                       </p>
@@ -248,32 +312,32 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                 <Divider />
 
                 {/* Order Items */}
-                <div className=''>
-                  <h3 className='text-sm font-semibold mb-2'>Order Items</h3>
+                <div className="">
+                  <h3 className="text-sm font-semibold mb-2">Order Items</h3>
                   {order?.orderItems?.map((item) => (
-                    <Card withBorder key={item.id} className='w-full mb-2'>
-                      <div className='flex gap-4 items-center'>
-                        <Indicator label={item.quantity} size={16} color='gray'>
+                    <Card withBorder key={item.id} className="w-full mb-2">
+                      <div className="flex gap-4 items-center">
+                        <Indicator label={item.quantity} size={16} color="gray">
                           <ProductImage
-                            className='object-cover w-14 h-14'
+                            className="object-cover w-14 h-14"
                             product={item.product}
                             currentVariant={item.productVariant}
                             width={50}
                             height={50}
                           />
                         </Indicator>
-                        <div className='flex-1'>
-                          <div className='flex justify-between items-start'>
+                        <div className="flex-1">
+                          <div className="flex justify-between items-start">
                             <div>
-                              <p className='text-sm font-medium'>
+                              <p className="text-sm font-medium">
                                 {item.product?.title}
                               </p>
-                              <p className='text-xs text-gray-600'>
+                              <p className="text-xs text-gray-600">
                                 {item.productVariant?.title}
                               </p>
-                              <p className='text-xs'>Qty: {item.quantity}</p>
+                              <p className="text-xs">Qty: {item.quantity}</p>
                             </div>
-                            <p className='text-sm font-medium'>
+                            <p className="text-sm font-medium">
                               {formatPrice(item.unitPrice * item.quantity)}
                             </p>
                           </div>
@@ -285,18 +349,18 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
 
                 {/* Order Summary */}
                 <Card withBorder>
-                  <p className='text-lg font-medium mb-4'>Order Summary</p>
+                  <p className="text-lg font-medium mb-4">Order Summary</p>
                   <Table>
                     <TableTbody>
                       <TableTr>
                         <TableTd>Items Subtotal</TableTd>
-                        <TableTd className='text-right'>
+                        <TableTd className="text-right">
                           {formatPrice(order?.subTotal || 0)}
                         </TableTd>
                       </TableTr>
                       <TableTr>
                         <TableTd>Shipping</TableTd>
-                        <TableTd className='text-right'>
+                        <TableTd className="text-right">
                           {order?.shippingTotal
                             ? formatPrice(order.shippingTotal)
                             : "FREE"}
@@ -305,7 +369,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                       {order?.discountTotal && order.discountTotal > 0 ? (
                         <TableTr>
                           <TableTd>Discount</TableTd>
-                          <TableTd className='text-right text-red-500'>
+                          <TableTd className="text-right text-red-500">
                             -
                             {formatPrice(
                               order.discountTotal -
@@ -322,7 +386,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                           <TableTd>
                             Reward Points ({order.metadata.appliedRewardPoints})
                           </TableTd>
-                          <TableTd className='text-right text-red-500'>
+                          <TableTd className="text-right text-red-500">
                             -
                             {order.metadata.rewardPointValue
                               ? formatPrice(order.metadata.rewardPointValue)
@@ -339,8 +403,8 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                         </TableTd>
                       </TableTr> */}
                       <TableTr>
-                        <TableTd className='font-bold'>Order Total</TableTd>
-                        <TableTd className='text-right font-bold'>
+                        <TableTd className="font-bold">Order Total</TableTd>
+                        <TableTd className="text-right font-bold">
                           {order?.total
                             ? formatPrice(order.total)
                             : formatPrice(0)}
@@ -350,25 +414,25 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   </Table>
                 </Card>
 
-                <div className='mt-3'>
+                <div className="mt-3">
                   <Button
-                    px='0'
+                    px="0"
                     component={Link}
-                    href='/'
-                    size='compact-xs'
-                    variant='subtle'
-                    rightSection={<FaChevronRight size='10' />}
+                    href="/"
+                    size="compact-xs"
+                    variant="subtle"
+                    rightSection={<FaChevronRight size="10" />}
                   >
                     Continue Shopping
                   </Button>
                 </div>
               </div>
             </div>
-            <div className='flex justify-center items-center md:w-[400px] h-[300px]'>
+            <div className="flex justify-center items-center md:w-[400px] h-[300px]">
               <Image
-                src='/thank-you.jpg'
-                className='w-full h-full object-cover'
-                alt='review'
+                src="/thank-you.jpg"
+                className="w-full h-full object-cover"
+                alt="review"
                 quality={100}
                 width={400}
                 height={300}
@@ -378,7 +442,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default OrderSuccessTemplate
+export default OrderSuccessTemplate;

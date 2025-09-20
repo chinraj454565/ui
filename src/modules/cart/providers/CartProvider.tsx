@@ -8,6 +8,8 @@ import { useCartMutations } from "../mutations/use-cart-mutations";
 import { useFetchCart } from "../queries/use-fetch-cart";
 import { AddItemToCartDto } from "../schema/add-item-to-cart.schema";
 import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo";
+import { usePixel } from "@/modules/pixel/hooks/use-pixel";
+import { useGTM } from "@/modules/gtm/use-gtm";
 
 type CartContextType = {
   cart: ICart | null;
@@ -66,6 +68,8 @@ export const CartProvider = ({
   } = useFetchCart(cartId);
 
   const { trackAddedToCart, trackEvent } = useKlaviyo();
+  const { trackAddToCart } = usePixel();
+  const { trackAddToCart: trackAddToCartGTM } = useGTM();
 
   const {
     addItemMutation,
@@ -142,6 +146,21 @@ export const CartProvider = ({
             grandTotal: cart?.data?.total,
           }
         );
+        trackAddToCart({
+          event: "AddToCart",
+          value: dto.product?.priceStart * dto.quantity,
+          currency: "INR",
+          content_id: dto.productId,
+          content_name: dto.title,
+          num_items: dto.quantity,
+          brands: dto.product?.brand ? [dto.product.brand.title] : [],
+          product_category:
+            dto.product?.productCategories?.map((cat) => cat.category?.name) ||
+            [],
+
+          user_type: isAuthenticated ? "returning" : "new",
+        });
+        trackAddToCartGTM(dto.product, dto.quantity, dto.variantId);
       } catch (error) {
         console.error("Error adding item to cart:", error);
         // If there was an error, try to refetch the cart to ensure UI is in sync
@@ -159,6 +178,7 @@ export const CartProvider = ({
       cart?.data?.taxTotal,
       cart?.data?.shippingTotal,
       cart?.data?.total,
+      trackAddToCart,
       setLocalStorageCartId,
     ]
   );

@@ -19,11 +19,15 @@ import { useSession } from "@/modules/auth/queries/use-session";
 import DiscountFormCheckout from "@/modules/cart/forms/discount-form-checkout";
 import { PlaceOrder } from "../sections/place-order";
 import DeliveryMobile from "../sections/delivery-mobile";
+import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 
 const CheckoutTemplate: FC = () => {
   const { cart, isLoading } = useCartManager();
   const { customer } = useSession();
   const router = useRouter();
+
+  const { trackInitiateCheckout } = usePixel();
+  const { trackInitiateCheckout: trackInitiateCheckoutGTM } = usePixel();
 
   // useEffect(() => {
   //   if (!cart || !customer) {
@@ -51,6 +55,38 @@ const CheckoutTemplate: FC = () => {
       }),
     onSuccess: (response) => {
       toast.success("Order placed successfully");
+
+      trackInitiateCheckout({
+        value: cart?.total,
+        currency: "INR",
+        content_ids: cart?.lineItems?.map((item: any) => item.productId),
+        content_names: cart?.lineItems?.map((item: any) => item.title),
+        num_items: cart?.lineItems?.length,
+        brands: cart?.lineItems?.map((item: any) => item.brand),
+        product_category: cart?.lineItems?.map((item: any) => item.category), // e.g., toner, essence
+        pconcern_category: cart?.lineItems?.flatMap(
+          (item: any) => item.concerns || []
+        ), // e.g., acne, pigmentation
+        ptype_category: cart?.lineItems?.flatMap(
+          (item: any) => item.skinTypes || []
+        ), // e.g., oily, combination, sensitive
+        coupon_code: cart?.cartDiscounts?.[0]?.discount?.code || null,
+        has_discount: (cart?.discountTotal ?? 0) > 0,
+        discount_amt: cart?.discountTotal,
+        free_gift: !!cart?.lineItems?.find((item: any) => item.unitPrice === 0),
+      });
+
+      trackInitiateCheckoutGTM({
+        transaction_id: response?.data?.data?.id,
+        value: response?.data?.data?.total,
+        currency: "INR",
+        items: response?.data?.data?.lineItems?.map((item: any) => ({
+          item_id: item.product?.id ?? "",
+          item_name: item.product?.title ?? "",
+          quantity: item.quantity,
+          price: item.unitPrice,
+        })),
+      });
 
       // Handle payment URL redirection for non-zero total orders
       if (response?.data?.data?.paymentUrl) {

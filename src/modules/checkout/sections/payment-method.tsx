@@ -33,6 +33,18 @@ const AVAILABLE_PAYMENT_METHODS: {
   description: string;
 }[] = [
   {
+    value: "phonepe",
+    label: (
+      <Image
+        src="/payments/phonepe.jpg"
+        alt="PhonePe UPI"
+        width={80}
+        height={20}
+      />
+    ),
+    description: "Pay using UPI via PhonePe",
+  },
+  {
     value: "ccavenue",
     label: (
       <Image
@@ -43,13 +55,6 @@ const AVAILABLE_PAYMENT_METHODS: {
       />
     ),
     description: "All payment methods UPI, Cards, Net Banking & more.",
-  },
-  {
-    value: "phonepe",
-    label: (
-      <Image src="/payments/upi.png" alt="PhonePe UPI" width={80} height={20} />
-    ),
-    description: "Pay using UPI via PhonePe",
   },
   // Add other payment methods when they become available
   // {

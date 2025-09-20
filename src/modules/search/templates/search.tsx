@@ -1,17 +1,17 @@
-"use client"
-import { cn } from "@/libs/cn"
-import { ISearchProductsParams } from "@/modules/types/search"
-import { Anchor, Button } from "@mantine/core"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useEffect, useState, type FC, type ReactNode } from "react"
-import { SearchProvider } from "../providers/search-provider"
-import { useSearchProducts } from "../queries/use-search"
-import SearchPage from "./search-page"
+"use client";
+import { cn } from "@/libs/cn";
+import { ISearchProductsParams } from "@/modules/types/search";
+import { Anchor, Button } from "@mantine/core";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useState, type FC, type ReactNode } from "react";
+import { SearchProvider } from "../providers/search-provider";
+import { useSearchProducts } from "../queries/use-search";
+import SearchPage from "./search-page";
 
 interface SearchBoilerplateProps extends ISearchProductsParams {
-  sidebarContent?: ReactNode
-  headerContent?: ReactNode
+  sidebarContent?: ReactNode;
+  headerContent?: ReactNode;
 }
 
 const items = [
@@ -20,7 +20,7 @@ const items = [
   { title: "Blush", href: "/makeup/cheek/blush" },
 ].map((item, index) => (
   <Anchor
-    size='xs'
+    size="xs"
     className={cn("text-gray-500", {
       "text-black": index === 2,
     })}
@@ -30,7 +30,7 @@ const items = [
   >
     {item.title}
   </Anchor>
-))
+));
 
 const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   sidebarContent,
@@ -71,58 +71,54 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     currentPage,
     inStock: inStock ? String(inStock) : undefined,
     tag: tag || undefined,
-  })
+  });
 
   const [brandsState, setBrandsState] = useState<
     {
-      id: string
-      handle: string
-      name: string
-      productCount: number
+      id: string;
+      handle: string;
+      name: string;
+      productCount: number;
     }[]
-  >([])
+  >([]);
   const [attributesState, setAttributesState] = useState<
     {
-      title: string
-      code: string
+      title: string;
+      code: string;
       values: {
-        value: string
-        productCount: number
-      }[]
+        value: string;
+        productCount: number;
+      }[];
     }[]
-  >([])
+  >([]);
   const [ratingsCounts, setRatingsCounts] = useState<{
-    [key: string]: number
-  }>({})
+    [key: string]: number;
+  }>({});
 
   const allProducts =
     searchResponse?.pages.flatMap((page) => page.data?.data?.products || []) ||
-    []
+    [];
 
   // Temporary debug logging
   if (searchResponse?.pages?.length) {
-    console.log("Debug - Pages:", searchResponse.pages.length)
+    console.log("Debug - Pages:", searchResponse.pages.length);
     console.log(
       "Debug - First page products:",
       searchResponse.pages[0]?.data?.data?.products?.length
-    )
-    console.log("Debug - All products:", allProducts.length)
-    console.log("Debug - First page structure:", searchResponse.pages[0]?.data)
+    );
+    console.log("Debug - All products:", allProducts.length);
+    console.log("Debug - First page structure:", searchResponse.pages[0]?.data);
   }
-  const lastPage = searchResponse?.pages[searchResponse.pages.length - 1]
-  const firstPage = searchResponse?.pages[0]
+  const lastPage = searchResponse?.pages[searchResponse.pages.length - 1];
+  const firstPage = searchResponse?.pages[0];
 
   useEffect(() => {
     if (lastPage && !isLoading && !isFetchingNextPage) {
-      setBrandsState(lastPage.data?.data?.brands || [])
-      setAttributesState(lastPage.data?.data?.attributes || [])
-      setRatingsCounts(lastPage.data?.data?.ratingsCounts || {})
+      setBrandsState(lastPage.data?.data?.brands || []);
+      setAttributesState(lastPage.data?.data?.attributes || []);
+      setRatingsCounts(lastPage.data?.data?.ratingsCounts || {});
     }
-  }, [lastPage, isLoading, isFetchingNextPage])
-
-  const pathname = usePathname()
-
-  let brandSlug = ""
+  }, [lastPage, isLoading, isFetchingNextPage]);
 
   return (
     <SearchProvider
@@ -149,7 +145,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
       />
 
       {allProducts.length > 0 && (
-        <p className='text-sm text-gray-500 mb-4 text-center'>
+        <p className="text-sm text-gray-500 mb-4 text-center">
           Showing {allProducts.length} of{" "}
           {searchResponse?.pages[0]?.data?.meta?.total}{" "}
           {searchResponse?.pages[0]?.data?.meta?.total === 1
@@ -158,7 +154,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
         </p>
       )}
       {hasNextPage && (
-        <div className='text-center mb-4'>
+        <div className="text-center mb-4">
           <Button
             loading={isFetchingNextPage}
             onClick={() => fetchNextPage()}
@@ -169,7 +165,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
         </div>
       )}
     </SearchProvider>
-  )
-}
+  );
+};
 
-export default SearchBoilerplate
+export default SearchBoilerplate;
