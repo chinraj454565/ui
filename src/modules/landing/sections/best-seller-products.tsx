@@ -8,9 +8,16 @@ import { default as DSwiper } from "swiper";
 import BadgeCustom from "../components/badge-custom";
 import SectionHeading from "../components/section-heading";
 import { IProduct } from "@/modules/types/product";
+import { ISearchProductsParams } from "@/modules/types/search";
 
 interface BestSellerProductsSectionProps {
   disabled?: "enable" | "disable";
+}
+
+interface BestSellerProductsTab {
+  label: string;
+  key: string;
+  params: ISearchProductsParams;
 }
 
 const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
@@ -19,7 +26,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
   const [swiper, setSwiper] = useState<DSwiper | null>(null);
   const [activeKey, setActiveKey] = useState("toners");
 
-  const tabs = useMemo(
+  const tabs: BestSellerProductsTab[] = useMemo(
     () => [
       {
         label: "Oil Cleansers & Balms",
@@ -31,18 +38,18 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
         key: "face-wash",
         params: { categories: "double-cleanse" },
       },
-      { label: "Toners", key: "toners", params: { categories: "toner" } },
-      { label: "Essences", key: "essences", params: { categories: "essence" } },
+      { label: "Toners", key: "toners", params: { q: "toner" } },
+      { label: "Essences", key: "essences", params: { q: "essences" } },
       { label: "Mist", key: "mist", params: { q: "mist" } },
       {
         label: "Serums & Ampoules",
         key: "serums-ampoules",
-        params: { categories: "serum-ampoule" },
+        params: { q: "serums" },
       },
       {
         label: "Spot Treatments",
         key: "spot-treatments",
-        params: { categories: "spot-treatment" },
+        params: { q: "Spot Treatment" },
       },
       {
         label: "Sunscreens",
@@ -57,22 +64,22 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
       {
         label: "Eye Cream",
         key: "eye-cream",
-        params: { categories: "eye-care" },
+        params: { q: "Eye Cream" },
       },
       {
         label: "Sheet Mask",
         key: "sheet-mask",
-        params: { categories: "mask" },
+        params: { q: "mask" },
       },
       {
         label: "Wash Off Masks",
         key: "wash-off-masks",
-        params: { categories: "mask" },
+        params: { q: "wash off" },
       },
       {
         label: "Makeup & Tools",
         key: "makeup-tools",
-        params: { categories: "makeup-tools" },
+        params: { q: "makeup tool" },
       },
       {
         label: "Exfoliators",
