@@ -2,8 +2,8 @@
 import CustomSwiper from "@/modules/common/components/custom-swiper";
 import ProductHorizontalCard from "@/modules/common/components/product-horizontal-card/product-card";
 import ProductHorizontalCardLoader from "@/modules/common/components/product-horizontal-card/product-card-loader";
-import { useProducts } from "@/modules/product/queries/use-products";
-import { FC, useState } from "react";
+import { useSearchProducts } from "@/modules/search/queries/use-search";
+import { FC, useMemo, useState } from "react";
 import { default as DSwiper } from "swiper";
 import BadgeCustom from "../components/badge-custom";
 import SectionHeading from "../components/section-heading";
@@ -17,15 +17,95 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
   disabled = "enable",
 }) => {
   const [swiper, setSwiper] = useState<DSwiper | null>(null);
-  const [swiper2, setSwiper2] = useState<DSwiper | null>(null);
-  const [searchTerm, setSearchTerm] = useState("toner");
-  const { products, isLoading } = useProducts({
-    limit: 10,
-    sort: "ordersCount:desc",
-    page: 1,
-    search: searchTerm,
-    searchFields: "title,description",
-  });
+  const [activeKey, setActiveKey] = useState("toners");
+
+  const tabs = useMemo(
+    () => [
+      {
+        label: "Oil Cleansers & Balms",
+        key: "oil-cleansers-balms",
+        params: { categories: "double-cleanse" },
+      },
+      {
+        label: "Face Wash",
+        key: "face-wash",
+        params: { categories: "double-cleanse" },
+      },
+      { label: "Toners", key: "toners", params: { categories: "toner" } },
+      { label: "Essences", key: "essences", params: { categories: "essence" } },
+      { label: "Mist", key: "mist", params: { q: "mist" } },
+      {
+        label: "Serums & Ampoules",
+        key: "serums-ampoules",
+        params: { categories: "serum-ampoule" },
+      },
+      {
+        label: "Spot Treatments",
+        key: "spot-treatments",
+        params: { categories: "spot-treatment" },
+      },
+      {
+        label: "Sunscreens",
+        key: "sunscreens",
+        params: { categories: "sunscreen" },
+      },
+      {
+        label: "Moisturizers",
+        key: "moisturizers",
+        params: { categories: "moisturizer" },
+      },
+      {
+        label: "Eye Cream",
+        key: "eye-cream",
+        params: { categories: "eye-care" },
+      },
+      {
+        label: "Sheet Mask",
+        key: "sheet-mask",
+        params: { categories: "mask" },
+      },
+      {
+        label: "Wash Off Masks",
+        key: "wash-off-masks",
+        params: { categories: "mask" },
+      },
+      {
+        label: "Makeup & Tools",
+        key: "makeup-tools",
+        params: { categories: "makeup-tools" },
+      },
+      {
+        label: "Exfoliators",
+        key: "exfoliators",
+        params: { categories: "exfoliator" },
+      },
+      {
+        label: "Sunscreen",
+        key: "sunscreen",
+        params: { categories: "sunscreen" },
+      },
+      { label: "All", key: "all", params: {} },
+    ],
+    []
+  );
+
+  const currentTab = tabs.find((t) => t.key === activeKey) || tabs[2];
+
+  const searchParams = useMemo(() => {
+    return {
+      ...currentTab.params,
+      sortBy: "best-selling" as const,
+      limit: "10",
+      inStock: "true",
+    };
+  }, [currentTab]);
+
+  const { data, isLoading } = useSearchProducts(searchParams);
+  const products: IProduct[] = useMemo(() => {
+    const pages = data?.pages || [];
+    if (!pages.length) return [];
+    return pages.flatMap((p: any) => p?.data?.data?.products || []);
+  }, [data]);
 
   const bgColors = [
     "#FDF4DD",
@@ -42,29 +122,12 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
         <SectionHeading title="K-Beauty Bestsellers" />
       </div>
       <div className="mt-4 flex flex-nowrap gap-3 overflow-x-auto pb-2">
-        {[
-          { label: "Oil Cleansers & Balms", value: "oil-cleansers-balms" },
-          { label: "Face Wash", value: "face-wash" },
-          { label: "Toners", value: "toners" },
-          { label: "Essences", value: "essences" },
-          { label: "Mist", value: "mist" },
-          { label: "Serums & Ampoules", value: "serums-ampoules" },
-          { label: "Spot Treatments", value: "spot-treatments" },
-          { label: "Sunscreens", value: "sunscreens" },
-          { label: "Moisturizers", value: "moisturizers" },
-          { label: "Eye Cream", value: "eye-cream" },
-          { label: "Sheet Mask", value: "sheet-mask" },
-          { label: "Wash Off Masks", value: "wash-off-masks" },
-          { label: "Makeup & Tools", value: "makeup-tools" },
-          { label: "Exfoliators", value: "exfoliators" },
-          { label: "Sunscreen", value: "sunscreen" },
-          { label: "All", value: "all" },
-        ].map(({ label, value }) => (
+        {tabs.map(({ label, key }) => (
           <BadgeCustom
-            key={value}
+            key={key}
             label={label}
-            isActive={searchTerm === value}
-            onClick={() => setSearchTerm(value)}
+            isActive={activeKey === key}
+            onClick={() => setActiveKey(key)}
           />
         ))}
       </div>
