@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
 import SectionHeading from "../components/section-heading";
@@ -7,22 +6,22 @@ import OImage from "@/modules/common/components/o-image";
 const mustHave = [
   {
     id: 1,
-    image: "static-images/must-have/1.jpg",
-    title: "Vitamin C Serum",
+    image: "static-images/korea-most-popular/1-Time-Deals.png",
+    title: "Time Deals",
     description: "Boosts collagen & smooths fine lines.",
     url: "/sale",
   },
   {
     id: 2,
-    image: "static-images/must-have/2.jpg",
-    title: "Vitamin C Serum",
+    image: "static-images/korea-most-popular/2-New-Arrivals.png",
+    title: "New Arrivals",
     description: "Boosts collagen & smooths fine lines.",
     url: "/product-tag/new-arrivals",
   },
   {
     id: 3,
-    image: "static-images/must-have/3.jpg",
-    title: "Vitamin C Serum",
+    image: "static-images/korea-most-popular/3-Curated-Duos.png",
+    title: "Curated Duos",
     description: "Boosts collagen & smooths fine lines.",
     url: "/product-tag/k-beauty-best-power-duos",
   },
@@ -48,8 +47,8 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
             <OImage
               src={item.image}
               alt={item.title}
-              width={1000}
-              height={1000}
+              width={782}
+              height={1052}
               quality={60}
               className="w-full h-full object-cover rounded-lg mb-5 md:mb-0 cursor-pointer"
             />
