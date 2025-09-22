@@ -59,7 +59,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
       {
         label: "Moisturizers",
         key: "moisturizers",
-        params: { categories: "moisturizer" },
+        params: { q: "moisturizer" },
       },
       {
         label: "Eye Cream",
@@ -84,7 +84,7 @@ const BestSellerProductsSection: FC<BestSellerProductsSectionProps> = ({
       {
         label: "Exfoliators",
         key: "exfoliators",
-        params: { categories: "exfoliator" },
+        params: { q: "exfoliator" },
       },
       {
         label: "Sunscreen",
