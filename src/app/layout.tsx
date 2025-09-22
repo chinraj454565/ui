@@ -23,6 +23,7 @@ import {
   renderOtherContent,
 } from "@/lib/script-renderer";
 import { CSPostHogProvider } from "@/providers/posthog-provider";
+import { wsrvLoader } from "@/modules/core/lib/image-loader";
 
 // const inter = Inter({ subsets: ["latin"] })
 const dmSans = DM_Sans({ subsets: ["latin"] });
@@ -61,7 +62,9 @@ export const generateMetadata = async (): Promise<Metadata> => {
       images: [getAsset(ogImage as string)],
     },
     icons: {
-      icon: (favicon as string) || "/favicon.ico",
+      icon: favicon
+        ? process.env.NEXT_PUBLIC_ASSETS_URL + "/" + favicon
+        : "/favicon.ico",
     },
   };
 };
