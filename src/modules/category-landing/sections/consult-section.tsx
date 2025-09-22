@@ -47,10 +47,10 @@ const ConsultSection = () => {
     // </div>
     <OImage
       alt="Consultation Doctor"
-      src="static-images/categories-page/wp-consult.jpg"
+      src="static-images/categories-page/wp-consult.png"
       width={1240}
-      height={296}
-      className="aspect-[1240/296]"
+      height={259}
+      className="aspect-[1240/259]"
     />
   );
 };

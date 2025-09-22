@@ -18,13 +18,13 @@ const budgetItems = [
     title: "K-Beauty Bestsellers",
     price: "₹1999",
     bg: "#FCE1D380",
-    url: "/product-tag/bestseller",
+    url: "/product-tag/bestsellers",
   },
   {
     title: "Glow Routine Picks",
     price: "₹2999",
     bg: "#F6E4E8",
-    url: "/sproduct-tag/bundles",
+    url: "/product-tag/bundles",
   },
 ];
 

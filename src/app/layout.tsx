@@ -23,7 +23,6 @@ import {
   renderOtherContent,
 } from "@/lib/script-renderer";
 import { CSPostHogProvider } from "@/providers/posthog-provider";
-import { wsrvLoader } from "@/modules/core/lib/image-loader";
 
 // const inter = Inter({ subsets: ["latin"] })
 const dmSans = DM_Sans({ subsets: ["latin"] });
