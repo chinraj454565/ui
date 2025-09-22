@@ -1,19 +1,19 @@
-import { kyApi } from "@/api/ky-api"
-import { ScriptPosition } from "@/modules/types/website-script"
-import BaseProvider from "@/providers/base-provider"
-import "@mantine/core/styles.css"
-import type { Metadata, Viewport } from "next"
-import { Inter } from "next/font/google"
-import Script from "next/script"
+import { kyApi } from "@/api/ky-api";
+import { ScriptPosition } from "@/modules/types/website-script";
+import BaseProvider from "@/providers/base-provider";
+import "@mantine/core/styles.css";
+import type { Metadata, Viewport } from "next";
+import { Inter } from "next/font/google";
+import Script from "next/script";
 
-import "react-toastify/ReactToastify.css"
-import "swiper/css"
-import "swiper/css/navigation"
-import "swiper/css/pagination"
-import "./globals.css"
-import { StoreSettingProvider } from "@/providers/store-setting-provider"
-import { getAsset } from "@/libs/util"
-import { DM_Sans } from "next/font/google"
+import "react-toastify/ReactToastify.css";
+import "swiper/css";
+import "swiper/css/navigation";
+import "swiper/css/pagination";
+import "./globals.css";
+import { StoreSettingProvider } from "@/providers/store-setting-provider";
+import { getAsset } from "@/libs/util";
+import { DM_Sans } from "next/font/google";
 import {
   parseScriptContent,
   renderMetaTags,
@@ -21,27 +21,31 @@ import {
   renderScriptTags,
   renderStyleTags,
   renderOtherContent,
-} from "@/lib/script-renderer"
-import { CSPostHogProvider } from "@/providers/posthog-provider"
+} from "@/lib/script-renderer";
+import { CSPostHogProvider } from "@/providers/posthog-provider";
 
 // const inter = Inter({ subsets: ["latin"] })
-const dmSans = DM_Sans({ subsets: ["latin"] })
+const dmSans = DM_Sans({ subsets: ["latin"] });
 
 export const generateMetadata = async (): Promise<Metadata> => {
-  const storeSettings = await kyApi.storeSetting.storeSettings()
+  const storeSettings = await kyApi.storeSetting.storeSettings();
   const title =
     storeSettings.data?.find((setting) => setting.key === "metaTitle")?.value ||
     storeSettings.data?.find((setting) => setting.key === "title")?.value ||
-    ""
+    "";
   const description =
     storeSettings.data?.find((setting) => setting.key === "metaDescription")
       ?.value ||
     storeSettings.data?.find((setting) => setting.key === "description")
       ?.value ||
-    ""
+    "";
   const ogImage =
     storeSettings.data?.find((setting) => setting.key === "ogImage")?.value ||
-    ""
+    "";
+
+  const favicon =
+    storeSettings.data?.find((setting) => setting.key === "favicon")?.value ||
+    "";
 
   return {
     title: {
@@ -56,8 +60,11 @@ export const generateMetadata = async (): Promise<Metadata> => {
       type: "website",
       images: [getAsset(ogImage as string)],
     },
-  }
-}
+    icons: {
+      icon: (favicon as string) || "/favicon.ico",
+    },
+  };
+};
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -65,49 +72,49 @@ export const viewport: Viewport = {
   maximumScale: 1,
   userScalable: false,
   viewportFit: "cover",
-}
+};
 
 export default async function RootLayout({
   children,
 }: Readonly<{
-  children: React.ReactNode
+  children: React.ReactNode;
 }>) {
-  const headScripts = await kyApi.websiteScript.byPosition(ScriptPosition.HEAD)
+  const headScripts = await kyApi.websiteScript.byPosition(ScriptPosition.HEAD);
   const bodyStartScripts = await kyApi.websiteScript.byPosition(
     ScriptPosition.BODY_START
-  )
+  );
   const bodyEndScripts = await kyApi.websiteScript.byPosition(
     ScriptPosition.BODY_END
-  )
+  );
 
-  const storeSettings = await kyApi.storeSetting.storeSettings()
+  const storeSettings = await kyApi.storeSetting.storeSettings();
 
   // Get Klaviyo public key for script injection
   const klaviyoPublicKey = storeSettings.data?.find(
     (setting) => setting.key === "klaviyo_public_key"
   )?.value as {
-    publickey: string
-  }
+    publickey: string;
+  };
 
   // Parse all head scripts content
   const headElements =
     headScripts.data?.flatMap((script) => parseScriptContent(script.content)) ||
-    []
+    [];
 
   // Parse body start scripts content
   const bodyStartElements =
     bodyStartScripts.data?.flatMap((script) =>
       parseScriptContent(script.content)
-    ) || []
+    ) || [];
 
   // Parse body end scripts content
   const bodyEndElements =
     bodyEndScripts.data?.flatMap((script) =>
       parseScriptContent(script.content)
-    ) || []
+    ) || [];
 
   return (
-    <html lang='en'>
+    <html lang="en">
       <head>
         {/* Render meta tags from head scripts */}
         {renderMetaTags(headElements, "head")}
@@ -136,22 +143,22 @@ export default async function RootLayout({
           </BaseProvider>
         </CSPostHogProvider>
         <Script
-          id='analytics'
-          strategy='afterInteractive'
-          src='/analytics.js'
+          id="analytics"
+          strategy="afterInteractive"
+          src="/analytics.js"
         ></Script>
 
         {/* Klaviyo Script - Conditionally loaded based on public key */}
         {klaviyoPublicKey && (
           <>
             <Script
-              id='klaviyo-script'
-              type='text/javascript'
+              id="klaviyo-script"
+              type="text/javascript"
               async
               src={`/klaviyo/js/${klaviyoPublicKey.publickey}`}
-              strategy='afterInteractive'
+              strategy="afterInteractive"
             />
-            <Script id='load-klaviyo-script' src='/js/load-klaviyo.js' />
+            <Script id="load-klaviyo-script" src="/js/load-klaviyo.js" />
           </>
         )}
 
@@ -161,5 +168,5 @@ export default async function RootLayout({
         {renderStyleTags(bodyEndElements, "body-end")}
       </body>
     </html>
-  )
+  );
 }
