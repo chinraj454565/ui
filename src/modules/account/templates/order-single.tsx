@@ -1,10 +1,10 @@
-"use client"
-import { cn } from "@/libs/cn"
-import { formatPrice } from "@/libs/util"
-import { getPaymentMethod } from "@/modules/core/lib/payment"
-import useOrder from "@/modules/order-success/queries/use-order"
-import useSetting from "@/modules/store-settings/queries/use-settings"
-import { OrderStatus, PaymentStatus } from "@/modules/types/order"
+"use client";
+import { cn } from "@/libs/cn";
+import { formatPrice } from "@/libs/util";
+import { getPaymentMethod } from "@/modules/core/lib/payment";
+import useOrder from "@/modules/order-success/queries/use-order";
+import useSetting from "@/modules/store-settings/queries/use-settings";
+import { OrderStatus, PaymentStatus } from "@/modules/types/order";
 import {
   Anchor,
   Badge,
@@ -16,15 +16,15 @@ import {
   TableTbody,
   TableTd,
   TableTr,
-} from "@mantine/core"
-import dayjs from "dayjs"
-import { notFound } from "next/navigation"
-import { useMemo, type FC } from "react"
-import OrderCard from "../components/order-card"
-import OrderCardLoading from "../components/order-card-loading"
+} from "@mantine/core";
+import dayjs from "dayjs";
+import { notFound } from "next/navigation";
+import { useMemo, type FC } from "react";
+import OrderCard from "../components/order-card";
+import OrderCardLoading from "../components/order-card-loading";
 
 interface OrderSingleTemplateProps {
-  id: string
+  id: string;
 }
 
 const items = [
@@ -39,40 +39,40 @@ const items = [
   {
     title: "Order Details",
   },
-]
+];
 
 const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
-  const { data, isLoading } = useOrder(id)
+  const { data, isLoading } = useOrder(id);
 
   const { data: showRewardPoint } = useSetting({
     key: "reward_product_purchase_reward_amount",
-  })
+  });
 
   const { data: moduleEnabled } = useSetting({
     key: "rewarding_module_enable",
-  })
+  });
 
-  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0
-  const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true"
+  const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0;
+  const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true";
 
   const rewardPoint = useMemo(() => {
-    if (!data?.data?.data?.subTotal || !isRewardModuleEnabled) return 0
-    return Math.floor((data?.data?.data?.subTotal / 100) * rewardPercent)
-  }, [data?.data?.data?.subTotal, rewardPercent, isRewardModuleEnabled])
+    if (!data?.data?.data?.subTotal || !isRewardModuleEnabled) return 0;
+    return Math.floor((data?.data?.data?.subTotal / 100) * rewardPercent);
+  }, [data?.data?.data?.subTotal, rewardPercent, isRewardModuleEnabled]);
 
   if (isLoading) {
     return (
       <>
-        <Skeleton className='w-full h-[56px] my-5' />
+        <Skeleton className="w-full h-[56px] my-5" />
         <OrderCardLoading />
       </>
-    )
+    );
   }
   if (data?.data?.data) {
-    const order = data?.data?.data
+    const order = data?.data?.data;
     return (
       <div>
-        <Breadcrumbs className='my-5'>
+        <Breadcrumbs className="my-5">
           {items.map((item) => (
             <Anchor
               className={cn({
@@ -85,19 +85,21 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
             </Anchor>
           ))}
         </Breadcrumbs>
-        <h1 className='text-2xl font-bold mb-3'>Order Details</h1>
-        <div className='flex flex-col md:flex-row md:items-center gap-2 mb-2'>
-          <p className='text-sm text-gray-600'>
+        <h1 className="text-2xl font-bold mb-3">Order Details</h1>
+        <div className="flex flex-col md:flex-row md:items-center gap-2 mb-2">
+          <p className="text-sm text-gray-600">
             Ordered on{" "}
-            {dayjs(data?.data?.data?.createdAt).format("DD MMMM YYYY")}
+            {dayjs(
+              data?.data?.data?.paidAt || data?.data?.data?.createdAt
+            ).format("DD MMMM YYYY")}
           </p>
-          <Divider className='hidden md:block' orientation='vertical' />
-          <p className='text-sm text-gray-600'>
-            Order # {data?.data?.data?.id}
+          <Divider className="hidden md:block" orientation="vertical" />
+          <p className="text-sm text-gray-600">
+            Order # {data?.data?.data?.displayId}
           </p>
-          <Divider className='hidden md:block' orientation='vertical' />
+          <Divider className="hidden md:block" orientation="vertical" />
           <Badge
-            variant='light'
+            variant="light"
             color={
               order.status === OrderStatus.COMPLETED ||
               order.status === OrderStatus.DELIVERED
@@ -121,7 +123,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
             order.status === OrderStatus.PROCESSING) && (
             <Card
               withBorder
-              mb='md'
+              mb="md"
               className={
                 order.status === OrderStatus.COMPLETED ||
                 order.status === OrderStatus.DELIVERED
@@ -129,7 +131,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                   : "bg-blue-50 border-blue-200"
               }
             >
-              <div className='flex items-center gap-3'>
+              <div className="flex items-center gap-3">
                 <div
                   className={`w-12 h-12 rounded-full ${
                     order.status === OrderStatus.COMPLETED ||
@@ -145,13 +147,13 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                         ? "text-green-600"
                         : "text-blue-600"
                     }`}
-                    fill='none'
-                    stroke='currentColor'
-                    viewBox='0 0 24 24'
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
                   >
                     <path
-                      strokeLinecap='round'
-                      strokeLinejoin='round'
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
                       strokeWidth={2}
                       d={
                         order.status === OrderStatus.COMPLETED ||
@@ -200,11 +202,11 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
             </Card>
           )}
 
-        <Card withBorder mb='md'>
-          <div className='grid grid-cols-1 gap-4 md:grid-cols-[1fr_350px]'>
-            <div className='flex flex-col md:flex-row w-full gap-2'>
-              <div className='lg:w-[200px]'>
-                <h3 className='font-semibold mb-2'>Shipping Address</h3>
+        <Card withBorder mb="md">
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-[1fr_350px]">
+            <div className="flex flex-col md:flex-row w-full gap-2">
+              <div className="lg:w-[200px]">
+                <h3 className="font-semibold mb-2">Shipping Address</h3>
                 <p>{data?.data?.data?.shippingAddress?.firstName}</p>
                 <p>{data?.data?.data?.shippingAddress?.street}</p>
                 <p>
@@ -215,11 +217,11 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                 <p>{data?.data?.data?.shippingAddress?.countryCode}</p>
               </div>
               <div>
-                <h3 className='font-semibold mb-2'>Payment Methods</h3>
+                <h3 className="font-semibold mb-2">Payment Methods</h3>
                 <p>{getPaymentMethod(data?.data?.data?.payments?.method)}</p>
                 {order.status === OrderStatus.CANCELLED && (
                   <Badge
-                    variant='light'
+                    variant="light"
                     color={
                       order.payments?.method === "cashOnDelivery"
                         ? "yellow"
@@ -255,18 +257,18 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                 root: "p-0",
               }}
             >
-              <p className='text-lg font-medium mb-4'>Order Summary</p>
+              <p className="text-lg font-medium mb-4">Order Summary</p>
               <Table>
                 <TableTbody>
                   <TableTr>
                     <TableTd>Items Subtotal</TableTd>
-                    <TableTd className='text-right'>
+                    <TableTd className="text-right">
                       {formatPrice(order?.subTotal || 0)}
                     </TableTd>
                   </TableTr>
                   <TableTr>
                     <TableTd>Shipping</TableTd>
-                    <TableTd className='text-right'>
+                    <TableTd className="text-right">
                       {order?.shippingTotal
                         ? formatPrice(order.shippingTotal)
                         : "FREE"}
@@ -275,7 +277,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                   {order?.discountTotal && order.discountTotal > 0 ? (
                     <TableTr>
                       <TableTd>Discount</TableTd>
-                      <TableTd className='text-right text-red-500'>
+                      <TableTd className="text-right text-red-500">
                         -
                         {formatPrice(
                           order.discountTotal -
@@ -292,7 +294,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                       <TableTd>
                         Reward Points ({order.metadata.appliedRewardPoints})
                       </TableTd>
-                      <TableTd className='text-right text-red-500'>
+                      <TableTd className="text-right text-red-500">
                         -
                         {order.metadata.rewardPointValue
                           ? formatPrice(order.metadata.rewardPointValue)
@@ -309,8 +311,8 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
                     </TableTd>
                   </TableTr> */}
                   <TableTr>
-                    <TableTd className='font-bold'>Order Total</TableTd>
-                    <TableTd className='text-right font-bold'>
+                    <TableTd className="font-bold">Order Total</TableTd>
+                    <TableTd className="text-right font-bold">
                       {order?.total ? formatPrice(order.total) : formatPrice(0)}
                     </TableTd>
                   </TableTr>
@@ -321,10 +323,10 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
         </Card>
         <OrderCard single order={data?.data?.data} key={data?.data?.data?.id} />
       </div>
-    )
+    );
   }
 
-  return notFound()
-}
+  return notFound();
+};
 
-export default OrderSingleTemplate
+export default OrderSingleTemplate;

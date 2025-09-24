@@ -1,68 +1,68 @@
-import { IOrder, OrderStatus, PaymentStatus } from "@/modules/types/order"
-import { Anchor, Badge, Button, Card, Popover } from "@mantine/core"
-import { useDisclosure } from "@mantine/hooks"
-import { modals } from "@mantine/modals"
-import dayjs from "dayjs"
-import Link from "next/link"
-import { useRouter } from "next/navigation"
-import type { FC } from "react"
-import { IoChevronDown } from "react-icons/io5"
-import { toast } from "react-toastify"
-import { useCancelOrderMutation } from "../mutations/use-cancel-order"
-import { useMakePaymentOrderMutation } from "../mutations/use-make-payment-order"
-import OrderProductCard from "./order-history-product-card"
+import { IOrder, OrderStatus, PaymentStatus } from "@/modules/types/order";
+import { Anchor, Badge, Button, Card, Popover } from "@mantine/core";
+import { useDisclosure } from "@mantine/hooks";
+import { modals } from "@mantine/modals";
+import dayjs from "dayjs";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import type { FC } from "react";
+import { IoChevronDown } from "react-icons/io5";
+import { toast } from "react-toastify";
+import { useCancelOrderMutation } from "../mutations/use-cancel-order";
+import { useMakePaymentOrderMutation } from "../mutations/use-make-payment-order";
+import OrderProductCard from "./order-history-product-card";
 
 interface OrderCardProps {
-  order: IOrder
-  single?: boolean
+  order: IOrder;
+  single?: boolean;
 }
 
 const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
-  const [opened, { open, close }] = useDisclosure(false)
-  const cancelOrderMutation = useCancelOrderMutation()
-  const makePaymentOrderMutation = useMakePaymentOrderMutation()
-  const router = useRouter()
+  const [opened, { open, close }] = useDisclosure(false);
+  const cancelOrderMutation = useCancelOrderMutation();
+  const makePaymentOrderMutation = useMakePaymentOrderMutation();
+  const router = useRouter();
 
   const handleRetryPayment = () => {
     makePaymentOrderMutation.mutate(order.id, {
       onSuccess: (res) => {
-        toast.success("Payment initiated successfully")
+        toast.success("Payment initiated successfully");
         if (res.data.data?.paymentUrl) {
-          router.push(res.data.data.paymentUrl)
+          router.push(res.data.data.paymentUrl);
         }
       },
       onError: (error) => {
-        toast.error("Failed to initiate payment. Please try again.")
+        toast.error("Failed to initiate payment. Please try again.");
       },
-    })
-  }
+    });
+  };
 
   return (
-    <Card withBorder radius='md'>
-      <Card.Section className='bg-secondary px-2 py-3 flex flex-col md:flex-row justify-between'>
-        <div className='flex order-2 md:order-1 flex-col md:flex-row gap-2'>
-          <div className='md:w-[110px]'>
-            <p className='text-xs uppercase'>Order Placed</p>
-            <p className='text-sm font-semibold'>
+    <Card withBorder radius="md">
+      <Card.Section className="bg-secondary px-2 py-3 flex flex-col md:flex-row justify-between">
+        <div className="flex order-2 md:order-1 flex-col md:flex-row gap-2">
+          <div className="md:w-[110px]">
+            <p className="text-xs uppercase">Order Placed</p>
+            <p className="text-sm font-semibold">
               {dayjs(order.createdAt).format("DD MMM, YYYY")}
             </p>
           </div>
-          <div className='md:w-[80px]'>
-            <p className='text-xs uppercase'>Total</p>
-            <p className='text-sm font-semibold'>₹{order.total}</p>
+          <div className="md:w-[80px]">
+            <p className="text-xs uppercase">Total</p>
+            <p className="text-sm font-semibold">₹{order.total}</p>
           </div>
-          <div className='md:w-[110px]'>
-            <p className='text-xs uppercase'>Ship To</p>
+          <div className="md:w-[110px]">
+            <p className="text-xs uppercase">Ship To</p>
             <Popover
               width={400}
-              position='bottom'
+              position="bottom"
               withArrow
-              shadow='md'
+              shadow="md"
               opened={opened}
             >
               <Popover.Target>
                 <p
-                  className='text-primary whitespace-nowrap flex items-center gap-0.5 text-sm'
+                  className="text-primary whitespace-nowrap flex items-center gap-0.5 text-sm"
                   onMouseEnter={open}
                   onMouseLeave={close}
                 >
@@ -72,7 +72,7 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                 </p>
               </Popover.Target>
               <Popover.Dropdown
-                className='text-sm'
+                className="text-sm"
                 style={{ pointerEvents: "none" }}
               >
                 <p>
@@ -94,14 +94,14 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
             </Popover>
           </div>
         </div>
-        <div className='order-1 md:order-2  flex-wrap mb-1 md:mb-0'>
-          <p className='text-xs'>Order # {order.id}</p>
+        <div className="order-1 md:order-2  flex-wrap mb-1 md:mb-0">
+          <p className="text-xs">Order # {order.displayId}</p>
           {!single && (
-            <div className='flex justify-end mt-1'>
+            <div className="flex justify-end mt-1">
               <Anchor
                 component={Link}
-                className='text-xs'
-                underline='always'
+                className="text-xs"
+                underline="always"
                 href={`/account/orders/${order.id}`}
               >
                 View Order Details
@@ -110,24 +110,24 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
           )}
         </div>
       </Card.Section>
-      <Card.Section className='p-3'>
-        <div className='flex flex-col lg:flex-row gap-3 justify-between lg:items-center'>
+      <Card.Section className="p-3">
+        <div className="flex flex-col lg:flex-row gap-3 justify-between lg:items-center">
           <div>
-            <p className='text-base font-bold'>
+            <p className="text-base font-bold">
               {order.deliveredAt
                 ? `Delivered on ${dayjs(order.deliveredAt).format(
                     "DD-MMM-YYYY"
                   )}`
                 : order.status.replace("_", " ")}
             </p>
-            <p className='text-sm'>
+            <p className="text-sm">
               Package {order.deliveredAt ? "was" : "will be"} handed to resident
             </p>
           </div>
           {order.status !== OrderStatus.CANCELLED && (
-            <div className='flex lg:flex-col lg:justify-center gap-2 items-center'>
+            <div className="flex lg:flex-col lg:justify-center gap-2 items-center">
               <Badge
-                variant='light'
+                variant="light"
                 color={
                   order.payments?.method === "cashOnDelivery"
                     ? "yellow"
@@ -157,8 +157,8 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                 (order.payments?.method === "phonepe" ||
                   order.payments?.method === "ccavenue") && (
                   <Button
-                    variant='outline'
-                    size='xs'
+                    variant="outline"
+                    size="xs"
                     loading={makePaymentOrderMutation.isPending}
                     onClick={handleRetryPayment}
                   >
@@ -168,15 +168,15 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
             </div>
           )}
 
-          <div className='flex gap-2 w-[230px]'>
+          <div className="flex gap-2 w-[230px]">
             {order.status !== OrderStatus.CANCELLED && (
               <Button
                 component={Link}
-                href='https://track.beautybarn.in/'
-                target='_blank'
-                variant='default'
+                href="https://track.beautybarn.in/"
+                target="_blank"
+                variant="default"
                 fullWidth
-                size='xs'
+                size="xs"
               >
                 Track Order
               </Button>
@@ -195,20 +195,20 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                     })
                   }
                   loading={cancelOrderMutation.isPending}
-                  variant='outline'
-                  color='red'
+                  variant="outline"
+                  color="red"
                   fullWidth
-                  size='xs'
+                  size="xs"
                 >
                   Cancel Order
                 </Button>
               )}
             {order.status === OrderStatus.CANCELLED && (
               <Button
-                variant='outline'
-                color='red'
+                variant="outline"
+                color="red"
                 fullWidth
-                size='xs'
+                size="xs"
                 disabled
               >
                 Cancelled
@@ -216,8 +216,8 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
             )}
           </div>
         </div>
-        <div className='flex flex-col lg:flex-row gap-3  mt-3'>
-          <div className='flex-1 space-y-3'>
+        <div className="flex flex-col lg:flex-row gap-3  mt-3">
+          <div className="flex-1 space-y-3">
             {order.orderItems.map((item) => (
               <OrderProductCard key={item.id} orderItem={item} />
             ))}
@@ -225,7 +225,7 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
         </div>
       </Card.Section>
     </Card>
-  )
-}
+  );
+};
 
-export default OrderCard
+export default OrderCard;
