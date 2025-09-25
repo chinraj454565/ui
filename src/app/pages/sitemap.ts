@@ -1,15 +1,17 @@
-import type { MetadataRoute } from "next"
-import { PageClient } from "@/api/clients/PageKyClient"
-import { PageStatusEnum } from "@/modules/types/page"
+import type { MetadataRoute } from "next";
+import { PageClient } from "@/api/clients/PageKyClient";
+import { PageStatusEnum } from "@/modules/types/page";
 
-const client = new PageClient()
+const client = new PageClient();
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const r = await client.all()
-  const items = r.data ?? []
-  const BASE = process.env.NEXT_PUBLIC_BASE_URL!
+  const r = await client.all();
+  const items = r.data ?? [];
+  const BASE = process.env.NEXT_PUBLIC_BASE_URL!;
   return items
     .filter((p: any) => p?.status === PageStatusEnum.PUBLISHED)
-    .map((p: any) => ({ url: `${BASE}/${p.handle}` }))
+    .map((p: any) => ({
+      url: `${BASE}/${p.handle}`,
+      lastModified: p?.updatedAt ? new Date(p.updatedAt) : undefined,
+    }));
 }
-

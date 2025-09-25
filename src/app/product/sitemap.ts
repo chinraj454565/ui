@@ -21,5 +21,8 @@ export default async function sitemap({
   const BASE = process.env.NEXT_PUBLIC_BASE_URL!;
   return items
     .filter((p: any) => !!p?.handle)
-    .map((p: any) => ({ url: `${BASE}/product/${p.handle}` }));
+    .map((p: any) => ({
+      url: `${BASE}/product/${p.handle}`,
+      lastModified: p?.updatedAt ? new Date(p.updatedAt) : undefined,
+    }));
 }
