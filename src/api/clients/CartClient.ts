@@ -138,6 +138,7 @@ export class CartClient extends CrudClient<ICart> {
       orderNote: string;
       referral?: string;
       userAgent?: string;
+      source?: string;
     }
   ) {
     return this.post<ICart & { paymentUrl: string }>(`/${cartId}/complete`, {

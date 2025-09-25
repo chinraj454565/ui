@@ -52,6 +52,7 @@ const CheckoutTemplate: FC = () => {
         orderNote,
         referral: getInitialReferral() || document.referrer || undefined,
         userAgent: navigator.userAgent || undefined,
+        source: "website",
       }),
     onSuccess: (response) => {
       toast.success("Order placed successfully");
@@ -216,7 +217,7 @@ const CheckoutTemplate: FC = () => {
             </div>
           </div>
 
-          <div className="lg:w-[295px] mb-36 mb-0 w-full p-6 px-6 pt-0 lg:pt-6">
+          <div className="lg:w-[295px]  mb-0 w-full p-6 px-6 pt-0 lg:pt-6">
             <div className="sticky top-4 space-y-4">
               <Card withBorder>
                 <CartSummary cart={cart} onPlaceOrder={handleNextStep} />
