@@ -32,7 +32,12 @@ const OfferSliderCard: FC<OfferSliderCardProps> = ({ image, url }) => {
         radius="xl"
         size="xs"
         aria-label="Go to offer page"
-        style={{ position: "absolute", bottom: "12px", left: "12px" }}
+        style={{
+          position: "absolute",
+          bottom: "12px",
+          left: "50%",
+          transform: "translateX(-50%)",
+        }}
       >
         <LuArrowRight size={19} strokeWidth={3} />
       </Button>
