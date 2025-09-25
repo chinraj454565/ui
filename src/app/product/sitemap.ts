@@ -1,0 +1,25 @@
+import type { MetadataRoute } from "next";
+import { kyApi } from "@/api/ky-api";
+
+const PAGE_SIZE = 2000; // keep well under Google's 50k-per-file limit
+
+export async function generateSitemaps() {
+  const res = await kyApi.product.all({ limit: 1, page: 1 });
+  const total = res.meta?.total ?? res.data?.length ?? 0;
+  const count = Math.max(1, Math.ceil(total / PAGE_SIZE));
+  return Array.from({ length: count }, (_, id) => ({ id }));
+}
+
+export default async function sitemap({
+  id,
+}: {
+  id: number;
+}): Promise<MetadataRoute.Sitemap> {
+  const page = id + 1;
+  const res = await kyApi.product.all({ limit: PAGE_SIZE, page });
+  const items = res.data ?? [];
+  const BASE = process.env.NEXT_PUBLIC_BASE_URL!;
+  return items
+    .filter((p: any) => !!p?.handle)
+    .map((p: any) => ({ url: `${BASE}/product/${p.handle}` }));
+}
