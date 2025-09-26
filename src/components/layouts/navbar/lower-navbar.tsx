@@ -1,12 +1,9 @@
 "use client";
 
-import { Anchor, Button, Divider } from "@mantine/core";
-import Image from "next/image";
+import { Anchor, Divider } from "@mantine/core";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
 import { FC, useMemo } from "react";
 import Menu from "../../ui/menu";
-import HeaderSocialBar from "./socialMedia-header";
 
 interface MenuItem {
   label: string;
@@ -17,13 +14,7 @@ interface MenuItem {
   hasDivider?: boolean; // 💡 draw a border below this group
 }
 
-const urlEncode = (str: string) => {
-  return encodeURIComponent(str);
-};
-
 const LowerNavbar: FC = () => {
-  const pathname = usePathname();
-
   const menuItems = useMemo<MenuItem[]>(
     () => [
       {
@@ -151,11 +142,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Oil Cleansers & Balms",
-                href: `/product-category/double-cleanse`,
+                href: `/product-tag/oil-cleanser`,
               },
               {
                 label: "Face Wash",
-                href: `/product-category/double-cleanse`,
+                href: `/product-tag/face-cleanser`,
               },
             ],
           },
@@ -166,7 +157,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Face Toners",
-                href: `/product-category/toner`,
+                href: `/product-tag/toner`,
               },
               {
                 label: "Mist",
@@ -181,7 +172,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Serums & Ampoule",
-                href: `/product-category/serum-ampoule`,
+                href: `/product-tag/ampoule`,
               },
               {
                 label: "Spot Treatments",
@@ -207,11 +198,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Gels",
-                href: `/product-category/moisturizer`,
+                href: `/product-tag/moisturizer-gel`,
               },
               {
                 label: "Creams",
-                href: `/product-category/moisturizer`,
+                href: `/product-tag/moisturizer-cream`,
               },
             ],
           },
@@ -222,7 +213,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Eye Cream",
-                href: `/product-category/eye-care`,
+                href: `/product-tag/eye-cream`,
               },
             ],
           },
@@ -233,11 +224,11 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Sheet Masks",
-                href: `/product-category/mask`,
+                href: `/product-tag/sheet-mask`,
               },
               {
                 label: "Wash off mask",
-                href: `/product-category/mask`,
+                href: `/product-tag/wash-off-mask`,
               },
             ],
           },
@@ -263,7 +254,7 @@ const LowerNavbar: FC = () => {
               },
               {
                 label: "Chemical Exfoliators",
-                href: `/product-category/exfoliator`,
+                href: `/product-tag/chemical-exfoliators`,
               },
             ],
           },
@@ -274,7 +265,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Essences",
-                href: `/product-category/essence`,
+                href: `/product-tag/essence`,
               },
             ],
           },
