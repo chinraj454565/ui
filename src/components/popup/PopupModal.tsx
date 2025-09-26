@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useState } from "react";
 import { Modal } from "@mantine/core";
 import { useMediaQuery } from "@mantine/hooks";
+import OImage from "@/modules/common/components/o-image";
 
 export default function PopupModal() {
   const [opened, setOpened] = useState(false);
@@ -46,16 +47,12 @@ export default function PopupModal() {
       title={active.title}
     >
       <div className="flex flex-col items-center gap-3">
-        <Image
+        <OImage
           src={active.asset}
           alt={active.title}
           width={isMobile ? 320 : 640}
           height={isMobile ? 320 : 640}
-          style={{
-            height: "auto",
-            width: "100%",
-            maxWidth: isMobile ? 320 : 640,
-          }}
+          className="h-auto w-full max-w-full"
         />
         {active.link ? (
           <a
