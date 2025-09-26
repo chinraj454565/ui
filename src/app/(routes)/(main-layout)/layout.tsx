@@ -1,4 +1,3 @@
-import dynamic from "next/dynamic";
 import type { FC } from "react";
 
 import LowerNavbar from "@/components/layouts/navbar/lower-navbar";
