@@ -10,6 +10,7 @@ import { ProductAttributeClient } from "./clients/ProductAttributeClient";
 import { ProductClient } from "./clients/ProductClient";
 import { ProductReviewClient } from "./clients/ProductReviewClient";
 import { StoreSettingClient } from "./clients/StoreSettingClient";
+import { PopupModalClient } from "./clients/PopupModalClient";
 import { WishListClient } from "./clients/WishListClient";
 import { StockNotificationClient } from "./clients/StockNotificationClient";
 import { PageClient } from "./clients/PageClient";
@@ -27,6 +28,7 @@ export const api = {
   productAttribute: new ProductAttributeClient(),
   order: new OrderClient(),
   storeSetting: new StoreSettingClient(),
+  popupModal: new PopupModalClient(),
   activityLog: new ActivityLogClient(),
   stockNotification: new StockNotificationClient(),
   page: new PageClient(),
