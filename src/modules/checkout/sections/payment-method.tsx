@@ -44,18 +44,18 @@ const AVAILABLE_PAYMENT_METHODS: {
     ),
     description: "Pay using UPI via PhonePe",
   },
-  {
-    value: "ccavenue",
-    label: (
-      <Image
-        src="/payments/ccavenue.png"
-        alt="CCAvenue"
-        width={100}
-        height={20}
-      />
-    ),
-    description: "All payment methods UPI, Cards, Net Banking & more.",
-  },
+  // {
+  //   value: "ccavenue",
+  //   label: (
+  //     <Image
+  //       src="/payments/ccavenue.png"
+  //       alt="CCAvenue"
+  //       width={100}
+  //       height={20}
+  //     />
+  //   ),
+  //   description: "All payment methods UPI, Cards, Net Banking & more.",
+  // },
   // Add other payment methods when they become available
   // {
   //   value: "cashOnDelivery",
