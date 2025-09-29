@@ -179,8 +179,10 @@ export default function ReviewSlider() {
   )
 
   return (
-    <div className='container mx-auto px-4 py-6 pb-0'>
-      <div className='flex items-center justify-between mb-3'>
+    <div
+      className={`container mx-auto py-6 pb-0 ${reviews?.length ? "block" : "hidden"
+        }`}
+    >      <div className='flex items-center justify-between mb-3'>
         <h2 className='text-xl font-bold'>Reviews</h2>
         <div className='flex items-center gap-2 text-sm text-gray-500'>
           <span>Sort by:</span>
@@ -261,11 +263,11 @@ export default function ReviewSlider() {
         >
           {isLoadingReviews
             ? Array.from({ length: 3 }).map((_, i) => (
-                <ReviewCardSkeleton key={`skeleton-${i}`} />
-              ))
+              <ReviewCardSkeleton key={`skeleton-${i}`} />
+            ))
             : reviews?.map((review) => (
-                <ReviewCard key={review.id} review={review} />
-              ))}
+              <ReviewCard key={review.id} review={review} />
+            ))}
         </CustomSwiper>
       )}
     </div>

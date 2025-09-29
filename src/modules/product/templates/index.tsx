@@ -11,11 +11,11 @@ import ProductImages from "../components/product-images"
 import ProductProvider from "../provider/product-provider"
 import AboutBrand from "../sections/about-brand"
 import RelatedContent from "../sections/related-content"
-import Reviews from "../sections/reviews"
 import SimilarProducts from "../sections/bought-together"
 import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo"
 import RealCustomerMedia from "../sections/review-media"
 import ReviewSlider from "../sections/customer-review"
+import Reviews from "@/modules/oldProduct/sections/reviews"
 interface ProductTemplateProps {
   handler: string
   product: IProduct
@@ -107,13 +107,18 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         {/* <CompareProduct /> */}
         <SimilarProducts productId={product?.id} />
         <Divider className='my-4 block md:hidden' id='related' />
+        <RelatedContent />
         {/* <Questions /> */}
         {/* <RelatedContent /> */}
         <Reviews handler={handler} />
-        <Divider className='my-8 hidden lg:block' />
+        {/* <ReviewSlider /> */}
+
+        {/* <Divider className='my-8 hidden lg:block' /> */}
+          {product?.brand && <AboutBrand handle={handler} />}
+
+        
         {/* <RealCustomerMedia /> */}
 
-        <ReviewSlider />
         {/* <Reallife /> */}
         {/* <Divider className='mt-10' /> */}
         {/* {product?.brand && <AboutBrand handle={handler} />} */}
