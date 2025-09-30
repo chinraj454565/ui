@@ -145,7 +145,6 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         <Divider className="my-8 hidden lg:block" />
         {/* <RealCustomerMedia /> */}
 
-        <ReviewSlider />
         {/* <Reallife /> */}
         {/* <Divider className='mt-10' /> */}
         {/* {product?.brand && <AboutBrand handle={handler} />} */}

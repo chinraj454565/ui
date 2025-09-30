@@ -15,6 +15,7 @@ import { useStoreSetting } from "@/providers/store-setting-provider"
 import OImage from "@/modules/common/components/o-image"
 import Link from "next/link"
 import MobileNavbar from "./mobile-navbar"
+import WishlistDropdown from "@/old-components/layouts/navbar/wishlist-dropdown/wishlist-dropdown"
 
 const Navbar: FC = () => {
   const pathname = usePathname()
@@ -90,23 +91,29 @@ const Navbar: FC = () => {
             />
           </form>
 
-          <div className='flex items-center gap-4'>
-            <Link
-              target='_blank'
-              href='https://track.beautybarn.in'
-              className='hidden md:inline text-sm'
-            >
-              Track order
-            </Link>
 
-            <CartDropdown />
-
+          <div className=' flex items-center gap-2 md:gap-4'>
             <SignedOut>
               <UserDropdown />
             </SignedOut>
-            <SignedIn loader={<Skeleton height={24} width={24} radius='xl' />}>
+
+            <SignedIn
+              loader={
+                <div className='flex items-center justify-center gap-2'>
+                  <Skeleton height={32} radius='xl' width={32} />
+                  <div className='flex flex-col gap-1'>
+                    <Skeleton height={16} width={60} />
+                    <Skeleton height={16} width={60} />
+                  </div>
+                </div>
+              }
+            >
               {({ customer }) => <UserDropdown customer={customer} />}
             </SignedIn>
+
+            <WishlistDropdown />
+
+            <CartDropdown />
           </div>
         </div>
         <div className='px-3  '>

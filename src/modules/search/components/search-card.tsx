@@ -375,30 +375,18 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           {product?.title}
         </p>
         {/* <p className='text-sm'>{product?.variants?.length} variants</p> */}
-        <div className="flex items-center gap-1">
-          <Rating
-            readOnly
-            size="xs"
-            color="yellow"
-            value={Number(product?.averageRating || 0)}
-            fractions={2}
-          />
-          <p className="text-xs">
-            {product?.averageRating?.toFixed(1)}
-            {product?.reviews?.length > 0 &&
-              (product?.reviews?.length > 999 ? (
-                <span className="text-gray-500">
-                  {" "}
-                  ({(product?.reviews?.length / 1000).toFixed(1)})K
-                </span>
-              ) : (
-                <span className="text-gray-500">
-                  {" "}
-                  ({product?.reviews?.length})
-                </span>
-              ))}
-          </p>
-        </div>
+          <div className='flex items-center gap-1 my-2'>
+            <Rating
+              value={product.averageRating || 0}
+              size='xs'
+              fractions={2}
+              readOnly
+            />
+            <span className='text-xs text-gray-500 font-medium'>
+              {Number((product.averageRating || 0).toFixed(1))} (
+              {product.reviewsCount})
+            </span>
+          </div>
         <div className="flex items-center gap-2">
           {!priceRange ? (
             <>

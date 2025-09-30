@@ -25,9 +25,8 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
     customer?.id as string
   )
   const [page, setPage] = useState(1)
-  const { averageRating, isLoading: isLoadingAverageRating } = useAverageRating(
-    product?.id as string
-  )
+  const { averageRating } = useAverageRating(product?.id as string)
+
 
   const params = {
     page: page,
@@ -63,31 +62,33 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
             <p className='text-sm mb-3'>Summary</p>
             <div className='flex items-center gap-5'>
               <div className='space-y-3 flex-1'>
+
                 <ReviewProgress
-                  value={averageRating?.ratingCounts[5] || 0}
+                  value={averageRating?.ratingCounts["5"] || 0}
                   total={averageRating?.totalReviews || 0}
-                  label='5'
+                  label="5"
                 />
                 <ReviewProgress
-                  value={averageRating?.ratingCounts[4] || 0}
+                  value={averageRating?.ratingCounts["4"] || 0}
                   total={averageRating?.totalReviews || 0}
-                  label='4'
+                  label="4"
                 />
                 <ReviewProgress
-                  value={averageRating?.ratingCounts[3] || 0}
+                  value={averageRating?.ratingCounts["3"] || 0}
                   total={averageRating?.totalReviews || 0}
-                  label='3'
+                  label="3"
                 />
                 <ReviewProgress
-                  value={averageRating?.ratingCounts[2] || 0}
+                  value={averageRating?.ratingCounts["2"] || 0}
                   total={averageRating?.totalReviews || 0}
-                  label='2'
+                  label="2"
                 />
                 <ReviewProgress
-                  value={averageRating?.ratingCounts[1] || 0}
+                  value={averageRating?.ratingCounts["1"] || 0}
                   total={averageRating?.totalReviews || 0}
-                  label='1'
+                  label="1"
                 />
+
               </div>
               <div className='flex flex-1 md:flex-none justify-center items-center flex-col'>
                 <p className='text-2xl flex items-center gap-1 font-bold'>
@@ -117,7 +118,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
 
       <div className='mt-4'>
         <div>
-          {reviews?.length!! > 0 && (
+          {reviews && reviews?.length > 0 && (
             <p className='text-xs font-light'>
               Viewing {reviews?.length || 0} of {meta?.total || 0} reviews
             </p>
