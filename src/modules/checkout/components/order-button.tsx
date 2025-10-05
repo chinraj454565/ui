@@ -160,15 +160,19 @@ const OrderButton: FC<OrderButtonProps> = ({
         return !selectedPaymentMethod;
       }
 
-      // Main logic: disable only if address not selected or not eligible for checkout
-      // Check cart's shipping address directly instead of relying on store
-      const hasAddress = !!(cart?.shippingAddress || selectedAddress);
+      // Main logic: Use cart as the single source of truth
+      // Check cart's shipping address directly
+      const hasAddress = !!cart?.shippingAddress;
 
       // Check if payment method is valid
       // If total is 0, payment method is not required
-      // Otherwise, check if payment method is set
+      // Otherwise, check if payment method is set in the cart
       const hasValidPayment = (cart?.total ?? 0) === 0 || !!cart?.paymentMethod;
 
+      // Button is enabled only when:
+      // 1. Cart is eligible for checkout
+      // 2. Cart has a shipping address
+      // 3. Cart has a valid payment method (or total is 0)
       return !isEligibleForCheckout || !hasAddress || !hasValidPayment;
     })();
 

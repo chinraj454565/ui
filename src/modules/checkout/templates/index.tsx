@@ -152,7 +152,8 @@ const CheckoutTemplate: FC = () => {
     } else if (
       currentStep === "payment" &&
       isPaymentValid &&
-      (selectedPaymentMethod || (cart?.total ?? 0) === 0)
+      // Check cart's payment method directly (source of truth)
+      (cart?.paymentMethod || (cart?.total ?? 0) === 0)
     ) {
       setCurrentStep("review");
     } else if (currentStep === "review") {
