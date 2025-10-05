@@ -17,7 +17,8 @@ import RealCustomerMedia from "../sections/review-media";
 import ReviewSlider from "../sections/customer-review";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useGTM } from "@/modules/gtm/use-gtm";
-import Reviews from "@/modules/oldProduct/sections/reviews";
+// import Reviews from "@/modules/oldProduct/sections/reviews";
+import Reviews from "../sections/reviews";
 interface ProductTemplateProps {
   handler: string;
   product: IProduct;
@@ -138,7 +139,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
       <div className="container">
         {/* <CompareProduct /> */}
         <SimilarProducts productId={product?.id} />
-     
+
         <Divider className="my-4 block md:hidden" id="related" />
         {/* <Questions /> */}
         <RelatedContent />

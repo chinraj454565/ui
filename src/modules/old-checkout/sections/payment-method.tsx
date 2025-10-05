@@ -5,7 +5,7 @@ import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points";
 import { getPaymentMethod } from "@/modules/core/lib/payment";
 import { ICart } from "@/modules/types/cart";
-import { Card, Radio } from "@mantine/core";
+import { Card, Divider, Radio } from "@mantine/core";
 import Image from "next/image";
 import { FC, useCallback, useEffect, useMemo, useRef } from "react";
 import { toast } from "react-toastify";

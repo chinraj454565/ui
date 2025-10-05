@@ -1,21 +1,23 @@
-import IconBasket from "@/components/icons/icon-basket"
-import IconBasketFill from "@/components/icons/icon-basket-fill"
-import { useCartManager } from "@/modules/cart/queries/use-cart-manager"
-import { Anchor, Indicator, Menu, UnstyledButton } from "@mantine/core"
-import { useMediaQuery } from "@mantine/hooks"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { useState, type FC } from "react"
-import CartLists from "./cart-lists"
+import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
+import { Anchor, Indicator, Menu, UnstyledButton } from "@mantine/core";
+import { useMediaQuery } from "@mantine/hooks";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState, type FC } from "react";
+import CartLists from "./cart-lists";
+import { icons } from "@iconify-json/solar";
+import Icon from "@/components/icons/icon";
+import { SolarBagBold } from "@/components/icons/solar/bag-bold";
+import { SolarBagBroken } from "@/components/icons/solar/bag-broken";
 
 interface CartDropdownProps {}
 
 const CartDropdown: FC<CartDropdownProps> = ({}) => {
-  const { cart } = useCartManager()
-  const [hovered, setHovered] = useState(false)
-  const pathname = usePathname()
+  const { cart } = useCartManager();
+  const [hovered, setHovered] = useState(false);
+  const pathname = usePathname();
 
-  const isMobile = useMediaQuery("(max-width: 768px)")
+  const isMobile = useMediaQuery("(max-width: 768px)");
 
   return (
     <Menu
@@ -26,8 +28,8 @@ const CartDropdown: FC<CartDropdownProps> = ({}) => {
       <Menu.Target>
         <UnstyledButton
           component={Link}
-          href='/cart'
-          className='py-3 pb-3 md:py-4 '
+          href="/cart"
+          className="py-3 pb-3 md:py-4 "
           onMouseEnter={() => setHovered(true)}
           onMouseLeave={() => setHovered(false)}
         >
@@ -38,25 +40,25 @@ const CartDropdown: FC<CartDropdownProps> = ({}) => {
             }}
           >
             {hovered || pathname === "/cart" ? (
-              <IconBasketFill className='w-6 h-6' />
+              <SolarBagBold className="w-6 h-6" />
             ) : (
-              <IconBasket className='w-6 h-6' />
+              <SolarBagBroken className="w-6 h-6" />
             )}
           </Indicator>
         </UnstyledButton>
       </Menu.Target>
 
       <Menu.Dropdown w={350}>
-        <div className='flex justify-between border-b items-center px-4 py-2 mt-4'>
-          <p className='text-sm font-bold'>Recently Added</p>
-          <Anchor component={Link} href='/cart' className='text-xs'>
+        <div className="flex justify-between border-b items-center px-4 py-2">
+          <p className="text-sm font-bold">Recently Added</p>
+          <Anchor component={Link} href="/cart" className="text-xs">
             View all
           </Anchor>
         </div>
         <CartLists />
       </Menu.Dropdown>
     </Menu>
-  )
-}
+  );
+};
 
-export default CartDropdown
+export default CartDropdown;

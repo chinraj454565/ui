@@ -1,44 +1,38 @@
-"use client"
+"use client";
 
-import { Swiper, SwiperSlide } from "swiper/react"
-import { Navigation } from "swiper/modules"
-import { Divider, Rating, Select } from "@mantine/core"
-import Image from "next/image"
-import "swiper/css"
-import "swiper/css/navigation"
-import { useProduct } from "../provider/product-provider"
-import { useSession } from "@/modules/auth/queries/use-session"
-import { useIsReviewModuleEnabled } from "@/modules/core/queries/use-is-review-enabled"
-import { useCheckReview } from "@/modules/product-review/queries/use-check-review"
-import { useEffect, useState } from "react"
-import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
-import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
-import { IProductReview } from "@/modules/types/product-review"
-import clsx from "clsx"
-import { HiChevronDown } from "react-icons/hi2"
-import { useMediaQuery } from "@mantine/hooks"
-import { ReviewCardSkeleton } from "../components/review-skeleton"
-import CustomSwiper from "@/modules/common/components/custom-swiper"
-import { default as DSwiper } from "swiper"
+import { Divider, Rating, Select } from "@mantine/core";
+import Image from "next/image";
+import "swiper/css";
+import "swiper/css/navigation";
+import { useProduct } from "../provider/product-provider";
+import { useSession } from "@/modules/auth/queries/use-session";
+import { useState } from "react";
+import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews";
+import { IProductReview } from "@/modules/types/product-review";
+import { HiChevronDown } from "react-icons/hi2";
+import { useMediaQuery } from "@mantine/hooks";
+import { ReviewCardSkeleton } from "../components/review-skeleton";
+import CustomSwiper from "@/modules/common/components/custom-swiper";
+import { default as DSwiper } from "swiper";
 
 const sortOptions = [
   { value: "createdAt:desc", label: "Latest" },
   { value: "createdAt:asc", label: "Oldest" },
   { value: "rating:desc", label: "Highest Rated" },
   { value: "rating:asc", label: "Lowest Rated" },
-]
+];
 
 export default function ReviewSlider() {
-  const { product } = useProduct()
-  const { customer } = useSession()
+  const { product } = useProduct();
+  const { customer } = useSession();
 
-  const [swiper, setSwiper] = useState<DSwiper | null>(null)
+  const [swiper, setSwiper] = useState<DSwiper | null>(null);
 
-  const isMobile = useMediaQuery("(max-width: 639px)")
-  const [page, setPage] = useState(1)
-  const [allReviews, setAllReviews] = useState<IProductReview[]>([])
-  const [sort, setSort] = useState("createdAt:asc")
-  const [limit, setLimit] = useState(10)
+  const isMobile = useMediaQuery("(max-width: 639px)");
+  const [page, setPage] = useState(1);
+  const [allReviews, setAllReviews] = useState<IProductReview[]>([]);
+  const [sort, setSort] = useState("createdAt:asc");
+  const [limit, setLimit] = useState(10);
 
   const params = {
     page,
@@ -46,33 +40,33 @@ export default function ReviewSlider() {
     search: "",
     searchFields: "",
     sort,
-  }
+  };
 
   const {
     reviews,
     isLoading: isLoadingReviews,
     meta,
-  } = useProductReviews(product?.id as string, params)
+  } = useProductReviews(product?.id as string, params);
 
   // useEffect(() => {
   //   setPage(1)
   //   setAllReviews([])
   // }, [sort])
 
-  if (!product) return null
+  if (!product) return null;
 
   const loadMore = () => {
     if (meta && page < meta.lastPage) {
-      setPage((prev) => prev + 1)
-      setLimit((prev) => prev + 10)
+      setPage((prev) => prev + 1);
+      setLimit((prev) => prev + 10);
     }
-  }
+  };
 
   const ReviewCardMobile = ({ review }: { review: IProductReview }) => (
-    <div className='flex flex-col gap-2 py-3 border-b last:border-none text-sm'>
-      <div className='flex items-start gap-2'>
+    <div className="flex flex-col gap-2 py-3 border-b last:border-none text-sm">
+      <div className="flex items-start gap-2">
         {/* Avatar Circle */}
-        <div className='bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold uppercase'>
+        <div className="bg-gray-200 w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold uppercase">
           {review.firstName
             ? review.firstName?.[0]
             : review?.customer?.firstName?.[0]}
@@ -82,32 +76,32 @@ export default function ReviewSlider() {
         </div>
 
         {/* Name, Verified, Date */}
-        <div className='flex flex-col flex-grow'>
-          <div className='flex justify-between items-center'>
-            <span className='font-medium'>
+        <div className="flex flex-col flex-grow">
+          <div className="flex justify-between items-center">
+            <span className="font-medium">
               {review.firstName} {review.lastName}
             </span>
-            <span className='text-[10px] text-gray-500'>
+            <span className="text-[10px] text-gray-500">
               {new Date(review.createdAt).toLocaleDateString()}
             </span>
           </div>
-          <div className='flex items-center text-[10px] text-gray-600 mt-0.5'>
+          <div className="flex items-center text-[10px] text-gray-600 mt-0.5">
             <Image
-              src='/svg/verified.svg'
-              alt='Verified'
+              src="/svg/verified.svg"
+              alt="Verified"
               width={10}
               height={10}
             />
-            <span className='ml-1'>Verified Buyer</span>
+            <span className="ml-1">Verified Buyer</span>
           </div>
         </div>
       </div>
 
       {/* Rating, Title, Comment */}
-      <div className='pl-10'>
-        <Rating value={review.rating} readOnly color='yellow' size='xs' />
-        <p className='font-semibold mt-1'>{review.title}</p>
-        <p className='text-gray-700 mt-1'>{review.comment}</p>
+      <div className="pl-10">
+        <Rating value={review.rating} readOnly color="yellow" size="xs" />
+        <p className="font-semibold mt-1">{review.title}</p>
+        <p className="text-gray-700 mt-1">{review.comment}</p>
 
         {/* Images (if any) */}
         {/* <div className='flex gap-2 mt-2'>
@@ -124,24 +118,24 @@ export default function ReviewSlider() {
         </div> */}
       </div>
     </div>
-  )
+  );
   const ReviewCard = ({ review }: { review: IProductReview }) => (
-    <div className='h-full flex flex-col justify-between border rounded-lg p-3 sm:p-4 bg-white shadow-sm overflow-hidden'>
-      <div className='flex flex-col gap-2 flex-grow'>
-        <div className='flex justify-between items-start'>
-          <div className='flex items-center gap-2 sm:gap-3'>
-            <div className='bg-gray-200 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs sm:text-sm font-semibold'>
+    <div className="h-full flex flex-col justify-between border rounded-lg p-3 sm:p-4 bg-white shadow-sm overflow-hidden">
+      <div className="flex flex-col gap-2 flex-grow">
+        <div className="flex justify-between items-start">
+          <div className="flex items-center gap-2 sm:gap-3">
+            <div className="bg-gray-200 w-8 h-8 sm:w-10 sm:h-10 rounded-full flex items-center justify-center text-xs sm:text-sm font-semibold">
               {review.customer?.firstName?.[0]}
               {review.customer?.lastName?.[0]}
             </div>
             <div>
-              <p className='text-xs sm:text-sm font-semibold'>
+              <p className="text-xs sm:text-sm font-semibold">
                 {review.firstName} {review.lastName}
               </p>
-              <div className='flex items-center gap-1 text-[10px] sm:text-xs'>
+              <div className="flex items-center gap-1 text-[10px] sm:text-xs">
                 <Image
-                  src='/svg/verified.svg'
-                  alt='Verified'
+                  src="/svg/verified.svg"
+                  alt="Verified"
                   width={10}
                   height={10}
                 />
@@ -149,15 +143,15 @@ export default function ReviewSlider() {
               </div>
             </div>
           </div>
-          <p className='text-[10px] sm:text-xs text-gray-500'>
+          <p className="text-[10px] sm:text-xs text-gray-500">
             {new Date(review.createdAt).toLocaleDateString()}
           </p>
         </div>
 
         <div>
-          <Rating value={review.rating} readOnly color='yellow' size='xs' />
-          <h3 className='font-bold text-xs sm:text-sm mt-1'>{review.title}</h3>
-          <p className='text-xs sm:text-sm text-gray-700 mt-1 line-clamp-[5]'>
+          <Rating value={review.rating} readOnly color="yellow" size="xs" />
+          <h3 className="font-bold text-xs sm:text-sm mt-1">{review.title}</h3>
+          <p className="text-xs sm:text-sm text-gray-700 mt-1 line-clamp-[5]">
             {review.comment}
           </p>
         </div>
@@ -176,26 +170,24 @@ export default function ReviewSlider() {
         ))}
       </div> */}
     </div>
-  )
+  );
 
   return (
-    <div
-      className={`container mx-auto py-6 pb-0 ${reviews?.length ? "block" : "hidden"
-        }`}
-    >      <div className='flex items-center justify-between mb-3'>
-        <h2 className='text-xl font-bold'>Reviews</h2>
-        <div className='flex items-center gap-2 text-sm text-gray-500'>
+    <div className="container mx-auto px-4 py-6 pb-0">
+      <div className="flex items-center justify-between mb-3">
+        <h2 className="text-xl font-bold">Reviews</h2>
+        <div className="flex items-center gap-2 text-sm text-gray-500">
           <span>Sort by:</span>
-          <div className='relative flex items-center'>
+          <div className="relative flex items-center">
             <Select
               data={sortOptions}
               value={sort}
               onChange={(value) => setSort(value || "createdAt:asc")}
-              variant='unstyled'
-              size='xs'
+              variant="unstyled"
+              size="xs"
               withCheckIcon={false}
               rightSection={
-                <HiChevronDown size={14} className='text-gray-500' />
+                <HiChevronDown size={14} className="text-gray-500" />
               }
               rightSectionWidth={14}
               classNames={{
@@ -225,21 +217,21 @@ export default function ReviewSlider() {
           {meta && page < meta.lastPage && (
             <button
               onClick={loadMore}
-              className='w-full font-semibold flex items-center justify-center gap-1 px-4 py-2 text-md mt-2'
+              className="w-full font-semibold flex items-center justify-center gap-1 px-4 py-2 text-md mt-2"
             >
               Load More Reviews
               <svg
-                xmlns='http://www.w3.org/2000/svg'
-                className='h-4 w-4'
-                fill='none'
-                viewBox='0 0 24 24'
-                stroke='currentColor'
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-4 w-4"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
                 strokeWidth={2}
               >
                 <path
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                  d='M19 9l-7 7-7-7'
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  d="M19 9l-7 7-7-7"
                 />
               </svg>
             </button>
@@ -257,19 +249,19 @@ export default function ReviewSlider() {
             slidesPerView: "auto",
             spaceBetween: 16,
             onSwiper: (swiper) => {
-              setSwiper(swiper as DSwiper)
+              setSwiper(swiper as DSwiper);
             },
           }}
         >
           {isLoadingReviews
             ? Array.from({ length: 3 }).map((_, i) => (
-              <ReviewCardSkeleton key={`skeleton-${i}`} />
-            ))
+                <ReviewCardSkeleton key={`skeleton-${i}`} />
+              ))
             : reviews?.map((review) => (
-              <ReviewCard key={review.id} review={review} />
-            ))}
+                <ReviewCard key={review.id} review={review} />
+              ))}
         </CustomSwiper>
       )}
     </div>
-  )
+  );
 }
