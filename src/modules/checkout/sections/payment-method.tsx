@@ -224,6 +224,10 @@ const PaymentMethod: FC = () => {
   const availableBalance =
     customerRewardPoints - (cart?.rewardPointsApplied || 0);
 
+  useEffect(() => {
+    handlePaymentMethodChange(primaryPaymentMethod as string);
+  }, []);
+
   if (isLoadingPaymentMethods) {
     return (
       <div className="py-0 lg:py-4 mt-0">
