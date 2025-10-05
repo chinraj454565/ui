@@ -257,6 +257,9 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   </p>
                   <p className="text-xs font-medium">Order ID: {order?.id}</p>
                   <p className="text-xs font-medium">
+                    Order #: {order?.displayId}
+                  </p>
+                  <p className="text-xs font-medium">
                     Order Date:{" "}
                     {order?.createdAt
                       ? new Date(order?.createdAt).toLocaleDateString("en-IN", {

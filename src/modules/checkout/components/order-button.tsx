@@ -69,10 +69,6 @@ const OrderButton: FC<OrderButtonProps> = ({
       return tempSelectedId ? "Use this address" : "Select an address";
     }
 
-    if (currentStep === "payment" && selectedPaymentMethod) {
-      return "Use this payment method";
-    }
-
     if (editingPaymentMethod) {
       return selectedPaymentMethod
         ? "Use this payment method"
@@ -104,6 +100,7 @@ const OrderButton: FC<OrderButtonProps> = ({
       selectedPaymentMethod,
       isEligibleForCheckout,
       selectedAddress,
+      editingPaymentMethod,
     });
 
     if (editingAddress) {
@@ -129,7 +126,8 @@ const OrderButton: FC<OrderButtonProps> = ({
       return;
     }
 
-    if (currentStep === "payment" && selectedPaymentMethod) {
+    // Only update payment method if user is actively editing
+    if (editingPaymentMethod && selectedPaymentMethod) {
       try {
         console.log(
           "[OrderButton] Updating payment method:",
@@ -159,8 +157,11 @@ const OrderButton: FC<OrderButtonProps> = ({
       return;
     }
 
+    // If on payment step with payment method already selected (auto-selected), just advance to review
     if (currentStep === "payment" && selectedPaymentMethod) {
-      console.log("[OrderButton] Moving to review step");
+      console.log(
+        "[OrderButton] Moving to review step with auto-selected payment method"
+      );
       setCurrentStep("review");
       return;
     }
