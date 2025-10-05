@@ -161,9 +161,9 @@ const OrderButton: FC<OrderButtonProps> = ({
       }
 
       // Main logic: disable only if address not selected or not eligible for checkout
-      return (
-        !isEligibleForCheckout || !selectedAddress || !isPaymentMethodValid
-      );
+      // Check cart's shipping address directly instead of relying on store
+      const hasAddress = !!(cart?.shippingAddress || selectedAddress);
+      return !isEligibleForCheckout || !hasAddress || !isPaymentMethodValid;
     })();
 
     console.log("[OrderButton] Button disabled state:", {
@@ -173,6 +173,7 @@ const OrderButton: FC<OrderButtonProps> = ({
       editingPaymentMethod,
       selectedPaymentMethod,
       selectedAddress,
+      cartShippingAddress: cart?.shippingAddress,
       tempSelectedId,
       isEligibleForCheckout,
       isPaymentMethodValid,
