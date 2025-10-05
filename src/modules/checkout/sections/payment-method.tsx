@@ -4,12 +4,12 @@ import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations";
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points";
 import { ICart } from "@/modules/types/cart";
-import { Card, Radio } from "@mantine/core";
+import { Accordion, Card, Loader, Radio } from "@mantine/core";
 import Image from "next/image";
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import RewardPointForm from "../forms/reward-points/form";
-import { useCheckout } from "../providers/checkout-provider";
+// import { useCheckout } from "../providers/checkout-provider"; // Removed to avoid store loops
 import {
   useCheckoutStore,
   type PaymentMethod,
@@ -52,7 +52,7 @@ const PAYMENT_METHOD_CONFIGS: Record<
 
 const PaymentMethod: FC = () => {
   const { cart } = useCartManager();
-  const { setPaymentMethodSelected } = useCheckout();
+  // const { setPaymentMethodSelected } = useCheckout(); // Removed to avoid store loops
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id);
   const {
     data: paymentMethodsData,
@@ -68,6 +68,9 @@ const PaymentMethod: FC = () => {
   // Local state for selected payment method - no store dependency
   const [localSelectedPaymentMethod, setLocalSelectedPaymentMethod] =
     useState<PaymentMethodType | null>(null);
+
+  // Loading state for payment method updates
+  const [isUpdatingPaymentMethod, setIsUpdatingPaymentMethod] = useState(false);
 
   // Debug logging
   console.log("Payment Methods Data:", paymentMethodsData);
@@ -112,6 +115,7 @@ const PaymentMethod: FC = () => {
 
       // Update local state immediately for UI responsiveness
       setLocalSelectedPaymentMethod(newPaymentMethod);
+      setIsUpdatingPaymentMethod(true);
 
       // Update the cart when user selects a payment method
       if (cart?.id && newPaymentMethod) {
@@ -119,22 +123,23 @@ const PaymentMethod: FC = () => {
           .mutateAsync(newPaymentMethod)
           .then((response) => {
             console.log("Payment method updated:", response);
-            setPaymentMethodSelected(newPaymentMethod);
+            // Don't call setPaymentMethodSelected to avoid store updates
+            toast.success("Payment method updated successfully");
           })
           .catch((error) => {
             console.error("Error updating payment method:", error);
             toast.error("Failed to update payment method");
             // Revert local state on error
             setLocalSelectedPaymentMethod(cart?.paymentMethod || null);
+          })
+          .finally(() => {
+            setIsUpdatingPaymentMethod(false);
           });
+      } else {
+        setIsUpdatingPaymentMethod(false);
       }
     },
-    [
-      cart?.id,
-      cart?.paymentMethod,
-      updatePaymentMethodMutation,
-      setPaymentMethodSelected,
-    ]
+    [cart?.id, cart?.paymentMethod, updatePaymentMethodMutation]
   );
 
   // Simple effect to sync UI with cart state - no automatic updates
@@ -147,6 +152,42 @@ const PaymentMethod: FC = () => {
       // Don't call setSelectedPaymentMethod here to avoid loop
     }
   }, [cart?.paymentMethod]);
+
+  // Initialize payment method only once when component mounts and data is available
+  const hasInitialized = useRef(false);
+
+  useEffect(() => {
+    if (
+      cart?.id &&
+      !cart?.paymentMethod &&
+      primaryPaymentMethod &&
+      !hasInitialized.current &&
+      !userHasSelectedPaymentMethod.current
+    ) {
+      hasInitialized.current = true;
+      console.log("Initializing payment method:", primaryPaymentMethod);
+      setIsUpdatingPaymentMethod(true);
+
+      updatePaymentMethodMutation
+        .mutateAsync(primaryPaymentMethod as PaymentMethodType)
+        .then((response) => {
+          console.log("Initial payment method set:", response);
+          // Don't call setPaymentMethodSelected to avoid store updates
+        })
+        .catch((error) => {
+          console.error("Error setting initial payment method:", error);
+          hasInitialized.current = false; // Reset on error
+        })
+        .finally(() => {
+          setIsUpdatingPaymentMethod(false);
+        });
+    }
+  }, [
+    cart?.id,
+    cart?.paymentMethod,
+    primaryPaymentMethod,
+    updatePaymentMethodMutation,
+  ]);
 
   // Handle step progression - allow proceeding when payment method is selected OR total is 0
   useEffect(() => {
@@ -217,7 +258,12 @@ const PaymentMethod: FC = () => {
               </div>
             )}
 
-            <div>
+            <div className="relative">
+              {isUpdatingPaymentMethod && (
+                <div className="absolute inset-0 bg-white/50 flex items-center justify-center z-10">
+                  <Loader size="sm" />
+                </div>
+              )}
               <Radio.Group
                 value={getCurrentSelectedPaymentMethod() || undefined}
                 onChange={handlePaymentMethodChange}
@@ -247,11 +293,23 @@ const PaymentMethod: FC = () => {
       </Card>
 
       {/* Reward Points Section */}
-      {availableBalance > 0 && (
-        <div className="mt-4">
-          <RewardPointForm />
-        </div>
-      )}
+      <div className="mt-4">
+        <Accordion variant="contained">
+          <Accordion.Item value="reward-points">
+            <Accordion.Control>
+              Apply Reward Points
+              {availableBalance > 0 && (
+                <span className="ml-2 text-sm text-gray-600">
+                  ({availableBalance} points available)
+                </span>
+              )}
+            </Accordion.Control>
+            <Accordion.Panel>
+              <RewardPointForm />
+            </Accordion.Panel>
+          </Accordion.Item>
+        </Accordion>
+      </div>
     </div>
   );
 };
