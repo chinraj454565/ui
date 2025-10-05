@@ -1,12 +1,12 @@
-"use client"
-import { cn } from "@/libs/cn"
-import { useSignOut } from "@/modules/auth/mutations/use-sign-out"
-import { Box } from "@mantine/core"
-import Image from "next/image"
-import Link from "next/link"
-import { usePathname } from "next/navigation"
-import { FC } from "react"
-import { FaSignOutAlt } from "react-icons/fa"
+"use client";
+import { cn } from "@/libs/cn";
+import { useSignOut } from "@/modules/auth/mutations/use-sign-out";
+import { Box } from "@mantine/core";
+import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { FC } from "react";
+import { FaSignOutAlt } from "react-icons/fa";
 
 interface AccountMenuProps {}
 
@@ -25,18 +25,18 @@ const menuItems = [
   //   label: "AI Skin Analysis",
   //   icon: "/svg/menu6.svg",
   // },
-  {
-    href: "/account/skin-analysis",
-    label: "Skin Analysis",
-    icon: "/svg/menu6.svg",
-  },
-]
+  // {
+  //   href: "/account/skin-analysis",
+  //   label: "Skin Analysis",
+  //   icon: "/svg/menu6.svg",
+  // },
+];
 
 interface CustomIconProps {
-  src: string
-  alt: string
-  isActive?: boolean
-  className?: string
+  src: string;
+  alt: string;
+  isActive?: boolean;
+  className?: string;
 }
 
 const CustomIcon: FC<CustomIconProps> = ({ src, alt, isActive, className }) => {
@@ -52,16 +52,16 @@ const CustomIcon: FC<CustomIconProps> = ({ src, alt, isActive, className }) => {
         className
       )}
     />
-  )
-}
+  );
+};
 const AccountMenu: FC<AccountMenuProps> = () => {
-  const pathname = usePathname()
-  const signOutMutation = useSignOut()
+  const pathname = usePathname();
+  const signOutMutation = useSignOut();
 
   return (
-    <aside className='flex mt-6 md:mt-0 flex-col gap-1'>
+    <aside className="flex mt-6 md:mt-0 flex-col gap-1">
       {menuItems.map(({ href, label, icon }, index: number) => {
-        const isActive = pathname === href.split("?")[0]
+        const isActive = pathname === href.split("?")[0];
 
         return (
           <Link
@@ -83,18 +83,18 @@ const AccountMenu: FC<AccountMenuProps> = () => {
 
             {label}
           </Link>
-        )
+        );
       })}
 
       <button
         onClick={() => signOutMutation.mutate()}
-        className='flex md:hidden items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-[#F6E4E8]'
+        className="flex md:hidden items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-[#F6E4E8]"
       >
-        <FaSignOutAlt className='w-5 h-5 text-primary' />
+        <FaSignOutAlt className="w-5 h-5 text-primary" />
         Sign Out
       </button>
     </aside>
-  )
-}
+  );
+};
 
-export default AccountMenu
+export default AccountMenu;
