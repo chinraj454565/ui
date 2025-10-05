@@ -3,11 +3,10 @@
 import { useCartMutations } from "@/modules/cart/mutations/use-cart-mutations";
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points";
-import { getPaymentMethod } from "@/modules/core/lib/payment";
 import { ICart } from "@/modules/types/cart";
 import { Card, Radio } from "@mantine/core";
 import Image from "next/image";
-import { FC, useCallback, useEffect, useMemo, useRef } from "react";
+import { FC, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import RewardPointForm from "../forms/reward-points/form";
 import { useCheckout } from "../providers/checkout-provider";
@@ -55,40 +54,66 @@ const PaymentMethod: FC = () => {
   const { cart } = useCartManager();
   const { setPaymentMethodSelected } = useCheckout();
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id);
-  const { data: paymentMethodsData, isLoading: isLoadingPaymentMethods } =
-    usePaymentMethods("web");
-
   const {
-    currentStep,
-    setCurrentStep,
-    selectedPaymentMethod,
-    setSelectedPaymentMethod,
-  } = useCheckoutStore();
+    data: paymentMethodsData,
+    isLoading: isLoadingPaymentMethods,
+    error: paymentMethodsError,
+  } = usePaymentMethods("web");
+
+  const { currentStep, setCurrentStep } = useCheckoutStore();
 
   // Track user selection within the session to avoid overriding user choice
   const userHasSelectedPaymentMethod = useRef(false);
 
+  // Local state for selected payment method - no store dependency
+  const [localSelectedPaymentMethod, setLocalSelectedPaymentMethod] =
+    useState<PaymentMethodType | null>(null);
+
+  // Debug logging
+  console.log("Payment Methods Data:", paymentMethodsData);
+  console.log("Payment Methods Loading:", isLoadingPaymentMethods);
+  console.log("Payment Methods Error:", paymentMethodsError);
+
   // Get available payment methods from API
   const availablePaymentMethods = useMemo(() => {
-    if (!paymentMethodsData?.data) return [];
+    if (!paymentMethodsData?.data) {
+      console.log("No payment methods data available");
+      return [];
+    }
 
-    return paymentMethodsData.data.enabled
+    console.log("Processing payment methods:", paymentMethodsData.data);
+    const methods = paymentMethodsData.data.enabled
       .map((methodId) => ({
         value: methodId as Exclude<PaymentMethod, null>,
         ...PAYMENT_METHOD_CONFIGS[methodId],
       }))
       .filter((method) => method.label && method.description);
+
+    console.log("Available payment methods:", methods);
+    return methods;
   }, [paymentMethodsData]);
 
   const primaryPaymentMethod = paymentMethodsData?.data?.primary;
 
+  // Simple computed value - no useMemo to avoid dependency issues
+  const getCurrentSelectedPaymentMethod = () => {
+    // If user has manually selected something, use local state
+    if (userHasSelectedPaymentMethod.current && localSelectedPaymentMethod) {
+      return localSelectedPaymentMethod;
+    }
+    // Otherwise use cart value or primary as fallback
+    return cart?.paymentMethod || primaryPaymentMethod || undefined;
+  };
+
   const handlePaymentMethodChange = useCallback(
     (value: string) => {
       const newPaymentMethod = value as PaymentMethodType;
-      setSelectedPaymentMethod(newPaymentMethod);
       userHasSelectedPaymentMethod.current = true;
 
-      // Automatically update the cart when user selects a payment method
+      // Update local state immediately for UI responsiveness
+      setLocalSelectedPaymentMethod(newPaymentMethod);
+
+      // Update the cart when user selects a payment method
       if (cart?.id && newPaymentMethod) {
         updatePaymentMethodMutation
           .mutateAsync(newPaymentMethod)
@@ -99,52 +124,29 @@ const PaymentMethod: FC = () => {
           .catch((error) => {
             console.error("Error updating payment method:", error);
             toast.error("Failed to update payment method");
+            // Revert local state on error
+            setLocalSelectedPaymentMethod(cart?.paymentMethod || null);
           });
       }
     },
     [
-      setSelectedPaymentMethod,
       cart?.id,
+      cart?.paymentMethod,
       updatePaymentMethodMutation,
       setPaymentMethodSelected,
     ]
   );
 
-  // Auto-select primary payment method on page load if user hasn't made a selection
+  // Simple effect to sync UI with cart state - no automatic updates
   useEffect(() => {
-    if (!cart || !primaryPaymentMethod || userHasSelectedPaymentMethod.current)
-      return;
-
-    // If cart doesn't have a payment method or has a different one than primary, auto-select primary
-    if (cart.paymentMethod !== primaryPaymentMethod) {
-      setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethodType);
-
-      // Update cart with primary payment method
-      if (cart.id) {
-        updatePaymentMethodMutation
-          .mutateAsync(primaryPaymentMethod as PaymentMethodType)
-          .then((response) => {
-            console.log("Auto-selected primary payment method:", response);
-            setPaymentMethodSelected(primaryPaymentMethod as PaymentMethodType);
-          })
-          .catch((error) => {
-            console.error(
-              "Error auto-selecting primary payment method:",
-              error
-            );
-          });
-      }
-    } else {
-      // Cart already has the primary method, just sync the UI
-      setSelectedPaymentMethod(cart.paymentMethod);
+    if (cart?.paymentMethod && !userHasSelectedPaymentMethod.current) {
+      console.log(
+        "Syncing UI with existing cart payment method:",
+        cart.paymentMethod
+      );
+      // Don't call setSelectedPaymentMethod here to avoid loop
     }
-  }, [
-    cart,
-    primaryPaymentMethod,
-    setSelectedPaymentMethod,
-    updatePaymentMethodMutation,
-    setPaymentMethodSelected,
-  ]);
+  }, [cart?.paymentMethod]);
 
   // Handle step progression - allow proceeding when payment method is selected OR total is 0
   useEffect(() => {
@@ -167,6 +169,26 @@ const PaymentMethod: FC = () => {
       <div className="py-0 lg:py-4 mt-0">
         <h2 className="text-lg md:text-xl font-bold">Payment</h2>
         <div className="mt-4">Loading payment methods...</div>
+      </div>
+    );
+  }
+
+  if (paymentMethodsError) {
+    return (
+      <div className="py-0 lg:py-4 mt-0">
+        <h2 className="text-lg md:text-xl font-bold">Payment</h2>
+        <div className="mt-4 text-red-500">
+          Error loading payment methods: {paymentMethodsError.message}
+        </div>
+      </div>
+    );
+  }
+
+  if (availablePaymentMethods.length === 0) {
+    return (
+      <div className="py-0 lg:py-4 mt-0">
+        <h2 className="text-lg md:text-xl font-bold">Payment</h2>
+        <div className="mt-4">No payment methods available</div>
       </div>
     );
   }
@@ -197,7 +219,7 @@ const PaymentMethod: FC = () => {
 
             <div>
               <Radio.Group
-                value={selectedPaymentMethod || undefined}
+                value={getCurrentSelectedPaymentMethod() || undefined}
                 onChange={handlePaymentMethodChange}
                 className="mt-3"
               >

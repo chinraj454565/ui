@@ -132,39 +132,6 @@ const Navbar: FC = () => {
         </div>
       </header>
 
-      {/* Mobile-only Sign-in prompt on home page */}
-      {/* <SignedOut>
-        {pathname === "/" && (
-          <div className=' md:hidden'>
-            <div className='container py-2 flex items-center justify-between'>
-              <div>
-                <p className='text-sm font-bold'>
-                  Sign in for FREE Shipping 🚚
-                </p>
-                <p className='text-xs'>
-                  Don&apos;t have an account?{" "}
-                  <button
-                    onClick={() => setCurrentView("sign-up-email")}
-                    className='text-blue-600 underline'
-                  >
-                    Create an account
-                  </button>
-                </p>
-              </div>
-              <div>
-                <Button
-                  onClick={() => setCurrentView("sign-in-email")}
-                  size='xs'
-                  radius='xl'
-                  className='px-6 text-white'
-                >
-                  Sign In
-                </Button>
-              </div>
-            </div>
-          </div>
-        )}
-      </SignedOut> */}
       <MobileNavbar
         isOpen={sidebarOpen}
         onClose={() => setSidebarOpen(false)}
