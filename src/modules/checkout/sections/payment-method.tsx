@@ -5,10 +5,9 @@ import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
 import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points";
 import { getPaymentMethod } from "@/modules/core/lib/payment";
 import { ICart } from "@/modules/types/cart";
-import { Anchor, Button, Card, Divider, Radio } from "@mantine/core";
+import { Card, Radio } from "@mantine/core";
 import Image from "next/image";
-import { FC, useCallback, useEffect, useMemo } from "react";
-import { CiLock } from "react-icons/ci";
+import { FC, useCallback, useEffect, useMemo, useRef } from "react";
 import { toast } from "react-toastify";
 import RewardPointForm from "../forms/reward-points/form";
 import { useCheckout } from "../providers/checkout-provider";
@@ -16,24 +15,19 @@ import {
   useCheckoutStore,
   type PaymentMethod,
 } from "../store/use-checkout-store";
+import { usePaymentMethods } from "../hooks/use-payment-methods";
 
 type PaymentMethodType = ICart["paymentMethod"];
 
-const cards = [
-  { name: "Visa", icon: "/payments/visa.svg" },
-  { name: "Mastercard", icon: "/payments/mastercard.svg" },
-  { name: "American Express", icon: "/payments/americanExpress.svg" },
-  { name: "Discover", icon: "/payments/discover.svg" },
-];
-
-// Define available payment methods (excluding null)
-const AVAILABLE_PAYMENT_METHODS: {
-  value: Exclude<PaymentMethod, null>;
-  label: React.ReactNode;
-  description: string;
-}[] = [
+// Payment method configurations with display information
+const PAYMENT_METHOD_CONFIGS: Record<
+  string,
   {
-    value: "phonepe",
+    label: React.ReactNode;
+    description: string;
+  }
+> = {
+  phonepe: {
     label: (
       <Image
         src="/payments/phonepe.jpg"
@@ -44,8 +38,7 @@ const AVAILABLE_PAYMENT_METHODS: {
     ),
     description: "Pay using UPI via PhonePe",
   },
-  {
-    value: "ccavenue",
+  ccavenue: {
     label: (
       <Image
         src="/payments/ccavenue.png"
@@ -56,258 +49,186 @@ const AVAILABLE_PAYMENT_METHODS: {
     ),
     description: "All payment methods UPI, Cards, Net Banking & more.",
   },
-  // Add other payment methods when they become available
-  // {
-  //   value: "cashOnDelivery",
-  //   label: "Cash on Delivery",
-  //   description: "Pay when your order is delivered"
-  // }
-];
+};
 
 const PaymentMethod: FC = () => {
   const { cart } = useCartManager();
   const { setPaymentMethodSelected } = useCheckout();
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id);
+  const { data: paymentMethodsData, isLoading: isLoadingPaymentMethods } =
+    usePaymentMethods("web");
 
   const {
     currentStep,
     setCurrentStep,
-    editingPaymentMethod,
-    setEditingPaymentMethod,
     selectedPaymentMethod,
     setSelectedPaymentMethod,
   } = useCheckoutStore();
 
+  // Track user selection within the session to avoid overriding user choice
+  const userHasSelectedPaymentMethod = useRef(false);
+
+  // Get available payment methods from API
+  const availablePaymentMethods = useMemo(() => {
+    if (!paymentMethodsData?.data) return [];
+
+    return paymentMethodsData.data.enabled
+      .map((methodId) => ({
+        value: methodId as Exclude<PaymentMethod, null>,
+        ...PAYMENT_METHOD_CONFIGS[methodId],
+      }))
+      .filter((method) => method.label && method.description);
+  }, [paymentMethodsData]);
+
+  const primaryPaymentMethod = paymentMethodsData?.data?.primary;
+
   const handlePaymentMethodChange = useCallback(
     (value: string) => {
-      setSelectedPaymentMethod(value as PaymentMethodType);
+      const newPaymentMethod = value as PaymentMethodType;
+      setSelectedPaymentMethod(newPaymentMethod);
+      userHasSelectedPaymentMethod.current = true;
+
+      // Automatically update the cart when user selects a payment method
+      if (cart?.id && newPaymentMethod) {
+        updatePaymentMethodMutation
+          .mutateAsync(newPaymentMethod)
+          .then((response) => {
+            console.log("Payment method updated:", response);
+            setPaymentMethodSelected(newPaymentMethod);
+          })
+          .catch((error) => {
+            console.error("Error updating payment method:", error);
+            toast.error("Failed to update payment method");
+          });
+      }
     },
-    [setSelectedPaymentMethod]
+    [
+      setSelectedPaymentMethod,
+      cart?.id,
+      updatePaymentMethodMutation,
+      setPaymentMethodSelected,
+    ]
   );
 
-  const handleUsePaymentMethod = useCallback(() => {
-    // If cart total is 0, no payment method is needed - proceed directly to review
-    if (cart?.total === 0) {
-      console.log(
-        "Cart total is 0, proceeding to review without payment method"
-      );
-      setCurrentStep("review");
-      setEditingPaymentMethod(false);
-      toast.success("Proceeding to review");
-      return;
-    }
-
-    // For non-zero totals, payment method is required
-    if (selectedPaymentMethod && cart?.id) {
-      console.log(
-        "Attempting to update payment method for cart:",
-        cart.id,
-        "to",
-        selectedPaymentMethod
-      );
-
-      // Ensure we're using the correct cart ID
-      updatePaymentMethodMutation
-        .mutateAsync(selectedPaymentMethod)
-        .then((response) => {
-          console.log("Payment method update response:", response);
-          setPaymentMethodSelected(selectedPaymentMethod);
-          setCurrentStep("review");
-          setEditingPaymentMethod(false);
-          toast.success("Payment method updated successfully");
-        })
-        .catch((error) => {
-          console.error("Error updating payment method:", error);
-          toast.error("Failed to update payment method");
-        });
-    } else {
-      console.error(
-        "Cannot update payment method: missing cart ID or payment method",
-        {
-          cartId: cart?.id,
-          selectedPaymentMethod,
-          cartTotal: cart?.total,
-        }
-      );
-      toast.error("Cannot update payment method: cart information is missing");
-    }
-  }, [
-    selectedPaymentMethod,
-    cart?.id,
-    cart?.total,
-    updatePaymentMethodMutation,
-    setCurrentStep,
-    setEditingPaymentMethod,
-    setPaymentMethodSelected,
-  ]);
-
-  // const renderCardOptions = useMemo(
-  //   () => (
-  //     <div className='grid grid-cols-4 gap-1 max-w-[200px]'>
-  //       {cards.map((method) => (
-  //         <Image
-  //           src={method.icon}
-  //           alt={method.name}
-  //           className='w-full border rounded h-full object-contain'
-  //           width={50}
-  //           height={50}
-  //           key={method.name}
-  //         />
-  //       ))}
-  //     </div>
-  //   ),
-  //   []
-  // )
-
-  // Memoize payment methods to prevent unnecessary re-renders
-  const paymentMethods = useMemo(() => AVAILABLE_PAYMENT_METHODS, []);
-
-  // Initialize payment method selection
+  // Auto-select primary payment method on page load if user hasn't made a selection
   useEffect(() => {
-    if (!cart) return;
+    if (!cart || !primaryPaymentMethod || userHasSelectedPaymentMethod.current)
+      return;
 
-    // Only sync with cart's payment method if it exists AND we're not currently editing
-    if (
-      cart.paymentMethod &&
-      selectedPaymentMethod !== cart.paymentMethod &&
-      !editingPaymentMethod
-    ) {
+    // If cart doesn't have a payment method or has a different one than primary, auto-select primary
+    if (cart.paymentMethod !== primaryPaymentMethod) {
+      setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethodType);
+
+      // Update cart with primary payment method
+      if (cart.id) {
+        updatePaymentMethodMutation
+          .mutateAsync(primaryPaymentMethod as PaymentMethodType)
+          .then((response) => {
+            console.log("Auto-selected primary payment method:", response);
+            setPaymentMethodSelected(primaryPaymentMethod as PaymentMethodType);
+          })
+          .catch((error) => {
+            console.error(
+              "Error auto-selecting primary payment method:",
+              error
+            );
+          });
+      }
+    } else {
+      // Cart already has the primary method, just sync the UI
       setSelectedPaymentMethod(cart.paymentMethod);
     }
   }, [
     cart,
-    selectedPaymentMethod,
+    primaryPaymentMethod,
     setSelectedPaymentMethod,
-    editingPaymentMethod,
+    updatePaymentMethodMutation,
+    setPaymentMethodSelected,
   ]);
 
   // Handle step progression - allow proceeding when payment method is selected OR total is 0
-  // Only auto-advance if not currently editing payment method AND not on payment step
   useEffect(() => {
     if (
       (cart?.paymentMethod || (cart?.total ?? 0) === 0) &&
       currentStep !== "review" &&
-      currentStep !== "payment" &&
-      !editingPaymentMethod
+      currentStep !== "payment"
     ) {
       setCurrentStep("review");
     }
-  }, [
-    cart?.paymentMethod,
-    cart?.total,
-    currentStep,
-    setCurrentStep,
-    editingPaymentMethod,
-  ]);
+  }, [cart?.paymentMethod, cart?.total, currentStep, setCurrentStep]);
 
   const customerRewardPoints = useCustomerRewardPoints();
 
   const availableBalance =
     customerRewardPoints - (cart?.rewardPointsApplied || 0);
 
+  if (isLoadingPaymentMethods) {
+    return (
+      <div className="py-0 lg:py-4 mt-0">
+        <h2 className="text-lg md:text-xl font-bold">Payment</h2>
+        <div className="mt-4">Loading payment methods...</div>
+      </div>
+    );
+  }
+
   return (
     <div className="py-0 lg:py-4 mt-0">
       <div className="flex justify-between items-center">
         <h2 className="text-lg md:text-xl font-bold">Payment</h2>
-        <div className="flex items-center gap-2">
-          {cart?.paymentMethod && !editingPaymentMethod && (
-            <p>{getPaymentMethod(cart.paymentMethod)}</p>
-          )}
-          {cart?.paymentMethod && (
-            <Anchor
-              className="text-sm"
-              onClick={() => {
-                setEditingPaymentMethod(!editingPaymentMethod);
-                if (!editingPaymentMethod) {
-                  // When starting to edit, set the current payment method and go back to payment step
-                  setSelectedPaymentMethod(cart.paymentMethod);
-                  setCurrentStep("payment");
-                } else {
-                  // When canceling, reset to cart's payment method and go back to review
-                  setSelectedPaymentMethod(cart.paymentMethod);
-                  setCurrentStep("review");
-                }
-              }}
-            >
-              {editingPaymentMethod ? "Cancel" : "Change"}
-            </Anchor>
-          )}
-        </div>
       </div>
 
-      {!editingPaymentMethod && cart?.paymentMethod ? (
-        <p className="mt-2">{getPaymentMethod(cart.paymentMethod)}</p>
-      ) : (
-        <>
-          <Card className="p-0">
-            <div>
-              <div>
-                {(cart?.total ?? 0) === 0 && (
-                  <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
-                    <div className="flex items-center gap-2">
-                      <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                      <p className="text-green-700 font-medium">
-                        No payment required
-                      </p>
-                    </div>
-                    <p className="text-green-600 text-sm mt-1">
-                      Your order total is ₹0 after applying reward points and
-                      discounts.
-                    </p>
-                  </div>
-                )}
-
-                <div>
-                  <Radio.Group
-                    value={selectedPaymentMethod || undefined}
-                    onChange={handlePaymentMethodChange}
-                    className="mt-3"
-                  >
-                    <div className="space-y-2">
-                      {paymentMethods.map((method) => (
-                        <Card className="border" key={method.value}>
-                          <Radio
-                            key={method.value}
-                            value={method.value}
-                            label={
-                              <div className="flex flex-col gap-2">
-                                <p className="font-bold">{method.label}</p>
-                                {/* {method.value === "ccavenue" && renderCardOptions} */}
-                                <p className="text-xs">{method.description}</p>
-                              </div>
-                            }
-                            disabled={(cart?.total ?? 0) === 0}
-                          />
-                        </Card>
-                      ))}
-                    </div>
-                  </Radio.Group>
+      <Card className="p-0 mt-4">
+        <div>
+          <div>
+            {(cart?.total ?? 0) === 0 && (
+              <div className="bg-green-50 border border-green-200 rounded-lg p-4 mb-4">
+                <div className="flex items-center gap-2">
+                  <div className="w-2 h-2 bg-green-500 rounded-full"></div>
+                  <p className="text-green-700 font-medium">
+                    No payment required
+                  </p>
                 </div>
+                <p className="text-green-600 text-sm mt-1">
+                  Your order total is ₹0 after applying reward points and
+                  discounts.
+                </p>
               </div>
-            </div>
-
-            {(selectedPaymentMethod || cart?.total === 0) && (
-              <Button
-                onClick={handleUsePaymentMethod}
-                px="xl"
-                mt="lg"
-                radius="sm"
-                color="primary"
-                disabled={(cart?.total ?? 0) > 0 && !selectedPaymentMethod}
-                loading={updatePaymentMethodMutation.isPending}
-                fullWidth
-              >
-                {cart?.total === 0
-                  ? "Continue to Review"
-                  : paymentMethods.length === 1 && !cart?.paymentMethod
-                  ? "Continue to Review"
-                  : cart?.paymentMethod && editingPaymentMethod
-                  ? "Update Payment Method"
-                  : "Use this payment method"}
-              </Button>
             )}
-          </Card>
-        </>
+
+            <div>
+              <Radio.Group
+                value={selectedPaymentMethod || undefined}
+                onChange={handlePaymentMethodChange}
+                className="mt-3"
+              >
+                <div className="space-y-2">
+                  {availablePaymentMethods.map((method) => (
+                    <Card className="border" key={method.value}>
+                      <Radio
+                        key={method.value}
+                        value={method.value}
+                        label={
+                          <div className="flex flex-col gap-2">
+                            <p className="font-bold">{method.label}</p>
+                            <p className="text-xs">{method.description}</p>
+                          </div>
+                        }
+                        disabled={(cart?.total ?? 0) === 0}
+                      />
+                    </Card>
+                  ))}
+                </div>
+              </Radio.Group>
+            </div>
+          </div>
+        </div>
+      </Card>
+
+      {/* Reward Points Section */}
+      {availableBalance > 0 && (
+        <div className="mt-4">
+          <RewardPointForm />
+        </div>
       )}
     </div>
   );

@@ -6,6 +6,7 @@ import { CategoryClient } from "./clients/CategoryClient";
 import { CustomerClient } from "./clients/CustomerClient";
 import { FacebookClient } from "./clients/FacebookClient";
 import { OrderClient } from "./clients/OrderClient";
+import { PaymentClient } from "./clients/PaymentClient";
 import { ProductAttributeClient } from "./clients/ProductAttributeClient";
 import { ProductClient } from "./clients/ProductClient";
 import { ProductReviewClient } from "./clients/ProductReviewClient";
@@ -27,6 +28,7 @@ export const api = {
   wishList: new WishListClient(),
   productAttribute: new ProductAttributeClient(),
   order: new OrderClient(),
+  payment: new PaymentClient(),
   storeSetting: new StoreSettingClient(),
   popupModal: new PopupModalClient(),
   activityLog: new ActivityLogClient(),
