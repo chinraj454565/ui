@@ -226,7 +226,7 @@ const PaymentMethod: FC = () => {
 
   useEffect(() => {
     handlePaymentMethodChange(primaryPaymentMethod as string);
-  }, []);
+  }, [primaryPaymentMethod, handlePaymentMethodChange]);
 
   if (isLoadingPaymentMethods) {
     return (
