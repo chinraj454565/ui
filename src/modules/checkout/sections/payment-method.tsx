@@ -60,7 +60,8 @@ const PaymentMethod: FC = () => {
     error: paymentMethodsError,
   } = usePaymentMethods("web");
 
-  const { currentStep, setCurrentStep } = useCheckoutStore();
+  const { currentStep, setCurrentStep, setSelectedPaymentMethod } =
+    useCheckoutStore();
 
   // Track user selection within the current page visit to avoid overriding user choice
   const userHasSelectedPaymentMethod = useRef(false);
@@ -123,7 +124,8 @@ const PaymentMethod: FC = () => {
           .mutateAsync(newPaymentMethod)
           .then((response) => {
             console.log("Payment method updated:", response);
-            // Don't call setPaymentMethodSelected to avoid store updates
+            // Update the Zustand store so the order button knows payment method is selected
+            setSelectedPaymentMethod(newPaymentMethod as PaymentMethod);
             toast.success("Payment method updated successfully");
           })
           .catch((error) => {
@@ -139,7 +141,12 @@ const PaymentMethod: FC = () => {
         setIsUpdatingPaymentMethod(false);
       }
     },
-    [cart?.id, cart?.paymentMethod, updatePaymentMethodMutation]
+    [
+      cart?.id,
+      cart?.paymentMethod,
+      updatePaymentMethodMutation,
+      setSelectedPaymentMethod,
+    ]
   );
 
   // Reset to primary payment method on component mount (when user reaches checkout page)
@@ -163,6 +170,8 @@ const PaymentMethod: FC = () => {
           .mutateAsync(primaryPaymentMethod as PaymentMethodType)
           .then((response) => {
             console.log("Payment method set to primary:", response);
+            // Update the Zustand store so the order button knows payment method is selected
+            setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethod);
           })
           .catch((error) => {
             console.error("Error setting payment method to primary:", error);
@@ -175,6 +184,8 @@ const PaymentMethod: FC = () => {
           "Payment method already set to primary:",
           primaryPaymentMethod
         );
+        // Even if already set, update the store to ensure button is enabled
+        setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethod);
       }
     }
     // Only run on mount - empty dependency array
