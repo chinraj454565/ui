@@ -192,6 +192,14 @@ const PaymentMethod: FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
+  // Sync store with cart payment method whenever it changes
+  useEffect(() => {
+    if (cart?.paymentMethod) {
+      console.log("Syncing payment method to store:", cart.paymentMethod);
+      setSelectedPaymentMethod(cart.paymentMethod as PaymentMethod);
+    }
+  }, [cart?.paymentMethod, setSelectedPaymentMethod]);
+
   // Handle step progression - auto-advance to review when payment method is selected OR total is 0
   useEffect(() => {
     if (
