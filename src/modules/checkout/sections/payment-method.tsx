@@ -6,6 +6,7 @@ import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-rew
 import { ICart } from "@/modules/types/cart";
 import { Accordion, Card, Loader, Radio } from "@mantine/core";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { FC, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "react-toastify";
 import RewardPointForm from "../forms/reward-points/form";
@@ -51,6 +52,7 @@ const PAYMENT_METHOD_CONFIGS: Record<
 };
 
 const PaymentMethod: FC = () => {
+  const router = useRouter();
   const { cart } = useCartManager();
   // const { setPaymentMethodSelected } = useCheckout(); // Removed to avoid store loops
   const { updatePaymentMethodMutation } = useCartMutations(cart?.id);
@@ -172,6 +174,9 @@ const PaymentMethod: FC = () => {
             console.log("Payment method set to primary:", response);
             // Update the Zustand store so the order button knows payment method is selected
             setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethod);
+            // Reload the page to ensure all components are synced
+            console.log("Reloading page to sync all components...");
+            router.refresh();
           })
           .catch((error) => {
             console.error("Error setting payment method to primary:", error);
