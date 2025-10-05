@@ -75,21 +75,17 @@ const OrderButton: FC<OrderButtonProps> = ({
         : "Select payment method";
     }
 
-    if (currentStep === "review" && isEligibleForCheckout) {
+    // Always show "Place your order" when eligible
+    if (isEligibleForCheckout) {
       return "Place your order";
     }
 
-    if (currentStep === "shipping") {
-      return selectedAddress ? "Continue to payment" : "Select address";
+    // If address not selected, show select address
+    if (!selectedAddress) {
+      return "Select address";
     }
 
-    if (currentStep === "payment") {
-      return selectedPaymentMethod
-        ? "Continue to review"
-        : "Select payment method";
-    }
-
-    return "Proceed to checkout";
+    return "Place your order";
   };
 
   const handleButtonClick = async () => {
@@ -114,7 +110,8 @@ const OrderButton: FC<OrderButtonProps> = ({
         await handleAddressSelection({ id: tempSelectedId } as IAddress);
         setEditingAddress(false);
         setShowAddressList(false);
-        setCurrentStep(cart?.paymentMethod ? "review" : "payment");
+        // Auto-advance to review since payment method is auto-selected
+        setCurrentStep("review");
         console.log("[OrderButton] Successfully updated shipping address");
       } catch (error) {
         console.error(
@@ -145,24 +142,10 @@ const OrderButton: FC<OrderButtonProps> = ({
       return;
     }
 
-    if (currentStep === "review" && isEligibleForCheckout) {
+    // Place order when eligible
+    if (isEligibleForCheckout) {
       console.log("[OrderButton] Placing order");
       onPlaceOrder();
-      return;
-    }
-
-    if (currentStep === "shipping" && selectedAddress) {
-      console.log("[OrderButton] Moving to payment step");
-      setCurrentStep("payment");
-      return;
-    }
-
-    // If on payment step with payment method already selected (auto-selected), just advance to review
-    if (currentStep === "payment" && selectedPaymentMethod) {
-      console.log(
-        "[OrderButton] Moving to review step with auto-selected payment method"
-      );
-      setCurrentStep("review");
       return;
     }
   };
@@ -177,21 +160,10 @@ const OrderButton: FC<OrderButtonProps> = ({
         return !selectedPaymentMethod;
       }
 
-      if (currentStep === "payment") {
-        return !selectedPaymentMethod;
-      }
-
-      if (currentStep === "shipping") {
-        return !selectedAddress && !tempSelectedId;
-      }
-
-      if (currentStep === "review") {
-        return (
-          !isEligibleForCheckout || !selectedAddress || !isPaymentMethodValid
-        );
-      }
-
-      return true;
+      // Main logic: disable only if address not selected or not eligible for checkout
+      return (
+        !isEligibleForCheckout || !selectedAddress || !isPaymentMethodValid
+      );
     })();
 
     console.log("[OrderButton] Button disabled state:", {
@@ -203,6 +175,7 @@ const OrderButton: FC<OrderButtonProps> = ({
       selectedAddress,
       tempSelectedId,
       isEligibleForCheckout,
+      isPaymentMethodValid,
     });
 
     return disabled;

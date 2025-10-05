@@ -192,12 +192,11 @@ const PaymentMethod: FC = () => {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
-  // Handle step progression - allow proceeding when payment method is selected OR total is 0
+  // Handle step progression - auto-advance to review when payment method is selected OR total is 0
   useEffect(() => {
     if (
       (cart?.paymentMethod || (cart?.total ?? 0) === 0) &&
-      currentStep !== "review" &&
-      currentStep !== "payment"
+      currentStep !== "review"
     ) {
       setCurrentStep("review");
     }
