@@ -78,7 +78,9 @@ const PaymentMethod: FC = () => {
   console.log("Payment Methods Loading:", isLoadingPaymentMethods);
   console.log("Payment Methods Error:", paymentMethodsError);
 
-  // Get available payment methods from API
+  const primaryPaymentMethod = paymentMethodsData?.data?.primary;
+
+  // Get available payment methods from API, sorted with primary first
   const availablePaymentMethods = useMemo(() => {
     if (!paymentMethodsData?.data) {
       console.log("No payment methods data available");
@@ -93,11 +95,18 @@ const PaymentMethod: FC = () => {
       }))
       .filter((method) => method.label && method.description);
 
-    console.log("Available payment methods:", methods);
-    return methods;
-  }, [paymentMethodsData]);
+    // Sort methods to put primary payment method first
+    if (primaryPaymentMethod) {
+      methods.sort((a, b) => {
+        if (a.value === primaryPaymentMethod) return -1;
+        if (b.value === primaryPaymentMethod) return 1;
+        return 0;
+      });
+    }
 
-  const primaryPaymentMethod = paymentMethodsData?.data?.primary;
+    console.log("Available payment methods (sorted):", methods);
+    return methods;
+  }, [paymentMethodsData, primaryPaymentMethod]);
 
   // Simple computed value - no useMemo to avoid dependency issues
   const getCurrentSelectedPaymentMethod = () => {
