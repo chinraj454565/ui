@@ -149,57 +149,82 @@ const PaymentMethod: FC = () => {
     ]
   );
 
+  // Track if we've already set the primary payment method to avoid infinite loops
+  const hasSetPrimaryRef = useRef(false);
+
   // Reset to primary payment method on component mount (when user reaches checkout page)
   // This ensures primary is always selected when user visits/revisits the page
   useEffect(() => {
     // Reset the user selection flag on mount
     userHasSelectedPaymentMethod.current = false;
-
-    if (cart?.id && primaryPaymentMethod) {
-      const currentPaymentMethod = cart?.paymentMethod;
-
-      // Always set to primary if it's different from current
-      if (currentPaymentMethod !== primaryPaymentMethod) {
-        console.log(
-          "[PaymentMethod] Setting payment method to primary on page load:",
-          primaryPaymentMethod
-        );
-        setIsUpdatingPaymentMethod(true);
-
-        updatePaymentMethodMutation
-          .mutateAsync(primaryPaymentMethod as PaymentMethodType)
-          .then((response) => {
-            console.log(
-              "[PaymentMethod] Payment method set to primary:",
-              response
-            );
-            // Update the Zustand store so the order button knows payment method is selected
-            setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethod);
-            console.log(
-              "[PaymentMethod] Store updated with primary payment method"
-            );
-          })
-          .catch((error) => {
-            console.error(
-              "[PaymentMethod] Error setting payment method to primary:",
-              error
-            );
-          })
-          .finally(() => {
-            setIsUpdatingPaymentMethod(false);
-          });
-      } else {
-        console.log(
-          "[PaymentMethod] Payment method already set to primary:",
-          primaryPaymentMethod
-        );
-        // Even if already set, update the store to ensure button is enabled
-        setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethod);
-      }
-    }
-    // Only run on mount - empty dependency array
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    hasSetPrimaryRef.current = false;
   }, []);
+
+  // Set primary payment method when cart and primary method are available
+  useEffect(() => {
+    // Skip if:
+    // 1. No cart or primary payment method
+    // 2. User has manually selected a payment method
+    // 3. We've already set the primary payment method
+    if (
+      !cart?.id ||
+      !primaryPaymentMethod ||
+      userHasSelectedPaymentMethod.current ||
+      hasSetPrimaryRef.current
+    ) {
+      return;
+    }
+
+    const currentPaymentMethod = cart?.paymentMethod;
+
+    // Always set to primary if it's different from current
+    if (currentPaymentMethod !== primaryPaymentMethod) {
+      console.log(
+        "[PaymentMethod] Setting payment method to primary:",
+        primaryPaymentMethod
+      );
+      setIsUpdatingPaymentMethod(true);
+      hasSetPrimaryRef.current = true;
+
+      updatePaymentMethodMutation
+        .mutateAsync(primaryPaymentMethod as PaymentMethodType)
+        .then((response) => {
+          console.log(
+            "[PaymentMethod] Payment method set to primary:",
+            response
+          );
+          // Update the Zustand store so the order button knows payment method is selected
+          setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethod);
+          console.log(
+            "[PaymentMethod] Store updated with primary payment method"
+          );
+        })
+        .catch((error) => {
+          console.error(
+            "[PaymentMethod] Error setting payment method to primary:",
+            error
+          );
+          hasSetPrimaryRef.current = false; // Reset on error so it can retry
+        })
+        .finally(() => {
+          setIsUpdatingPaymentMethod(false);
+        });
+    } else {
+      console.log(
+        "[PaymentMethod] Payment method already set to primary:",
+        primaryPaymentMethod
+      );
+      // Even if already set, update the store to ensure button is enabled
+      setSelectedPaymentMethod(primaryPaymentMethod as PaymentMethod);
+      hasSetPrimaryRef.current = true;
+    }
+  }, [
+    cart?.id,
+    cart?.paymentMethod,
+    primaryPaymentMethod,
+    updatePaymentMethodMutation,
+    setSelectedPaymentMethod,
+  ]);
 
   // Sync store with cart payment method whenever it changes
   useEffect(() => {
@@ -223,10 +248,6 @@ const PaymentMethod: FC = () => {
 
   const availableBalance =
     customerRewardPoints - (cart?.rewardPointsApplied || 0);
-
-  useEffect(() => {
-    handlePaymentMethodChange(primaryPaymentMethod as string);
-  }, [primaryPaymentMethod, handlePaymentMethodChange]);
 
   if (isLoadingPaymentMethods) {
     return (
