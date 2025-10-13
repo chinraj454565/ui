@@ -172,7 +172,7 @@ const LowerNavbar: FC = () => {
             subItems: [
               {
                 label: "Serums & Ampoule",
-                href: `/product-tag/ampoule`,
+                href: `/product-tag/Serums-ampoule-`,
               },
               {
                 label: "Spot Treatments",
