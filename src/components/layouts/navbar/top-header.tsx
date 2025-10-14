@@ -1,39 +1,39 @@
-"use client"
-import Link from "next/link"
-import { useState, type FC } from "react"
-import { FaTimes } from "react-icons/fa"
+"use client";
+import Link from "next/link";
+import { useState, type FC } from "react";
+import { FaTimes } from "react-icons/fa";
 
 interface TopBarProps {}
 
 const TopBar: FC<TopBarProps> = () => {
-  const [show, setShow] = useState(true)
-  if (!show) return null
+  const [show, setShow] = useState(true);
+  if (!show) return null;
   return (
-    <div className='bg-primary  relative py-1 w-full md:py-2 text-sm'>
-      <div className='w-full px-4 mx-auto max-w-[1560px]'>
+    <div className="bg-primary  relative py-1 w-full md:py-2 text-sm">
+      <div className="w-full px-4 mx-auto max-w-[1560px]">
         <Link
-          href='/search?q=mother-day'
-          className='flex justify-center md:justify-between items-center text-white font-semibold gap-4'
+          href="/search?q=mother-day"
+          className="flex justify-center md:justify-between items-center text-white font-semibold gap-4"
         >
           {/* Always shown (mobile and desktop) */}
-          <span className='text-center w-full md:w-auto'>
-            Free Shipping Above INR 1499
+          <span className="text-center w-full md:w-auto">
+            ENTER GIVEWAY ₹1499+
           </span>
 
           {/* Only shown on desktop */}
-          <span className='hidden md:inline'>Pay Day Hot Deals</span>
-          <span className='hidden md:inline'>Free Shipping Above INR 1499</span>
+          <span className="hidden md:inline">FREEBIES ₹1999</span>
+          <span className="hidden md:inline">UPTO 70% OFF</span>
         </Link>
       </div>
       <button
-        className='absolute right-5 top-1/2 -translate-y-1/2'
+        className="absolute right-5 top-1/2 -translate-y-1/2"
         onClick={() => setShow(!show)}
-        aria-label='Close banner'
+        aria-label="Close banner"
       >
-        <FaTimes className='text-white w-5 h-5' />
+        <FaTimes className="text-white w-5 h-5" />
       </button>
     </div>
-  )
-}
+  );
+};
 
-export default TopBar
+export default TopBar;
