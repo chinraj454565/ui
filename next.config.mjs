@@ -35,6 +35,9 @@ const nextConfig = {
       {
         hostname: "beautybarn.blr1.digitaloceanspaces.com",
       },
+      {
+        hostname: "bb-asset.blr1.cdn.digitaloceanspaces.com",
+      },
     ],
   },
   headers: async () => [

@@ -1,4 +1,3 @@
-import OImage from "@/modules/common/components/o-image";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
