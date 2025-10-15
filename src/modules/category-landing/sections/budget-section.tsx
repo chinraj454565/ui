@@ -6,7 +6,7 @@ const budgetItems = [
     title: "Pocket Friendly Essential",
     price: "₹99",
     bg: "#FCE1D380",
-    url: "/product-tag/budget-glow-99-999/",
+    url: "/product-tag/flat-deals-at-99",
   },
   {
     title: "Everyday Beauty Steals",

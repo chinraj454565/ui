@@ -1,5 +1,6 @@
 import OImage from "@/modules/common/components/o-image";
 import { useMediaQuery } from "@mantine/hooks";
+import Image from "next/image";
 import Link from "next/link";
 import type { FC } from "react";
 
@@ -21,14 +22,24 @@ const CarouselCard: FC<CarouselCardProps> = ({ image, link, alt }) => {
       target="_blank"
       className="block w-full h-full rounded-lg overflow-hidden transition-all duration-300 "
     >
-      <OImage
-        src={image}
-        alt={alt}
-        width={imageWidth}
-        height={imageHeight}
-        className="w-full h-full  aspect-[1/1] md:aspect-[1784/672] rounded-lg"
-        notModal
-      />
+      {image.includes("https://") ? (
+        <Image
+          src={image}
+          alt={alt}
+          width={imageWidth}
+          height={imageHeight}
+          className="w-full h-full  aspect-[1/1] md:aspect-[1784/672] rounded-lg"
+        />
+      ) : (
+        <OImage
+          src={image}
+          alt={alt}
+          width={imageWidth}
+          height={imageHeight}
+          className="w-full h-full  aspect-[1/1] md:aspect-[1784/672] rounded-lg"
+          notModal
+        />
+      )}
     </Link>
   );
 };

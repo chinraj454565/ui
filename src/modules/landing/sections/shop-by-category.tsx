@@ -20,7 +20,7 @@ const ShopByCategorySection: FC<ShopByCategorySectionProps> = () => {
   return (
     <div className="container mb-0 sm:mb-5">
       <div className="flex items-center  justify-between">
-        <SectionHeading title="Top Categories" />
+        <SectionHeading loading={isLoading} title={data?.data?.title || ""} />
         <Link
           href="/categories"
           className="flex items-center gap-2 font-medium"
