@@ -5,6 +5,7 @@ export interface IDynamicLink {
   image: string;
   url: string;
   order: number;
+  text?: string;
 }
 
 export interface IDynamicLinkGroup {

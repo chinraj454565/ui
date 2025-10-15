@@ -47,7 +47,7 @@ const ShopByCategorySection: FC<ShopByCategorySectionProps> = () => {
               <SwiperCategoryCard
                 key={index}
                 image={category.image || ""}
-                name={category.id || ""}
+                name={category.text}
                 url={
                   index === 4 ? "/product-tag/trending-now" : category.url || ""
                 }

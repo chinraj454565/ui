@@ -4,7 +4,7 @@ import { FC } from "react";
 
 interface SwiperCategoryCardProps {
   image: string;
-  name: string;
+  name?: string;
   url: string;
 }
 
@@ -21,12 +21,14 @@ const SwiperCategoryCard: FC<SwiperCategoryCardProps> = ({
     >
       <Image
         src={image}
-        alt={`Shop ${name} category`}
+        alt={`Shop ${name || "category"}`}
         width={220}
         height={220}
         className="w-full object-cover rounded-t-lg h-[220px] rounded-lg"
       />
-      <p className="text-sm font-medium text-center p-3">{name}</p>
+      {name ? (
+        <p className="text-sm font-medium text-center p-3">{name}</p>
+      ) : null}
     </Link>
   );
 };
