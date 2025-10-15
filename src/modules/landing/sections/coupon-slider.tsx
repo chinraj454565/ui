@@ -1,24 +1,39 @@
 "use client";
-import { useEffect, useState, type FC } from "react";
+import { useEffect, useState, useMemo, type FC } from "react";
 
 import { cn } from "@/libs/cn";
-import Image from "next/image";
 import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { coupons } from "../data/coupons";
 import OImage from "@/modules/common/components/o-image";
+import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
+import Link from "next/link";
+import Image from "next/image";
 
 interface CouponSliderProps {}
 
 const CouponSlider: FC<CouponSliderProps> = () => {
   const [isInitialized, setIsInitialized] = useState(false);
+  const { data } = useDynamicLink({
+    slug: "web-above-shop-by-concern",
+  });
 
-  const activeSliders = coupons;
+  const adjustedSliders = useMemo(() => {
+    const activeSliders = data?.data?.links || [];
 
-  const adjustedSliders =
-    activeSliders.length < 3
-      ? [...activeSliders, ...activeSliders.slice(0, 3 - activeSliders.length)]
-      : activeSliders;
+    if (activeSliders.length === 0) {
+      return [];
+    }
+
+    // Duplicate sliders if less than 3 for better carousel experience
+    if (activeSliders.length < 3) {
+      return [
+        ...activeSliders,
+        ...activeSliders.slice(0, 3 - activeSliders.length),
+      ];
+    }
+
+    return activeSliders;
+  }, [data?.data?.links]);
 
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -61,38 +76,19 @@ const CouponSlider: FC<CouponSliderProps> = () => {
               isInitialized ? "transition-all duration-300" : ""
             )}
           >
-            {slider?.onlyImage ? (
-              <OImage
+            <Link
+              href={slider.url || "#"}
+              target="_blank"
+              className="block w-full"
+            >
+              <Image
                 src={slider.image}
-                alt={"Coupon"}
+                alt={slider.text || "Coupon"}
                 width={1240}
                 height={200}
-                className="w-full aspect-[1240/200]  rounded-lg"
+                className="w-full aspect-[1240/200] rounded-lg"
               />
-            ) : (
-              <div className="bg-gradient-to-r my-5 md:my-10 from-[#30749D] to-[#304E87] relative rounded-lg p-3 h-[40px] sm:h-[60px] md:h-[80px] lg:h-[100px]">
-                <div className="container max-w-6xl flex justify-between">
-                  <Image
-                    className="absolute 
-    w-[140px] h-[140px] -top-[40px] 
-    md:w-[200px] md:h-[200px] md:-top-[60px] 
-    lg:w-[250px] lg:h-[250px] lg:-top-[70px]"
-                    src={slider.image}
-                    unoptimized
-                    alt={"Coupon"}
-                    width={250}
-                    height={250}
-                  />
-                  <div className="absolute left-1/2 text-white text-2xl [&_span]:text-4xl [&_span]:font-bold font-semibold top-1/2 -translate-x-1/2 -translate-y-1/2">
-                    {slider.label}
-                  </div>
-
-                  <div className="absolute right-10 top-1/2 -translate-y-1/2">
-                    {slider.guide}
-                  </div>
-                </div>
-              </div>
-            )}
+            </Link>
           </SwiperSlide>
         ))}
       </Swiper>
