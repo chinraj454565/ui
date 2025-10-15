@@ -4,6 +4,7 @@ import { BrandClient } from "./clients/BrandClient";
 import { CartClient } from "./clients/CartClient";
 import { CategoryClient } from "./clients/CategoryClient";
 import { CustomerClient } from "./clients/CustomerClient";
+import { DynamicLinkClient } from "./clients/DynamicLinkClient";
 import { FacebookClient } from "./clients/FacebookClient";
 import { OrderClient } from "./clients/OrderClient";
 import { PaymentClient } from "./clients/PaymentClient";
@@ -36,4 +37,5 @@ export const api = {
   page: new PageClient(),
   skinAnalysis: new SkinAnalysisClient(),
   facebook: new FacebookClient(),
+  dynamicLink: new DynamicLinkClient(),
 };

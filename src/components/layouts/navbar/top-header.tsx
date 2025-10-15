@@ -11,19 +11,30 @@ const TopBar: FC<TopBarProps> = () => {
   return (
     <div className="bg-primary  relative py-1 w-full md:py-2 text-sm">
       <div className="w-full px-4 mx-auto max-w-[1560px]">
-        <Link
-          href="/search?q=mother-day"
-          className="flex justify-center md:justify-between items-center text-white font-semibold gap-4"
-        >
+        <div className="flex justify-center md:justify-between items-center text-white font-semibold gap-4">
           {/* Always shown (mobile and desktop) */}
-          <span className="text-center w-full md:w-auto">
-            ENTER GIVEWAY ₹1499+
-          </span>
+          <Link
+            href="https://beautybarn.in/diwali-fiesta"
+            className="text-center w-full md:w-auto"
+          >
+            ENTER GIVEAWAY
+          </Link>
 
           {/* Only shown on desktop */}
-          <span className="hidden md:inline">FREEBIES ₹1999</span>
-          <span className="hidden md:inline">UPTO 70% OFF</span>
-        </Link>
+          <Link
+            href="https://beautybarn.in/product-tag/happy-diwali"
+            className="hidden md:inline"
+          >
+            FREEBIES ON PURCHASE OF ₹1999+
+          </Link>
+
+          <Link
+            href="https://beautybarn.in/product-tag/flat-deals-at-99"
+            className="hidden md:inline"
+          >
+            SUPER DEALS AT ₹99
+          </Link>
+        </div>
       </div>
       <button
         className="absolute right-5 top-1/2 -translate-y-1/2"
