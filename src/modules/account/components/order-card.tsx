@@ -115,14 +115,18 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
         <div className="flex flex-col lg:flex-row gap-3 justify-between lg:items-center">
           <div>
             <p className="text-base font-bold">
-              {order.deliveredAt
+              {order.deliveredAt && order.status === OrderStatus.DELIVERED
                 ? `Delivered on ${dayjs(order.deliveredAt).format(
                     "DD-MMM-YYYY"
                   )}`
                 : order.status.replace("_", " ")}
             </p>
             <p className="text-sm">
-              Package {order.deliveredAt ? "was" : "will be"} handed to resident
+              Package{" "}
+              {order.deliveredAt && order.status === OrderStatus.DELIVERED
+                ? "was"
+                : "will be"}
+              handed to resident
             </p>
           </div>
           {order.status !== OrderStatus.CANCELLED && (
