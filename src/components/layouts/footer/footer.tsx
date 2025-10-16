@@ -20,7 +20,7 @@ const Footer = () => {
             <h3 className="font-bold mb-4">My Account</h3>
             <ul className="space-y-2">
               <li>
-                <Link href="/shipping">Track Order</Link>
+                <Link href="https://track.beautybarn.in/">Track Order</Link>
               </li>
               <li>
                 <Link href="/faq">FAQs</Link>
@@ -47,7 +47,7 @@ const Footer = () => {
                 <Link href="/customer-service">Customer Service</Link>
               </li>
               <li>
-                <Link href="/">Wholesale Orders</Link>
+                <a href="mailto:wholesale@beautybarn.in">Wholesale Orders</a>
               </li>
             </ul>
           </div>
@@ -205,7 +205,7 @@ const Footer = () => {
               <h3 className="font-bold mb-4">My Account</h3>
               <ul className="space-y-2">
                 <li>
-                  <Link href="/shipping">Track Order</Link>
+                  <Link href="https://track.beautybarn.in/">Track Order</Link>
                 </li>
                 <li>
                   <Link href="/faq">FAQs</Link>
@@ -232,7 +232,7 @@ const Footer = () => {
                   <Link href="/customer-service">Customer Service</Link>
                 </li>
                 <li>
-                  <Link href="/wholesale">Wholesale Orders</Link>
+                  <a href="mailto:wholesale@beautybarn.in">Wholesale Orders</a>
                 </li>
               </ul>
             </div>
