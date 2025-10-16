@@ -48,9 +48,7 @@ const ShopByCategorySection: FC<ShopByCategorySectionProps> = () => {
                 key={index}
                 image={category.image || ""}
                 name={category.text}
-                url={
-                  index === 4 ? "/product-tag/trending-now" : category.url || ""
-                }
+                url={category.url || ""}
               />
             ))}
       </CustomSwiper>
