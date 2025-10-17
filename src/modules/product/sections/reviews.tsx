@@ -132,7 +132,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
 
         {meta && meta.lastPage > 1 && (
           <Pagination
-            className="mt-8"
+            className="mt-8 mb-3"
             total={meta.lastPage}
             value={page}
             onChange={(newPage) => {
