@@ -6,7 +6,7 @@ import { useAverageRating } from "@/modules/product-review/queries/use-average-r
 import { useCheckReview } from "@/modules/product-review/queries/use-check-review";
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews";
 import { Anchor, Divider, Pagination, Rating } from "@mantine/core";
-import { useState, type FC } from "react";
+import { useRef, useState, type FC } from "react";
 import { FaStar } from "react-icons/fa";
 import ReviewProgress from "../components/progress";
 import ReviewCard from "../components/review-card";
@@ -27,6 +27,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
   );
   const [page, setPage] = useState(1);
   const { averageRating } = useAverageRating(product?.id as string);
+  const reviewsRef = useRef<HTMLDivElement>(null);
 
   const params = {
     page: page,
@@ -116,7 +117,7 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
       </div>
 
       {/* Reviews Section */}
-      <div className="mt-8 max-w-3xl mx-auto px-4">
+      <div className="mt-8 max-w-7xl mx-auto px-4" ref={reviewsRef}>
         {reviews?.length && (
           <p className="text-xs font-light mb-3 text-gray-500">
             Viewing {reviews.length} of {meta?.total || 0} reviews
@@ -134,7 +135,14 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
             className="mt-8"
             total={meta.lastPage}
             value={page}
-            onChange={(page) => setPage(page)}
+            onChange={(newPage) => {
+              setPage(newPage);
+              // Scroll to the reviews section
+              reviewsRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+              });
+            }}
             classNames={{
               control: "!border-none font-bold",
             }}
