@@ -137,11 +137,18 @@ const Reviews: FC<ReviewsProps> = ({ handler }) => {
             value={page}
             onChange={(newPage) => {
               setPage(newPage);
-              // Scroll to the reviews section
-              reviewsRef.current?.scrollIntoView({
-                behavior: "smooth",
-                block: "start",
-              });
+              // Scroll to the reviews section with offset for sticky headers
+              if (reviewsRef.current) {
+                const elementPosition =
+                  reviewsRef.current.getBoundingClientRect().top;
+                const offsetPosition =
+                  elementPosition + window.pageYOffset - 20;
+
+                window.scrollTo({
+                  top: offsetPosition,
+                  behavior: "smooth",
+                });
+              }
             }}
             classNames={{
               control: "!border-none font-bold",
