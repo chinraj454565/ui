@@ -87,14 +87,14 @@ const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
             loading={loading}
             loadingMore={loadingMore}
             loader={
-              <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {Array.from({ length: 10 }).map((_, index) => (
                   <SearchCardLoader key={index} />
                 ))}
               </div>
             }
             render={(data) => (
-              <div className="grid grid-cols-1 xs:grid-cols-2 md:grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
                 {data?.map((product, index) => (
                   <SearchCard product={product} key={index} />
                 ))}
