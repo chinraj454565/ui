@@ -3,6 +3,13 @@ import ky from "ky";
 
 const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
+// Function to invalidate session - will be set by the app
+let invalidateSession: (() => void) | null = null;
+
+export const setSessionInvalidator = (invalidator: () => void) => {
+  invalidateSession = invalidator;
+};
+
 console.log(BASE_URL);
 
 export const af = axios.create({
@@ -72,7 +79,12 @@ af.interceptors.response.use(
         // Call refresh endpoint
         await af.post("/store/auth/refresh");
 
-        // Refresh successful, process queued requests
+        // Refresh successful, invalidate session to refetch user data
+        if (invalidateSession) {
+          invalidateSession();
+        }
+
+        // Process queued requests
         processQueue();
         isRefreshing = false;
 

@@ -1,18 +1,19 @@
-"use client"
-import SignedIn from "@/modules/auth/components/signed-in"
-import AuthModal from "@/modules/auth/modal/auth-modal"
-import VerificationHeader from "@/modules/common/components/verification-header"
-import Toaster from "@/modules/core/components/toaster"
-import { MantineProvider } from "@mantine/core"
-import { ModalsProvider } from "@mantine/modals"
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { ReactQueryDevtools } from "@tanstack/react-query-devtools"
-import { AppProgressBar as ProgressBar } from "next-nprogress-bar"
-import { Suspense, type FC, type ReactNode } from "react"
-import { IdentifyCustomer } from "@/modules/klaviyo/components/identify-customer"
+"use client";
+import SignedIn from "@/modules/auth/components/signed-in";
+import AuthModal from "@/modules/auth/modal/auth-modal";
+import VerificationHeader from "@/modules/common/components/verification-header";
+import Toaster from "@/modules/core/components/toaster";
+import { MantineProvider } from "@mantine/core";
+import { ModalsProvider } from "@mantine/modals";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
+import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
+import { Suspense, useEffect, type FC, type ReactNode } from "react";
+import { IdentifyCustomer } from "@/modules/klaviyo/components/identify-customer";
+import { setSessionInvalidator } from "@/api/fetcher";
 
 interface BaseProviderProps {
-  children: ReactNode
+  children: ReactNode;
 }
 
 const queryClient = new QueryClient({
@@ -28,12 +29,19 @@ const queryClient = new QueryClient({
       retryDelay: 0,
     },
   },
-})
+});
 
 const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
+  // Set up session invalidator for token refresh
+  useEffect(() => {
+    setSessionInvalidator(() => {
+      queryClient.invalidateQueries({ queryKey: ["session"] });
+    });
+  }, []);
+
   return (
     <MantineProvider
-      forceColorScheme='light'
+      forceColorScheme="light"
       theme={{
         colors: {
           primary: [
@@ -84,7 +92,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
         primaryColor: "primary",
       }}
     >
-      <div className='relative'>
+      <div className="relative">
         <ModalsProvider
           modalProps={{
             zIndex: 5000,
@@ -92,7 +100,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
         >
           <QueryClientProvider client={queryClient}>
             <Suspense>
-              <ProgressBar color='#D9407D' />
+              <ProgressBar color="#D9407D" />
               <SignedIn loader={<></>}>
                 <VerificationHeader />
               </SignedIn>
@@ -111,7 +119,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
         strategy='afterInteractive'
       /> */}
     </MantineProvider>
-  )
-}
+  );
+};
 
-export default BaseProvider
+export default BaseProvider;
