@@ -24,13 +24,13 @@ const CouponSlider: FC<CouponSliderProps> = () => {
       return [];
     }
 
-    // Duplicate sliders if less than 3 for better carousel experience
-    if (activeSliders.length < 3) {
-      return [
-        ...activeSliders,
-        ...activeSliders.slice(0, 3 - activeSliders.length),
-      ];
-    }
+    // // Duplicate sliders if less than 3 for better carousel experience
+    // if (activeSliders.length < 3) {
+    //   return [
+    //     ...activeSliders,
+    //     ...activeSliders.slice(0, 3 - activeSliders.length),
+    //   ];
+    // }
 
     return activeSliders;
   }, [data?.data?.links]);
