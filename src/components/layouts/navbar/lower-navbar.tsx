@@ -146,7 +146,7 @@ const LowerNavbar: FC = () => {
               },
               {
                 label: "Face Wash",
-                href: `/product-tag/face-cleanser`,
+                href: `/product-tag/face-wash`,
               },
             ],
           },
