@@ -6,6 +6,7 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  distDir: process.env.DIST_DIR || ".next",
   images: {
     remotePatterns: [
       {
