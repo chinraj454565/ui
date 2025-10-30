@@ -34,7 +34,7 @@ const TopBar: FC<TopBarProps> = () => {
                   href={link.url || "#"}
                   className="text-center w-full md:w-auto"
                 >
-                  {link.text}
+                  {link?.text}
                 </Link>
               );
             }
