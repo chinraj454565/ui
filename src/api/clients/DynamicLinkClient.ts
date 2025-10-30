@@ -6,6 +6,7 @@ export interface IDynamicLink {
   url: string;
   order: number;
   text?: string;
+  metadata?: Record<string, any>;
 }
 
 export interface IDynamicLinkGroup {
