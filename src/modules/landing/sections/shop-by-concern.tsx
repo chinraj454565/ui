@@ -43,7 +43,7 @@ const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
           {/* Fifth concern - full width horizontal */}
           <div className="w-full">
             <ConcernCard
-              key={data?.data?.links?.[4].id}
+              key={data?.data?.links?.[4]?.id}
               oreintation="horizontal"
               title={data?.data?.links?.[4].text || ""}
               description={data?.data?.links?.[4].metadata?.description || ""}
@@ -57,7 +57,7 @@ const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
 
           {/* Sixth & Seventh - side by side vertical cards */}
           <div className="grid  grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-            {data?.data?.links.slice(5).map((concern) => (
+            {data?.data?.links?.slice(5)?.map((concern) => (
               <ConcernCard
                 key={concern.id}
                 oreintation="vertical"
@@ -74,7 +74,7 @@ const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
 
       {/* Desktop layout (grid) for last 3 concerns */}
       <div className="hidden lg:grid grid-cols-3 gap-4">
-        {data?.data?.links.slice(4).map((concern) => (
+        {data?.data?.links?.slice(4).map((concern) => (
           <ConcernCard
             key={concern.id}
             oreintation="horizontal"
