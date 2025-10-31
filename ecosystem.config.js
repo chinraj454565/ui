@@ -12,15 +12,7 @@ module.exports = {
 
       // Environment variables
       env: {
-        NODE_ENV: "production",
-        PORT: 3001,
-      },
-      env_development: {
         NODE_ENV: "development",
-        PORT: 3001,
-      },
-      env_staging: {
-        NODE_ENV: "production",
         PORT: 3001,
       },
 

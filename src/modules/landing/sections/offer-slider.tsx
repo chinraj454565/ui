@@ -1,16 +1,19 @@
-"use client"
-import CustomSwiper from "@/modules/common/components/custom-swiper"
-import { FC, useState } from "react"
-import { default as DSwiper } from "swiper"
-import OfferSliderCard from "../components/offer-slider-card"
-import { offerSlider } from "../data/offer-slider"
+"use client";
+import CustomSwiper from "@/modules/common/components/custom-swiper";
+import { FC, useState } from "react";
+import { default as DSwiper } from "swiper";
+import OfferSliderCard from "../components/offer-slider-card";
+import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
 
 interface OfferSliderProps {}
 
 const OfferSlider: FC<OfferSliderProps> = () => {
-  const [swiper, setSwiper] = useState<DSwiper | null>(null)
+  const [swiper, setSwiper] = useState<DSwiper | null>(null);
+  const { data } = useDynamicLink({
+    slug: "web-shop-by-concern-2nd-row",
+  });
   return (
-    <div className='container mt-8 md:mt-12'>
+    <div className="container mt-8 md:mt-12">
       <CustomSwiper
         swiperSlideProps={{ className: "w-[360px] " }}
         swiperOptions={{
@@ -18,11 +21,11 @@ const OfferSlider: FC<OfferSliderProps> = () => {
             control: swiper,
           },
           onSwiper: (swiper) => {
-            setSwiper(swiper as DSwiper)
+            setSwiper(swiper as DSwiper);
           },
         }}
       >
-        {offerSlider.map((offer, index) => (
+        {data?.data?.links?.map((offer, index) => (
           <OfferSliderCard
             key={index}
             image={offer.image || ""}
@@ -31,7 +34,7 @@ const OfferSlider: FC<OfferSliderProps> = () => {
         ))}
       </CustomSwiper>
     </div>
-  )
-}
+  );
+};
 
-export default OfferSlider
+export default OfferSlider;
