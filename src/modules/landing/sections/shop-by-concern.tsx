@@ -25,14 +25,14 @@ const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
 
       {/* Grid layout for concerns */}
       <div className="grid  grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
-        {data?.data?.links.slice(0, 4).map((concern) => (
+        {data?.data?.links?.slice(0, 4)?.map((concern) => (
           <ConcernCard
-            key={concern.id}
+            key={concern?.id}
             oreintation="vertical"
             title={concern?.text || ""}
             description={concern?.metadata?.description || ""}
-            image={concern.image}
-            link={concern.url}
+            image={concern?.image || ""}
+            link={concern?.url || "#"}
             backgroundColor={concern?.metadata?.backgroundColor || "#fff"}
           />
         ))}
@@ -41,25 +41,29 @@ const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
       <div className="grid grid-cols-1 gap-4 lg:hidden">
         <div className="space-y-4">
           {/* Fifth concern - full width horizontal */}
-          <div className="w-full">
-            <ConcernCard
-              key={data?.data?.links?.[4]?.id}
-              oreintation="horizontal"
-              title={data?.data?.links?.[4].text || ""}
-              description={data?.data?.links?.[4].metadata?.description || ""}
-              image={data?.data?.links?.[4].image || ""}
-              link={data?.data?.links?.[4].url || "#"}
-              backgroundColor={
-                data?.data?.links?.[4].metadata?.backgroundColor || "#fff"
-              }
-            />
-          </div>
+          {data?.data?.links?.[4] && (
+            <div className="w-full">
+              <ConcernCard
+                key={data?.data?.links?.[4]?.id}
+                oreintation="horizontal"
+                title={data?.data?.links?.[4]?.text || ""}
+                description={
+                  data?.data?.links?.[4]?.metadata?.description || ""
+                }
+                image={data?.data?.links?.[4]?.image || ""}
+                link={data?.data?.links?.[4]?.url || "#"}
+                backgroundColor={
+                  data?.data?.links?.[4]?.metadata?.backgroundColor || "#fff"
+                }
+              />
+            </div>
+          )}
 
           {/* Sixth & Seventh - side by side vertical cards */}
           <div className="grid  grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
             {data?.data?.links?.slice(5)?.map((concern) => (
               <ConcernCard
-                key={concern.id}
+                key={concern?.id}
                 oreintation="vertical"
                 title={concern?.text || ""}
                 description={concern?.metadata?.description || ""}
@@ -74,9 +78,9 @@ const ShopByConcernSection: FC<ShopByConcernSectionProps> = () => {
 
       {/* Desktop layout (grid) for last 3 concerns */}
       <div className="hidden lg:grid grid-cols-3 gap-4">
-        {data?.data?.links?.slice(4).map((concern) => (
+        {data?.data?.links?.slice(4)?.map((concern) => (
           <ConcernCard
-            key={concern.id}
+            key={concern?.id}
             oreintation="horizontal"
             title={concern?.text || ""}
             description={concern?.metadata?.description || ""}
