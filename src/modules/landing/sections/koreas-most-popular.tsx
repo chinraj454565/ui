@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { FC } from "react";
 import SectionHeading from "../components/section-heading";
-import OImage from "@/modules/common/components/o-image";
+import Image from "next/image";
 
 const mustHave = [
   {
@@ -44,8 +44,8 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <OImage
-              src={item.image}
+            <Image
+              src={process.env.NEXT_PUBLIC_ASSETS_URL + "/" + item.image}
               alt={item.title}
               width={782}
               height={1052}

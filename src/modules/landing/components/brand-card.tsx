@@ -1,4 +1,3 @@
-import OImage from "@/modules/common/components/o-image";
 import Image from "next/image";
 import Link from "next/link";
 import { FC } from "react";
@@ -13,7 +12,7 @@ const BrandCard: FC<BrandCardProps> = ({ name, image, url }) => {
   return (
     <Link href={url} className="block group">
       <div className="bg-white rounded-lg shadow flex items-center justify-center p-4 hover:shadow-lg transition-shadow duration-300 group-hover:border-gray-300">
-        <OImage
+        <Image
           src={image}
           alt={name}
           width={100}
