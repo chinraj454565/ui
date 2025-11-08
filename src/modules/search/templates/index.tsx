@@ -3,6 +3,8 @@ import { useQueryState } from "nuqs"
 import type { FC } from "react"
 import Banner from "../components/banner"
 import SearchBoilerplate from "./search"
+import CarouselDynamic from "../sections/CarouselDynamic"
+import WhatsNewIntro from "../components/what-new-intro"
 
 interface SearchTemplateProps { }
 
@@ -20,6 +22,8 @@ const SearchTemplate: FC<SearchTemplateProps> = ({ }) => {
   const [inStock] = useQueryState("inStock")
   const [sortBy] = useQueryState("sortBy")
   return (<>
+  <WhatsNewIntro />
+  <CarouselDynamic />
     <div style={{ fontWeight: "bold", textAlign: "center", fontSize: 20, position: "relative", top: 15 }}>
       
     {sortBy=="new"?"New products":
