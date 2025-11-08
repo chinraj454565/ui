@@ -1,5 +1,6 @@
 "use client";
 import OImage from "@/modules/common/components/o-image";
+import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
 import {
   Box,
   Button,
@@ -44,19 +45,22 @@ const brands = [
 ];
 
 export default function BrandsToKnow() {
+  const { data } = useDynamicLink({
+    slug: "web-categories-below-shop-by-concern",
+  });
   return (
     <Box py="xl" px="md" className="container bg-[#F6E4E8] rounded-md">
       <Title order={2} ta="center" mb="lg">
         Brands To Know
       </Title>
       <Grid gutter="lg">
-        {brands.map((brand, index) => (
+        {data?.data?.links?.map((brand, index) => (
           <Grid.Col span={{ base: 12, xs: 6, sm: 6, md: 3 }} key={index}>
             <Paper radius="md" p="md" bg="#F6E4E8">
               {/* Image Container with Overlay */}
               <Box pos="relative">
                 <OImage
-                  src={brand.bgImage}
+                  src={brand.image}
                   alt="brand background"
                   width={300}
                   height={300}
@@ -95,7 +99,7 @@ export default function BrandsToKnow() {
               {/* Text + Button */}
               <Stack align="center" mt="sm" gap="xs">
                 <Text size="sm" ta="center">
-                  {brand.discount}
+                  {brand.metadata?.discount}
                 </Text>
                 <Link href={brand.url} passHref>
                   <Button

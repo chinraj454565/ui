@@ -4,8 +4,14 @@ import React from "react";
 import { Button } from "@mantine/core";
 import Image from "next/image";
 import OImage from "@/modules/common/components/o-image";
+import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
 
 const ConsultSection = () => {
+    const { data } = useDynamicLink({
+      slug: "	web-categories-below-brands-to-know",
+    });
+    const firstLink = data?.data?.links?.[0];
+    const imageUrl = firstLink?.image ?? "";
   return (
     // <div className='bg-[#F4F7FA] mt-12 mb-6 rounded-md'>
     //   <div className='container mx-auto px-4 md:px-8 lg:px-12 '>
@@ -47,7 +53,7 @@ const ConsultSection = () => {
     // </div>
     <OImage
       alt="Consultation Doctor"
-      src="static-images/categories-page/wp-consult.png"
+      src={imageUrl}
       width={1240}
       height={259}
       className="aspect-[1240/259]"

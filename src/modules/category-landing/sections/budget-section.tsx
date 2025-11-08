@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const BudgetFriendlySection = () => {
   const { data } = useDynamicLink({
-    slug: "web-categoreis-above-shop-by-concern",
+    slug: "web-categories-above-shop-by-concern",
   });
   console.log("datadata", data)
   return (

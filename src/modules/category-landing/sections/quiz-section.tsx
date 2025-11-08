@@ -2,8 +2,14 @@ import React from "react";
 import Link from "next/link";
 import { Button } from "@mantine/core";
 import OImage from "@/modules/common/components/o-image";
+import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
 
 const NotSeeingResults: React.FC = () => {
+  const { data } = useDynamicLink({
+    slug: "web-categories-above-bestsellers",
+  });
+  const firstLink = data?.data?.links?.[0];
+  const imageUrl = firstLink?.image ?? "";
   return (
     // <section
     //   className='relative h-[280px] w-full rounded-md overflow-hidden bg-cover bg-center flex items-center'
@@ -29,7 +35,7 @@ const NotSeeingResults: React.FC = () => {
     // </section>
     <OImage
       alt="Consultation Doctor"
-      src="static-images/categories-page/quiz.jpg"
+      src={imageUrl}
       width={1247}
       height={279}
       className="aspect-[1247/279]"
