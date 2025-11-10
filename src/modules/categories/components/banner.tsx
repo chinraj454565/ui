@@ -2,21 +2,56 @@
 
 import OImage from "@/modules/common/components/o-image"
 import { IBanner } from "@/modules/types/banner"
-import type { FC } from "react"
+import { useEffect, useState, type FC } from "react"
+import { Swiper, SwiperSlide } from "swiper/react"
+import { Autoplay, Pagination } from "swiper/modules"
+import { cn } from "@/libs/cn" // ✅ ADD THIS
+import CarouselCard from "./CarouselCard"
 
 interface CategoryBannerProps {
-  banner: IBanner
+  banner: IBanner[]
 }
 
 const CategoryBanner: FC<CategoryBannerProps> = ({ banner }) => {
+  const [isInitialized, setIsInitialized] = useState(false)
+
   return (
-    <div className='container'>
-      <OImage
-        src={banner.image}
-        alt={"Featured Banner"}
-        width={1200}
-        height={1200}
-      />
+    <div className="relative w-full my-[6px] container mx-auto pb-8">
+      <Swiper
+        modules={[Pagination, Autoplay]}
+        pagination={{
+          clickable: true,
+          bulletClass: "landing-pagination-bullet",
+          bulletActiveClass: "landing-pagination-bullet-active",
+        }}
+        autoplay={{
+          delay: 4000,
+          disableOnInteraction: false,
+        }}
+        loop={banner.length > 1}
+        centeredSlides
+        speed={800}
+        spaceBetween={10}
+        slidesPerView={1}
+        onInit={() => setTimeout(() => setIsInitialized(true), 50)}
+        className={`landing-carousel ${!isInitialized ? "initializing" : ""}`}
+      >
+        {banner.map((slider, index) => (
+          <SwiperSlide
+            key={`${slider.id}-${index}`}
+            className={cn(
+              "w-full aspect-[1240/296]",
+              isInitialized ? "transition-all duration-300" : ""
+            )}
+          >
+            <CarouselCard
+              image={slider.image}
+               link={slider.link ?? ""} 
+              alt={slider.id}
+            />
+          </SwiperSlide>
+        ))}
+      </Swiper>
     </div>
   )
 }
