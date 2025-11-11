@@ -13,7 +13,7 @@ import { getBanner } from "@/modules/banners/queries/get-banner";
 import { BannerEntity } from "@/modules/types/banner";
 import CategoryBanner from "@/modules/categories/components/banner";
 import CategoryDetail from "@/modules/categories/components/category-detail";
-import TagDetail from "@/modules/categories/components/TagDetail";
+import TagDetail from "@/modules/product-tag/components/tag-detail";
 
 interface ProductTagPageProps {
   params: Promise<{
