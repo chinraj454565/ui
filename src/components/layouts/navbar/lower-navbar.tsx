@@ -19,7 +19,7 @@ const LowerNavbar: FC = () => {
     () => [
       {
         label: "What's New",
-        href: "/whats-new",
+        href: "/new-arrivals",
       },
       {
         label: "Skin",
