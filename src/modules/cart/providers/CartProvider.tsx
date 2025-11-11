@@ -150,7 +150,7 @@ export const CartProvider = ({
           event: "AddToCart",
           value: dto.product?.priceStart * dto.quantity,
           currency: "INR",
-          content_id: dto.productId,
+          content_id: `variant_${dto.variantId}`,
           content_name: dto.title,
           num_items: dto.quantity,
           brands: dto.product?.brand ? [dto.product.brand.title] : [],

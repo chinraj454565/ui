@@ -60,7 +60,9 @@ const CheckoutTemplate: FC = () => {
       trackInitiateCheckout({
         value: cart?.total,
         currency: "INR",
-        content_ids: cart?.lineItems?.map((item: any) => item.productId),
+        content_ids: cart?.lineItems?.map(
+          (item) => `variant_${item.variantId}`
+        ),
         content_names: cart?.lineItems?.map((item: any) => item.title),
         num_items: cart?.lineItems?.length,
         brands: cart?.lineItems?.map((item: any) => item.brand),
