@@ -11,7 +11,7 @@ const WhatsNewTemplate: FC = () => {
       {/* Top Section */}
       <WhatsNewIntro />
       <CarouselDynamic />
-      <div className="container mt-5 mb-4 flex justify-center">
+      <div className="container mt-12 mb-4 flex justify-center">
         <h2 className="text-xl md:text-2xl font-bold">New Products</h2>
       </div>
 

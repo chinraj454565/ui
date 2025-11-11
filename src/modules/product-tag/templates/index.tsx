@@ -8,6 +8,11 @@ import { useQueryState } from "nuqs"
 import type { FC } from "react"
 import TagBanner from "../components/tag-banner"
 
+export interface ITagMetadata {
+  pageTitle?: string
+  pageDescription?: string
+}
+
 export interface ITag {
   id: string
   title: string
@@ -15,6 +20,7 @@ export interface ITag {
   description?: string
   banners?: IBanner[]
   productCount?: number
+  metadata?: ITagMetadata   
 }
 
 interface ProductTagTemplateProps {
@@ -77,7 +83,7 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({
       {/* </Container>
       )} */}
 
-      {tagSlug && (
+      {/* {tagSlug && (
         <Container size='xl' pt='md' pb='md'>
           <div
             style={{
@@ -103,7 +109,7 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({
             </div>
           )}
         </Container>
-      )}
+      )} */}
 
       <SearchBoilerplate
         headerContent={

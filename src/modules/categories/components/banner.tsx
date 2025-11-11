@@ -5,8 +5,8 @@ import { IBanner } from "@/modules/types/banner"
 import { useEffect, useState, type FC } from "react"
 import { Swiper, SwiperSlide } from "swiper/react"
 import { Autoplay, Pagination } from "swiper/modules"
-import { cn } from "@/libs/cn" // ✅ ADD THIS
-import CarouselCard from "./CarouselCard"
+import { cn } from "@/libs/cn"
+import CarouselCard from "./carousel-card"
 
 interface CategoryBannerProps {
   banner: IBanner[]

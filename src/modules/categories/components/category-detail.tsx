@@ -24,8 +24,8 @@ export default function CategoryDetail({ handle }: CategoryDetailProps) {
   return (
     <section className="py-6 bg-white">
       <div className="container px-4">
-        <h2 className="text-xl md:text-2xl font-semibold">{category?.name}</h2>
-        <p className="mt-2 text-sm md:text-base">{category?.description}</p>
+        <h2 className="text-xl md:text-2xl font-semibold">{category?.metadata?.pageTitle || category?.name}</h2>
+        <p className="mt-2 text-sm md:text-base">{category?.metadata?.pageDescription || category?.description}</p>
       </div>
     </section>
   );

@@ -1,9 +1,9 @@
 import WhatsNewTemplate from "@/modules/whats-new/templates"
 import type { FC } from "react"
 
-interface WahtsNewPageProps {}
+interface WhatsNewPageProps {}
 
-const WahtsNewPage: FC<WahtsNewPageProps> = () => {
+const WhatsNewPage: FC<WhatsNewPageProps> = () => {
   return (
     <>
       <WhatsNewTemplate />
@@ -11,4 +11,4 @@ const WahtsNewPage: FC<WahtsNewPageProps> = () => {
   )
 }
 
-export default WahtsNewPage
+export default WhatsNewPage
