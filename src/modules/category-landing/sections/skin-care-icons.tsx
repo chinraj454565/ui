@@ -21,7 +21,7 @@ const SkinCareIconsSection: FC<SkinCareIconsSectionProps> = () => {
   return (
     <div className='container'>
       <div className='flex items-center  justify-between'>
-        <SectionHeading title='Skincare Icons of Beauty Barn' />
+        <SectionHeading title={data?.data?.title || 'Skincare Icons of Beauty Barn'} />
         {/* <Link
           href='/categories'
           className='flex items-center gap-2 font-medium'
