@@ -10,12 +10,16 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async mine() {
-    const response = await this.get<ICart>("/me");
+    const response = await this.get<ICart>("/me", {
+      params: { platform: "web" },
+    });
     return response;
   }
 
   async one(id: string) {
-    return this.get<ICart>(`/one/${id}`);
+    return this.get<ICart>(`/one/${id}`, {
+      params: { platform: "web" },
+    });
   }
 
   async addItem(dto: AddItemToCartDto) {
@@ -60,7 +64,10 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async applyCoupon(dto: { cartId: string; code: string }) {
-    return this.post<ICart>("/coupon", dto);
+    return this.post<ICart>("/coupon", {
+      ...dto,
+      platform: "web",
+    });
   }
 
   async findByCustomerId() {
@@ -143,6 +150,7 @@ export class CartClient extends CrudClient<ICart> {
   ) {
     return this.post<ICart & { paymentUrl: string }>(`/${cartId}/complete`, {
       ...data,
+      platform: "web",
     });
   }
 
