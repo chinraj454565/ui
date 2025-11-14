@@ -273,7 +273,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Makeup",
-        href: `/product-category/makeup-tools`,
+        href: `/make-up`,
       },
       {
         label: "Hair",
