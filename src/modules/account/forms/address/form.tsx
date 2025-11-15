@@ -1,21 +1,21 @@
-import { IApiError } from "@/api/types"
-import { useSession } from "@/modules/auth/queries/use-session"
-import { populateError } from "@/modules/core/lib/error"
-import { IAddress } from "@/modules/types/address"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { Button } from "@mantine/core"
-import type { FC } from "react"
-import { useForm } from "react-hook-form"
-import { Checkbox, Select, TextInput } from "react-hook-form-mantine"
-import states from "../../data/states.json"
-import { useAddAddressMutation } from "../../mutations/use-add-address"
-import { useUpdateAddressMutation } from "../../mutations/use-update-address"
-import { addressFormSchema, AddressFormSchema } from "./schema"
+import { IApiError } from "@/api/types";
+import { useSession } from "@/modules/auth/queries/use-session";
+import { populateError } from "@/modules/core/lib/error";
+import { IAddress } from "@/modules/types/address";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@mantine/core";
+import type { FC } from "react";
+import { useForm } from "react-hook-form";
+import { Checkbox, Select, TextInput } from "react-hook-form-mantine";
+import states from "../../data/states.json";
+import { useAddAddressMutation } from "../../mutations/use-add-address";
+import { useUpdateAddressMutation } from "../../mutations/use-update-address";
+import { addressFormSchema, AddressFormSchema } from "./schema";
 
 interface AddressFormProps {
-  onCancel?: () => void
-  onSuccess?: (address: IAddress) => void
-  address?: IAddress
+  onCancel?: () => void;
+  onSuccess?: (address: IAddress) => void;
+  address?: IAddress;
 }
 
 const AddressForm: FC<AddressFormProps> = ({
@@ -23,7 +23,7 @@ const AddressForm: FC<AddressFormProps> = ({
   address,
   onSuccess,
 }) => {
-  const { customer } = useSession()
+  const { customer } = useSession();
   const form = useForm<AddressFormSchema>({
     defaultValues: {
       countryCode: address?.countryCode || "IN",
@@ -37,9 +37,9 @@ const AddressForm: FC<AddressFormProps> = ({
       isDefault: address?.isDefault || false,
     },
     resolver: zodResolver(addressFormSchema),
-  })
-  const createMutation = useAddAddressMutation()
-  const updateMutation = useUpdateAddressMutation()
+  });
+  const createMutation = useAddAddressMutation();
+  const updateMutation = useUpdateAddressMutation();
 
   const onSubmit = (data: AddressFormSchema) => {
     if (address) {
@@ -47,41 +47,41 @@ const AddressForm: FC<AddressFormProps> = ({
         { id: address.id, data },
         {
           onSuccess: (res) => {
-            onSuccess?.(res.data?.data as IAddress)
-            onCancel?.()
+            onSuccess?.(res.data?.data as IAddress);
+            onCancel?.();
           },
           onError: (res) => {
-            populateError(form, res as IApiError)
+            populateError(form, res as IApiError);
           },
         }
-      )
+      );
     } else {
       createMutation.mutate(data, {
         onSuccess: (res) => {
-          onSuccess?.(res.data?.data as IAddress)
-          onCancel?.()
+          onSuccess?.(res.data?.data as IAddress);
+          onCancel?.();
         },
         onError: (res) => {
-          populateError(form, res as IApiError)
+          populateError(form, res as IApiError);
         },
-      })
+      });
     }
-  }
+  };
   return (
     <form
       onSubmit={form.handleSubmit(onSubmit)}
-      className='max-w-2xl space-y-6'
+      className="max-w-2xl space-y-6"
     >
       {/* Contact Section */}
-      <div className='space-y-4'>
-        <h2 className='text-lg font-semibold'>Contact</h2>
-        <div className='grid grid-cols-1  gap-4'>
+      <div className="space-y-4">
+        <h2 className="text-lg font-semibold">Contact</h2>
+        <div className="grid grid-cols-1  gap-4">
           <TextInput
             control={form.control}
-            name='phone'
-            label='Contact number'
+            name="phone"
+            label="Contact number"
             withAsterisk
-            placeholder='Contact number'
+            placeholder="Contact number"
           />
           {/* <TextInput
             control={form.control}
@@ -93,22 +93,22 @@ const AddressForm: FC<AddressFormProps> = ({
       </div>
 
       {/* Delivery Address Section */}
-      <div className='space-y-4'>
-        <h2 className='text-lg font-semibold'>Delivery address</h2>
-        <div className='grid grid-cols-1 md:grid-cols-2 gap-4'>
+      <div className="space-y-4">
+        <h2 className="text-lg font-semibold">Delivery address</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <TextInput
             control={form.control}
-            name='firstName'
-            label='First name'
+            name="firstName"
+            label="First name"
             withAsterisk
-            placeholder='First name'
+            placeholder="First name"
           />
           <TextInput
             control={form.control}
-            name='lastName'
-            label='Last name'
+            name="lastName"
+            label="Last name"
             withAsterisk
-            placeholder='Last name'
+            placeholder="Last name"
           />
         </div>
 
@@ -122,35 +122,35 @@ const AddressForm: FC<AddressFormProps> = ({
 
         <TextInput
           control={form.control}
-          name='street'
-          label='Building name/Society name/Street'
+          name="street"
+          label="Full Address"
           withAsterisk
-          placeholder='e.g., Palm Grove Road'
+          placeholder="e.g., Palm Grove Road"
         />
 
         <TextInput
           control={form.control}
-          name='city'
-          label='City/District'
+          name="city"
+          label="City/District"
           withAsterisk
-          placeholder='City/District'
+          placeholder="City/District"
         />
 
-        <div className='grid grid-cols-2 gap-4'>
+        <div className="grid grid-cols-2 gap-4">
           <TextInput
             control={form.control}
-            name='zipCode'
-            label='Pincode'
+            name="zipCode"
+            label="Pincode"
             withAsterisk
-            placeholder='Pincode'
+            placeholder="Pincode"
           />
           <Select
             control={form.control}
-            name='state'
-            label='State'
+            name="state"
+            label="State"
             withAsterisk
             searchable
-            placeholder='State'
+            placeholder="State"
             data={states.map((state) => ({ label: state, value: state }))}
           />
         </div>
@@ -175,27 +175,27 @@ const AddressForm: FC<AddressFormProps> = ({
       </div> */}
 
       {/* Default Checkbox & Actions */}
-      <div className='space-y-4'>
+      <div className="space-y-4">
         <Checkbox
           control={form.control}
-          name='isDefault'
-          label='Make this as my default address'
+          name="isDefault"
+          label="Make this as my default address"
         />
-        <div className='flex gap-2'>
-          <Button variant='default' type='button' onClick={onCancel} px='xl'>
+        <div className="flex gap-2">
+          <Button variant="default" type="button" onClick={onCancel} px="xl">
             Cancel
           </Button>
           <Button
             loading={createMutation.isPending || updateMutation.isPending}
-            px='xl'
-            type='submit'
+            px="xl"
+            type="submit"
           >
             Save
           </Button>
         </div>
       </div>
     </form>
-  )
-}
+  );
+};
 
-export default AddressForm
+export default AddressForm;
