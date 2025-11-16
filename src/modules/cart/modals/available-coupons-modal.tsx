@@ -17,6 +17,9 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
   cartId,
 }) => {
   const [searchQuery, setSearchQuery] = useState("");
+  const [applyingCouponCode, setApplyingCouponCode] = useState<string | null>(
+    null
+  );
   const queryClient = useQueryClient();
 
   // Fetch eligible coupons
@@ -32,6 +35,7 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
   // Apply coupon mutation
   const applyCouponMutation = useMutation({
     mutationFn: async (code: string) => {
+      setApplyingCouponCode(code);
       return api.cart.applyCoupon({
         cartId,
         code,
@@ -40,10 +44,12 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
     onSuccess: () => {
       toast.success("Coupon applied successfully");
       queryClient.invalidateQueries({ queryKey: ["cart"] });
+      setApplyingCouponCode(null);
       onClose();
     },
     onError: (error: any) => {
       toast.error(error.response?.data?.message || "Failed to apply coupon");
+      setApplyingCouponCode(null);
     },
   });
 
@@ -98,10 +104,7 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
           <div className="space-y-3">
             <h3 className="font-semibold text-sm">Available Coupons</h3>
             {filteredEligibleCoupons.map((coupon: any) => (
-              <div
-                key={coupon.id}
-                className="border rounded-lg p-4 space-y-2"
-              >
+              <div key={coupon.id} className="border rounded-lg p-4 space-y-2">
                 <div className="flex items-start justify-between">
                   <div className="flex-1">
                     <div className="flex items-center gap-2">
@@ -122,8 +125,8 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
                   <Button
                     size="sm"
                     onClick={() => applyCouponMutation.mutate(coupon.code)}
-                    loading={applyCouponMutation.isPending}
-                    disabled={applyCouponMutation.isPending}
+                    loading={applyingCouponCode === coupon.code}
+                    disabled={applyingCouponCode !== null}
                   >
                     Apply
                   </Button>
@@ -161,4 +164,3 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
 };
 
 export default AvailableCouponsModal;
-
