@@ -4,6 +4,7 @@ import { Button, Modal, TextInput, Loader, Badge } from "@mantine/core";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FC, useState } from "react";
 import { toast } from "react-toastify";
+import { useCart } from "../providers/CartProvider";
 
 interface AvailableCouponsModalProps {
   opened: boolean;
@@ -21,6 +22,11 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
     null
   );
   const queryClient = useQueryClient();
+  const { cart } = useCart();
+
+  // Get applied coupon codes
+  const appliedCouponCodes =
+    cart?.cartDiscounts?.map((cd) => cd.discount.code) || [];
 
   // Fetch eligible coupons
   const { data, isLoading } = useQuery({
@@ -103,36 +109,50 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
         {!isLoading && filteredEligibleCoupons.length > 0 && (
           <div className="space-y-3">
             <h3 className="font-semibold text-sm">Available Coupons</h3>
-            {filteredEligibleCoupons.map((coupon: any) => (
-              <div key={coupon.id} className="border rounded-lg p-4 space-y-2">
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <p className="font-semibold text-base">{coupon.code}</p>
-                      <Badge size="sm" color="green">
-                        {coupon.type === "PERCENTAGE"
-                          ? `${coupon.value}% OFF`
-                          : `₹${coupon.value} OFF`}
-                      </Badge>
-                    </div>
-                    <p className="text-sm text-gray-600 mt-1">{coupon.name}</p>
-                    {coupon.description && (
-                      <p className="text-xs text-gray-500 mt-1">
-                        {coupon.description}
+            {filteredEligibleCoupons.map((coupon: any) => {
+              const isApplied = appliedCouponCodes.includes(coupon.code);
+
+              return (
+                <div
+                  key={coupon.id}
+                  className="border rounded-lg p-4 space-y-2"
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2">
+                        <p className="font-semibold text-base">{coupon.code}</p>
+                        <Badge size="sm" color="green">
+                          {coupon.type === "PERCENTAGE"
+                            ? `${coupon.value}% OFF`
+                            : `₹${coupon.value} OFF`}
+                        </Badge>
+                        {isApplied && (
+                          <Badge size="sm" color="blue">
+                            Applied
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="text-sm text-gray-600 mt-1">
+                        {coupon.name}
                       </p>
-                    )}
+                      {coupon.description && (
+                        <p className="text-xs text-gray-500 mt-1">
+                          {coupon.description}
+                        </p>
+                      )}
+                    </div>
+                    <Button
+                      size="sm"
+                      onClick={() => applyCouponMutation.mutate(coupon.code)}
+                      loading={applyingCouponCode === coupon.code}
+                      disabled={isApplied || applyingCouponCode !== null}
+                    >
+                      {isApplied ? "Applied" : "Apply"}
+                    </Button>
                   </div>
-                  <Button
-                    size="sm"
-                    onClick={() => applyCouponMutation.mutate(coupon.code)}
-                    loading={applyingCouponCode === coupon.code}
-                    disabled={applyingCouponCode !== null}
-                  >
-                    Apply
-                  </Button>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
 
