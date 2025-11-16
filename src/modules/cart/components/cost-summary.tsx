@@ -1,35 +1,24 @@
-import { cn } from "@/libs/cn";
 import { useSession } from "@/modules/auth/queries/use-session";
 import { useAuthModalStore } from "@/modules/auth/store";
 import RewardPointsDisplay from "@/modules/common/components/reward-points-display";
 import { ICart } from "@/modules/types/cart";
-import { Box, Button, Card, Divider, Group, Text } from "@mantine/core";
+import { Box, Card, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { type FC } from "react";
-import { PiInfoLight } from "react-icons/pi";
 import { toast } from "react-toastify";
 import ShippingHandling from "../models/shipping-handling";
 import { useCartStockStatus } from "../queries/use-cart-stock-status";
-import { calculateFinalPrice } from "../utils";
 import PriceDetails from "./price-details";
 import DiscountLabel from "./discount-label";
 import DiscountForm from "../forms/discount-form";
 import RewardPointManager from "./reward-manager";
-import DiscountFormCheckout from "../forms/discount-form-checkout";
 import AvailableCouponsModal from "../modals/available-coupons-modal";
+import useSetting from "@/modules/store-settings/queries/use-settings";
 
 interface CostSummaryProps {
   cart: ICart;
 }
-
-const paymentMethods = [
-  {
-    name: "Visa",
-    icon: "/payments/ccavenue.png",
-  },
-];
 
 const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   const [
@@ -51,6 +40,14 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   const { subtotal, shippingTotal, discountTotal, total } = cart ?? {};
 
   const router = useRouter();
+
+  // Fetch show_available_coupons setting
+  const { data: showAvailableCouponsSetting } = useSetting({
+    key: "show_available_coupons",
+  });
+
+  const showAvailableCoupons =
+    showAvailableCouponsSetting?.data?.data?.value === "true";
 
   const handleCheckout = () => {
     if (customer?.id) {
@@ -80,7 +77,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
         <DiscountForm />
 
         {/* Available Coupons Button */}
-        {cart?.lineItems.length > 0 && (
+        {showAvailableCoupons && cart?.lineItems.length > 0 && (
           <div className="px-3 pb-2">
             <button
               onClick={openCouponsModal}
