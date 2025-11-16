@@ -169,4 +169,15 @@ export class CartClient extends CrudClient<ICart> {
       return this.mine();
     }
   }
+
+  async getEligibleCoupons(cartId: string) {
+    return this.get<{
+      eligible: any[];
+      ineligible: any[];
+    }>(`/${cartId}/eligible-coupons`, {
+      headers: {
+        "x-platform": "web",
+      },
+    });
+  }
 }
