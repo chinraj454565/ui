@@ -86,8 +86,10 @@ export class CartClient extends CrudClient<ICart> {
     return this.delete<ICart>(`/${id}/line-items/${line_id}`);
   }
 
-  async removeCoupon(id: string) {
-    return this.delete<ICart>(`/${id}/coupon`);
+  async removeCoupon(id: string, code?: string) {
+    return this.delete<ICart>(`/${id}/coupon`, {
+      params: code ? { code } : undefined,
+    });
   }
 
   async removeRewardPoints(id: string) {
