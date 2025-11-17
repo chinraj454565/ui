@@ -8,6 +8,7 @@ import Brands from "../components/brands";
 import Carousel from "../sections/carousel";
 import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
 import CarouselDynamic from "../sections/carousel-dynamic";
+import FeaturedBrands from "../sections/featured-brands";
 
 interface BrandsTemplateProps {}
 
@@ -16,6 +17,7 @@ const BrandsTemplate: FC<BrandsTemplateProps> = async () => {
     <div className="container">
       <BrandIntro />
       <CarouselDynamic />
+      <FeaturedBrands />
       {/* <FeaturedBrandsSection /> */}
       <Brands />
     </div>
@@ -23,3 +25,4 @@ const BrandsTemplate: FC<BrandsTemplateProps> = async () => {
 };
 
 export default BrandsTemplate;
+
