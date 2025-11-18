@@ -32,6 +32,7 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
   const [applyingCouponCode, setApplyingCouponCode] = useState<string | null>(
     null
   );
+  const [openedPopoverId, setOpenedPopoverId] = useState<string | null>(null);
   const queryClient = useQueryClient();
   const { cart } = useCart();
 
@@ -194,6 +195,7 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
                               width={300}
                               position="top"
                               withArrow
+                              withinPortal={false}
                               shadow="md"
                             >
                               <Popover.Target>
