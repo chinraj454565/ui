@@ -1,10 +1,21 @@
 "use client";
 import { api } from "@/api";
-import { Button, Modal, TextInput, Loader, Badge } from "@mantine/core";
+import {
+  Button,
+  Modal,
+  TextInput,
+  Loader,
+  Badge,
+  Popover,
+  ActionIcon,
+  Text,
+} from "@mantine/core";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FC, useState } from "react";
 import { toast } from "react-toastify";
 import { useCart } from "../providers/CartProvider";
+import { HiInformationCircle } from "react-icons/hi2";
+import Link from "next/link";
 
 interface AvailableCouponsModalProps {
   opened: boolean;
@@ -162,20 +173,82 @@ const AvailableCouponsModal: FC<AvailableCouponsModalProps> = ({
             <h3 className="font-semibold text-sm text-gray-500">
               Not Available
             </h3>
-            {filteredIneligibleCoupons.map((coupon: any) => (
-              <div
-                key={coupon.id}
-                className="border rounded-lg p-4 space-y-2 opacity-60"
-              >
-                <div className="flex items-start justify-between">
-                  <div className="flex-1">
-                    <div className="flex items-center gap-2">
-                      <p className="font-semibold text-base">{coupon.code}</p>
+            {filteredIneligibleCoupons.map((coupon: any) => {
+              const isAppOnly = coupon.reason === "Available on app only";
+
+              return (
+                <div
+                  key={coupon.id}
+                  className="border rounded-lg p-4 space-y-2 opacity-60"
+                >
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <p className="font-semibold text-base">{coupon.code}</p>
+                        {isAppOnly && (
+                          <>
+                            <Badge size="sm" color="violet">
+                              App Only
+                            </Badge>
+                            <Popover
+                              width={300}
+                              position="top"
+                              withArrow
+                              shadow="md"
+                            >
+                              <Popover.Target>
+                                <ActionIcon
+                                  variant="subtle"
+                                  color="violet"
+                                  size="sm"
+                                  radius="xl"
+                                >
+                                  <HiInformationCircle size={18} />
+                                </ActionIcon>
+                              </Popover.Target>
+                              <Popover.Dropdown>
+                                <div className="space-y-2">
+                                  <Text size="sm" fw={600}>
+                                    This coupon is available on the Beauty Barn
+                                    App only
+                                  </Text>
+                                  {coupon.description && (
+                                    <Text size="xs" c="dimmed">
+                                      {coupon.description}
+                                    </Text>
+                                  )}
+                                  <Link
+                                    href="/download-app"
+                                    className="inline-block mt-2 text-sm font-semibold text-violet-600 hover:text-violet-700 hover:underline"
+                                  >
+                                    Download the app →
+                                  </Link>
+                                </div>
+                              </Popover.Dropdown>
+                            </Popover>
+                          </>
+                        )}
+                        {coupon.type && (
+                          <Badge size="sm" color="gray">
+                            {coupon.type === "PERCENTAGE"
+                              ? `${coupon.value}% OFF`
+                              : `₹${coupon.value} OFF`}
+                          </Badge>
+                        )}
+                      </div>
+                      <p className="text-sm text-gray-600 mt-1">
+                        {coupon.name}
+                      </p>
+                      {coupon.reason && (
+                        <p className="text-xs text-gray-500 mt-1">
+                          {coupon.reason}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         )}
       </div>
