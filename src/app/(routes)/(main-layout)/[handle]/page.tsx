@@ -67,17 +67,34 @@ export default async function Page({ params }: { params: { handle: string } }) {
   const client = new PageClient();
   const page = await client.one(params.handle);
   if (page.statusCode === 404) {
+    // Try to find a redirection rule for this path
     const redirectClient = new RedirectionClient();
-    const redirectRule = await redirectClient.getByPath(params.handle);
-    const target = redirectRule?.data?.redirectTo;
+    const redirectRule = await redirectClient.getByPath(`/${params.handle}`);
 
-    if (target && target !== `/${params.handle}` && target !== params.handle) {
-      const normalizedTarget =
-        target.startsWith("/") || target.startsWith("http")
-          ? target
-          : `/${target}`;
-      redirect(normalizedTarget);
+    // Check if we have a valid redirection response
+    if (redirectRule?.data?.redirectTo) {
+      const { redirectTo } = redirectRule.data;
+      const currentPath = `/${params.handle}`;
+
+      // Only redirect if target is different from current path
+      if (
+        redirectTo &&
+        redirectTo !== currentPath &&
+        redirectTo !== params.handle
+      ) {
+        // Normalize the target URL
+        const normalizedTarget =
+          redirectTo.startsWith("/") || redirectTo.startsWith("http")
+            ? redirectTo
+            : `/${redirectTo}`;
+
+        // Next.js redirect() works for both internal and external URLs
+        // It will automatically handle the redirect appropriately
+        redirect(normalizedTarget);
+      }
     }
+
+    // No valid redirect found, show 404
     return notFound();
   }
 
