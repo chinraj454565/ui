@@ -301,7 +301,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Bundles",
-        href: "/product-tag/bundles",
+        href: "/bundles",
       },
       {
         label: "Clearance",
