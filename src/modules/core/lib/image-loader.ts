@@ -33,30 +33,30 @@ export function wsrvLoader({
   blur,
   output,
 }: ImageLoaderProps) {
-  return src;
-  // const isGif = src.toLowerCase().endsWith(".gif");
+  // return src;
+  const isGif = src.toLowerCase().endsWith(".gif");
 
-  // if (isGif) {
-  //   const url = "//wsrv.nl";
-  //   const params = new URLSearchParams();
-  //   params.set("url", src);
-  //   params.set("v", hash_version || "1");
-  //   params.set("output", "gif");
-  //   return `${url}?${params.toString()}`;
-  // }
+  if (isGif) {
+    const url = "//wsrv.nl";
+    const params = new URLSearchParams();
+    params.set("url", src);
+    params.set("v", hash_version || "1");
+    params.set("output", "gif");
+    return `${url}?${params.toString()}`;
+  }
 
-  // const url = "//wsrv.nl";
-  // const params = new URLSearchParams();
-  // params.set("url", src);
-  // params.set("width", width.toString());
-  // params.set("quality", (quality || 100).toString());
-  // params.set("v", hash_version || "1");
+  const url = "//wsrv.nl";
+  const params = new URLSearchParams();
+  params.set("url", src);
+  params.set("width", width.toString());
+  params.set("quality", (quality || 100).toString());
+  params.set("v", hash_version || "1");
 
-  // height && params.set("height", height.toString());
-  // fit && params.set("fit", fit);
-  // a && params.set("a", a);
-  // blur && params.set("blur", blur.toString());
-  // params.set("output", output || "webp");
+  height && params.set("height", height.toString());
+  fit && params.set("fit", fit);
+  a && params.set("a", a);
+  blur && params.set("blur", blur.toString());
+  params.set("output", output || "webp");
 
-  // return `${url}?${params.toString()}`;
+  return `${url}?${params.toString()}`;
 }
