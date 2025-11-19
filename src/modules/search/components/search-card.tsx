@@ -129,8 +129,62 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 
   const delay = (ms: number) => new Promise((res) => setTimeout(res, ms));
 
+  // Check if adding to cart would violate quantity restrictions
+  const canAddToCart = useCallback(
+    (variant: IProductVariant) => {
+      const cartItem = getVariantCartItem(variant);
+      const currentCartQuantity = cartItem?.quantity || 0;
+      const newTotalQuantity = currentCartQuantity + 1;
+
+      // Check minimum quantity restriction (only when cart is empty for this variant)
+      // 0 or null means no restriction
+      if (
+        variant.minQuantityPerCart &&
+        variant.minQuantityPerCart > 0 &&
+        currentCartQuantity === 0 &&
+        1 < variant.minQuantityPerCart
+      ) {
+        return false;
+      }
+
+      // Check maximum quantity restriction
+      // 0 or null means no restriction
+      if (
+        variant.maxQuantityPerCart &&
+        variant.maxQuantityPerCart > 0 &&
+        newTotalQuantity > variant.maxQuantityPerCart
+      ) {
+        return false;
+      }
+
+      return true;
+    },
+    [getVariantCartItem]
+  );
+
+  // Check if we can increase quantity
+  const canIncreaseQuantity = useCallback(
+    (variant: IProductVariant) => {
+      const cartItem = getVariantCartItem(variant);
+      if (!cartItem) return false;
+
+      // Check maximum quantity restriction
+      // 0 or null means no restriction
+      if (
+        variant.maxQuantityPerCart &&
+        variant.maxQuantityPerCart > 0 &&
+        cartItem.quantity + 1 > variant.maxQuantityPerCart
+      ) {
+        return false;
+      }
+
+      return true;
+    },
+    [getVariantCartItem]
+  );
+
   const handleAddToCart = async (variant: IProductVariant) => {
-    if (isVariantOutOfStock(variant)) return;
+    if (isVariantOutOfStock(variant) || !canAddToCart(variant)) return;
 
     setIsLoading(true);
     try {
@@ -157,6 +211,14 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
 
     const cartItem = getVariantCartItem(variant);
     if (!cartItem) return;
+
+    // Check maximum quantity restriction
+    if (
+      variant.maxQuantityPerCart &&
+      cartItem.quantity + 1 > variant.maxQuantityPerCart
+    ) {
+      return;
+    }
 
     setIsLoading(true);
     try {
@@ -472,7 +534,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                     }
                   }}
                   loading={isLoading}
-                  disabled={Boolean(isVariantOutOfStock(product.variants[0]))}
+                  disabled={Boolean(isVariantOutOfStock(product.variants[0]) || !canIncreaseQuantity(product.variants[0]))}
                 >
                   <HiPlus className='w-4 h-4' />
                 </ActionIcon>
@@ -483,12 +545,12 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                 variant={isSingleVariantOutOfStock ? "light" : "filled"}
                 className='w-full mt-2'
                 radius='md'
-                disabled={Boolean(isSingleVariantOutOfStock) || isLoading}
+                disabled={Boolean(isSingleVariantOutOfStock || !canAddToCart(product.variants[0])) || isLoading}
                 loading={isLoading}
                 onClick={(e) => {
                   e.preventDefault()
                   e.stopPropagation()
-                  if (!isLoading && !isSingleVariantOutOfStock) {
+                  if (!isLoading && !isSingleVariantOutOfStock && canAddToCart(product.variants[0])) {
                     handleAddToCart(product.variants[0])
                   }
                 }}
@@ -576,11 +638,18 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                     ? "pointer-events-none bg-gray "
                     : "text-primary hover:bg-primary hover:text-white  border-primary  bg-white"
                 }`}
-                disabled={Boolean(isSingleVariantOutOfStock)}
+                disabled={Boolean(
+                  isSingleVariantOutOfStock ||
+                    !canAddToCart(product.variants[0])
+                )}
                 onClick={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
-                  if (!isLoading && !isSingleVariantOutOfStock) {
+                  if (
+                    !isLoading &&
+                    !isSingleVariantOutOfStock &&
+                    canAddToCart(product.variants[0])
+                  ) {
                     handleAddToCart(product.variants[0]);
                   }
                 }}
