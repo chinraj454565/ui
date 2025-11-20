@@ -98,6 +98,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     );
   }, [cart, currentVariant]);
 
+  const currentVariantInCart = cart?.lineItems?.find(
+    (item) => item.variantId === currentVariant?.id
+  );
+
   // Check if adding to cart would violate min/max quantity restrictions
   const isAddToCartDisabled = useMemo(() => {
     if (!currentVariant) return true;
@@ -109,8 +113,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     if (isItemMoreThan100InCart) return true;
 
     // Check minimum quantity restriction (only applies when cart is empty for this variant)
+    // 0 or null means no restriction
     if (
       currentVariant.minQuantityPerCart &&
+      currentVariant.minQuantityPerCart > 0 &&
       currentCartQuantity === 0 &&
       quantity < currentVariant.minQuantityPerCart
     ) {
@@ -118,8 +124,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     }
 
     // Check maximum quantity restriction
+    // 0 or null means no restriction
     if (
       currentVariant.maxQuantityPerCart &&
+      currentVariant.maxQuantityPerCart > 0 &&
       newTotalQuantity > currentVariant.maxQuantityPerCart
     ) {
       return true;
@@ -146,9 +154,6 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     };
   }, [currentVariant?.id, isConnected, emit, on, off, currentVariant]);
 
-  const currentVariantInCart = cart?.lineItems?.find(
-    (item) => item.variantId === currentVariant?.id
-  );
   // Use the utility hook to determine stock status
   const isOutOfStock = useOutOfStock(currentVariant || undefined);
 
@@ -158,8 +163,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
       : 10;
 
-  // Apply maxQuantityPerCart restriction if set
-  if (currentVariant?.maxQuantityPerCart) {
+  // Apply maxQuantityPerCart restriction if set (0 or null means no restriction)
+  if (
+    currentVariant?.maxQuantityPerCart &&
+    currentVariant.maxQuantityPerCart > 0
+  ) {
     const remainingAllowed =
       currentVariant.maxQuantityPerCart - (currentVariantInCart?.quantity || 0);
     maxQuantity = Math.min(maxQuantity, remainingAllowed);
@@ -207,17 +215,19 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     const currentCartQuantity = currentVariantInCart?.quantity || 0;
     const newTotalQuantity = currentCartQuantity + quantity;
 
-    // Check minimum quantity restriction
+    // Check minimum quantity restriction (0 or null means no restriction)
     if (
       currentVariant.minQuantityPerCart &&
+      currentVariant.minQuantityPerCart > 0 &&
       newTotalQuantity < currentVariant.minQuantityPerCart
     ) {
       return; // Button should be disabled in this case
     }
 
-    // Check maximum quantity restriction
+    // Check maximum quantity restriction (0 or null means no restriction)
     if (
       currentVariant.maxQuantityPerCart &&
+      currentVariant.maxQuantityPerCart > 0 &&
       newTotalQuantity > currentVariant.maxQuantityPerCart
     ) {
       return; // Button should be disabled in this case
