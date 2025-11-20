@@ -1,7 +1,7 @@
 import { useCart } from "@/modules/cart/providers/CartProvider";
 import { useOutOfStock } from "@/modules/product/lib/stock";
 import { IProduct } from "@/modules/types/product";
-import { ActionIcon, Rating } from "@mantine/core";
+import { ActionIcon, Rating, Tooltip } from "@mantine/core";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
 import { HiMinus, HiPlus } from "react-icons/hi2";
@@ -135,6 +135,26 @@ const ProductCard = ({
 
     return true;
   }, [cartItem, firstVariant]);
+
+  // Get tooltip message for increment button
+  const getIncrementTooltip = useCallback(() => {
+    if (!cartItem || !firstVariant) return null;
+
+    // Check if at max quantity
+    if (
+      firstVariant.maxQuantityPerCart &&
+      firstVariant.maxQuantityPerCart > 0 &&
+      cartItem.quantity >= firstVariant.maxQuantityPerCart
+    ) {
+      return "Max quantity reached";
+    }
+
+    if (isOutOfStock) {
+      return "Out of stock";
+    }
+
+    return null;
+  }, [cartItem, firstVariant, isOutOfStock]);
 
   // Handle quantity increase
   const handleIncreaseQuantity = useCallback(
@@ -280,18 +300,23 @@ const ProductCard = ({
               <span className="text-primary font-bold flex-1 text-center py-3">
                 {currentQuantity}
               </span>
-              <ActionIcon
-                variant="transparent"
-                color="primary"
-                className="h-full aspect-square flex items-center justify-center"
-                loading={isLoading}
-                onClick={handleIncreaseQuantity}
-                disabled={
-                  isLoading || currentQuantity > 9 || !canIncreaseQuantity
-                }
+              <Tooltip
+                label={getIncrementTooltip()}
+                disabled={!getIncrementTooltip()}
+                position="top"
+                withArrow
               >
-                <HiPlus className="w-4 h-4" />
-              </ActionIcon>
+                <ActionIcon
+                  variant="transparent"
+                  color="primary"
+                  className="h-full aspect-square flex items-center justify-center"
+                  loading={isLoading}
+                  onClick={handleIncreaseQuantity}
+                  disabled={isLoading || isOutOfStock || !canIncreaseQuantity}
+                >
+                  <HiPlus className="w-4 h-4" />
+                </ActionIcon>
+              </Tooltip>
             </div>
 
             {/* <div className='w-1/2 rounded-br-md overflow-hidden'>
