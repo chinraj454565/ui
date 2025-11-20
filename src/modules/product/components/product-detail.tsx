@@ -127,10 +127,15 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     // 0 or null means no restriction
     if (
       currentVariant.maxQuantityPerCart &&
-      currentVariant.maxQuantityPerCart > 0 &&
-      newTotalQuantity > currentVariant.maxQuantityPerCart
+      currentVariant.maxQuantityPerCart > 0
     ) {
-      return true;
+      // Disable if already at max or adding would exceed max
+      if (
+        currentCartQuantity >= currentVariant.maxQuantityPerCart ||
+        newTotalQuantity > currentVariant.maxQuantityPerCart
+      ) {
+        return true;
+      }
     }
 
     return false;
