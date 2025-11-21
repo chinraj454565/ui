@@ -179,10 +179,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
 
         <Button
           loading={mutation.isPending}
-          disabled={
-            !isVerified ||
-            form.watch("rating") <= 0
-          }
+          disabled={!isVerified || form.watch("rating") <= 0}
           fullWidth
           color="primary"
           type="submit"
