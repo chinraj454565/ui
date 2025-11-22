@@ -12,6 +12,7 @@ const AddressWarning: FC = () => {
   const { data, isLoading, isError } = usePageByHandle("address-help");
 
   const htmlContent = data?.data?.content ?? "";
+  const hasContent = !isLoading && !isError && htmlContent;
 
   return (
     <>
@@ -23,13 +24,15 @@ const AddressWarning: FC = () => {
       >
         Your address may be incomplete. Please review and update your delivery
         address.{" "}
-        <Anchor
-          size="sm"
-          onClick={() => setOpened(true)}
-          className="cursor-pointer underline"
-        >
-          Learn more
-        </Anchor>
+        {hasContent && (
+          <Anchor
+            size="sm"
+            onClick={() => setOpened(true)}
+            className="cursor-pointer underline"
+          >
+            Learn more
+          </Anchor>
+        )}
       </Alert>
 
       <ResponsiveModal
