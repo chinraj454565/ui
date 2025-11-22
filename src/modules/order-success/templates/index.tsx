@@ -56,7 +56,9 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
         orderId: order.id,
         value: order.total,
         currency: "INR",
-        content_ids: order.orderItems.map((item) => item.product?.id),
+        content_ids: order.orderItems.map(
+          (item) => `variant_${item.variantId}`
+        ),
         content_names: order.orderItems.map((item) => item.product?.title),
         num_items: order.orderItems.length,
         brands: Array.from(
@@ -83,7 +85,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
         free_gift: !!order.orderItems.find((item) => item.unitPrice === 0),
         content_type: "product",
         contents: order.orderItems.map((item) => ({
-          id: item.product?.id,
+          id: `variant_${item.variantId}`,
           quantity: item.quantity,
           item_price: item.unitPrice,
         })),

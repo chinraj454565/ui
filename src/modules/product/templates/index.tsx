@@ -59,25 +59,25 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
 
   useEffect(() => {
     track("ViewContent", {
-      value: product.variants?.[0]?.currentPrice,
+      value: product?.variants?.[0]?.currentPrice,
       currency: "INR",
-      content_ids: [product.id],
-      content_name: product.title,
+      content_ids: [`variant_${product?.variants?.[0]?.id}`],
+      content_name: product?.title,
       content_type: "product",
-      product_category: product.productCategories?.map(
+      product_category: product?.productCategories?.map(
         (cat) => cat.category?.name
       ),
 
-      stock_status: product.variants?.[0]?.inventoryQuantity
+      stock_status: product?.variants?.[0]?.inventoryQuantity
         ? "in stock"
         : "out of stock",
       // time_spent: ... // You need to implement time tracking logic separately
     });
   }, [
-    product.id,
-    product.productCategories,
-    product.title,
-    product.variants,
+    product?.id,
+    product?.productCategories,
+    product?.title,
+    product?.variants,
     track,
   ]);
 
