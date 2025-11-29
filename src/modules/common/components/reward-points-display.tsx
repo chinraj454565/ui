@@ -21,7 +21,7 @@ const RewardPointsDisplay: FC<RewardPointsDisplayProps> = ({
   showAdditionalForReward = false,
 }) => {
   const { data: moduleEnabled, isLoading: isModuleLoading } = useSetting({
-    key: "rewarding_module_enable_redeeming",
+    key: "rewarding_module_enable",
   });
 
   const { cart } = useCart();
