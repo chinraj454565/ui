@@ -15,6 +15,7 @@ import {
   type PaymentMethod,
 } from "../store/use-checkout-store";
 import { usePaymentMethods } from "../hooks/use-payment-methods";
+import { useIsRewardRedeemingModuleEnabled } from "../hooks/use-reward-module-settings";
 
 type PaymentMethodType = ICart["paymentMethod"];
 
@@ -157,6 +158,9 @@ const PaymentMethod: FC = () => {
       setSelectedPaymentMethod,
     ]
   );
+
+  const { isEnabled: isRewardRedeemingModuleEnabled } =
+    useIsRewardRedeemingModuleEnabled();
 
   // Track if we've already set the primary payment method to avoid infinite loops
   const hasSetPrimaryRef = useRef(false);
@@ -345,24 +349,25 @@ const PaymentMethod: FC = () => {
         </div>
       </Card>
 
-      {/* Reward Points Section */}
-      <div className="mt-4">
-        <Accordion variant="contained">
-          <Accordion.Item value="reward-points">
-            <Accordion.Control>
-              Apply Reward Points
-              {availableBalance > 0 && (
-                <span className="ml-2 text-sm text-gray-600">
-                  ({availableBalance} points available)
-                </span>
-              )}
-            </Accordion.Control>
-            <Accordion.Panel>
-              <RewardPointForm />
-            </Accordion.Panel>
-          </Accordion.Item>
-        </Accordion>
-      </div>
+      {isRewardRedeemingModuleEnabled && (
+        <div className="mt-4">
+          <Accordion variant="contained">
+            <Accordion.Item value="reward-points">
+              <Accordion.Control>
+                Apply Reward Points
+                {availableBalance > 0 && (
+                  <span className="ml-2 text-sm text-gray-600">
+                    ({availableBalance} points available)
+                  </span>
+                )}
+              </Accordion.Control>
+              <Accordion.Panel>
+                <RewardPointForm />
+              </Accordion.Panel>
+            </Accordion.Item>
+          </Accordion>
+        </div>
+      )}
     </div>
   );
 };
