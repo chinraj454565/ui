@@ -1,4 +1,4 @@
-import useSetting from "@/modules/store-settings/queries/use-settings"
+import useSetting from "@/modules/store-settings/queries/use-settings";
 
 // export const useRewardModuleSettings = () => {
 //   return useQuery({
@@ -14,12 +14,25 @@ import useSetting from "@/modules/store-settings/queries/use-settings"
 export const useIsRewardModuleEnabled = () => {
   const { data: settings } = useSetting({
     key: "rewarding_module_enable",
-  })
+  });
 
-  const isEnabled = settings?.data?.data?.value === "true"
+  const isEnabled = settings?.data?.data?.value === "true";
 
   return {
     isEnabled,
     isLoading: !settings,
-  }
-}
+  };
+};
+
+export const useIsRewardRedeemingModuleEnabled = () => {
+  const { data: settings } = useSetting({
+    key: "rewarding_module_enable_redeeming",
+  });
+
+  const isEnabled = settings?.data?.data?.value === "true";
+
+  return {
+    isEnabled,
+    isLoading: !settings,
+  };
+};

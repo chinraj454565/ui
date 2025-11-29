@@ -22,6 +22,7 @@ import { GoCheckCircle } from "react-icons/go";
 import useOrder from "../queries/use-order";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useGTM } from "@/modules/gtm/use-gtm";
+import { useIsRewardModuleEnabled } from "@/modules/checkout/hooks/use-reward-module-settings";
 
 interface OrderSuccessTemplateProps {
   id: string;
@@ -37,12 +38,10 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
     key: "reward_product_purchase_reward_amount",
   });
 
-  const { data: moduleEnabled } = useSetting({
-    key: "rewarding_module_enable",
-  });
+  const { isEnabled: isRewardModuleEnabled } = useIsRewardModuleEnabled();
 
   const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0;
-  const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true";
+  // const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true";
 
   const rewardPoint = useMemo(() => {
     if (!orderRes?.data?.data?.subTotal || !isRewardModuleEnabled) return 0;
