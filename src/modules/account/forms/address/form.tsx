@@ -1,3 +1,4 @@
+"use client";
 import { IApiError } from "@/api/types";
 import { useSession } from "@/modules/auth/queries/use-session";
 import { populateError } from "@/modules/core/lib/error";
@@ -41,6 +42,26 @@ const AddressForm: FC<AddressFormProps> = ({
   const createMutation = useAddAddressMutation();
   const updateMutation = useUpdateAddressMutation();
 
+  const handlePhonePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    e.preventDefault();
+    let pastedText = e.clipboardData.getData("text/plain").trim();
+
+    // Remove any non-digit characters
+    pastedText = pastedText.replace(/\D/g, "");
+
+    // Handle different formats
+    if (pastedText.startsWith("91") && pastedText.length === 12) {
+      // Format: 91XXXXXXXXXX (12 digits)
+      pastedText = pastedText.slice(2);
+    } else if (pastedText.length > 10) {
+      // If more than 10 digits, take the last 10
+      pastedText = pastedText.slice(-10);
+    }
+
+    // Set the cleaned value
+    form.setValue("phone", pastedText, { shouldValidate: true });
+  };
+
   const onSubmit = (data: AddressFormSchema) => {
     if (address) {
       updateMutation.mutate(
@@ -53,7 +74,7 @@ const AddressForm: FC<AddressFormProps> = ({
           onError: (res) => {
             populateError(form, res as IApiError);
           },
-        }
+        },
       );
     } else {
       createMutation.mutate(data, {
@@ -82,6 +103,7 @@ const AddressForm: FC<AddressFormProps> = ({
             label="Contact number"
             withAsterisk
             placeholder="Contact number"
+            onPaste={handlePhonePaste}
           />
           {/* <TextInput
             control={form.control}
