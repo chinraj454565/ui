@@ -40,8 +40,15 @@ const items = [
 const SearchPage: FC<SearchPageProps> = ({ sidebarContent, headerContent }) => {
   const [q] = useQueryState("q");
   const [tag] = useQueryState("tag");
-  const { products, brands, ingredients, attributes, meta, loading, loadingMore } =
-    useSearch();
+  const {
+    products,
+    brands,
+    ingredients,
+    attributes,
+    meta,
+    loading,
+    loadingMore,
+  } = useSearch();
 
   return (
     <div className="container mb-10">

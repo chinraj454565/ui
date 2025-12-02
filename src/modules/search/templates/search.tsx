@@ -12,6 +12,13 @@ import SearchPage from "./search-page";
 interface SearchBoilerplateProps extends ISearchProductsParams {
   sidebarContent?: ReactNode;
   headerContent?: ReactNode;
+  showFilters?: {
+    brands?: boolean;
+    categories?: boolean;
+    collections?: boolean;
+    ingredients?: boolean;
+    attributes?: boolean;
+  };
 }
 
 const items = [
@@ -50,6 +57,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   currentPage,
   inStock,
   tag,
+  showFilters,
 }) => {
   const {
     data: searchResponse,
@@ -114,7 +122,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     console.log("Debug - Pages:", searchResponse.pages.length);
     console.log(
       "Debug - First page products:",
-      searchResponse.pages[0]?.data?.data?.products?.length
+      searchResponse.pages[0]?.data?.data?.products?.length,
     );
     console.log("Debug - All products:", allProducts.length);
     console.log("Debug - First page structure:", searchResponse.pages[0]?.data);
@@ -133,6 +141,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
 
   return (
     <SearchProvider
+      showFilters={showFilters}
       products={allProducts}
       brands={brandsState}
       ingredients={ingredientsState}

@@ -1,46 +1,46 @@
-import { IProduct } from "@/modules/types/product"
-import { createContext, useContext } from "react"
+import { IProduct } from "@/modules/types/product";
+import { createContext, useContext } from "react";
 
 interface ISearchBrand {
-  id: string
-  name: string
-  handle: string
-  productCount: number
+  id: string;
+  name: string;
+  handle: string;
+  productCount: number;
 }
 
 interface ISearchIngredient {
-  id: string
-  name: string
-  slug: string
-  productCount: number
+  id: string;
+  name: string;
+  slug: string;
+  productCount: number;
 }
 
 interface ISearchAttribute {
-  title: string
-  code: string
+  title: string;
+  code: string;
   values: {
-    value: string
-    productCount: number
-  }[]
+    value: string;
+    productCount: number;
+  }[];
 }
 
 interface ISearchContext {
-  products: IProduct[]
-  brands: ISearchBrand[]
-  ingredients: ISearchIngredient[]
-  attributes: ISearchAttribute[]
+  products: IProduct[];
+  brands: ISearchBrand[];
+  ingredients: ISearchIngredient[];
+  attributes: ISearchAttribute[];
   meta: {
-    total: number
-    items: number
-    perPage: number
-    currentPage: number
-    lastPage: number
-  }
+    total: number;
+    items: number;
+    perPage: number;
+    currentPage: number;
+    lastPage: number;
+  };
   ratingsCounts: {
-    [key: number]: number
-  }
-  loading: boolean
-  loadingMore: boolean
+    [key: number]: number;
+  };
+  loading: boolean;
+  loadingMore: boolean;
 }
 
 export const SearchContext = createContext<ISearchContext>({
@@ -63,27 +63,34 @@ export const SearchContext = createContext<ISearchContext>({
   },
   loading: false,
   loadingMore: false,
-})
+});
 
 interface ISearchProviderProps {
-  children: React.ReactNode
-  products: IProduct[]
-  brands: ISearchBrand[]
-  ingredients: ISearchIngredient[]
-  attributes: ISearchAttribute[]
-  currentPage?: string | null
+  children: React.ReactNode;
+  products: IProduct[];
+  brands: ISearchBrand[];
+  ingredients: ISearchIngredient[];
+  attributes: ISearchAttribute[];
+  currentPage?: string | null;
   meta: {
-    total: number
-    items: number
-    perPage: number
-    currentPage: number
-    lastPage: number
-  }
+    total: number;
+    items: number;
+    perPage: number;
+    currentPage: number;
+    lastPage: number;
+  };
   ratingsCounts: {
-    [key: number]: number
-  }
-  loading: boolean
-  loadingMore: boolean
+    [key: number]: number;
+  };
+  loading: boolean;
+  loadingMore: boolean;
+  showFilters?: {
+    brands?: boolean;
+    categories?: boolean;
+    collections?: boolean;
+    ingredients?: boolean;
+    attributes?: boolean;
+  };
 }
 
 export const SearchProvider = ({
@@ -95,6 +102,7 @@ export const SearchProvider = ({
   meta,
   loading,
   loadingMore,
+  showFilters,
   ratingsCounts,
 }: ISearchProviderProps) => {
   return (
@@ -112,13 +120,13 @@ export const SearchProvider = ({
     >
       {children}
     </SearchContext.Provider>
-  )
-}
+  );
+};
 
 export const useSearch = () => {
-  const context = useContext(SearchContext)
+  const context = useContext(SearchContext);
   if (!context) {
-    throw new Error("useSearch must be used within a SearchProvider")
+    throw new Error("useSearch must be used within a SearchProvider");
   }
-  return context
-}
+  return context;
+};
