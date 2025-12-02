@@ -13,6 +13,12 @@ export interface ISearchProductsResponse {
     handle: string
     productCount: number
   }[]
+  ingredients: {
+    id: string
+    name: string
+    slug: string
+    productCount: number
+  }[]
   ratingsCounts: {
     [key: number]: number
   }

@@ -8,6 +8,13 @@ interface ISearchBrand {
   productCount: number
 }
 
+interface ISearchIngredient {
+  id: string
+  name: string
+  slug: string
+  productCount: number
+}
+
 interface ISearchAttribute {
   title: string
   code: string
@@ -20,6 +27,7 @@ interface ISearchAttribute {
 interface ISearchContext {
   products: IProduct[]
   brands: ISearchBrand[]
+  ingredients: ISearchIngredient[]
   attributes: ISearchAttribute[]
   meta: {
     total: number
@@ -38,6 +46,7 @@ interface ISearchContext {
 export const SearchContext = createContext<ISearchContext>({
   products: [],
   brands: [],
+  ingredients: [],
   attributes: [],
   meta: {
     total: 0,
@@ -60,6 +69,7 @@ interface ISearchProviderProps {
   children: React.ReactNode
   products: IProduct[]
   brands: ISearchBrand[]
+  ingredients: ISearchIngredient[]
   attributes: ISearchAttribute[]
   currentPage?: string | null
   meta: {
@@ -80,6 +90,7 @@ export const SearchProvider = ({
   children,
   products,
   brands,
+  ingredients,
   attributes,
   meta,
   loading,
@@ -91,6 +102,7 @@ export const SearchProvider = ({
       value={{
         products,
         brands,
+        ingredients,
         attributes,
         meta,
         ratingsCounts,

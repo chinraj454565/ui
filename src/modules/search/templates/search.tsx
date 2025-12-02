@@ -39,6 +39,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   brands,
   categories,
   collections,
+  ingredients,
   attributes,
   minPrice,
   maxPrice,
@@ -61,6 +62,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     brands: brands || undefined,
     categories: categories || undefined,
     collections: collections || undefined,
+    ingredients: ingredients || undefined,
     attributes: attributes || undefined,
     minPrice: minPrice ? String(minPrice) : undefined,
     maxPrice: maxPrice ? String(maxPrice) : undefined,
@@ -77,6 +79,14 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     {
       id: string;
       handle: string;
+      name: string;
+      productCount: number;
+    }[]
+  >([]);
+  const [ingredientsState, setIngredientsState] = useState<
+    {
+      id: string;
+      slug: string;
       name: string;
       productCount: number;
     }[]
@@ -115,6 +125,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   useEffect(() => {
     if (lastPage && !isLoading && !isFetchingNextPage) {
       setBrandsState(lastPage.data?.data?.brands || []);
+      setIngredientsState(lastPage.data?.data?.ingredients || []);
       setAttributesState(lastPage.data?.data?.attributes || []);
       setRatingsCounts(lastPage.data?.data?.ratingsCounts || {});
     }
@@ -124,6 +135,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     <SearchProvider
       products={allProducts}
       brands={brandsState}
+      ingredients={ingredientsState}
       currentPage={currentPage}
       attributes={attributesState}
       loading={isLoading}
