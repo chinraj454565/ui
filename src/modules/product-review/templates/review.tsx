@@ -50,6 +50,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         productId: product?.id,
         customerId: customer?.id,
         rating: data.rating,
+        title: data?.title,
         comment: data?.review,
       }),
     onSuccess: async (response) => {
@@ -159,6 +160,15 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
               </Input.Wrapper>
             </div>
           </div>
+        </div>
+
+        <div className="mb-4 max-w-md">
+          <InputLabel>Heading</InputLabel>
+          <TextInput
+            name="title"
+            placeholder="Write a heading for your review"
+            control={form.control}
+          />
         </div>
 
         <div className="mb-4 max-w-md">
