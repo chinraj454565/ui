@@ -26,8 +26,6 @@ const IngredientTemplate: FC<IngredientTemplateProps> = ({ handler }) => {
 
   const { ingredient, isLoading } = useIngredient(handler);
 
-  console.log("ingredient", ingredient);
-
   return (
     <>
       {ingredient?.banners && ingredient?.banners?.length > 0 && (
