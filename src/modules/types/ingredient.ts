@@ -1,3 +1,5 @@
+import { IBanner } from "./banner";
+
 export interface IIngredient {
   id: string;
   title: string;
@@ -6,5 +8,5 @@ export interface IIngredient {
   productCount?: number;
   createdAt: string;
   updatedAt: string;
+  banners?: IBanner[];
 }
-

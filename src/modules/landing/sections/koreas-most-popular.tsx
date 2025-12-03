@@ -30,6 +30,8 @@ const mustHave = [
 interface MustHaveSectionProps {}
 
 const MustHaveSection: FC<MustHaveSectionProps> = () => {
+  // const { data } = useDynamicLink({ slug: "web-shop-by-ingredients" });
+
   return (
     <div className="container mt-4 md:mt-10">
       <div className="flex items-center justify-between">

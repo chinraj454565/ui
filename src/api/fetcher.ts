@@ -10,8 +10,6 @@ export const setSessionInvalidator = (invalidator: () => void) => {
   invalidateSession = invalidator;
 };
 
-console.log(BASE_URL);
-
 export const af = axios.create({
   baseURL: BASE_URL + "/api/v1",
   withCredentials: true,

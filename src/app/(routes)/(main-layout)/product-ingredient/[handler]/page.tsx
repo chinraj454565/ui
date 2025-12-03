@@ -17,7 +17,6 @@ const Page: FC<PageProps> = async ({ params }) => {
 
   return (
     <>
-      {/*{banners?.length > 0 && <IngredientBanner banners={banners} />}*/}
       <IngredientTemplate handler={handler} banners={banners} />
     </>
   );

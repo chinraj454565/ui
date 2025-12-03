@@ -10,7 +10,7 @@ import OffersSection from "../sections/offers";
 // Dynamic imports for client components or heavy sections
 const CarouselWrapper = dynamic(
   () => import("../components/carousel-wrapper"),
-  { ssr: false } // optional, only if it has client-only code
+  { ssr: false }, // optional, only if it has client-only code
 );
 
 const CouponSlider = dynamic(() => import("../sections/coupon-slider"), {
@@ -21,24 +21,30 @@ const LoginSection = dynamic(() => import("../sections/login"), {
 });
 const ShopByConcernSection = dynamic(
   () => import("../sections/shop-by-concern"),
-  { ssr: false }
+  { ssr: false },
 );
 const OfferSlider = dynamic(() => import("../sections/offer-slider"), {
   ssr: false,
 });
+// const ShopByIngredientsSection = dynamic(
+//   () => import("../sections/shop-ingredients"),
+//   {
+//     ssr: false,
+//   },
+// );
 const BestSellerProductsSection = dynamic(
   () => import("../sections/best-seller-products"),
-  { ssr: false }
+  { ssr: false },
 );
 const IngredientSection = dynamic(
   () => import("../sections/ingredient-section"),
   {
     ssr: false,
-  }
+  },
 );
 const KoreasMostPopular = dynamic(
   () => import("../sections/koreas-most-popular"),
-  { ssr: false } // MustHaveSection uses "use client" + hooks/images
+  { ssr: false }, // MustHaveSection uses "use client" + hooks/images
 );
 const BrandsSection = dynamic(() => import("../sections/brands-section"), {
   ssr: false,
@@ -48,7 +54,7 @@ const Offer2Slider = dynamic(() => import("../sections/offer-2-slider"), {
 });
 const BestReviewedProduct = dynamic(
   () => import("../sections/best-reviewed-product"),
-  { ssr: false }
+  { ssr: false },
 );
 const ConsultSection = dynamic(() => import("../sections/consult-section"), {
   ssr: false,
@@ -78,7 +84,7 @@ export default async function ModernLandingTemplate({
       <ShopByConcernSection />
       <OfferSlider />
       <BestSellerProductsSection />
-      {/* <IngredientSection /> */}
+      <IngredientSection />
       <KoreasMostPopular />
       <BrandsSection />
       <Offer2Slider />
