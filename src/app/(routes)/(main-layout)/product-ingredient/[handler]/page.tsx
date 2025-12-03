@@ -1,7 +1,4 @@
-import { getBanner } from "@/modules/banners/queries/get-banner";
-import IngredientBanner from "@/modules/ingredients/components/banner";
 import IngredientTemplate from "@/modules/ingredients/templates/single";
-import { BannerEntity } from "@/modules/types/banner";
 import type { FC } from "react";
 
 interface PageProps {
@@ -12,12 +9,12 @@ interface PageProps {
 
 const Page: FC<PageProps> = async ({ params }) => {
   const { handler } = params;
-  const bannerResponse = await getBanner(BannerEntity.INGREDIENT, handler);
-  const banners = bannerResponse.data || [];
+  // const bannerResponse = await getBanner(BannerEntity.INGREDIENT, handler);
+  // const banners = bannerResponse.data || [];
 
   return (
     <>
-      <IngredientTemplate handler={handler} banners={banners} />
+      <IngredientTemplate handler={handler} />
     </>
   );
 };
