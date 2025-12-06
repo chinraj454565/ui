@@ -1,7 +1,7 @@
 "use client";
 
 import { api } from "@/api";
-import { IApiError } from "@/api/types";
+import { IApiError } from "@/api/types/index";
 import { useSession } from "@/modules/auth/queries/use-session";
 import { useTurnstile } from "@/modules/common/hooks/use-turnstile";
 import { populateError } from "@/modules/core/lib/error";

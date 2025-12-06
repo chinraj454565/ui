@@ -1,5 +1,5 @@
 import { api } from "@/api"
-import { IApiError } from "@/api/types"
+import { IApiError } from "@/api/types/index"
 import { useSession } from "@/modules/auth/queries/use-session"
 import { PaymentMethod } from "@/modules/checkout/store/use-checkout-store"
 import { useLocalStorage } from "@mantine/hooks"

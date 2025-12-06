@@ -1,5 +1,5 @@
 import { api } from "@/api";
-import { IApiError } from "@/api/types";
+import { IApiError } from "@/api/types/index";
 import FloatingInput from "@/components/common/floating-input";
 
 import { useAuthModalStore } from "@/modules/auth/store";

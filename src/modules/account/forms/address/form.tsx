@@ -1,5 +1,5 @@
 "use client";
-import { IApiError } from "@/api/types";
+import { IApiError } from "@/api/types/index";
 import { useSession } from "@/modules/auth/queries/use-session";
 import { populateError } from "@/modules/core/lib/error";
 import { IAddress } from "@/modules/types/address";
