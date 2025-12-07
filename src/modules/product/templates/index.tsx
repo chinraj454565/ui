@@ -9,7 +9,7 @@ import ProductDescription from "../components/product-description";
 import ProductDetail from "../components/product-detail";
 import ProductImages from "../components/product-images";
 import ProductProvider from "../provider/product-provider";
-import ApplicableCoupons from "../components/applicable-coupons";
+
 import AboutBrand from "../sections/about-brand";
 import RelatedContent from "../sections/related-content";
 import SimilarProducts from "../sections/bought-together";
@@ -123,7 +123,6 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
             <div className="mt-6">
               <ProductDescription />
             </div>
-            <ApplicableCoupons productId={product?.id} />
           </div>
         </div>
       </div>
@@ -135,7 +134,6 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
         </div>
         <div className="lg:w-1/2 lg:ml-auto">
           <ProductDescription />
-          <ApplicableCoupons productId={product?.id} />
         </div>
       </div>
 

@@ -13,9 +13,7 @@ export class DiscountClient extends KyBaseClient {
   }): Promise<IApiResponse<Discount[]>> {
     const searchParams = new URLSearchParams();
     searchParams.append("productId", params.productId);
-    if (params.platform) {
-      searchParams.append("platform", params.platform);
-    }
+    params.platform === "WEB";
 
     return this.get<Discount[]>(`/applicable?${searchParams.toString()}`);
   }

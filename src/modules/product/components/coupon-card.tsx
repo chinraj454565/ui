@@ -1,17 +1,7 @@
 "use client";
 
-import {
-  Card,
-  Badge,
-  Button,
-  Text,
-  Group,
-  Stack,
-  Tooltip,
-} from "@mantine/core";
-import { TbCopy, TbTruck, TbTag, TbPercentage, TbCoin } from "react-icons/tb";
+import { Card, Text, Stack } from "@mantine/core";
 import { Discount } from "@/modules/types/discount";
-import { format } from "date-fns";
 
 interface CouponCardProps {
   coupon: Discount;
@@ -19,17 +9,7 @@ interface CouponCardProps {
 }
 
 export default function CouponCard({ coupon, onCopy }: CouponCardProps) {
-  const getDiscountIcon = () => {
-    if (coupon.freeShipping) {
-      return <TbTruck size={16} color="var(--mantine-color-green-6)" />;
-    }
-    if (coupon.type === "PERCENTAGE") {
-      return <TbPercentage size={16} color="var(--mantine-color-blue-6)" />;
-    }
-    return <TbCoin size={16} color="var(--mantine-color-blue-6)" />;
-  };
-
-  const getDiscountLabel = () => {
+  const getTitle = () => {
     if (coupon.freeShipping && coupon.value > 0) {
       return coupon.type === "PERCENTAGE"
         ? `${coupon.value}% OFF + Free Shipping`
@@ -40,78 +20,58 @@ export default function CouponCard({ coupon, onCopy }: CouponCardProps) {
       return "Free Shipping";
     }
 
+    return "Apply Coupon";
+  };
+
+  const getDiscount = () => {
+    if (coupon.freeShipping && coupon.value === 0) {
+      return "free shipping";
+    }
+
+    if (coupon.freeShipping && coupon.value > 0) {
+      const discount =
+        coupon.type === "PERCENTAGE"
+          ? `${coupon.value}% off`
+          : `₹${coupon.value} off`;
+      return `${discount} + free shipping`;
+    }
+
     if (coupon.type === "PERCENTAGE") {
-      return `${coupon.value}% OFF`;
+      return `${coupon.value}% off`;
     }
-
-    return `₹${coupon.value} OFF`;
+    return `₹${coupon.value} off`;
   };
 
-  const getDiscountBadgeColor = () => {
-    if (coupon.freeShipping) {
-      return "green";
+  const getSubtitle = () => {
+    const parts = [`Use ${coupon.code} for ${getDiscount()}`];
+
+    if (coupon.minimumOrderAmount) {
+      parts.push(`Min. ₹${coupon.minimumOrderAmount}`);
     }
-    return "blue";
+
+    return parts.join(" • ");
   };
 
-  const handleCopy = async () => {
-    await onCopy(coupon.code);
+  const getConditions = () => {
+    const conditions = [];
+
+    if (coupon.maximumOrderAmount) {
+      conditions.push(`Max ₹${coupon.maximumOrderAmount}`);
+    }
+
+    if (coupon.customerLogin) {
+      conditions.push("Login required");
+    }
+
+    if (coupon.usesPerCustomer) {
+      conditions.push(`${coupon.usesPerCustomer} use per customer`);
+    }
+
+    return conditions.length > 0 ? conditions.join(" • ") : null;
   };
 
-  const isExpiringSoon = () => {
-    if (!coupon.dateEnd) return false;
-    const daysUntilExpiry = Math.ceil(
-      (new Date(coupon.dateEnd).getTime() - new Date().getTime()) /
-        (1000 * 60 * 60 * 24),
-    );
-    return daysUntilExpiry <= 7;
-  };
-
-  const getExpiryText = () => {
-    if (!coupon.dateEnd) return null;
-
-    const daysUntilExpiry = Math.ceil(
-      (new Date(coupon.dateEnd).getTime() - new Date().getTime()) /
-        (1000 * 60 * 60 * 24),
-    );
-
-    if (daysUntilExpiry < 0) {
-      return (
-        <Text size="xs" c="red">
-          Expired
-        </Text>
-      );
-    }
-
-    if (daysUntilExpiry === 0) {
-      return (
-        <Text size="xs" c="red">
-          Expires today
-        </Text>
-      );
-    }
-
-    if (daysUntilExpiry === 1) {
-      return (
-        <Text size="xs" c="orange">
-          Expires tomorrow
-        </Text>
-      );
-    }
-
-    if (isExpiringSoon()) {
-      return (
-        <Text size="xs" c="orange">
-          Expires in {daysUntilExpiry} days
-        </Text>
-      );
-    }
-
-    return (
-      <Text size="xs" c="dimmed">
-        Expires {format(new Date(coupon.dateEnd), "MMM dd, yyyy")}
-      </Text>
-    );
+  const handleClick = () => {
+    onCopy(coupon.code);
   };
 
   return (
@@ -120,108 +80,34 @@ export default function CouponCard({ coupon, onCopy }: CouponCardProps) {
       radius="md"
       withBorder
       style={{
-        borderColor: coupon.freeShipping
-          ? "var(--mantine-color-green-1)"
-          : "var(--mantine-color-blue-1)",
+        backgroundColor: "#F5F5F5",
+        border: "none",
+        cursor: "pointer",
         transition: "all 0.2s ease",
+        minWidth: "220px",
       }}
-      className="coupon-card hover:shadow-md"
+      className="coupon-card"
+      onClick={handleClick}
+      onMouseEnter={(e) => {
+        e.currentTarget.style.backgroundColor = "#EBEBEB";
+      }}
+      onMouseLeave={(e) => {
+        e.currentTarget.style.backgroundColor = "#F5F5F5";
+      }}
     >
-      <Group justify="space-between" align="flex-start">
-        <div style={{ flex: 1, minWidth: 0 }}>
-          {/* Header with code and discount type */}
-          <Group gap="xs" mb={8} wrap="nowrap">
-            <Tooltip label={coupon.name || "No description"}>
-              <Badge
-                variant="light"
-                color={getDiscountBadgeColor()}
-                size="sm"
-                leftSection={getDiscountIcon()}
-                style={{ maxWidth: "150px" }}
-              >
-                <Text span truncate>
-                  {coupon.code}
-                </Text>
-              </Badge>
-            </Tooltip>
-            <Text
-              size="sm"
-              fw={600}
-              c={coupon.freeShipping ? "green" : "blue"}
-              style={{ flexShrink: 0 }}
-            >
-              {getDiscountLabel()}
-            </Text>
-          </Group>
-
-          {/* Coupon name/description */}
-          {coupon.name && (
-            <Text size="xs" c="dimmed" mb={4} lineClamp={2}>
-              {coupon.name}
-            </Text>
-          )}
-
-          {/* Constraints */}
-          <Stack gap={2} mb={6}>
-            {/* Minimum order amount */}
-            {coupon.minimumOrderAmount && (
-              <Group gap={4} wrap="nowrap">
-                <TbTag size={12} color="var(--mantine-color-gray-5)" />
-                <Text size="xs" c="dimmed">
-                  Min. order: ₹{coupon.minimumOrderAmount.toLocaleString()}
-                </Text>
-              </Group>
-            )}
-
-            {/* Maximum order amount */}
-            {coupon.maximumOrderAmount && (
-              <Group gap={4} wrap="nowrap">
-                <TbTag size={12} color="var(--mantine-color-gray-5)" />
-                <Text size="xs" c="dimmed">
-                  Max. order: ₹{coupon.maximumOrderAmount.toLocaleString()}
-                </Text>
-              </Group>
-            )}
-
-            {/* Customer login requirement */}
-            {coupon.customerLogin && (
-              <Group gap={4} wrap="nowrap">
-                <TbTag size={12} color="var(--mantine-color-orange-5)" />
-                <Text size="xs" c="orange">
-                  Login required
-                </Text>
-              </Group>
-            )}
-
-            {/* Usage limits */}
-            {coupon.usesPerDiscount && (
-              <Text size="xs" c="dimmed">
-                Limited uses: {coupon.usesPerDiscount}
-              </Text>
-            )}
-
-            {coupon.usesPerCustomer && (
-              <Text size="xs" c="dimmed">
-                Per customer limit: {coupon.usesPerCustomer}
-              </Text>
-            )}
-          </Stack>
-
-          {/* Expiry information */}
-          <div style={{ marginTop: "auto" }}>{getExpiryText()}</div>
-        </div>
-
-        {/* Copy button */}
-        <Button
-          size="xs"
-          variant="outline"
-          leftSection={<TbCopy size={14} />}
-          onClick={handleCopy}
-          style={{ flexShrink: 0 }}
-        >
-          Copy
-        </Button>
-      </Group>
+      <Stack gap={2}>
+        <Text size="md" fw={600} c="#000" lh={1.2}>
+          {getTitle()}
+        </Text>
+        <Text size="xs" c="#666" lh={1.3}>
+          {getSubtitle()}
+        </Text>
+        {getConditions() && (
+          <Text size="xs" c="#999" lh={1.3}>
+            {getConditions()}
+          </Text>
+        )}
+      </Stack>
     </Card>
   );
 }
