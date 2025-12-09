@@ -182,4 +182,38 @@ export class CartClient extends CrudClient<ICart> {
       },
     });
   }
+
+  async getGiftProgress(cartId: string) {
+    return this.get<{
+      enabled: boolean;
+      currentCartValue: number;
+      milestones: Array<{
+        id: string;
+        name: string;
+        description: string;
+        minCartValue: number;
+        maxCartValue: number | null;
+        isAchieved: boolean;
+        giftProducts: Array<{
+          id: string;
+          title: string;
+          thumbnail: string | null;
+        }>;
+      }>;
+      nextMilestone: {
+        id: string;
+        name: string;
+        description: string;
+        minCartValue: number;
+        maxCartValue: number | null;
+        isAchieved: boolean;
+        giftProducts: Array<{
+          id: string;
+          title: string;
+          thumbnail: string | null;
+        }>;
+      } | null;
+      amountToNextMilestone: number | null;
+    }>(`/${cartId}/gift-progress`);
+  }
 }
