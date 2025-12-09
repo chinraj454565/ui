@@ -1,13 +1,14 @@
 "use client";
 import { FaGift } from "react-icons/fa";
 import Image from "next/image";
+import { motion } from "motion/react";
 import { useCart } from "../providers/CartProvider";
 import { useGiftProgress, GiftMilestone } from "../queries/use-gift-progress";
 import useSetting from "@/modules/store-settings/queries/use-settings";
 
 const GiftProgressBar = () => {
   const { cart } = useCart();
-  const { data: giftProgress, isLoading } = useGiftProgress(cart?.id);
+  const { data: giftProgress, isLoading } = useGiftProgress(cart?.id, cart?.subtotal);
   const { data: showGiftProgressSetting } = useSetting({
     key: "show_gift_progress_bar",
   });
@@ -47,17 +48,30 @@ const GiftProgressBar = () => {
     return 100;
   };
 
+  // Calculate fill percentage for each milestone icon
+  const getMilestoneFillPercentage = (milestone: GiftMilestone, index: number) => {
+    if (milestone.isAchieved) return 100;
+
+    const prevMilestoneValue = index > 0 ? milestones[index - 1].minCartValue : 0;
+
+    if (currentCartValue <= prevMilestoneValue) return 0;
+    if (currentCartValue >= milestone.minCartValue) return 100;
+
+    const progress = (currentCartValue - prevMilestoneValue) / (milestone.minCartValue - prevMilestoneValue);
+    return Math.min(100, Math.max(0, progress * 100));
+  };
+
   return (
     <div className="border border-borderPrimary rounded-lg p-4 bg-white w-full mx-auto">
       <div className="flex items-center justify-between w-[90%] m-auto relative">
         {/* Background progress bar */}
         <div className="absolute top-5 left-0 right-0 h-1 bg-gray-200 z-0" />
-        <div
-          className="absolute top-5 left-0 h-1 z-0 transition-all duration-300"
-          style={{
-            backgroundColor: "#E69DAF",
-            width: `${getProgressPercentage()}%`,
-          }}
+        <motion.div
+          className="absolute top-5 left-0 h-1 z-0"
+          style={{ backgroundColor: "#E69DAF" }}
+          initial={{ width: 0 }}
+          animate={{ width: `${getProgressPercentage()}%` }}
+          transition={{ duration: 0.6, ease: "easeOut" }}
         />
 
         {milestones.map((milestone, index) => (
@@ -65,6 +79,7 @@ const GiftProgressBar = () => {
             key={milestone.id}
             milestone={milestone}
             isLast={index === milestones.length - 1}
+            fillPercentage={getMilestoneFillPercentage(milestone, index)}
           />
         ))}
       </div>
@@ -75,9 +90,10 @@ const GiftProgressBar = () => {
 interface MilestoneMarkerProps {
   milestone: GiftMilestone;
   isLast: boolean;
+  fillPercentage: number;
 }
 
-const MilestoneMarker = ({ milestone, isLast }: MilestoneMarkerProps) => {
+const MilestoneMarker = ({ milestone, isLast, fillPercentage }: MilestoneMarkerProps) => {
   const { isAchieved, minCartValue, name, giftProducts } = milestone;
 
   // Format price for display
@@ -95,30 +111,46 @@ const MilestoneMarker = ({ milestone, isLast }: MilestoneMarkerProps) => {
   return (
     <div className="relative flex-1 flex flex-col items-center text-center z-10">
       <div className="relative">
+        {/* Gift icon with animated fill */}
         <div
-          className={`w-10 h-10 flex items-center justify-center rounded-full text-lg ${
-            isAchieved
-              ? "text-white shadow-md"
-              : "bg-white border text-[#DA708A]"
-          }`}
+          className="w-10 h-10 flex items-center justify-center rounded-full text-lg relative overflow-hidden"
           style={{
-            backgroundColor: isAchieved ? "#DA708A" : undefined,
-            boxShadow: !isAchieved
-              ? "0px 1px 17px 3px rgba(218, 112, 138, 0.3)"
-              : undefined,
+            backgroundColor: "white",
+            boxShadow: "0px 1px 17px 3px rgba(218, 112, 138, 0.3)",
           }}
         >
-          <FaGift />
+          {/* Animated fill background */}
+          <motion.div
+            className="absolute bottom-0 left-0 right-0"
+            style={{ backgroundColor: "#DA708A" }}
+            initial={{ height: 0 }}
+            animate={{ height: `${fillPercentage}%` }}
+            transition={{ duration: 0.6, ease: "easeOut" }}
+          />
+          {/* Gift icon */}
+          <motion.div
+            className="relative z-10"
+            animate={{ color: fillPercentage >= 50 ? "#ffffff" : "#DA708A" }}
+            transition={{ duration: 0.3 }}
+          >
+            <FaGift />
+          </motion.div>
         </div>
+        {/* Checkmark for achieved milestones */}
         {isAchieved && (
-          <div className="absolute -top-1 -right-1 rounded-full">
+          <motion.div
+            className="absolute -top-1 -right-1 rounded-full"
+            initial={{ scale: 0, opacity: 0 }}
+            animate={{ scale: 1, opacity: 1 }}
+            transition={{ duration: 0.3, delay: 0.2 }}
+          >
             <Image
               src="/images/svg/ok.svg"
               alt="achieved"
               width={16}
               height={16}
             />
-          </div>
+          </motion.div>
         )}
       </div>
       <p className="mt-2 text-sm font-medium text-gray-800">
