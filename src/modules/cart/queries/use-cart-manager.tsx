@@ -88,7 +88,7 @@ export const useCartManager = () => {
   const handleUpdateQuantity = useCallback(
     async (lineId: string, quantity: number, product: IProduct) => {
       if (!cart?.id) return;
-      await updateItemQuantity({
+      return await updateItemQuantity({
         cartId: cart.id,
         itemId: lineId,
         quantity,

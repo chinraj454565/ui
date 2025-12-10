@@ -8,7 +8,7 @@ import useSetting from "@/modules/store-settings/queries/use-settings";
 
 const GiftProgressBar = () => {
   const { cart } = useCart();
-  const { data: giftProgress, isLoading } = useGiftProgress(cart?.id, cart?.subtotal);
+  const { data: giftProgress, isLoading } = useGiftProgress(cart?.id);
   const { data: showGiftProgressSetting } = useSetting({
     key: "show_gift_progress_bar",
   });
@@ -20,7 +20,9 @@ const GiftProgressBar = () => {
     return null;
   }
 
-  const { milestones, currentCartValue } = giftProgress;
+  const { milestones } = giftProgress;
+  // Use local cart subtotal for instant updates without refetching
+  const currentCartValue = cart?.subtotal ?? 0;
 
   // Calculate progress percentage for the bar
   const getProgressPercentage = () => {
@@ -48,9 +50,14 @@ const GiftProgressBar = () => {
     return 100;
   };
 
+  // Check if a milestone is achieved based on local cart value
+  const isMilestoneAchieved = (milestone: GiftMilestone) => {
+    return currentCartValue >= milestone.minCartValue;
+  };
+
   // Calculate fill percentage for each milestone icon
   const getMilestoneFillPercentage = (milestone: GiftMilestone, index: number) => {
-    if (milestone.isAchieved) return 100;
+    if (isMilestoneAchieved(milestone)) return 100;
 
     const prevMilestoneValue = index > 0 ? milestones[index - 1].minCartValue : 0;
 
@@ -80,6 +87,7 @@ const GiftProgressBar = () => {
             milestone={milestone}
             isLast={index === milestones.length - 1}
             fillPercentage={getMilestoneFillPercentage(milestone, index)}
+            isAchieved={isMilestoneAchieved(milestone)}
           />
         ))}
       </div>
@@ -91,10 +99,11 @@ interface MilestoneMarkerProps {
   milestone: GiftMilestone;
   isLast: boolean;
   fillPercentage: number;
+  isAchieved: boolean;
 }
 
-const MilestoneMarker = ({ milestone, isLast, fillPercentage }: MilestoneMarkerProps) => {
-  const { isAchieved, minCartValue, name, giftProducts } = milestone;
+const MilestoneMarker = ({ milestone, isLast, fillPercentage, isAchieved }: MilestoneMarkerProps) => {
+  const { minCartValue, name, giftProducts } = milestone;
 
   // Format price for display
   const formatPrice = (price: number) => {

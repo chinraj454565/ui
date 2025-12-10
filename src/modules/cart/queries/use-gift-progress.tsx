@@ -23,19 +23,16 @@ export interface GiftProgressResponse {
   amountToNextMilestone: number | null;
 }
 
-export const useGiftProgress = (
-  cartId: string | undefined,
-  cartSubtotal?: number,
-) => {
+export const useGiftProgress = (cartId: string | undefined) => {
   return useQuery({
-    queryKey: ["gift-progress", cartId, cartSubtotal, "cart"],
+    queryKey: ["gift-progress", cartId],
     queryFn: async () => {
       if (!cartId) return null;
       const response = await api.cart.getGiftProgress(cartId);
       return response.data?.data as GiftProgressResponse | null;
     },
     enabled: !!cartId,
-    staleTime: 5000, // 5 seconds - shorter stale time for more responsive updates
+    staleTime: 60000, // 1 minute - milestones don't change often
     retry: false,
   });
 };
