@@ -72,13 +72,21 @@ const GiftProgressBar = () => {
     <div className="border border-borderPrimary rounded-lg p-4 bg-white w-full mx-auto">
       <div className="flex items-center justify-between w-[90%] m-auto relative">
         {/* Background progress bar */}
-        <div className="absolute top-5 left-0 right-0 h-1 bg-gray-200 z-0" />
+        <div
+          className="absolute top-5 left-0 right-0 h-1 bg-gray-200 z-0"
+          aria-hidden="true"
+        />
         <motion.div
           className="absolute top-5 left-0 h-1 z-0"
           style={{ backgroundColor: "#E69DAF" }}
           initial={{ width: 0 }}
           animate={{ width: `${getProgressPercentage()}%` }}
           transition={{ duration: 0.6, ease: "easeOut" }}
+          role="progressbar"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow={Math.round(getProgressPercentage())}
+          aria-label="Gift progress"
         />
 
         {milestones.map((milestone, index) => (
