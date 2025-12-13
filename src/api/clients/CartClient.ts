@@ -182,4 +182,13 @@ export class CartClient extends CrudClient<ICart> {
       },
     });
   }
+
+  async getBestPairedTogether(cartId: string, page: number = 1, limit: number = 10) {
+    return this.get<any>(`/${cartId}/best-paired`, {
+      params: {
+        page,
+        limit,
+      },
+    });
+  }
 }

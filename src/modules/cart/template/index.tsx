@@ -18,6 +18,7 @@ import { useStoreSetting } from "@/providers/store-setting-provider";
 import RewardProgress from "../components/reward-progress";
 import SimilarProducts from "@/modules/product/sections/bought-together";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
+import BestPairedTogether from "../components/best-paired-together";
 
 interface CartTemplateProps {
   paymentFailed?: string;
@@ -115,6 +116,11 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
       <div className="xl:hidden flex-col flex gap-6 mb-5">
         <CostSummary cart={cart as ICart} />
       </div>
+
+      {/* Best Paired Together - Shows products that go well with cart items */}
+      {cart?.id && cart.lineItems && cart.lineItems.length > 0 && (
+        <BestPairedTogether cartId={cart.id} />
+      )}
     </>
   );
 };
