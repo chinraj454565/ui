@@ -38,7 +38,7 @@ export const useIsCartItemsInStock = () => {
   // Use for...of loop which is more performant than Array.every() for early exits
   for (const item of cart.lineItems) {
     const inventory = item?.productVariant?.inventoryQuantity
-    if (!inventory || inventory < item.quantity) {
+    if (inventory === null || inventory === undefined || inventory <= 0 || inventory < item.quantity) {
       return false
     }
   }
