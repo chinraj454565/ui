@@ -293,7 +293,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Bestsellers",
-        href: "/product-tag/bestsellers",
+        href: "/bestseller",
       },
       {
         label: "Travel Kits & Minis",
