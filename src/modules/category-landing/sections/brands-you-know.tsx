@@ -51,7 +51,7 @@ export default function BrandsToKnow() {
   return (
     <Box py="xl" px="md" className="container bg-[#F6E4E8] rounded-md">
       <Title order={2} ta="center" mb="lg">
-        Brands To Know
+        {data?.data?.title || 'Brands To Know'}
       </Title>
       <Grid gutter="lg">
         {data?.data?.links?.map((brand, index) => (
