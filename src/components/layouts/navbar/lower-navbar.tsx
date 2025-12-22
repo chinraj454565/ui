@@ -273,7 +273,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Makeup",
-        href: `/product-category/makeup-tools`,
+        href: `/make-up`,
       },
       {
         label: "Hair",
@@ -285,7 +285,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Men’s Skincare",
-        href: `/product-tag/mens-routine`,
+        href: `/mens-skincare`,
       },
       {
         label: "Brands",
