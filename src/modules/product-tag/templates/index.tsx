@@ -1,32 +1,32 @@
-"use client"
-import SearchBoilerplate from "@/modules/search/templates/search"
-import { Anchor, Container } from "@mantine/core"
-import Link from "next/link"
+"use client";
+import SearchBoilerplate from "@/modules/search/templates/search";
+import { Anchor, Container } from "@mantine/core";
+import Link from "next/link";
 
-import { IBanner } from "@/modules/types/banner"
-import { useQueryState } from "nuqs"
-import type { FC } from "react"
-import TagBanner from "../components/tag-banner"
+import { IBanner } from "@/modules/types/banner";
+import { useQueryState } from "nuqs";
+import type { FC } from "react";
+import TagBanner from "../components/tag-banner";
 
 export interface ITagMetadata {
-  pageTitle?: string
-  pageDescription?: string
+  pageTitle?: string;
+  pageDescription?: string;
 }
 
 export interface ITag {
-  id: string
-  title: string
-  slug: string
-  description?: string
-  banners?: IBanner[]
-  productCount?: number
-  metadata?: ITagMetadata   
+  id: string;
+  title: string;
+  slug: string;
+  description?: string;
+  banners?: IBanner[];
+  productCount?: number;
+  metadata?: ITagMetadata;
 }
 
 interface ProductTagTemplateProps {
-  tagSlug?: string
-  tag?: ITag
-  banner?: IBanner
+  tagSlug?: string;
+  tag?: ITag;
+  banner?: IBanner;
 }
 
 const ProductTagTemplate: FC<ProductTagTemplateProps> = ({
@@ -34,34 +34,34 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({
   tag,
   banner,
 }) => {
-  const [brands] = useQueryState("brands")
-  const [categories] = useQueryState("categories")
-  const [collections] = useQueryState("collections")
-  const [attributes] = useQueryState("attributes")
-  const [minPrice] = useQueryState("minPrice")
-  const [maxPrice] = useQueryState("maxPrice")
-  const [page] = useQueryState("page")
-  const [limit] = useQueryState("limit")
-  const [minRating] = useQueryState("minRating")
-  const [inStock] = useQueryState("inStock")
-  const [sortBy] = useQueryState("sortBy")
+  const [brands] = useQueryState("brands");
+  const [categories] = useQueryState("categories");
+  const [collections] = useQueryState("collections");
+  const [attributes] = useQueryState("attributes");
+  const [minPrice] = useQueryState("minPrice");
+  const [maxPrice] = useQueryState("maxPrice");
+  const [page] = useQueryState("page");
+  const [limit] = useQueryState("limit");
+  const [minRating] = useQueryState("minRating");
+  const [inStock] = useQueryState("inStock");
+  const [sortBy] = useQueryState("sortBy");
 
   // Use the provided tagSlug or fall back to the query parameter
-  const currentTag = tagSlug
+  const currentTag = tagSlug;
 
   // Get display title for the tag
   const getTagTitle = (tagValue: string | null) => {
     // Use tag title if available, otherwise fallback to slug conversion
-    if (tag?.title) return tag.title
-    if (!tagValue) return "Products"
+    if (tag?.title) return tag.title;
+    if (!tagValue) return "Products";
 
     // Handle special cases
-    if (tagValue === "Bestsellers") return "Best sellers"
+    if (tagValue === "Bestsellers") return "Best sellers";
     // if (tagValue === "Travel+Kits+%26+Minis") return "Travel kits"
 
     // Convert slug to title
-    return tagValue.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase())
-  }
+    return tagValue.replace(/-/g, " ").replace(/\b\w/g, (l) => l.toUpperCase());
+  };
 
   // Breadcrumbs for slug-based routing
   const breadcrumbItems = tagSlug
@@ -74,7 +74,7 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({
           {item.title}
         </Anchor>
       ))
-    : null
+    : null;
 
   return (
     <>
@@ -129,6 +129,6 @@ const ProductTagTemplate: FC<ProductTagTemplateProps> = ({
         tag={currentTag}
       />
     </>
-  )
-}
-export default ProductTagTemplate
+  );
+};
+export default ProductTagTemplate;

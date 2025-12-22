@@ -17,6 +17,7 @@ import { WishListClient } from "./clients/WishListClient";
 import { StockNotificationClient } from "./clients/StockNotificationClient";
 import { PageClient } from "./clients/PageClient";
 import { SkinAnalysisClient } from "./clients/ManualSkinAnalysis";
+import { DynamicProductListingClient } from "./clients/DynamicProductClient";
 
 export const api = {
   cart: new CartClient(),
@@ -38,4 +39,5 @@ export const api = {
   skinAnalysis: new SkinAnalysisClient(),
   facebook: new FacebookClient(),
   dynamicLink: new DynamicLinkClient(),
+  dynamicProductListing: new DynamicProductListingClient(),
 };
