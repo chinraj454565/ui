@@ -10,12 +10,16 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async mine() {
-    const response = await this.get<ICart>("/me");
+    const response = await this.get<ICart>("/me", {
+      params: { platform: "web" },
+    });
     return response;
   }
 
   async one(id: string) {
-    return this.get<ICart>(`/one/${id}`);
+    return this.get<ICart>(`/one/${id}`, {
+      params: { platform: "web" },
+    });
   }
 
   async addItem(dto: AddItemToCartDto) {
@@ -60,7 +64,10 @@ export class CartClient extends CrudClient<ICart> {
   }
 
   async applyCoupon(dto: { cartId: string; code: string }) {
-    return this.post<ICart>("/coupon", dto);
+    return this.post<ICart>("/coupon", {
+      ...dto,
+      platform: "web",
+    });
   }
 
   async findByCustomerId() {
@@ -79,8 +86,10 @@ export class CartClient extends CrudClient<ICart> {
     return this.delete<ICart>(`/${id}/line-items/${line_id}`);
   }
 
-  async removeCoupon(id: string) {
-    return this.delete<ICart>(`/${id}/coupon`);
+  async removeCoupon(id: string, code?: string) {
+    return this.delete<ICart>(`/${id}/coupon`, {
+      params: code ? { code } : undefined,
+    });
   }
 
   async removeRewardPoints(id: string) {
@@ -143,6 +152,7 @@ export class CartClient extends CrudClient<ICart> {
   ) {
     return this.post<ICart & { paymentUrl: string }>(`/${cartId}/complete`, {
       ...data,
+      platform: "web",
     });
   }
 
@@ -160,5 +170,16 @@ export class CartClient extends CrudClient<ICart> {
       // If sync fails, try to get the current cart
       return this.mine();
     }
+  }
+
+  async getEligibleCoupons(cartId: string) {
+    return this.get<{
+      eligible: any[];
+      ineligible: any[];
+    }>(`/${cartId}/eligible-coupons`, {
+      headers: {
+        "x-platform": "web",
+      },
+    });
   }
 }

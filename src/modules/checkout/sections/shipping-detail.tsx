@@ -10,6 +10,7 @@ import { toast } from "react-toastify";
 import { useCheckout } from "../providers/checkout-provider";
 import { useCheckoutStore } from "../store/use-checkout-store";
 import { AddressList } from "./address-list";
+import AddressWarning from "../components/address-warning";
 
 interface ShippingDetailProps {
   cart: ICart;
@@ -331,6 +332,7 @@ const ShippingDetail: React.FC<ShippingDetailProps> = ({ cart }) => {
 
   return (
     <Card className="border pb-5">
+      <AddressWarning />
       {!showAddressList && (
         <div className="flex justify-between">
           <p className="text-lg font-semibold">Details</p>

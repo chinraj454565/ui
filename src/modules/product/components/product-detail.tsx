@@ -1,10 +1,10 @@
-"use client"
-import { useSession } from "@/modules/auth/queries/use-session"
-import { useSocket } from "@/modules/common/hooks/use-socket"
-import { useAverageRating } from "@/modules/product-review/queries/use-average-rating"
-import useSetting from "@/modules/store-settings/queries/use-settings"
-import { IProduct, IProductVariant } from "@/modules/types/product"
-import Link from "next/link"
+"use client";
+import { useSession } from "@/modules/auth/queries/use-session";
+import { useSocket } from "@/modules/common/hooks/use-socket";
+import { useAverageRating } from "@/modules/product-review/queries/use-average-rating";
+import useSetting from "@/modules/store-settings/queries/use-settings";
+import { IProduct, IProductVariant } from "@/modules/types/product";
+import Link from "next/link";
 import {
   Anchor,
   Badge,
@@ -20,52 +20,52 @@ import {
   Skeleton,
   Text,
   Tooltip,
-} from "@mantine/core"
-import { useEffect, useMemo, useState, type FC } from "react"
-import { BsCash } from "react-icons/bs"
-import { IoChevronDown, IoHeart } from "react-icons/io5"
-import { LiaHandHoldingHeartSolid } from "react-icons/lia"
-import { LuCheck, LuX } from "react-icons/lu"
-import { TfiSupport } from "react-icons/tfi"
-import { useCartManager } from "../../cart/queries/use-cart-manager"
-import { useOutOfStock } from "../lib/stock"
-import { useProduct } from "../provider/product-provider"
-import Amount from "./amount"
-import BuyNow from "./buy-now"
-import NotifyMeButton from "./NotifyMeButton"
-import ProductDetailWishlist from "./product-detail-wishlist"
-import { useStoreSetting } from "@/providers/store-setting-provider"
-import { useCart } from "@/modules/cart/providers/CartProvider"
-import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews"
-import Image from "next/image"
-import RewardPointsDisplay from "./reward-points"
-import ProductDescription from "./product-description"
+} from "@mantine/core";
+import { useEffect, useMemo, useState, type FC } from "react";
+import { BsCash } from "react-icons/bs";
+import { IoChevronDown, IoHeart } from "react-icons/io5";
+import { LiaHandHoldingHeartSolid } from "react-icons/lia";
+import { LuCheck, LuX } from "react-icons/lu";
+import { TfiSupport } from "react-icons/tfi";
+import { useCartManager } from "../../cart/queries/use-cart-manager";
+import { useOutOfStock } from "../lib/stock";
+import { useProduct } from "../provider/product-provider";
+import Amount from "./amount";
+import BuyNow from "./buy-now";
+import NotifyMeButton from "./NotifyMeButton";
+import ProductDetailWishlist from "./product-detail-wishlist";
+import { useStoreSetting } from "@/providers/store-setting-provider";
+import { useCart } from "@/modules/cart/providers/CartProvider";
+import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews";
+import Image from "next/image";
+import RewardPointsDisplay from "./reward-points";
+import ProductDescription from "./product-description";
 
 interface ProductDetailProps {}
 
 const ProductDetail: FC<ProductDetailProps> = () => {
-  const { product } = useProduct()
-  const { customer } = useSession()
-  const [quantity, setQuantity] = useState(1)
-  const { addItemToCart, cart } = useCart()
+  const { product } = useProduct();
+  const { customer } = useSession();
+  const [quantity, setQuantity] = useState(1);
+  const { addItemToCart, cart } = useCart();
 
-  const { title } = useStoreSetting()
+  const { title } = useStoreSetting();
 
   const [wishlistCount, setWishlistCount] = useState<number>(
     product?._count?.lists || 0
-  )
+  );
 
   const { data: showStockQuantityData, isLoading: isShowStockQuantityLoading } =
     useSetting({
       key: "show_stock_quantity",
-    })
+    });
   const { averageRating: averageRatingData, isLoading } = useAverageRating(
     product?.id as string
-  )
-  const { currentVariant, setCurrentVariant } = useProduct()
+  );
+  const { currentVariant, setCurrentVariant } = useProduct();
   const [inventoryQuantity, setInventoryQuantity] = useState<number | null>(
     currentVariant?.inventoryQuantity ?? null
-  )
+  );
 
   const params = {
     page: 1,
@@ -73,60 +73,110 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     search: "",
     searchFields: "",
     sort: "",
-  }
+  };
 
   const {
     reviews,
     isLoading: isLoadingReviews,
     meta,
-  } = useProductReviews(product?.id as string, params)
+  } = useProductReviews(product?.id as string, params);
 
   const { emit, on, off, isConnected } = useSocket(
     `${process.env.NEXT_PUBLIC_API_URL}/store/me/product-inventory`
-  )
+  );
 
   useEffect(() => {
     if (currentVariant) {
-      setInventoryQuantity(currentVariant.inventoryQuantity)
+      setInventoryQuantity(currentVariant.inventoryQuantity);
     }
-  }, [currentVariant])
+  }, [currentVariant]);
 
   const isItemMoreThan100InCart = useMemo(() => {
     return (
       (cart?.lineItems?.find((item) => item.variantId === currentVariant?.id)
         ?.quantity ?? 0) >= 100
-    )
-  }, [cart, currentVariant])
-
-  useEffect(() => {
-    if (!currentVariant || !isConnected) return
-    emit("subscribe_to_inventory", currentVariant.id)
-    const handleInventoryUpdate = (data: {
-      variantId: string
-      quantity: number
-    }) => {
-      if (data.variantId === currentVariant.id) {
-        setInventoryQuantity(data.quantity)
-      }
-    }
-    on("inventory_update", handleInventoryUpdate)
-    return () => {
-      emit("unsubscribe_from_inventory", currentVariant.id)
-      off("inventory_update", handleInventoryUpdate)
-    }
-  }, [currentVariant?.id, isConnected, emit, on, off, currentVariant])
+    );
+  }, [cart, currentVariant]);
 
   const currentVariantInCart = cart?.lineItems?.find(
     (item) => item.variantId === currentVariant?.id
-  )
+  );
+
+  // Check if adding to cart would violate min/max quantity restrictions
+  const isAddToCartDisabled = useMemo(() => {
+    if (!currentVariant) return true;
+
+    const currentCartQuantity = currentVariantInCart?.quantity || 0;
+    const newTotalQuantity = currentCartQuantity + quantity;
+
+    // Check if already at or over 100 items
+    if (isItemMoreThan100InCart) return true;
+
+    // Check minimum quantity restriction (only applies when cart is empty for this variant)
+    // 0 or null means no restriction
+    if (
+      currentVariant.minQuantityPerCart &&
+      currentVariant.minQuantityPerCart > 0 &&
+      currentCartQuantity === 0 &&
+      quantity < currentVariant.minQuantityPerCart
+    ) {
+      return true;
+    }
+
+    // Check maximum quantity restriction
+    // 0 or null means no restriction
+    if (
+      currentVariant.maxQuantityPerCart &&
+      currentVariant.maxQuantityPerCart > 0
+    ) {
+      // Disable if already at max or adding would exceed max
+      if (
+        currentCartQuantity >= currentVariant.maxQuantityPerCart ||
+        newTotalQuantity > currentVariant.maxQuantityPerCart
+      ) {
+        return true;
+      }
+    }
+
+    return false;
+  }, [currentVariant, currentVariantInCart, quantity, isItemMoreThan100InCart]);
+
+  useEffect(() => {
+    if (!currentVariant || !isConnected) return;
+    emit("subscribe_to_inventory", currentVariant.id);
+    const handleInventoryUpdate = (data: {
+      variantId: string;
+      quantity: number;
+    }) => {
+      if (data.variantId === currentVariant.id) {
+        setInventoryQuantity(data.quantity);
+      }
+    };
+    on("inventory_update", handleInventoryUpdate);
+    return () => {
+      emit("unsubscribe_from_inventory", currentVariant.id);
+      off("inventory_update", handleInventoryUpdate);
+    };
+  }, [currentVariant?.id, isConnected, emit, on, off, currentVariant]);
+
   // Use the utility hook to determine stock status
-  const isOutOfStock = useOutOfStock(currentVariant || undefined)
+  const isOutOfStock = useOutOfStock(currentVariant || undefined);
 
   // Calculate maximum quantity available for purchase
-  const maxQuantity =
+  let maxQuantity =
     inventoryQuantity !== null
       ? inventoryQuantity - (currentVariantInCart?.quantity || 0)
-      : 10
+      : 10;
+
+  // Apply maxQuantityPerCart restriction if set (0 or null means no restriction)
+  if (
+    currentVariant?.maxQuantityPerCart &&
+    currentVariant.maxQuantityPerCart > 0
+  ) {
+    const remainingAllowed =
+      currentVariant.maxQuantityPerCart - (currentVariantInCart?.quantity || 0);
+    maxQuantity = Math.min(maxQuantity, remainingAllowed);
+  }
 
   // Debug logging
   console.log("Debug quantity calculation:", {
@@ -134,7 +184,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     currentVariantInCart: currentVariantInCart?.quantity,
     maxQuantity,
     currentVariant: currentVariant?.id,
-  })
+  });
 
   // Generate quantity options based on available stock
   const quantityOptions = Array.from(
@@ -143,48 +193,70 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   ).map((option) => ({
     value: option.toString(),
     label: option.toString(),
-  }))
+  }));
 
-  console.log("Generated quantity options:", quantityOptions)
+  console.log("Generated quantity options:", quantityOptions);
 
   // Ensure quantity options always has at least one option for UI consistency
   const safeQuantityOptions =
-    quantityOptions.length > 0 ? quantityOptions : [{ value: "1", label: "1" }]
+    quantityOptions.length > 0 ? quantityOptions : [{ value: "1", label: "1" }];
 
   useEffect(() => {
     if (!currentVariant && product?.variants?.length) {
-      setCurrentVariant(product?.variants[0] as unknown as IProductVariant)
+      setCurrentVariant(product?.variants[0] as unknown as IProductVariant);
     }
-  }, [currentVariant, product, setCurrentVariant])
+  }, [currentVariant, product, setCurrentVariant]);
 
   useEffect(() => {
-    const currentQuantity = quantity
+    const currentQuantity = quantity;
     if (maxQuantity < currentQuantity || currentQuantity <= 0) {
-      setQuantity(maxQuantity > 0 ? 1 : 0)
+      setQuantity(maxQuantity > 0 ? 1 : 0);
     }
-  }, [maxQuantity, quantity])
+  }, [maxQuantity, quantity]);
 
   const handleAddToBasket = () => {
-    if (isOutOfStock || !product) return
+    if (isOutOfStock || !product || !currentVariant) return;
+
+    const currentCartQuantity = currentVariantInCart?.quantity || 0;
+    const newTotalQuantity = currentCartQuantity + quantity;
+
+    // Check minimum quantity restriction (0 or null means no restriction)
+    if (
+      currentVariant.minQuantityPerCart &&
+      currentVariant.minQuantityPerCart > 0 &&
+      newTotalQuantity < currentVariant.minQuantityPerCart
+    ) {
+      return; // Button should be disabled in this case
+    }
+
+    // Check maximum quantity restriction (0 or null means no restriction)
+    if (
+      currentVariant.maxQuantityPerCart &&
+      currentVariant.maxQuantityPerCart > 0 &&
+      newTotalQuantity > currentVariant.maxQuantityPerCart
+    ) {
+      return; // Button should be disabled in this case
+    }
+
     addItemToCart({
       productId: product.id,
-      variantId: currentVariant?.id ?? "",
+      variantId: currentVariant.id,
       quantity: quantity,
       type: "PRODUCT",
       product: product,
-    })
-  }
+    });
+  };
 
   const InfoBox = ({
     description,
     icon,
   }: {
-    description: string
-    icon: React.ReactNode
+    description: string;
+    icon: React.ReactNode;
   }) => (
     <Card
-      shadow='sm'
-      padding='sm'
+      shadow="sm"
+      padding="sm"
       withBorder
       style={{
         flex: 1,
@@ -198,48 +270,48 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       <div style={{ marginBottom: "12px", color: "#AE235B", fontSize: "22px" }}>
         {icon}
       </div>
-      <Text size='sm' c='dimmed'>
+      <Text size="sm" c="dimmed">
         {description}
       </Text>
     </Card>
-  )
+  );
 
-  const isInventoryLoading = !currentVariant || isShowStockQuantityLoading
-  const isPriceLoading = !currentVariant
-  const isReviewsLoading = isLoading || !product?.id
-  const isLovesCountLoading = !product?._count
+  const isInventoryLoading = !currentVariant || isShowStockQuantityLoading;
+  const isPriceLoading = !currentVariant;
+  const isReviewsLoading = isLoading || !product?.id;
+  const isLovesCountLoading = !product?._count;
 
   return (
     <>
-      <div className='flex gap-2 px-3 flex-col h-full '>
-        <div className='flex flex-col gap-2'>
-          <div className='flex items-center gap-2 overflow-hidden'>
+      <div className="flex gap-2 px-3 flex-col h-full ">
+        <div className="flex flex-col gap-2">
+          <div className="flex items-center gap-2 overflow-hidden">
             {isPriceLoading ? (
-              <div className='flex items-center gap-2 w-full'>
-                <Skeleton height={32} width='80%' />
-                <Skeleton height={24} width={50} radius='xl' />
+              <div className="flex items-center gap-2 w-full">
+                <Skeleton height={32} width="80%" />
+                <Skeleton height={24} width={50} radius="xl" />
               </div>
             ) : (
               <Tooltip label={product?.title} multiline withArrow>
-                <h1 className='text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help mt-4 lg:mt-0'>
+                <h1 className="text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help mt-4 lg:mt-0">
                   {product?.title}
                 </h1>
               </Tooltip>
             )}
           </div>
-          <div className='flex items-center gap-2'>
+          <div className="flex items-center gap-2">
             {isReviewsLoading ? (
-              <div className='flex items-center gap-1 group'>
+              <div className="flex items-center gap-1 group">
                 <Skeleton height={20} width={100} />
                 <Skeleton height={16} width={40} />
                 <Skeleton height={16} width={80} />
               </div>
             ) : (
               <div
-                className='flex items-center gap-1 group whitespace-nowrap '
+                className="flex items-center gap-1 group whitespace-nowrap "
                 onClick={() => {
-                  const el = document.getElementById("related")
-                  el?.scrollIntoView({ behavior: "smooth" })
+                  const el = document.getElementById("related");
+                  el?.scrollIntoView({ behavior: "smooth" });
                 }}
               >
                 <button>
@@ -255,18 +327,18 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     }}
                   />
                 </button>
-                <span className='mx-2 text-xs md:text-sm  cursor-pointer'>
+                <span className="mx-2 text-xs md:text-sm  cursor-pointer">
                   {averageRatingData?.averageRating?.toFixed(1) || 0} / 5.0
                 </span>
-                <Divider orientation='vertical' />
+                <Divider orientation="vertical" />
                 <button
-                  className='cursor-pointer ms-2'
+                  className="cursor-pointer ms-2"
                   onClick={() => {
-                    const el = document.getElementById("bought-together")
-                    el?.scrollIntoView({ behavior: "smooth" })
+                    const el = document.getElementById("bought-together");
+                    el?.scrollIntoView({ behavior: "smooth" });
                   }}
                 >
-                  <span className='text-xs md:text-sm border-b-2 border-transparent group-hover:border-gray-400 transition'>
+                  <span className="text-xs md:text-sm border-b-2 border-transparent group-hover:border-gray-400 transition">
                     {averageRatingData?.totalReviews || 0} ratings & &nbsp;
                     {reviews?.length} reviews
                   </span>
@@ -276,8 +348,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           </div>
         </div>
         {isReviewsLoading ? (
-          <div className='flex items-center gap-2'>
-            <div className='flex items-center gap-1 group'>
+          <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 group">
               <Skeleton height={20} width={100} />
               <Skeleton height={16} width={40} />
               <Skeleton height={16} width={80} />
@@ -286,15 +358,15 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         ) : (
           product?.tags &&
           product.tags.length > 0 && (
-            <div className='w-full flex flex-wrap gap-2 mt-1 max-w-[80%]'>
+            <div className="w-full flex flex-wrap gap-2 mt-1 max-w-[80%]">
               {product.tags.slice(0, 3).map((tag, index) => (
                 <div
                   key={`tags--${index}`}
-                  className='flex items-center gap-2  text-green-800 text-sm font-medium mb-1'
+                  className="flex items-center gap-2  text-green-800 text-sm font-medium mb-1"
                 >
                   <Image
-                    src='/images/svg/ok.svg'
-                    alt='ok icon'
+                    src="/images/svg/ok.svg"
+                    alt="ok icon"
                     width={16}
                     height={16}
                   />
@@ -305,10 +377,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           )
         )}
 
-        <div className='flex max-w-md flex-col gap-2'>
+        <div className="flex max-w-md flex-col gap-2">
           {isPriceLoading ? (
-            <div className='flex flex-col gap-1'>
-              <div className='flex gap-2 items-center'>
+            <div className="flex flex-col gap-1">
+              <div className="flex gap-2 items-center">
                 <Skeleton height={32} width={100} />
                 <Skeleton height={20} width={80} />
                 <Skeleton height={20} width={60} />
@@ -324,7 +396,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           amount={currentVariant?.currentPrice ?? 0}
           checkMinCartTotal={false}
         />
-        <Divider className='my-3' />
+        <Divider className="my-3" />
 
         {/* {isInventoryLoading ? (
         <div className='flex items-center gap-2'>
@@ -395,7 +467,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                     value={quantity}
                     onChange={(event) => setQuantity(event.currentTarget.value)}
                     data={safeQuantityOptions}
-                    disabled={isOutOfStock || isItemMoreThan100InCart}
+                    disabled={isOutOfStock || isAddToCartDisabled}
                   />
 
                   <Divider orientation='vertical' />
@@ -415,7 +487,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                       size='lg'
                       className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
                       color='primary'
-                      disabled={isItemMoreThan100InCart}
+                      disabled={isAddToCartDisabled}
                     >
                       Add to Basket
                     </Button>
@@ -447,18 +519,16 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         )}
       </div> */}
 
-        <div className='flex w-full gap-4 items-center'>
+        <div className="flex w-full gap-4 items-center">
           {/* Quantity Selector */}
-          <div className='flex items-center border border-gray-300  overflow-hidden px-2 rounded-sm'>
+          <div className="flex items-center border border-gray-300  overflow-hidden px-2 rounded-sm">
             <Button
-              variant='subtle'
-              size='md'
+              variant="subtle"
+              size="md"
               px={0}
-              className='w-10 h-[42px] text-lg'
+              className="w-10 h-[42px] text-lg"
               onClick={() => setQuantity((prev) => Math.max(1, prev - 1))}
-              disabled={
-                quantity == 0 || isOutOfStock || isItemMoreThan100InCart
-              }
+              disabled={quantity == 0 || isOutOfStock || isAddToCartDisabled}
               styles={{
                 root: {
                   backgroundColor: "transparent",
@@ -473,23 +543,21 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             </Button>
 
             <input
-              type='string'
+              type="string"
               min={1}
               max={100}
               value={quantity}
-              disabled={isOutOfStock || isItemMoreThan100InCart}
-              className='w-12 h-[42px] text-center text-sm focus:outline-none   border-gray-300'
+              disabled={isOutOfStock || isAddToCartDisabled}
+              className="w-12 h-[42px] text-center text-sm focus:outline-none   border-gray-300"
             />
 
             <Button
-              variant='subtle'
-              size='md'
+              variant="subtle"
+              size="md"
               px={0}
-              className='w-10 h-[42px] text-lg'
+              className="w-10 h-[42px] text-lg"
               onClick={() => setQuantity((prev) => Math.min(100, prev + 1))}
-              disabled={
-                quantity >= 100 || isOutOfStock || isItemMoreThan100InCart
-              }
+              disabled={quantity >= 100 || isOutOfStock || isAddToCartDisabled}
               styles={{
                 root: {
                   backgroundColor: "transparent",
@@ -508,12 +576,12 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           <Button
             onClick={handleAddToBasket}
             fullWidth
-            size='md'
-            radius='sm'
+            size="md"
+            radius="sm"
             h={42}
-            className='tracking-wide font-medium text-sm'
-            color='primary'
-            disabled={isOutOfStock || isItemMoreThan100InCart}
+            className="tracking-wide font-medium text-sm"
+            color="primary"
+            disabled={isOutOfStock || isAddToCartDisabled}
             style={{ textTransform: "uppercase" }}
           >
             Add to Bag
@@ -578,7 +646,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                         setQuantity(Number(event.target.value))
                       }
                       data={safeQuantityOptions}
-                      disabled={isOutOfStock || isItemMoreThan100InCart}
+                      disabled={isOutOfStock || isAddToCartDisabled}
                     />
 
                     {isOutOfStock ? (
@@ -598,7 +666,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
                           size='compact-lg'
                           className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
                           color='primary'
-                          disabled={isItemMoreThan100InCart}
+                          disabled={isAddToCartDisabled}
                         >
                           Add to Basket
                         </Button>
@@ -632,7 +700,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
         </div> */}
       </div>
     </>
-  )
-}
+  );
+};
 
-export default ProductDetail
+export default ProductDetail;

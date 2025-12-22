@@ -1,6 +1,6 @@
 "use client";
 import { api } from "@/api";
-import { IApiError } from "@/api/types";
+import { IApiError } from "@/api/types/index";
 import { getInitialReferral } from "@/libs/referral-parser";
 import DiscountForm from "@/modules/cart/forms/discount-form";
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
@@ -60,16 +60,18 @@ const CheckoutTemplate: FC = () => {
       trackInitiateCheckout({
         value: cart?.total,
         currency: "INR",
-        content_ids: cart?.lineItems?.map((item: any) => item.productId),
+        content_ids: cart?.lineItems?.map(
+          (item) => `variant_${item.variantId}`,
+        ),
         content_names: cart?.lineItems?.map((item: any) => item.title),
         num_items: cart?.lineItems?.length,
         brands: cart?.lineItems?.map((item: any) => item.brand),
         product_category: cart?.lineItems?.map((item: any) => item.category), // e.g., toner, essence
         pconcern_category: cart?.lineItems?.flatMap(
-          (item: any) => item.concerns || []
+          (item: any) => item.concerns || [],
         ), // e.g., acne, pigmentation
         ptype_category: cart?.lineItems?.flatMap(
-          (item: any) => item.skinTypes || []
+          (item: any) => item.skinTypes || [],
         ), // e.g., oily, combination, sensitive
         coupon_code: cart?.cartDiscounts?.[0]?.discount?.code || null,
         has_discount: (cart?.discountTotal ?? 0) > 0,

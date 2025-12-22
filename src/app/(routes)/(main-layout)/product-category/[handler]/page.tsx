@@ -1,6 +1,8 @@
 import { getBanner } from "@/modules/banners/queries/get-banner";
 import CategoryBanner from "@/modules/categories/components/banner";
+
 import CategoryDetail from "@/modules/categories/components/category-detail";
+
 import CategoryTemplate from "@/modules/categories/templates/single";
 import { BannerEntity } from "@/modules/types/banner";
 import type { FC } from "react";

@@ -33,6 +33,7 @@ export function wsrvLoader({
   blur,
   output,
 }: ImageLoaderProps) {
+  // return src;
   const isGif = src.toLowerCase().endsWith(".gif");
 
   if (isGif) {

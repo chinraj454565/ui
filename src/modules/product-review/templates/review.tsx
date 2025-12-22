@@ -1,49 +1,48 @@
-"use client"
+"use client";
 
-import { api } from "@/api"
-import { IApiError } from "@/api/types"
-import { useSession } from "@/modules/auth/queries/use-session"
-import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
-import { populateError } from "@/modules/core/lib/error"
-import ProductImage from "@/modules/product/components/product-image"
-import { IProduct } from "@/modules/types/product"
-import { zodResolver } from "@hookform/resolvers/zod"
-import { Badge, Button, Input, InputLabel, Skeleton } from "@mantine/core"
-import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { useRouter } from "next/navigation"
-import React from "react"
-import { useForm } from "react-hook-form"
-import { Rating, Textarea, TextInput } from "react-hook-form-mantine"
-import { toast } from "react-toastify"
-import { useProduct } from "../../product/queries/use-product"
-import { ReviewFormValues, reviewSchema } from "../schema"
-import useSetting from "@/modules/store-settings/queries/use-settings"
+import { api } from "@/api";
+import { IApiError } from "@/api/types/index";
+import { useSession } from "@/modules/auth/queries/use-session";
+import { useTurnstile } from "@/modules/common/hooks/use-turnstile";
+import { populateError } from "@/modules/core/lib/error";
+import ProductImage from "@/modules/product/components/product-image";
+import { IProduct } from "@/modules/types/product";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Badge, Button, Input, InputLabel, Skeleton } from "@mantine/core";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useRouter } from "next/navigation";
+import React from "react";
+import { useForm } from "react-hook-form";
+import { Rating, Textarea, TextInput } from "react-hook-form-mantine";
+import { toast } from "react-toastify";
+import { useProduct } from "../../product/queries/use-product";
+import { ReviewFormValues, reviewSchema } from "../schema";
+import useSetting from "@/modules/store-settings/queries/use-settings";
 
 interface ProductReviewTemplateProps {
-  handler: string
+  handler: string;
 }
 
 const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   handler,
 }) => {
-  const { product, isLoading } = useProduct(handler)
-  const { customer } = useSession()
-  const router = useRouter()
+  const { product, isLoading } = useProduct(handler);
+  const { customer } = useSession();
+  const router = useRouter();
   const { data: isReviewModuleEnabled, isLoading: isLoadingReviewModule } =
     useSetting({
       key: "product_review_module_enable",
-    })
+    });
 
   const form = useForm<ReviewFormValues>({
     defaultValues: {
       rating: 0,
       review: "",
-      title: "",
     },
     resolver: zodResolver(reviewSchema),
-  })
+  });
 
-  const queryClient = useQueryClient()
+  const queryClient = useQueryClient();
 
   const mutation = useMutation({
     mutationFn: (data: ReviewFormValues) =>
@@ -51,92 +50,92 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         productId: product?.id,
         customerId: customer?.id,
         rating: data.rating,
-        title: data.title,
-        comment: data.review,
+        title: data?.title,
+        comment: data?.review,
       }),
     onSuccess: async (response) => {
-      toast.success("Review submitted successfully.")
+      toast.success("Review submitted successfully.");
 
       queryClient.invalidateQueries({
         queryKey: ["averageRating", product?.id],
-      })
+      });
 
       queryClient.invalidateQueries({
         queryKey: ["checkReview", product?.id],
-      })
+      });
 
       queryClient.invalidateQueries({
         queryKey: ["productReviews", product?.id],
-      })
+      });
 
-      router.push(`/product/${handler}/review/success`)
+      router.push(`/product/${handler}/review/success`);
     },
     onError: (error: IApiError) => {
-      populateError(form, error)
+      populateError(form, error);
       if (
         !error?.response?.data?.errors.length &&
         error?.response?.data?.message
       ) {
-        toast.error(error?.response?.data?.message)
+        toast.error(error?.response?.data?.message);
       }
     },
-  })
+  });
 
   const onSubmit = (data: ReviewFormValues) => {
-    mutation.mutate(data)
-  }
+    mutation.mutate(data);
+  };
 
-  const { TurnstileComponent, isVerified } = useTurnstile()
+  const { TurnstileComponent, isVerified } = useTurnstile();
 
   // Show loading state while checking if review module is enabled
   if (isLoadingReviewModule) {
     return (
-      <div className='max-w-6xl mx-auto w-full p-4'>
-        <h2 className='text-lg uppercase font-semibold mb-4'>Rate & Review</h2>
-        <div className='text-center py-8'>
+      <div className="max-w-6xl mx-auto w-full p-4">
+        <h2 className="text-lg uppercase font-semibold mb-4">Rate & Review</h2>
+        <div className="text-center py-8">
           <p>Loading...</p>
         </div>
       </div>
-    )
+    );
   }
 
   // Show disabled message if review module is not enabled
   if (!isReviewModuleEnabled) {
     return (
-      <div className='max-w-6xl mx-auto w-full p-4'>
-        <h2 className='text-lg uppercase font-semibold mb-4'>Rate & Review</h2>
-        <div className='text-center py-8'>
-          <div className='bg-gray-100 rounded-lg p-6'>
-            <h3 className='text-xl font-medium text-gray-700 mb-2'>
+      <div className="max-w-6xl mx-auto w-full p-4">
+        <h2 className="text-lg uppercase font-semibold mb-4">Rate & Review</h2>
+        <div className="text-center py-8">
+          <div className="bg-gray-100 rounded-lg p-6">
+            <h3 className="text-xl font-medium text-gray-700 mb-2">
               Writing Review Not Available
             </h3>
-            <p className='text-gray-600'>
+            <p className="text-gray-600">
               Product reviews are currently disabled. Please check back later.
             </p>
           </div>
         </div>
       </div>
-    )
+    );
   }
 
   return (
     <form onSubmit={form.handleSubmit(onSubmit)}>
-      <div className='max-w-6xl mx-auto w-full p-4'>
-        <h2 className='text-lg uppercase font-semibold mb-4'>Rate & Review</h2>
+      <div className="max-w-6xl mx-auto w-full p-4">
+        <h2 className="text-lg uppercase font-semibold mb-4">Rate & Review</h2>
 
-        <div className='flex items-center'>
+        <div className="flex items-center">
           {!isLoading && product && (
             <ProductImage
               product={product as IProduct}
               alt={product?.title}
-              className='rounded-md max-w-[150px] max-h-[150px]'
+              className="rounded-md max-w-[150px] max-h-[150px]"
               width={150}
               height={150}
             />
           )}
           {isLoading && <Skeleton height={100} width={100} />}
-          <div className='ml-3'>
-            <p className='font-medium'>
+          <div className="ml-3">
+            <p className="font-medium">
               {!isLoading ? (
                 product?.title
               ) : (
@@ -147,67 +146,60 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
               <Badge>{product?.productCategories?.[0]?.category?.name}</Badge>
             )}
 
-            <div className='my-3'>
+            <div className="my-3">
               <Input.Wrapper
-                label='Rate this product'
+                label="Rate this product"
                 error={form.formState.errors.rating?.message}
               >
                 <Rating
                   control={form.control}
-                  size='xl'
-                  color='pink'
-                  name='rating'
+                  size="xl"
+                  color="pink"
+                  name="rating"
                 />
               </Input.Wrapper>
             </div>
           </div>
         </div>
 
-        <div className='mb-4 max-w-md'>
+        <div className="mb-4 max-w-md">
           <InputLabel>Heading</InputLabel>
           <TextInput
-            name='title'
-            placeholder='Write a heading for your review'
+            name="title"
+            placeholder="Write a heading for your review"
             control={form.control}
           />
         </div>
 
-        <div className='mb-4 max-w-md'>
-          <div className='flex w-full justify-between'>
-            <InputLabel>Review</InputLabel>
-            <p className='text-sm text-gray-500'>
-              {form.watch("review").length} characters
+        <div className="mb-4 max-w-md">
+          <div className="flex w-full justify-between">
+            <InputLabel>Review (Optional)</InputLabel>
+            <p className="text-sm text-gray-500">
+              {form.watch("review")?.length || 0} characters
             </p>
           </div>
           <Textarea
-            name='review'
-            placeholder='Write your review'
+            name="review"
+            placeholder="Write your review (optional)"
             control={form.control}
           />
-          <p className='text-sm text-gray-500 text-end'>Min. 50 Characters</p>
         </div>
 
         {TurnstileComponent}
 
         <Button
           loading={mutation.isPending}
-          disabled={
-            !isVerified ||
-            form.watch("rating") <= 0 ||
-            !form.watch("title")?.trim() ||
-            !form.watch("review")?.trim() ||
-            form.watch("review")?.trim().length < 50
-          }
+          disabled={!isVerified || form.watch("rating") <= 0}
           fullWidth
-          color='primary'
-          type='submit'
-          className='md:w-1/6 w-full'
+          color="primary"
+          type="submit"
+          className="md:w-1/6 w-full"
         >
           Save
         </Button>
       </div>
     </form>
-  )
-}
+  );
+};
 
-export default ProductReviewTemplate
+export default ProductReviewTemplate;

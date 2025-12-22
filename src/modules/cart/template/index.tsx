@@ -43,7 +43,8 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
     // Extract parameters
     const orderValue = cart.total;
     const currency = "INR";
-    const contentIds = cart.lineItems?.map((item) => item.productId) || [];
+    const contentIds =
+      cart.lineItems?.map((item) => `variant_${item.variantId}`) || [];
     const contentNames = cart.lineItems?.map((item) => item.title) || [];
     const numItems =
       cart.lineItems?.reduce((sum, item) => sum + (item.quantity || 1), 0) || 0;
