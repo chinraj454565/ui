@@ -11,6 +11,7 @@ import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
 import { Suspense, useEffect, type FC, type ReactNode } from "react";
 import { IdentifyCustomer } from "@/modules/klaviyo/components/identify-customer";
 import { setSessionInvalidator } from "@/api/fetcher";
+import { IdentifyUmamiUser } from "@/modules/umami/components/identify-umami-user";
 
 interface BaseProviderProps {
   children: ReactNode;
@@ -108,6 +109,7 @@ const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
               <AuthModal />
               <Toaster />
               <IdentifyCustomer />
+              <IdentifyUmamiUser />
             </Suspense>
             <ReactQueryDevtools />
           </QueryClientProvider>

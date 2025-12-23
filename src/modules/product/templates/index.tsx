@@ -19,6 +19,7 @@ import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useGTM } from "@/modules/gtm/use-gtm";
 // import Reviews from "@/modules/oldProduct/sections/reviews";
 import Reviews from "../sections/reviews";
+import { useUmami } from "@/modules/common/hooks/use-umami";
 interface ProductTemplateProps {
   handler: string;
   product: IProduct;
@@ -26,6 +27,7 @@ interface ProductTemplateProps {
 
 const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
   const { trackViewedProduct } = useKlaviyo();
+  const { trackViewedProduct: trackViewedProductUmami } = useUmami();
   const { track } = usePixel();
   const { trackViewItem } = useGTM();
   const breadCrumbsItems = useMemo(() => {
@@ -49,9 +51,16 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
     return items;
   }, [product?.breadCrumbs, product?.title, product?.handle]);
 
+  // useEffect(() => {
+  //   trackViewedProduct(product);
+  // }, [trackViewedProduct, product]);
+  
   useEffect(() => {
-    trackViewedProduct(product);
-  }, [trackViewedProduct, product]);
+    if (product) {
+      trackViewedProduct(product);
+      trackViewedProductUmami(product);
+    }
+  }, [trackViewedProduct, trackViewedProductUmami, product]);
 
   useEffect(() => {
     trackViewItem(product);
