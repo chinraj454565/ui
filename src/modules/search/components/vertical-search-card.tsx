@@ -40,7 +40,11 @@ const HorizontalSearchCard: FC<SearchCardProps> = ({ product, bgColor }) => {
   const { mutate: removeFromWishList } = useRemoveFromWishList();
 
   const isOutOfStock = useMemo(() => {
-    return firstVariant?.inventoryQuantity <= 0;
+    return (
+      firstVariant?.inventoryQuantity === null ||
+      firstVariant?.inventoryQuantity === undefined ||
+      firstVariant?.inventoryQuantity <= 0
+    );
   }, [firstVariant?.inventoryQuantity]);
 
   const calculateDiscount = useCallback(
