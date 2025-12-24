@@ -3,7 +3,7 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "dev": "next dev --port 3002",
+    "dev": "next dev --port 3001",
     "build": "next build",
     "start": "next start --port 3001",
     "lint": "next lint",
@@ -38,6 +38,7 @@
     "jwt-decode": "^4.0.0",
     "ky": "^1.7.2",
     "lodash.merge": "^4.6.2",
+    "motion": "^12.23.25",
     "next": "14.2.5",
     "next-nprogress-bar": "^2.4.7",
     "next-seo": "^6.8.0",

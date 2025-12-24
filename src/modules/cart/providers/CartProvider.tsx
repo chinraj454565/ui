@@ -270,19 +270,21 @@ export const CartProvider = ({
           (item) => item.id === dto.itemId
         );
 
-        await removeItemMutation.mutateAsync(dto);
+        const result = await removeItemMutation.mutateAsync(dto);
         refetchCart();
 
-        // Track "Removed from Cart" event in Klaviyo
+        // Track "Removed from Cart" event in Klaviyo (fire-and-forget, don't block UI)
         if (itemToRemove) {
-          await trackEvent("Removed from Cart", {
+          trackEvent("Removed from Cart", {
             ProductID: itemToRemove.productId,
             VariantID: itemToRemove.variantId,
             Quantity: itemToRemove.quantity,
             ProductName: itemToRemove.title || itemToRemove.product?.title,
             CartID: dto.cartId,
-          });
+          }).catch(console.error);
         }
+
+        return result;
       } catch (error) {
         console.error("Error removing item:", error);
         refetchCart();
@@ -306,10 +308,10 @@ export const CartProvider = ({
         );
         const previousQuantity = itemToUpdate?.quantity || 0;
 
-        await updateItemQuantityMutation.mutateAsync(dto);
+        const result = await updateItemQuantityMutation.mutateAsync(dto);
         refetchCart();
 
-        // Track quantity change event in Klaviyo
+        // Track quantity change event in Klaviyo (fire-and-forget, don't block UI)
         if (itemToUpdate) {
           const quantityDifference = dto.quantity - previousQuantity;
           const eventName =
@@ -317,7 +319,7 @@ export const CartProvider = ({
               ? "Increased Cart Quantity"
               : "Decreased Cart Quantity";
 
-          await trackEvent(eventName, {
+          trackEvent(eventName, {
             ProductID: itemToUpdate.productId,
             VariantID: itemToUpdate.variantId,
             PreviousQuantity: previousQuantity,
@@ -325,8 +327,10 @@ export const CartProvider = ({
             QuantityChange: Math.abs(quantityDifference),
             ProductName: itemToUpdate.title || itemToUpdate.product?.title,
             CartID: dto.cartId,
-          });
+          }).catch(console.error);
         }
+
+        return result;
       } catch (error) {
         console.error("Error updating item quantity:", error);
         refetchCart();
