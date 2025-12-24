@@ -3,6 +3,7 @@ import { IUpdateCart } from "@/modules/cart/types/update-cart";
 import { ICart } from "@/modules/types/cart";
 import { IAddItemToWishlist } from "../../modules/cart/types/add-item.wishlist";
 import { CrudClient } from "./templates/CrudClient";
+import { CartProgressData } from "@/modules/cart/types/progress";
 
 export class CartClient extends CrudClient<ICart> {
   constructor() {
@@ -181,5 +182,9 @@ export class CartClient extends CrudClient<ICart> {
         "x-platform": "web",
       },
     });
+  }
+
+  async getProgress(cartId: string) {
+    return this.get<CartProgressData>(`/${cartId}/progress`);
   }
 }

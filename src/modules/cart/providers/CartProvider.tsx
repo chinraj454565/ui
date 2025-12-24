@@ -6,13 +6,16 @@ import { createContext, useCallback, useContext, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useCartMutations } from "../mutations/use-cart-mutations";
 import { useFetchCart } from "../queries/use-fetch-cart";
+import { useCartProgress } from "../queries/use-cart-progress";
 import { AddItemToCartDto } from "../schema/add-item-to-cart.schema";
 import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useGTM } from "@/modules/gtm/use-gtm";
+import { CartProgressData } from "../types/progress";
 
 type CartContextType = {
   cart: ICart | null;
+  progress?: CartProgressData;
   isLoading: boolean;
   addItemToCart: (dto: AddItemToCartDto) => Promise<void>;
   addAllItemToCart: (dto: AddItemToCartDto) => Promise<void>;
@@ -66,6 +69,8 @@ export const CartProvider = ({
     setLocalStorageCartId,
     refetch: refetchCart,
   } = useFetchCart(cartId);
+
+  const { data: progress } = useCartProgress(cart?.data?.id || localStorageCartId || undefined);
 
   const { trackAddedToCart, trackEvent } = useKlaviyo();
   const { trackAddToCart } = usePixel();
@@ -397,6 +402,7 @@ export const CartProvider = ({
           paymentMethod: null,
           rewardPointsApplied: 0,
         },
+        progress: progress,
         isLoading,
         addItemToCart,
         addAllItemToCart,
