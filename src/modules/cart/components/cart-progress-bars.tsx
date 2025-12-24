@@ -17,7 +17,7 @@ const CartProgressBars: FC = () => {
   return (
     <Box>
       {/* Gift Progress - Only show if there are gift tiers configured */}
-      {progress.giftProgress && progress.giftProgress.length > 0 && (
+      {progress.giftProgress && progress.giftProgress?.allTiers?.length > 0 && (
         <GiftProgress
           giftProgress={progress.giftProgress}
           cartSubtotal={cart.subtotal}
