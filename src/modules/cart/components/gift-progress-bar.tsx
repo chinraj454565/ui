@@ -36,7 +36,11 @@ const GiftProgressBar = () => {
       const milestone = milestones[i];
       if (currentCartValue < milestone.minCartValue) {
         if (i === 0) {
-          return (currentCartValue / milestone.minCartValue) * (100 / milestones.length) * 0.5;
+          return (
+            (currentCartValue / milestone.minCartValue) *
+            (100 / milestones.length) *
+            0.5
+          );
         }
         const prevMilestone = milestones[i - 1];
         const segmentStart = (i / milestones.length) * 100;
@@ -56,15 +60,21 @@ const GiftProgressBar = () => {
   };
 
   // Calculate fill percentage for each milestone icon
-  const getMilestoneFillPercentage = (milestone: GiftMilestone, index: number) => {
+  const getMilestoneFillPercentage = (
+    milestone: GiftMilestone,
+    index: number,
+  ) => {
     if (isMilestoneAchieved(milestone)) return 100;
 
-    const prevMilestoneValue = index > 0 ? milestones[index - 1].minCartValue : 0;
+    const prevMilestoneValue =
+      index > 0 ? milestones[index - 1].minCartValue : 0;
 
     if (currentCartValue <= prevMilestoneValue) return 0;
     if (currentCartValue >= milestone.minCartValue) return 100;
 
-    const progress = (currentCartValue - prevMilestoneValue) / (milestone.minCartValue - prevMilestoneValue);
+    const progress =
+      (currentCartValue - prevMilestoneValue) /
+      (milestone.minCartValue - prevMilestoneValue);
     return Math.min(100, Math.max(0, progress * 100));
   };
 
@@ -83,9 +93,6 @@ const GiftProgressBar = () => {
           animate={{ width: `${getProgressPercentage()}%` }}
           transition={{ duration: 0.6, ease: "easeOut" }}
           role="progressbar"
-          aria-valuemin="0"
-          aria-valuemax="100"
-          aria-valuenow={Math.round(getProgressPercentage())}
           aria-label="Gift progress"
         />
 
@@ -110,7 +117,12 @@ interface MilestoneMarkerProps {
   isAchieved: boolean;
 }
 
-const MilestoneMarker = ({ milestone, isLast, fillPercentage, isAchieved }: MilestoneMarkerProps) => {
+const MilestoneMarker = ({
+  milestone,
+  isLast,
+  fillPercentage,
+  isAchieved,
+}: MilestoneMarkerProps) => {
   const { minCartValue, name, giftProducts } = milestone;
 
   // Format price for display
@@ -179,4 +191,3 @@ const MilestoneMarker = ({ milestone, isLast, fillPercentage, isAchieved }: Mile
 };
 
 export default GiftProgressBar;
-
