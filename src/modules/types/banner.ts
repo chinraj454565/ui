@@ -4,6 +4,7 @@ export enum BannerEntity {
   CATEGORY = "CATEGORY",
   BRAND = "BRAND",
   ATTRIBUTE = "ATTRIBUTE",
+  INGREDIENT = "INGREDIENT",
   PATH = "PATH",
   TAG = "TAG",
 }

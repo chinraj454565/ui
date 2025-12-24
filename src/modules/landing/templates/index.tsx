@@ -26,6 +26,12 @@ const ShopByConcernSection = dynamic(
 const OfferSlider = dynamic(() => import("../sections/offer-slider"), {
   ssr: false,
 });
+// const ShopByIngredientsSection = dynamic(
+//   () => import("../sections/shop-ingredients"),
+//   {
+//     ssr: false,
+//   },
+// );
 const BestSellerProductsSection = dynamic(
   () => import("../sections/best-seller-products"),
   { ssr: false },
@@ -79,7 +85,7 @@ export default async function ModernLandingTemplate({
       <ShopByConcernSection />
       <OfferSlider />
       <BestSellerProductsSection />
-      {/* <IngredientSection /> */}
+      <IngredientSection />
       <KoreasMostPopular />
       <BrandsSection />
       <Offer2Slider />

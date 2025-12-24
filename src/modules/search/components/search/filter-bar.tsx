@@ -26,6 +26,9 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
     const [brandsQuery, setBrandsQuery] = useQueryState("brands", {
       clearOnDefault: true,
     })
+    const [ingredientsQuery, setIngredientsQuery] = useQueryState("ingredients", {
+      clearOnDefault: true,
+    })
     const [minRatingQuery, setMinRatingQuery] = useQueryState("minRating", {
       clearOnDefault: true,
     })
@@ -44,9 +47,10 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
 
     const pathname = usePathname()
 
-    const { brands, attributes, ratingsCounts } = useSearch()
+    const { brands, ingredients = [], attributes, ratingsCounts } = useSearch()
 
     const [brandSearch, setBrandSearch] = useState("")
+    const [ingredientSearch, setIngredientSearch] = useState("")
     const [filteredBrands, setFilteredBrands] = useState(brands)
     const [showAllBrandsModal, setShowAllBrandsModal] = useState(false)
 
@@ -324,6 +328,84 @@ const FilterBar = forwardRef<HTMLDivElement, FilterBarProps>(
               </Accordion.Panel>
             </Accordion.Item>
           )}
+
+        {ingredients
+          .filter((ingredient) =>
+            ingredient.name.toLowerCase().includes(ingredientSearch.toLowerCase())
+          )
+          .slice(0, 10).length > 0 && (
+          <Accordion.Item value='ingredient'>
+            <Accordion.Control
+              classNames={{
+                label: "text-sm !font-bold hover:underline",
+              }}
+            >
+              Ingredient
+            </Accordion.Control>
+            <Accordion.Panel>
+              <TextInput
+                color='primary'
+                radius='xl'
+                leftSection={<LuSearch />}
+                placeholder='Search ingredient'
+                value={ingredientSearch}
+                onChange={(e) => setIngredientSearch(e.target.value)}
+              />
+              <div className='flex flex-col gap-2 mt-4'>
+                {ingredients
+                  .filter((ingredient) =>
+                    ingredient.name
+                      .toLowerCase()
+                      .includes(ingredientSearch.toLowerCase())
+                  )
+                  .slice(0, 10)
+                  .map((ingredient) => (
+                    <Checkbox
+                      key={ingredient.id}
+                      label={`${ingredient?.name} (${ingredient.productCount})`}
+                      color='primary'
+                      onChange={(event) => {
+                        if (event.target.checked) {
+                          setIngredientsQuery((prev) => {
+                            if (prev) {
+                              return [prev, ingredient.slug].join(",")
+                            }
+                            return ingredient.slug
+                          })
+                        } else {
+                          setIngredientsQuery((prev) => {
+                            if (prev) {
+                              return (
+                                prev
+                                  .split(",")
+                                  .filter((i) => i !== ingredient.slug)
+                                  .join(",") || null
+                              )
+                            }
+                            return null
+                          })
+                        }
+                      }}
+                      checked={
+                        ingredientsQuery?.split(",").includes(ingredient.slug) ||
+                        false
+                      }
+                    />
+                  ))}
+              </div>
+              {ingredients.length > 10 && (
+                <button
+                  className='text-sm text-blue-600 mt-2'
+                  onClick={() => {
+                    // Could add a modal for showing all ingredients similar to brands
+                  }}
+                >
+                  Show all
+                </button>
+              )}
+            </Accordion.Panel>
+          </Accordion.Item>
+        )}
 
         {attributes?.map((attribute) => (
           <Accordion.Item key={attribute.code} value={attribute.code}>

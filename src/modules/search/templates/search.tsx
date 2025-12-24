@@ -12,6 +12,13 @@ import SearchPage from "./search-page";
 interface SearchBoilerplateProps extends ISearchProductsParams {
   sidebarContent?: ReactNode;
   headerContent?: ReactNode;
+  showFilters?: {
+    brands?: boolean;
+    categories?: boolean;
+    collections?: boolean;
+    ingredients?: boolean;
+    attributes?: boolean;
+  };
 }
 
 const items = [
@@ -39,6 +46,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   brands,
   categories,
   collections,
+  ingredients,
   attributes,
   minPrice,
   maxPrice,
@@ -49,6 +57,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   currentPage,
   inStock,
   tag,
+  showFilters,
 }) => {
   const {
     data: searchResponse,
@@ -61,6 +70,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     brands: brands || undefined,
     categories: categories || undefined,
     collections: collections || undefined,
+    ingredients: ingredients || undefined,
     attributes: attributes || undefined,
     minPrice: minPrice ? String(minPrice) : undefined,
     maxPrice: maxPrice ? String(maxPrice) : undefined,
@@ -77,6 +87,14 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     {
       id: string;
       handle: string;
+      name: string;
+      productCount: number;
+    }[]
+  >([]);
+  const [ingredientsState, setIngredientsState] = useState<
+    {
+      id: string;
+      slug: string;
       name: string;
       productCount: number;
     }[]
@@ -104,7 +122,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
     console.log("Debug - Pages:", searchResponse.pages.length);
     console.log(
       "Debug - First page products:",
-      searchResponse.pages[0]?.data?.data?.products?.length
+      searchResponse.pages[0]?.data?.data?.products?.length,
     );
     console.log("Debug - All products:", allProducts.length);
     console.log("Debug - First page structure:", searchResponse.pages[0]?.data);
@@ -115,6 +133,7 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
   useEffect(() => {
     if (lastPage && !isLoading && !isFetchingNextPage) {
       setBrandsState(lastPage.data?.data?.brands || []);
+      setIngredientsState(lastPage.data?.data?.ingredients || []);
       setAttributesState(lastPage.data?.data?.attributes || []);
       setRatingsCounts(lastPage.data?.data?.ratingsCounts || {});
     }
@@ -122,8 +141,10 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
 
   return (
     <SearchProvider
+      showFilters={showFilters}
       products={allProducts}
       brands={brandsState}
+      ingredients={ingredientsState}
       currentPage={currentPage}
       attributes={attributesState}
       loading={isLoading}
