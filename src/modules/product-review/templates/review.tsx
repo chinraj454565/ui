@@ -18,6 +18,7 @@ import { toast } from "react-toastify";
 import { useProduct } from "../../product/queries/use-product";
 import { ReviewFormValues, reviewSchema } from "../schema";
 import useSetting from "@/modules/store-settings/queries/use-settings";
+import { ReviewImageUpload } from "@/modules/common/components/review-image-upload";
 
 interface ProductReviewTemplateProps {
   handler: string;
@@ -38,6 +39,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
     defaultValues: {
       rating: 0,
       review: "",
+      imagePaths: [],
     },
     resolver: zodResolver(reviewSchema),
   });
@@ -52,6 +54,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
         rating: data.rating,
         title: data?.title,
         comment: data?.review,
+        imagePaths: data?.imagePaths,
       }),
     onSuccess: async (response) => {
       toast.success("Review submitted successfully.");
@@ -182,6 +185,18 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
             name="review"
             placeholder="Write your review (optional)"
             control={form.control}
+          />
+        </div>
+
+        <div className="mb-4 max-w-md">
+          <InputLabel>Add Photos (Optional)</InputLabel>
+          <p className="text-sm text-gray-500 mb-2">
+            Help others by sharing photos of this product
+          </p>
+          <ReviewImageUpload
+            control={form.control}
+            name="imagePaths"
+            maxCount={10}
           />
         </div>
 
