@@ -16,13 +16,13 @@ const GiftProgress: FC<GiftProgressProps> = ({ giftProgress, cartSubtotal }) => 
 
   // Calculate progress percentage towards next tier or current tier
   const calculateProgress = () => {
-    if (nextTier) {
+    if (nextTier && currentTier) {
       const prevThreshold = currentTier.threshold;
       const nextThreshold = nextTier.threshold;
       const progress = ((cartSubtotal - prevThreshold) / (nextThreshold - prevThreshold)) * 100;
       return Math.min(100, Math.max(0, progress));
     }
-    return 100; // All tiers achieved
+    return currentTier ? 100 : 0; // All tiers achieved or no tier yet
   };
 
   const progressPercentage = calculateProgress();
@@ -48,9 +48,11 @@ const GiftProgress: FC<GiftProgressProps> = ({ giftProgress, cartSubtotal }) => 
       <Text size="sm" mt={3} c="purple.7">
         {nextTier
           ? `You are ${formatCurrency(nextTier.amountAway)} away from your next free gift!`
-          : currentTier.achieved
+          : currentTier?.achieved
           ? "Congratulations! You've unlocked all available gift tiers!"
-          : `Add ${formatCurrency(currentTier.threshold - cartSubtotal)} more to get your first free gift!`
+          : currentTier
+          ? `Add ${formatCurrency(currentTier.threshold - cartSubtotal)} more to get your first free gift!`
+          : 'Start shopping to unlock free gifts!'
         }
       </Text>
 
@@ -81,13 +83,13 @@ const GiftProgress: FC<GiftProgressProps> = ({ giftProgress, cartSubtotal }) => 
       </Stack>
 
       {/* Current/Next Gift Preview */}
-      {(currentTier.achieved || nextTier) && (
+      {(currentTier?.achieved || nextTier) && (
         <Group gap={12} mt={4} align="start">
           <Text size="sm" fw={500}>
-            {currentTier.achieved ? 'You will receive:' : 'Next gift:'}
+            {currentTier?.achieved ? 'You will receive:' : 'Next gift:'}
           </Text>
           <Group gap={8}>
-            {(currentTier.achieved ? currentTier.products : nextTier?.products)?.map(
+            {(currentTier?.achieved ? currentTier.products : nextTier?.products)?.map(
               (product) => (
                 <Group key={product.id} gap={6}>
                   <Image
