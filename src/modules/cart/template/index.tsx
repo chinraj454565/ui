@@ -16,9 +16,11 @@ import { useCart } from "../providers/CartProvider";
 import { kyApi } from "@/api/ky-api";
 import { useStoreSetting } from "@/providers/store-setting-provider";
 import RewardProgress from "../components/reward-progress";
+import GiftProgressBar from "../components/gift-progress-bar";
 import SimilarProducts from "@/modules/product/sections/bought-together";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import BestPairedTogether from "../components/best-paired-together";
+import CartProgressBars from "../components/cart-progress-bars";
 
 interface CartTemplateProps {
   paymentFailed?: string;
@@ -102,6 +104,9 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
               ? `(0${items.length} Items)`
               : `(${items?.length} Items)`}
           </h1>
+
+          {/* Progress Bars - Above the items list */}
+          <CartProgressBars />
 
           {/* <RewardProgress /> */}
 

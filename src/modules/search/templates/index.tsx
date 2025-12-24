@@ -11,6 +11,7 @@ const SearchTemplate: FC<SearchTemplateProps> = ({ }) => {
   const [brands] = useQueryState("brands")
   const [categories] = useQueryState("categories")
   const [collections] = useQueryState("collections")
+  const [ingredients] = useQueryState("ingredients")
   const [attributes] = useQueryState("attributes")
   const [minPrice] = useQueryState("minPrice")
   const [maxPrice] = useQueryState("maxPrice")
@@ -21,7 +22,7 @@ const SearchTemplate: FC<SearchTemplateProps> = ({ }) => {
   const [sortBy] = useQueryState("sortBy")
   return (<>
     <div style={{ fontWeight: "bold", textAlign: "center", fontSize: 20, position: "relative", top: 15 }}>
-      
+
     {sortBy=="new"?"New products":
     "Products"}
 
@@ -32,6 +33,7 @@ const SearchTemplate: FC<SearchTemplateProps> = ({ }) => {
       brands={brands}
       categories={categories}
       collections={collections}
+      ingredients={ingredients}
       attributes={attributes}
       minPrice={minPrice}
       maxPrice={maxPrice}

@@ -1,348 +1,346 @@
 @layer tailwind {
-  @tailwind base;
+    @tailwind base;
 }
 @tailwind components;
 @tailwind utilities;
 
 @layer components {
-  .container {
-    @apply max-w-7xl mx-auto md:px-4 px-2;
-  }
+    .container {
+        @apply max-w-7xl mx-auto md:px-4 px-2;
+    }
 }
 
 html {
-  scroll-behavior: smooth;
+    scroll-behavior: smooth;
 }
 
 /* Hide scrollbar for a cleaner appearance */
 .hide-scrollbar {
-  -ms-overflow-style: none; /* IE and Edge */
-  scrollbar-width: none; /* Firefox */
+    -ms-overflow-style: none; /* IE and Edge */
+    scrollbar-width: none; /* Firefox */
 }
 
 .hide-scrollbar::-webkit-scrollbar {
-  display: none; /* Chrome, Safari and Opera */
+    display: none; /* Chrome, Safari and Opera */
 }
 
 @media (max-width: 768px) {
-  .Toastify__toast-container--bottom-right {
-    @apply !bottom-[150px];
-  }
+    .Toastify__toast-container--bottom-right {
+        @apply !bottom-[150px];
+    }
 }
 
 .custom-swiper-next,
 .custom-swiper-prev {
-  @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm  !-right-[16px];;
+    @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm  !-right-[16px];
 }
 
 .custom-swiper-next::after {
-  @apply !text-black;
+    @apply !text-black;
 }
 
 .swiper.swiper-vertical .custom-swiper-next {
-  @apply !top-[90%] !-translate-x-1/2 !rotate-90;
+    @apply !top-[90%] !-translate-x-1/2 !rotate-90;
 }
 
 .swiper.swiper-vertical .custom-swiper-prev {
-  @apply !top-[10%] !translate-x-1/2 !rotate-90;
+    @apply !top-[10%] !translate-x-1/2 !rotate-90;
 }
 
 .custom-swiper-next {
-  @apply !-right-5;
+    @apply !-right-5;
 }
 
 .custom-swiper-prev {
-  @apply !-left-5;
+    @apply !-left-5;
 }
 
-.handpicked-section .custom-swiper-next
-{
-  @apply !-right-0;
+.handpicked-section .custom-swiper-next {
+    @apply !-right-0;
 }
 
 .handpicked-section .custom-swiper-prev {
-  @apply !-left-0;
+    @apply !-left-0;
+}
+
+.review-images-swiper .custom-swiper-next,
+.review-images-swiper .custom-swiper-prev {
+    @apply !hidden;
 }
 
 @media (max-width: 768px) {
-  .custom-swiper-next {
-    @apply !right-2;
-  }
+    .custom-swiper-next {
+        @apply !right-2;
+    }
 
-  .custom-swiper-prev {
-    @apply !left-2;
-  }
+    .custom-swiper-prev {
+        @apply !left-2;
+    }
 }
 
 .swiper-button-next:after,
 .swiper-button-prev:after {
-  @apply !text-lg !font-bold !inline-block !px-3;
+    @apply !text-lg !font-bold !inline-block !px-3;
 }
 
 .swiper-button-next,
 .swiper-button-prev {
-  @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm;
+    @apply !text-black absolute  top-1/2 -translate-y-1/2 z-[10] bg-white drop-shadow-lg !w-10 !h-10 flex items-center justify-center cursor-pointer rounded-full text-sm;
 }
 
 .swiper-button-next::after {
-  @apply !text-black;
+    @apply !text-black;
 }
 
 .swiper.swiper-vertical .swiper-button-next {
-  @apply !top-[90%] !-translate-x-1/2 !rotate-90;
+    @apply !top-[90%] !-translate-x-1/2 !rotate-90;
 }
 
 .swiper.swiper-vertical .swiper-button-prev {
-  @apply !top-[10%] !translate-x-1/2 !rotate-90;
+    @apply !top-[10%] !translate-x-1/2 !rotate-90;
 }
 
-
-
 .swiper-button-next {
-  @apply !-right-5;
+    @apply !-right-5;
 }
 
 .swiper-button-prev {
-  @apply !-left-5;
+    @apply !-left-5;
 }
 
-
 @media (max-width: 768px) {
-  .swiper-button-next {
-    @apply !right-2;
-  }
+    .swiper-button-next {
+        @apply !right-2;
+    }
 
-  .swiper-button-prev {
-    @apply !left-2;
-  }
+    .swiper-button-prev {
+        @apply !left-2;
+    }
 }
 
 .swiper-button-next:after,
 .swiper-button-prev:after {
-  @apply !text-lg !font-bold !inline-block !px-3;
+    @apply !text-lg !font-bold !inline-block !px-3;
 }
 
 .swiper-button-disabled,
 .swiper-button-lock {
-  @apply !hidden;
+    @apply !hidden;
 }
 
 .bg-real-life-card::before {
-  content: "";
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  background-image: linear-gradient(
-    to bottom,
-    rgba(0, 0, 0, 0.5) 0%,
-    rgba(0, 0, 0, 0) 20%,
-    rgba(0, 0, 0, 0) 80%,
-    rgba(0, 0, 0, 0.5) 100%
-  );
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.5) 0%,
+        rgba(0, 0, 0, 0) 20%,
+        rgba(0, 0, 0, 0) 80%,
+        rgba(0, 0, 0, 0.5) 100%
+    );
 }
 
 select {
-  @apply appearance-none bg-no-repeat;
-  background-position: right 0.5rem center;
-  background-size: 1em;
-  padding-right: 2.5rem;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
+    @apply appearance-none bg-no-repeat;
+    background-position: right 0.5rem center;
+    background-size: 1em;
+    padding-right: 2.5rem;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3E%3Cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3E%3C/svg%3E");
 }
 
 .bg-rewards {
-  background: url(/reward-header.svg) 0% 0% / auto 48px no-repeat;
-  @apply pt-12;
+    background: url(/reward-header.svg) 0% 0% / auto 48px no-repeat;
+    @apply pt-12;
 }
 
 @media (min-width: 768px) {
-  .bg-rewards {
-    background-size: auto;
-    @apply !pt-20 p-4;
-  }
+    .bg-rewards {
+        background-size: auto;
+        @apply !pt-20 p-4;
+    }
 }
 
 .mantine-InputWrapper-error {
-  @apply !px-3 !pb-2 !text-xs;
+    @apply !px-3 !pb-2 !text-xs;
 }
 
 :root {
-  color-scheme: light !important;
+    color-scheme: light !important;
 }
-
-
 
 /* Fix for slider initialization */
 .products-carousel.initializing .swiper-slide {
-  @apply !opacity-70 !scale-100;
-  transition: none !important;
+    @apply !opacity-70 !scale-100;
+    transition: none !important;
 }
 
 .products-carousel.initializing .swiper-slide * {
-  transition: none !important;
+    transition: none !important;
 }
 
 /* Apply transitions only after initialization */
 .products-carousel:not(.initializing) .swiper-slide * {
-  @apply transition-all duration-300;
+    @apply transition-all duration-300;
 }
 
 /* Landing carousel specific navigation styling */
 .landing-carousel .custom-swiper-next,
 .landing-carousel .custom-swiper-prev {
-  @apply !w-12 !h-12 !bg-white !text-gray-800 !rounded-full !shadow-lg;
-  @apply !border-2 !border-gray-200 !opacity-90 hover:!opacity-100;
-  @apply !transition-all !duration-300 hover:!scale-110;
-  @apply !top-1/2 !-translate-y-1/2;
-  @apply !mt-0;
+    @apply !w-12 !h-12 !bg-white !text-gray-800 !rounded-full !shadow-lg;
+    @apply !border-2 !border-gray-200 !opacity-90 hover:!opacity-100;
+    @apply !transition-all !duration-300 hover:!scale-110;
+    @apply !top-1/2 !-translate-y-1/2;
+    @apply !mt-0;
 }
 
 .landing-carousel .custom-swiper-next:after,
 .landing-carousel .custom-swiper-prev:after {
-  @apply !text-gray-800 !text-lg !font-bold;
+    @apply !text-gray-800 !text-lg !font-bold;
 }
 
 .landing-carousel .custom-swiper-next {
-  @apply !right-4;
+    @apply !right-4;
 }
 
 .landing-carousel .custom-swiper-prev {
-  @apply !left-4;
+    @apply !left-4;
 }
 
 .landing-carousel .swiper-button-disabled {
-  @apply !opacity-30 !cursor-not-allowed;
+    @apply !opacity-30 !cursor-not-allowed;
 }
 
 /* Landing carousel pagination styling - Override any global pagination hiding */
 .landing-carousel .swiper-pagination {
-  display: flex !important;
-  justify-content: center !important;
-  align-items: center !important;
-  gap: 8px !important;
-  margin-top: 16px !important;
-  visibility: visible !important;
-  position: relative !important;
-  bottom: auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 8px !important;
+    margin-top: 16px !important;
+    visibility: visible !important;
+    position: relative !important;
+    bottom: auto !important;
 }
 
 .landing-carousel .landing-pagination-bullet {
-  display: block !important;
-  width: 8px !important;
-  height: 8px !important;
-  border-radius: 50% !important;
-  background: #d1d5db !important;
-  opacity: 1 !important;
-  transition: all 0.3s ease !important;
-  cursor: pointer !important;
-  margin: 0 !important;
-  visibility: visible !important;
+    display: block !important;
+    width: 8px !important;
+    height: 8px !important;
+    border-radius: 50% !important;
+    background: #d1d5db !important;
+    opacity: 1 !important;
+    transition: all 0.3s ease !important;
+    cursor: pointer !important;
+    margin: 0 !important;
+    visibility: visible !important;
 }
 
 .landing-carousel .landing-pagination-bullet:hover {
-  background: #9ca3af !important;
+    background: #9ca3af !important;
 }
 
 .landing-carousel .landing-pagination-bullet-active {
-  background: #000000 !important;
-  width: 24px !important;
-  height: 8px !important;
-  border-radius: 4px !important;
+    background: #000000 !important;
+    width: 24px !important;
+    height: 8px !important;
+    border-radius: 4px !important;
 }
 
 /* Hide navigation on mobile, show on hover on desktop */
 @media (max-width: 768px) {
-  .landing-carousel .custom-swiper-next,
-  .landing-carousel .custom-swiper-prev {
-    @apply !hidden;
-  }
+    .landing-carousel .custom-swiper-next,
+    .landing-carousel .custom-swiper-prev {
+        @apply !hidden;
+    }
 }
 
 @media (min-width: 768px) {
-  .landing-carousel .custom-swiper-next,
-  .landing-carousel .custom-swiper-prev {
-    @apply !opacity-0;
-  }
+    .landing-carousel .custom-swiper-next,
+    .landing-carousel .custom-swiper-prev {
+        @apply !opacity-0;
+    }
 
-  .landing-carousel:hover .custom-swiper-next,
-  .landing-carousel:hover .custom-swiper-prev {
-    @apply !opacity-90;
-  }
+    .landing-carousel:hover .custom-swiper-next,
+    .landing-carousel:hover .custom-swiper-prev {
+        @apply !opacity-90;
+    }
 }
 
 /* Table for prose */
 
 /* Prose class extensions for tables - for backward compatibility */
 .prose table {
-  width: 100%;
-  table-layout: fixed;
-  border-collapse: collapse;
-  margin-top: 1.25em;
-  margin-bottom: 1.25em;
-  border: 1px solid #e2e8f0;
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+    margin-top: 1.25em;
+    margin-bottom: 1.25em;
+    border: 1px solid #e2e8f0;
 }
 
 .prose table thead th,
 .prose table th {
-  font-weight: 600;
-  padding: 0.75em 1em;
-  text-align: left;
-  background-color: #f8fafc;
-  border: 1px solid #e2e8f0;
+    font-weight: 600;
+    padding: 0.75em 1em;
+    text-align: left;
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
 }
 
 .prose table td {
-  padding: 0.75em 1em;
-  border: 1px solid #e2e8f0;
+    padding: 0.75em 1em;
+    border: 1px solid #e2e8f0;
 }
 
 .no-scrollbar::-webkit-scrollbar {
-  display: none;
+    display: none;
 }
 .no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+    -ms-overflow-style: none;
+    scrollbar-width: none;
 }
 
 .custom-swiper-next-offers {
-  @apply !-right-[16px];
+    @apply !-right-[16px];
 }
 
-  @media (max-width: 1024px) {
-   .custom-swiper-next-offers {
-  @apply !-right-[16px];
-}
-  }
-
-  @media (max-width: 768px) {
+@media (max-width: 1024px) {
     .custom-swiper-next-offers {
-  @apply !-right-[7px];
+        @apply !-right-[16px];
+    }
 }
+
+@media (max-width: 768px) {
+    .custom-swiper-next-offers {
+        @apply !-right-[7px];
+    }
     .custom-swiper-prev-offers {
-  @apply !-right-[7px];
+        @apply !-right-[7px];
+    }
 }
-  }
 
-  @media (max-width: 480px) {
+@media (max-width: 480px) {
     .custom-swiper-next-offers {
-  @apply !-right-[4px];
+        @apply !-right-[4px];
+    }
 }
-  }
 
 /* Review swiper specific styles */
 .review-swiper .swiper-button-disabled {
-  .custom-swiper-next-offers {
-  @apply !-right-[108px];
-}
+    .custom-swiper-next-offers {
+        @apply !-right-[108px];
+    }
 }
 
 .review-swiper .swiper-button-lock {
-  @apply !hidden;
+    @apply !hidden;
 }
-
 
 /* At the end of your main CSS */
 .custom-swiper-next {
-  right: 1rem !important; /* Override previous */
+    right: 1rem !important; /* Override previous */
 }
