@@ -1,7 +1,7 @@
 import { useQuery } from "@tanstack/react-query"
 import { api } from "@/api"
 import { ISkinAnalysisInfo } from "@/modules/types/skinAnalysis"
-import { IApiResponse } from "@/api/types"
+import { IApiResponse } from "@/api/types/index"
 
 export const useSkinAnalysisDetail = (id: string) => {
   return useQuery<IApiResponse<ISkinAnalysisInfo>>({

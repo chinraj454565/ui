@@ -9,12 +9,13 @@ import OImage from "@/modules/common/components/o-image";
 interface MustHaveSectionProps {}
 
 const MustHaveSection: FC<MustHaveSectionProps> = () => {
-  const { data } = useDynamicLink({ slug: "web-above-shop-by-brands" });
-
+  const { data } = useDynamicLink({
+    slug: "web-koreas-most-popular",
+  });
   return (
     <div className="container mt-4 md:mt-10">
       <div className="flex items-center justify-between">
-        <SectionHeading title={data?.data?.title ?? "Korea's Most Popular"} />
+        <SectionHeading title={data?.data?.title || "Korea's Most Popular"} />
       </div>
 
       <div className="md:grid md:grid-cols-3 gap-6 lg:gap-8 mt-3">
@@ -27,7 +28,7 @@ const MustHaveSection: FC<MustHaveSectionProps> = () => {
           >
             <OImage
               src={item.image}
-              alt={item?.text ?? ""}
+              alt={item.text || ""}
               width={782}
               height={1052}
               quality={60}

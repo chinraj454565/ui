@@ -1,4 +1,4 @@
-import { IApiError } from "@/api/types"
+import { IApiError } from "@/api/types/index"
 import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
 import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"

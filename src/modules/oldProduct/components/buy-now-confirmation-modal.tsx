@@ -1,6 +1,6 @@
 "use client"
 import { api } from "@/api"
-import { IApiError } from "@/api/types"
+import { IApiError } from "@/api/types/index"
 import { getInitialReferral } from "@/libs/referral-parser"
 import useAddresses from "@/modules/account/queries/use-addresses"
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager"

@@ -74,11 +74,12 @@ export default async function ModernLandingTemplate({
   return (
     <div>
       {/* Eagerly rendered server-safe sections */}
-      <CarouselWrapper sliders={sliders || []} />
+      <CarouselWrapper sliders={sliders || []} /> {/* Carousel */}
+      {/* Crazy Prize Picks */}
       <ShopByCategorySection />
+      {/* Offers - Deals of the week */}
       <OffersSection />
-
-      {/* Client-heavy / hook-using sections */}
+      {/* Coupon Slider */}
       <CouponSlider />
       <LoginSection />
       <ShopByConcernSection />

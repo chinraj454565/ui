@@ -1,5 +1,5 @@
 "use client"
-import { IApiResponse } from "@/api/types"
+import { IApiResponse } from "@/api/types/index"
 import { IOrder } from "@/modules/types/order"
 import { AxiosResponse } from "axios"
 import { useQueryState } from "nuqs"

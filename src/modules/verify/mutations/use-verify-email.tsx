@@ -1,5 +1,5 @@
 import { api } from "@/api"
-import { IApiError } from "@/api/types"
+import { IApiError } from "@/api/types/index"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "react-toastify"
 
