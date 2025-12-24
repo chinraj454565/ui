@@ -3,6 +3,7 @@ import { IUpdateCart } from "@/modules/cart/types/update-cart";
 import { ICart } from "@/modules/types/cart";
 import { IAddItemToWishlist } from "../../modules/cart/types/add-item.wishlist";
 import { CrudClient } from "./templates/CrudClient";
+import { CartProgressData } from "@/modules/cart/types/progress";
 
 export class CartClient extends CrudClient<ICart> {
   constructor() {
@@ -183,37 +184,7 @@ export class CartClient extends CrudClient<ICart> {
     });
   }
 
-  async getGiftProgress(cartId: string) {
-    return this.get<{
-      enabled: boolean;
-      currentCartValue: number;
-      milestones: Array<{
-        id: string;
-        name: string;
-        description: string;
-        minCartValue: number;
-        maxCartValue: number | null;
-        isAchieved: boolean;
-        giftProducts: Array<{
-          id: string;
-          title: string;
-          thumbnail: string | null;
-        }>;
-      }>;
-      nextMilestone: {
-        id: string;
-        name: string;
-        description: string;
-        minCartValue: number;
-        maxCartValue: number | null;
-        isAchieved: boolean;
-        giftProducts: Array<{
-          id: string;
-          title: string;
-          thumbnail: string | null;
-        }>;
-      } | null;
-      amountToNextMilestone: number | null;
-    }>(`/${cartId}/gift-progress`);
+  async getProgress(cartId: string) {
+    return this.get<CartProgressData>(`/${cartId}/progress`);
   }
 }

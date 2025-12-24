@@ -19,6 +19,7 @@ import RewardProgress from "../components/reward-progress";
 import GiftProgressBar from "../components/gift-progress-bar";
 import SimilarProducts from "@/modules/product/sections/bought-together";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
+import CartProgressBars from "../components/cart-progress-bars";
 
 interface CartTemplateProps {
   paymentFailed?: string;
@@ -103,7 +104,10 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
               : `(${items?.length} Items)`}
           </h1>
 
-          <GiftProgressBar />
+          {/* Progress Bars - Above the items list */}
+          <CartProgressBars />
+
+          {/* <RewardProgress /> */}
 
           <StandardCart cart={cart} />
         </div>
