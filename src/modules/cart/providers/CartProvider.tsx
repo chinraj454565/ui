@@ -263,14 +263,17 @@ export const CartProvider = ({
   }, [removeCouponMutation, refetchCart, trackEvent, cart?.data]);
 
   const removeItem = useCallback(
-    async (dto: { cartId: string; itemId: string }) => {
+    async (dto: { cartId: string; itemId: string; product: IProduct }) => {
       try {
         // Get item details before removing for tracking
         const itemToRemove = cart?.data?.lineItems?.find(
           (item) => item.id === dto.itemId
         );
 
-        const result = await removeItemMutation.mutateAsync(dto);
+        await removeItemMutation.mutateAsync({
+          cartId: dto.cartId,
+          itemId: dto.itemId,
+        });
         refetchCart();
 
         // Track "Removed from Cart" event in Klaviyo (fire-and-forget, don't block UI)
@@ -283,8 +286,6 @@ export const CartProvider = ({
             CartID: dto.cartId,
           }).catch(console.error);
         }
-
-        return result;
       } catch (error) {
         console.error("Error removing item:", error);
         refetchCart();
@@ -308,7 +309,7 @@ export const CartProvider = ({
         );
         const previousQuantity = itemToUpdate?.quantity || 0;
 
-        const result = await updateItemQuantityMutation.mutateAsync(dto);
+        await updateItemQuantityMutation.mutateAsync(dto);
         refetchCart();
 
         // Track quantity change event in Klaviyo (fire-and-forget, don't block UI)
@@ -329,8 +330,6 @@ export const CartProvider = ({
             CartID: dto.cartId,
           }).catch(console.error);
         }
-
-        return result;
       } catch (error) {
         console.error("Error updating item quantity:", error);
         refetchCart();

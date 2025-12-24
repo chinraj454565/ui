@@ -28,7 +28,7 @@ export const useGiftProgress = (cartId: string | undefined) => {
     queryKey: ["gift-progress", cartId],
     queryFn: async () => {
       if (!cartId) return null;
-      const response = await api.cart.getGiftProgress(cartId);
+      const response = await api.cart.getProgress(cartId);
       return response.data?.data as GiftProgressResponse | null;
     },
     enabled: !!cartId,
