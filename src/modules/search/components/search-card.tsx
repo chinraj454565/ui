@@ -104,6 +104,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     (variant: IProductVariant) => {
       const variantInCart = getVariantCartItem(variant);
       return (
+        variant.inventoryQuantity === null ||
+        variant.inventoryQuantity === undefined ||
         variant.inventoryQuantity <= 0 ||
         (variantInCart && variantInCart.quantity >= variant.inventoryQuantity)
       );
