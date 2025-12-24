@@ -52,7 +52,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   const { title } = useStoreSetting();
 
   const [wishlistCount, setWishlistCount] = useState<number>(
-    product?._count?.lists || 0
+    product?._count?.lists || 0,
   );
 
   const { data: showStockQuantityData, isLoading: isShowStockQuantityLoading } =
@@ -60,11 +60,11 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       key: "show_stock_quantity",
     });
   const { averageRating: averageRatingData, isLoading } = useAverageRating(
-    product?.id as string
+    product?.id as string,
   );
   const { currentVariant, setCurrentVariant } = useProduct();
   const [inventoryQuantity, setInventoryQuantity] = useState<number | null>(
-    currentVariant?.inventoryQuantity ?? null
+    currentVariant?.inventoryQuantity ?? null,
   );
 
   const params = {
@@ -82,7 +82,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   } = useProductReviews(product?.id as string, params);
 
   const { emit, on, off, isConnected } = useSocket(
-    `${process.env.NEXT_PUBLIC_API_URL}/store/me/product-inventory`
+    `${process.env.NEXT_PUBLIC_API_URL}/store/me/product-inventory`,
   );
 
   useEffect(() => {
@@ -99,7 +99,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
   }, [cart, currentVariant]);
 
   const currentVariantInCart = cart?.lineItems?.find(
-    (item) => item.variantId === currentVariant?.id
+    (item) => item.variantId === currentVariant?.id,
   );
 
   // Check if adding to cart would violate min/max quantity restrictions
@@ -178,24 +178,14 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     maxQuantity = Math.min(maxQuantity, remainingAllowed);
   }
 
-  // Debug logging
-  console.log("Debug quantity calculation:", {
-    inventoryQuantity,
-    currentVariantInCart: currentVariantInCart?.quantity,
-    maxQuantity,
-    currentVariant: currentVariant?.id,
-  });
-
   // Generate quantity options based on available stock
   const quantityOptions = Array.from(
     { length: Math.min(Math.max(maxQuantity, 1), 10) },
-    (_, i) => i + 1
+    (_, i) => i + 1,
   ).map((option) => ({
     value: option.toString(),
     label: option.toString(),
   }));
-
-  console.log("Generated quantity options:", quantityOptions);
 
   // Ensure quantity options always has at least one option for UI consistency
   const safeQuantityOptions =
@@ -286,18 +276,18 @@ const ProductDetail: FC<ProductDetailProps> = () => {
       <div className="flex gap-2 px-3 flex-col h-full ">
         <div className="flex flex-col gap-2">
           <div className="flex items-center gap-2 overflow-hidden">
-            {isPriceLoading ? (
+            {/*{isPriceLoading ? (
               <div className="flex items-center gap-2 w-full">
                 <Skeleton height={32} width="80%" />
                 <Skeleton height={24} width={50} radius="xl" />
               </div>
-            ) : (
-              <Tooltip label={product?.title} multiline withArrow>
-                <h1 className="text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help mt-4 lg:mt-0">
-                  {product?.title}
-                </h1>
-              </Tooltip>
-            )}
+            ) : (*/}
+            <Tooltip label={product?.title} multiline withArrow>
+              <h1 className="text-2xl font-bold max-w-[90%] line-clamp-3 cursor-help mt-4 lg:mt-0">
+                {product?.title}
+              </h1>
+            </Tooltip>
+            {/*)}*/}
           </div>
           <div className="flex items-center gap-2">
             {isReviewsLoading ? (
@@ -347,34 +337,28 @@ const ProductDetail: FC<ProductDetailProps> = () => {
             )}
           </div>
         </div>
-        {isReviewsLoading ? (
-          <div className="flex items-center gap-2">
-            <div className="flex items-center gap-1 group">
-              <Skeleton height={20} width={100} />
-              <Skeleton height={16} width={40} />
-              <Skeleton height={16} width={80} />
-            </div>
+        {product?.subtitle && (
+          <div>
+            <p className="text-sm">{product.subtitle}</p>
           </div>
-        ) : (
-          product?.tags &&
-          product.tags.length > 0 && (
-            <div className="w-full flex flex-wrap gap-2 mt-1 max-w-[80%]">
-              {product.tags.slice(0, 3).map((tag, index) => (
-                <div
-                  key={`tags--${index}`}
-                  className="flex items-center gap-2  text-green-800 text-sm font-medium mb-1"
-                >
-                  <Image
-                    src="/images/svg/ok.svg"
-                    alt="ok icon"
-                    width={16}
-                    height={16}
-                  />
-                  {tag.tag.title}
-                </div>
-              ))}
-            </div>
-          )
+        )}
+        {product?.tags && product.tags.length > 0 && (
+          <div className="w-full flex flex-wrap gap-2 mt-1 max-w-[80%]">
+            {product.tags.slice(0, 3).map((tag, index) => (
+              <div
+                key={`tags--${index}`}
+                className="flex items-center gap-2  text-green-800 text-sm font-medium mb-1"
+              >
+                <Image
+                  src="/images/svg/ok.svg"
+                  alt="ok icon"
+                  width={16}
+                  height={16}
+                />
+                {tag.tag.title}
+              </div>
+            ))}
+          </div>
         )}
 
         <div className="flex max-w-md flex-col gap-2">
