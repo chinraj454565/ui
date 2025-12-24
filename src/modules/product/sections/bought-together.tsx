@@ -4,7 +4,7 @@ import { useState, type FC } from "react"
 import { default as DSwiper } from "swiper"
 import { Controller, Navigation } from "swiper/modules"
 import CustomSwiper from "@/modules/common/components/custom-swiper" // Import your CustomSwiper
-import useSimilarProducts from "../queries/use-similarProduct"
+import useFrequentlyBoughtTogether from "../queries/use-frequently-bought-together"
 import HorizontalSearchCard from "@/modules/search/components/vertical-search-card"
 import ProductHorizontalCard from "@/modules/common/components/product-horizontal-card/product-card"
 import { buttonColors } from "@/components/data/bg-color"
@@ -18,7 +18,7 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
     useState<DSwiper | null>(null)
   const [swiper, setSwiper] = useState<DSwiper | null>(null)
 
-  const { data, isLoading } = useSimilarProducts(productId)
+  const { data, isLoading } = useFrequentlyBoughtTogether(productId, 1, 10)
   const products = data?.data?.data || []
 
   return (
@@ -28,7 +28,7 @@ const SimilarProducts: FC<SimilarProductsProps> = ({ productId }) => {
       ) : (
         products &&
         products.length > 0 && (
-          <h2 className='text-xl font-bold mt-5'>Similar Products</h2>
+          <h2 className='text-xl font-bold mt-5'>Frequently Bought Together</h2>
         )
       )}
 

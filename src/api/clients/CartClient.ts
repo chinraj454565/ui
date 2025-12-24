@@ -47,7 +47,7 @@ export class CartClient extends CrudClient<ICart> {
     }
     console.log(
       "CartClient.getCartStockStatus - Checking stock status for cart:",
-      id
+      id,
     );
     return this.get<{
       status: {
@@ -104,7 +104,7 @@ export class CartClient extends CrudClient<ICart> {
   async updateCartItemQuantityById(
     id: string,
     lineId: string,
-    quantity: number
+    quantity: number,
   ) {
     return this.put<ICart>(`/${id}/line-items/${lineId}`, { quantity });
   }
@@ -114,7 +114,7 @@ export class CartClient extends CrudClient<ICart> {
       "CartClient.updateCartById - Updating cart:",
       id,
       "with data:",
-      data
+      data,
     );
     if (!id || id === "undefined") {
       console.error("CartClient.updateCartById - Invalid cart ID:", id);
@@ -123,7 +123,7 @@ export class CartClient extends CrudClient<ICart> {
     const response = await this.put<ICart>(`/${id}`, data);
     console.log(
       "CartClient.updateCartById - Response:",
-      response.data?.data?.id
+      response.data?.data?.id,
     );
     return response;
   }
@@ -137,7 +137,7 @@ export class CartClient extends CrudClient<ICart> {
 
   async addLineItem(
     cartId: string,
-    data: { variantId: string; quantity: number; productId: string }
+    data: { variantId: string; quantity: number; productId: string },
   ) {
     return this.post<ICart>(`/${cartId}/line-items`, data);
   }
@@ -149,7 +149,7 @@ export class CartClient extends CrudClient<ICart> {
       referral?: string;
       userAgent?: string;
       source?: string;
-    }
+    },
   ) {
     return this.post<ICart & { paymentUrl: string }>(`/${cartId}/complete`, {
       ...data,
@@ -180,6 +180,19 @@ export class CartClient extends CrudClient<ICart> {
     }>(`/${cartId}/eligible-coupons`, {
       headers: {
         "x-platform": "web",
+      },
+    });
+  }
+
+  async getBestPairedTogether(
+    cartId: string,
+    page: number = 1,
+    limit: number = 10,
+  ) {
+    return this.get<any>(`/${cartId}/best-paired`, {
+      params: {
+        page,
+        limit,
       },
     });
   }
