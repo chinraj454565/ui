@@ -40,16 +40,14 @@ import { useProductReviews } from "@/modules/product-review/queries/use-product-
 import Image from "next/image";
 import RewardPointsDisplay from "./reward-points";
 import ProductDescription from "./product-description";
+import ApplicableCoupons from "./applicable-coupons";
 
 interface ProductDetailProps {}
 
 const ProductDetail: FC<ProductDetailProps> = () => {
   const { product } = useProduct();
-  const { customer } = useSession();
   const [quantity, setQuantity] = useState(1);
   const { addItemToCart, cart } = useCart();
-
-  const { title } = useStoreSetting();
 
   const [wishlistCount, setWishlistCount] = useState<number>(
     product?._count?.lists || 0,
@@ -75,11 +73,7 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     sort: "",
   };
 
-  const {
-    reviews,
-    isLoading: isLoadingReviews,
-    meta,
-  } = useProductReviews(product?.id as string, params);
+  const { reviews } = useProductReviews(product?.id as string, params);
 
   const { emit, on, off, isConnected } = useSocket(
     `${process.env.NEXT_PUBLIC_API_URL}/store/me/product-inventory`,
@@ -237,39 +231,8 @@ const ProductDetail: FC<ProductDetailProps> = () => {
     });
   };
 
-  const InfoBox = ({
-    description,
-    icon,
-  }: {
-    description: string;
-    icon: React.ReactNode;
-  }) => (
-    <Card
-      shadow="sm"
-      padding="sm"
-      withBorder
-      style={{
-        flex: 1,
-        maxWidth: "300px",
-        display: "flex",
-        padding: "18px 7px",
-        alignItems: "center",
-        textAlign: "center",
-      }}
-    >
-      <div style={{ marginBottom: "12px", color: "#AE235B", fontSize: "22px" }}>
-        {icon}
-      </div>
-      <Text size="sm" c="dimmed">
-        {description}
-      </Text>
-    </Card>
-  );
-
-  const isInventoryLoading = !currentVariant || isShowStockQuantityLoading;
   const isPriceLoading = !currentVariant;
   const isReviewsLoading = isLoading || !product?.id;
-  const isLovesCountLoading = !product?._count;
 
   return (
     <>
@@ -380,128 +343,10 @@ const ProductDetail: FC<ProductDetailProps> = () => {
           amount={currentVariant?.currentPrice ?? 0}
           checkMinCartTotal={false}
         />
-        <Divider className="my-3" />
+        <Divider className="mt-3" />
 
-        {/* {isInventoryLoading ? (
-        <div className='flex items-center gap-2'>
-          <Skeleton height={16} width={16} radius='xl' />
-          <Skeleton height={16} width={80} />
-        </div>
-      ) : (inventoryQuantity || 0) > 0 ? (
-        <div className='flex items-center text-green-600 text-sm gap-2'>
-          <LuCheck />
-          {showStockQuantityData?.data?.data?.value === "true"
-            ? `${currentVariant?.inventoryQuantity} in stock`
-            : "In stock"}
-        </div>
-      ) : (
-        <div className='flex items-center gap-2 text-red-500 text-sm'>
-          <LuX />
-          Sold out
-        </div>
-      )} */}
-
-        {/* Desktop View Cart Button */}
-        {/* <div className='md:flex items-center justify-between hidden'>
-        <div className='flex flex-col flex-1 max-w-md gap-2'>
-          <div className='flex w-full gap-2'>
-            {isInventoryLoading ? (
-              <div className='flex w-full gap-2'>
-                <div className='flex flex-1'>
-                  <Skeleton height={40} width={65} className='rounded-l-full' />
-                  <Skeleton
-                    height={40}
-                    width='100%'
-                    className='rounded-r-full'
-                  />
-                </div>
-                <Skeleton height={40} width={120} className='rounded-full' />
-              </div>
-            ) : (
-              <>
-                {!isOutOfStock && product?.handle && (
-                  <div className='w-[130px]'>
-                    <BuyNow
-                      handler={product.handle}
-                      size='lg'
-                      className='text-center uppercase tracking-wide font-normal text-sm'
-                    />
-                  </div>
-                )}
-
-                <div className='flex flex-1'>
-                  <NativeSelect
-                    classNames={{
-                      wrapper: "h-full",
-                      input: `h-full rounded-none rounded-l-full w-[65px] pl-[15px] text-white disabled:cursor-not-allowed ${
-                        isOutOfStock
-                          ? "bg-gray-100 text-gray-500"
-                          : "bg-[#AE235B] hover:bg-[#77183E]"
-                      }`,
-                    }}
-                    rightSection={
-                      <IoChevronDown
-                        className={`w-5 h-5 ${
-                          isOutOfStock ? "text-gray-500" : "text-white"
-                        }`}
-                      />
-                    }
-                    rightSectionWidth={30}
-                    variant='unstyled'
-                    value={quantity}
-                    onChange={(event) => setQuantity(event.currentTarget.value)}
-                    data={safeQuantityOptions}
-                    disabled={isOutOfStock || isAddToCartDisabled}
-                  />
-
-                  <Divider orientation='vertical' />
-
-                  {isOutOfStock ? (
-                    <Button
-                      disabled
-                      variant='light'
-                      size='lg'
-                      className='w-full rounded-r-full bg-gray-100 text-gray-500 border-none cursor-not-allowed'
-                    >
-                      Sold out
-                    </Button>
-                  ) : (
-                    <Button
-                      onClick={handleAddToBasket}
-                      size='lg'
-                      className='w-full rounded-r-full text-left uppercase tracking-wide font-normal text-sm'
-                      color='primary'
-                      disabled={isAddToCartDisabled}
-                    >
-                      Add to Basket
-                    </Button>
-                  )}
-                </div>
-              </>
-            )}
-          </div>
-
-          {!isInventoryLoading &&
-            isOutOfStock &&
-            customer?.email &&
-            currentVariant?.id && (
-              <NotifyMeButton
-                email={customer.email}
-                variantId={currentVariant.id}
-              />
-            )}
-        </div>
-
-        {isPriceLoading ? (
-          <Skeleton height={40} width={40} radius='xl' />
-        ) : (
-          <ProductDetailWishlist
-            variantId={currentVariant?.id as string}
-            wishlistCount={wishlistCount}
-            setWishlistCount={setWishlistCount}
-          />
-        )}
-      </div> */}
+        {/* Available Offers Section */}
+        {product?.id && <ApplicableCoupons productId={product.id} />}
 
         <div className="flex w-full gap-4 items-center">
           {/* Quantity Selector */}

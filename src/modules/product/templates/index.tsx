@@ -9,6 +9,7 @@ import ProductDescription from "../components/product-description";
 import ProductDetail from "../components/product-detail";
 import ProductImages from "../components/product-images";
 import ProductProvider from "../provider/product-provider";
+
 import AboutBrand from "../sections/about-brand";
 import RelatedContent from "../sections/related-content";
 import SimilarProducts from "../sections/bought-together";
@@ -65,7 +66,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
       content_name: product?.title,
       content_type: "product",
       product_category: product?.productCategories?.map(
-        (cat) => cat.category?.name
+        (cat) => cat.category?.name,
       ),
 
       stock_status: product?.variants?.[0]?.inventoryQuantity
@@ -99,7 +100,7 @@ const ProductTemplate: FC<ProductTemplateProps> = ({ handler, product }) => {
                 href={item.disabled ? "#" : item.href}
                 className={cn(
                   "text-xs whitespace-nowrap md:whitespace-normal break-words md:break-words max-w-full md:max-w-[95%] text-ellipsis leading-snug line-clamp-3",
-                  item.disabled ? "text-gray-500 hover:no-underline" : ""
+                  item.disabled ? "text-gray-500 hover:no-underline" : "",
                 )}
               >
                 {item.label}
