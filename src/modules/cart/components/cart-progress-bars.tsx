@@ -1,31 +1,24 @@
 import { Box } from "@mantine/core";
 import { FC } from "react";
 import { useCart } from "../providers/CartProvider";
-import GiftProgress from "./gift-progress";
+import GiftProgressBar from "./gift-progress-bar";
 import ShippingProgress from "./shipping-progress";
 
 const CartProgressBars: FC = () => {
   const { cart, progress } = useCart();
 
-  console.log(progress);
-
-  // Only show progress bars if cart has items and progress data is available
-  if (!cart?.subtotal || cart?.subtotal <= 0 || !progress) {
+  // Only show progress bars if cart has items
+  if (!cart?.subtotal || cart?.subtotal <= 0) {
     return null;
   }
 
   return (
     <Box>
-      {/* Gift Progress - Only show if there are gift tiers configured */}
-      {progress.giftProgress && progress.giftProgress?.allTiers?.length > 0 && (
-        <GiftProgress
-          giftProgress={progress.giftProgress}
-          cartSubtotal={cart.subtotal}
-        />
-      )}
+      {/* Gift Progress Bar - Animated component */}
+      <GiftProgressBar />
 
-      {/* Shipping Progress - Always show */}
-      {/*{progress.shippingProgress && (
+      {/* Shipping Progress - Uncomment if needed */}
+      {/*{progress?.shippingProgress && (
         <ShippingProgress shippingProgress={progress.shippingProgress} />
       )}*/}
     </Box>
