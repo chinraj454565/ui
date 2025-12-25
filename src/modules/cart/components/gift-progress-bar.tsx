@@ -3,78 +3,98 @@ import { FaGift } from "react-icons/fa";
 import Image from "next/image";
 import { motion } from "motion/react";
 import { useCart } from "../providers/CartProvider";
-import { useGiftProgress, GiftMilestone } from "../queries/use-gift-progress";
+import { useCartProgress } from "../queries/use-cart-progress";
 import useSetting from "@/modules/store-settings/queries/use-settings";
 
 const GiftProgressBar = () => {
   const { cart } = useCart();
-  const { data: giftProgress, isLoading } = useGiftProgress(cart?.id);
-  const { data: showGiftProgressSetting } = useSetting({
-    key: "show_gift_progress_bar",
-  });
+  const { data: progressData, isLoading } = useCartProgress(cart?.id);
+  const { data: showGiftProgressSetting, isLoading: isLoadingSetting } =
+    useSetting({
+      key: "show_gift_progress_bar",
+    });
 
   const isEnabled = showGiftProgressSetting?.data?.data?.value === "true";
 
-  // Don't render if disabled, loading, or no milestones
-  if (!isEnabled || isLoading || !giftProgress?.milestones?.length) {
+  // Debug logging
+  console.log("GiftProgressBar Debug:", {
+    cartId: cart?.id,
+    isEnabled,
+    isLoading,
+    isLoadingSetting,
+    hasProgressData: !!progressData,
+    hasGiftProgress: !!progressData?.giftProgress,
+    allTiersLength: progressData?.giftProgress?.allTiers?.length,
+    progressData: progressData?.giftProgress,
+  });
+
+  // Don't render if settings are still loading
+  if (isLoadingSetting) {
     return null;
   }
 
-  const { milestones } = giftProgress;
+  // Don't render if disabled
+  if (!isEnabled) {
+    console.log("Gift progress bar is disabled in settings");
+    return null;
+  }
+
+  // Don't render if no gift progress data
+  if (!progressData?.giftProgress?.allTiers?.length) {
+    console.log("No gift tiers available");
+    return null;
+  }
+
+  const { giftProgress } = progressData;
+  const { allTiers } = giftProgress;
+
   // Use local cart subtotal for instant updates without refetching
   const currentCartValue = cart?.subtotal ?? 0;
 
   // Calculate progress percentage for the bar
   const getProgressPercentage = () => {
-    if (milestones.length === 0) return 0;
+    if (allTiers.length === 0) return 0;
 
-    const lastMilestone = milestones[milestones.length - 1];
-    if (currentCartValue >= lastMilestone.minCartValue) return 100;
+    const lastTier = allTiers[allTiers.length - 1];
+    if (currentCartValue >= lastTier.threshold) return 100;
 
-    // Find current position between milestones
-    for (let i = 0; i < milestones.length; i++) {
-      const milestone = milestones[i];
-      if (currentCartValue < milestone.minCartValue) {
+    // Find current position between tiers
+    for (let i = 0; i < allTiers.length; i++) {
+      const tier = allTiers[i];
+      if (currentCartValue < tier.threshold) {
         if (i === 0) {
           return (
-            (currentCartValue / milestone.minCartValue) *
-            (100 / milestones.length) *
-            0.5
+            (currentCartValue / tier.threshold) * (100 / allTiers.length) * 0.5
           );
         }
-        const prevMilestone = milestones[i - 1];
-        const segmentStart = (i / milestones.length) * 100;
+        const prevTier = allTiers[i - 1];
+        const segmentStart = (i / allTiers.length) * 100;
         const segmentProgress =
-          ((currentCartValue - prevMilestone.minCartValue) /
-            (milestone.minCartValue - prevMilestone.minCartValue)) *
-          (100 / milestones.length);
+          ((currentCartValue - prevTier.threshold) /
+            (tier.threshold - prevTier.threshold)) *
+          (100 / allTiers.length);
         return segmentStart + segmentProgress * 0.5;
       }
     }
     return 100;
   };
 
-  // Check if a milestone is achieved based on local cart value
-  const isMilestoneAchieved = (milestone: GiftMilestone) => {
-    return currentCartValue >= milestone.minCartValue;
+  // Check if a tier is achieved based on local cart value
+  const isTierAchieved = (threshold: number) => {
+    return currentCartValue >= threshold;
   };
 
-  // Calculate fill percentage for each milestone icon
-  const getMilestoneFillPercentage = (
-    milestone: GiftMilestone,
-    index: number,
-  ) => {
-    if (isMilestoneAchieved(milestone)) return 100;
+  // Calculate fill percentage for each tier icon
+  const getTierFillPercentage = (tier: (typeof allTiers)[0], index: number) => {
+    if (isTierAchieved(tier.threshold)) return 100;
 
-    const prevMilestoneValue =
-      index > 0 ? milestones[index - 1].minCartValue : 0;
+    const prevTierValue = index > 0 ? allTiers[index - 1].threshold : 0;
 
-    if (currentCartValue <= prevMilestoneValue) return 0;
-    if (currentCartValue >= milestone.minCartValue) return 100;
+    if (currentCartValue <= prevTierValue) return 0;
+    if (currentCartValue >= tier.threshold) return 100;
 
     const progress =
-      (currentCartValue - prevMilestoneValue) /
-      (milestone.minCartValue - prevMilestoneValue);
+      (currentCartValue - prevTierValue) / (tier.threshold - prevTierValue);
     return Math.min(100, Math.max(0, progress * 100));
   };
 
@@ -96,13 +116,13 @@ const GiftProgressBar = () => {
           aria-label="Gift progress"
         />
 
-        {milestones.map((milestone, index) => (
-          <MilestoneMarker
-            key={milestone.id}
-            milestone={milestone}
-            isLast={index === milestones.length - 1}
-            fillPercentage={getMilestoneFillPercentage(milestone, index)}
-            isAchieved={isMilestoneAchieved(milestone)}
+        {allTiers.map((tier, index) => (
+          <TierMarker
+            key={tier.threshold}
+            tier={tier}
+            isLast={index === allTiers.length - 1}
+            fillPercentage={getTierFillPercentage(tier, index)}
+            isAchieved={isTierAchieved(tier.threshold)}
           />
         ))}
       </div>
@@ -110,20 +130,28 @@ const GiftProgressBar = () => {
   );
 };
 
-interface MilestoneMarkerProps {
-  milestone: GiftMilestone;
+interface TierMarkerProps {
+  tier: {
+    threshold: number;
+    products: Array<{
+      id: string;
+      title: string;
+      thumbnail: string;
+    }>;
+    achieved: boolean;
+  };
   isLast: boolean;
   fillPercentage: number;
   isAchieved: boolean;
 }
 
-const MilestoneMarker = ({
-  milestone,
+const TierMarker = ({
+  tier,
   isLast,
   fillPercentage,
   isAchieved,
-}: MilestoneMarkerProps) => {
-  const { minCartValue, name, giftProducts } = milestone;
+}: TierMarkerProps) => {
+  const { threshold, products } = tier;
 
   // Format price for display
   const formatPrice = (price: number) => {
@@ -132,9 +160,9 @@ const MilestoneMarker = ({
 
   // Get description text
   const getDescription = () => {
-    if (giftProducts.length === 0) return name;
-    if (giftProducts.length === 1) return "1 Free gift";
-    return `${giftProducts.length} Free gifts`;
+    if (products.length === 0) return "25% Discount";
+    if (products.length === 1) return "1 Free gift";
+    return `${products.length} Free gift`;
   };
 
   return (
@@ -165,7 +193,7 @@ const MilestoneMarker = ({
             <FaGift />
           </motion.div>
         </div>
-        {/* Checkmark for achieved milestones */}
+        {/* Checkmark for achieved tiers */}
         {isAchieved && (
           <motion.div
             className="absolute -top-1 -right-1 rounded-full"
@@ -183,7 +211,7 @@ const MilestoneMarker = ({
         )}
       </div>
       <p className="mt-2 text-sm font-medium text-gray-800">
-        Shop for {formatPrice(minCartValue)}
+        Shop for {formatPrice(threshold)}
       </p>
       <p className="text-xs text-gray-400">{getDescription()}</p>
     </div>
