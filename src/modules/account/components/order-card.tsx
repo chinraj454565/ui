@@ -10,6 +10,7 @@ import { IoChevronDown } from "react-icons/io5";
 import { toast } from "react-toastify";
 import { useCancelOrderMutation } from "../mutations/use-cancel-order";
 import { useMakePaymentOrderMutation } from "../mutations/use-make-payment-order";
+import { useReturnSettings } from "../queries/use-return-settings";
 import OrderProductCard from "./order-history-product-card";
 
 interface OrderCardProps {
@@ -21,7 +22,50 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
   const [opened, { open, close }] = useDisclosure(false);
   const cancelOrderMutation = useCancelOrderMutation();
   const makePaymentOrderMutation = useMakePaymentOrderMutation();
+  const { data: returnSettings } = useReturnSettings();
   const router = useRouter();
+
+  const isReturnEligible = () => {
+    if (!returnSettings?.enabled) return false;
+
+    if (
+      order.status !== OrderStatus.COMPLETED &&
+      order.status !== OrderStatus.DELIVERED
+    ) {
+      return false;
+    }
+
+    const referenceDate =
+      returnSettings.allowReturnDaysFrom === "delivery_date"
+        ? order.deliveredAt
+        : order.paidAt || order.createdAt;
+
+    if (!referenceDate) return false;
+
+    const daysSinceReference = dayjs().diff(dayjs(referenceDate), "day");
+    return daysSinceReference <= returnSettings.allowReturnDays;
+  };
+
+  const isReturnStatus =
+    order.status === OrderStatus.RETURN_REQUESTED ||
+    order.status === OrderStatus.RETURN_APPROVED ||
+    order.status === OrderStatus.RETURN_INITIATED ||
+    order.status === OrderStatus.RETURNED;
+
+  const getReturnStatusColor = () => {
+    switch (order.status) {
+      case OrderStatus.RETURN_REQUESTED:
+        return "yellow";
+      case OrderStatus.RETURN_APPROVED:
+        return "blue";
+      case OrderStatus.RETURN_INITIATED:
+        return "cyan";
+      case OrderStatus.RETURNED:
+        return "green";
+      default:
+        return "gray";
+    }
+  };
 
   const handleRetryPayment = () => {
     makePaymentOrderMutation.mutate(order.id, {
@@ -114,13 +158,21 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
       <Card.Section className="p-3">
         <div className="flex flex-col lg:flex-row gap-3 justify-between lg:items-center">
           <div>
-            <p className="text-base font-bold">
-              {order.deliveredAt && order.status === OrderStatus.DELIVERED
-                ? `Delivered on ${dayjs(order.deliveredAt).format(
-                    "DD-MMM-YYYY"
-                  )}`
-                : order.status.replace("_", " ")}
-            </p>
+            <div className="flex items-center gap-2 mb-1">
+              <p className="text-base font-bold">
+                {order.deliveredAt &&
+                (order.status === OrderStatus.DELIVERED || isReturnStatus)
+                  ? `Delivered on ${dayjs(order.deliveredAt).format(
+                      "DD-MMM-YYYY",
+                    )}`
+                  : order.status.split("_").join(" ")}
+              </p>
+              {isReturnStatus && (
+                <Badge variant="light" color={getReturnStatusColor()}>
+                  {order.status.split("_").join(" ")}
+                </Badge>
+              )}
+            </div>
             <p className="text-sm">
               Package{" "}
               {order.deliveredAt && order.status === OrderStatus.DELIVERED
@@ -137,25 +189,25 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                   order.payments?.method === "cashOnDelivery"
                     ? "yellow"
                     : order.payments?.status === PaymentStatus.PAID
-                    ? "green"
-                    : order.payments?.status === PaymentStatus.PENDING
-                    ? "yellow"
-                    : order.payments?.status === PaymentStatus.REFUNDED
-                    ? "blue"
-                    : "gray"
+                      ? "green"
+                      : order.payments?.status === PaymentStatus.PENDING
+                        ? "yellow"
+                        : order.payments?.status === PaymentStatus.REFUNDED
+                          ? "blue"
+                          : "gray"
                 }
               >
                 {order.payments?.method === "cashOnDelivery"
                   ? "COD"
                   : order.payments?.status === PaymentStatus.PAID
-                  ? "Paid"
-                  : order.payments?.status === PaymentStatus.PENDING
-                  ? "Payment Pending"
-                  : order.payments?.status === PaymentStatus.FAILED
-                  ? "Payment Failed"
-                  : order.payments?.status === PaymentStatus.REFUNDED
-                  ? "Refunded"
-                  : null}
+                    ? "Paid"
+                    : order.payments?.status === PaymentStatus.PENDING
+                      ? "Payment Pending"
+                      : order.payments?.status === PaymentStatus.FAILED
+                        ? "Payment Failed"
+                        : order.payments?.status === PaymentStatus.REFUNDED
+                          ? "Refunded"
+                          : null}
               </Badge>
 
               {order.payments?.status !== PaymentStatus.PAID &&
@@ -174,7 +226,7 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
           )}
 
           <div className="flex gap-2 w-[230px]">
-            {order.status !== OrderStatus.CANCELLED && (
+            {!isReturnStatus && order.status !== OrderStatus.CANCELLED && (
               <Button
                 component={Link}
                 href="https://track.beautybarn.in/"
@@ -186,7 +238,8 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                 Track Order
               </Button>
             )}
-            {order.status !== OrderStatus.CANCELLED &&
+            {!isReturnStatus &&
+              order.status !== OrderStatus.CANCELLED &&
               order.payments?.status !== PaymentStatus.PAID && (
                 <Button
                   onClick={() =>
@@ -208,6 +261,18 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                   Cancel Order
                 </Button>
               )}
+            {isReturnEligible() && !isReturnStatus && (
+              <Button
+                component={Link}
+                href={`/account/orders/${order.id}/return`}
+                variant="outline"
+                color="orange"
+                fullWidth
+                size="xs"
+              >
+                Return Order
+              </Button>
+            )}
             {order.status === OrderStatus.CANCELLED && (
               <Button
                 variant="outline"
