@@ -3,11 +3,10 @@
 import { IOrder, IReturnSettings } from "@/modules/types/order";
 import { Button } from "@mantine/core";
 import { useRouter } from "next/navigation";
-import { type FC } from "react";
+import { type FC, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useCreateReturnRequest } from "../../mutations/use-create-return-request";
 import { ReturnAttachmentsUpload } from "../../components/return-attachments-upload";
-import { ReturnItemsSelection } from "../../components/return-items-selection";
 import { ReturnReasonForm } from "./return-reason-form";
 import { ReturnFormData } from "./types";
 
@@ -23,36 +22,39 @@ export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
   const router = useRouter();
   const createReturnMutation = useCreateReturnRequest();
 
+  // Automatically include all order items with their full quantities
+  const defaultItems = useMemo(
+    () =>
+      order.orderItems.map((item) => ({
+        orderItemId: item.id,
+        quantity: item.quantity,
+      })),
+    [order.orderItems]
+  );
+
   const {
     control,
     handleSubmit,
     formState: { errors },
-    watch,
   } = useForm<ReturnFormData>({
     defaultValues: {
       orderId: order.id,
       reason: "",
       reasonCategory: "",
       comments: "",
-      items: [],
+      items: defaultItems,
       attachments: [],
     },
   });
 
-  const selectedItems = watch("items");
-
   const handleFormSubmit = (data: ReturnFormData) => {
-    if (data.items.length === 0) {
-      return;
-    }
-
     createReturnMutation.mutate(
       {
         orderId: data.orderId,
         reason: data.reason,
         reasonCategory: data.reasonCategory,
         comments: data.comments,
-        items: data.items,
+        items: defaultItems,
         attachments: data.attachments,
       },
       {
@@ -71,13 +73,7 @@ export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
   };
 
   return (
-    <form onSubmit={handleSubmit(handleFormSubmit)}>
-      <ReturnItemsSelection
-        orderItems={order.orderItems}
-        control={control}
-        selectedItemsCount={selectedItems.length}
-      />
-
+    <form onSubmit={handleSubmit(handleFormSubmit)} className="mt-6">
       <ReturnReasonForm
         control={control}
         errors={errors}
@@ -86,7 +82,7 @@ export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
 
       <ReturnAttachmentsUpload control={control} />
 
-      <div className="flex gap-3 justify-end">
+      <div className="flex gap-3 justify-end mt-6">
         <Button
           variant="outline"
           onClick={handleCancel}
@@ -94,11 +90,7 @@ export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
         >
           Cancel
         </Button>
-        <Button
-          type="submit"
-          loading={createReturnMutation.isPending}
-          disabled={selectedItems.length === 0}
-        >
+        <Button type="submit" loading={createReturnMutation.isPending}>
           Submit Return Request
         </Button>
       </div>

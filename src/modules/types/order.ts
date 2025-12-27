@@ -151,6 +151,7 @@ export interface IOrder {
   shippingAddress?: IOrderAddress;
   billingAddress?: IOrderAddress;
   orderItems: IOrderItem[];
+  returnOrders?: IOrderReturnSummary[];
 
   // Timestamps
   deliveredAt?: Date;
@@ -193,6 +194,16 @@ export enum ReturnOrderStatus {
   INITIATED = "INITIATED",
   COMPLETED = "COMPLETED",
   CANCELLED = "CANCELLED",
+}
+
+export interface IOrderReturnSummary {
+  id: string;
+  status: ReturnOrderStatus;
+  reason: string;
+  requestedAt: Date;
+  approvedAt?: Date;
+  rejectedAt?: Date;
+  cancelledAt?: Date;
 }
 
 export interface IReturnOrderItem {

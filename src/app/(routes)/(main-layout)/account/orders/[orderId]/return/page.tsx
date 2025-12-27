@@ -1,4 +1,4 @@
-import ReturnOrderTemplate from "@/modules/account/templates/return-order-form";
+import ReturnOrderTemplate from "@/modules/account/templates/return-order";
 import type { FC } from "react";
 
 interface ReturnOrderPageProps {

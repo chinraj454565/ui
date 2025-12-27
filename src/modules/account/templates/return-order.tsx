@@ -9,6 +9,10 @@ import { IoArrowBack } from "react-icons/io5";
 import { ReturnOrderForm } from "../forms/return-order";
 import { useReturnEligibility } from "../forms/return-order";
 import { ReturnOrderInfo } from "../components/return-order-info";
+import OrderCard from "../components/order-card";
+import { useReturnByOrderId } from "../queries/use-return-by-order-id";
+import { ReturnRequestDetails } from "../components/return-request-details";
+import Link from "next/link";
 
 interface ReturnOrderTemplateProps {
   orderId: string;
@@ -19,6 +23,8 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
   const { data: orderResponse, isLoading: isOrderLoading } = useOrder(orderId);
   const { data: returnSettings, isLoading: isSettingsLoading } =
     useReturnSettings();
+  const { data: existingReturn, isLoading: isReturnLoading } =
+    useReturnByOrderId(orderId);
 
   const order = orderResponse?.data?.data;
 
@@ -27,7 +33,7 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
     returnSettings,
   });
 
-  if (isOrderLoading || isSettingsLoading) {
+  if (isOrderLoading || isSettingsLoading || isReturnLoading) {
     return (
       <div className="space-y-4">
         <Skeleton height={40} />
@@ -39,7 +45,7 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
 
   if (!order) {
     return (
-      <Alert color="red" title="Order Not Found">
+      <Alert color="pink" title="Order Not Found">
         The order you are trying to return could not be found.
       </Alert>
     );
@@ -68,8 +74,9 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
       <Breadcrumbs className="my-5">
         {breadcrumbItems.map((item) => (
           <Anchor
+            component={Link}
             key={item.title}
-            href={item.href}
+            href={item.href ?? "#"}
             className={!item.href ? "text-gray-500" : ""}
           >
             {item.title}
@@ -88,17 +95,51 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
         <h1 className="text-2xl font-bold">Return Order</h1>
       </div>
 
-      {eligibilityError && (
-        <Alert color="red" title="Not Eligible for Return" className="mb-6">
-          {eligibilityError}
-        </Alert>
+      {/* Show existing return request if it exists */}
+      {existingReturn && (
+        <>
+          <OrderCard
+            single
+            order={order}
+            showOrderActions={false}
+            showItemActions={false}
+            showDeliveryStatus={false}
+            showPaymentStatus={false}
+          />
+
+          <ReturnRequestDetails returnRequest={existingReturn} />
+        </>
       )}
 
-      {isEligible && (
+      {/* Show return form only if no existing return and eligible */}
+      {!existingReturn && (
         <>
-          <ReturnOrderInfo order={order} returnSettings={returnSettings} />
+          {eligibilityError && (
+            <Alert
+              color="pink"
+              title="Not Eligible for Return"
+              className="mb-6"
+            >
+              {eligibilityError}
+            </Alert>
+          )}
 
-          <ReturnOrderForm order={order} returnSettings={returnSettings} />
+          {isEligible && (
+            <>
+              <ReturnOrderInfo order={order} returnSettings={returnSettings} />
+
+              <OrderCard
+                single
+                order={order}
+                showOrderActions={false}
+                showItemActions={false}
+                showDeliveryStatus={false}
+                showPaymentStatus={false}
+              />
+
+              <ReturnOrderForm order={order} returnSettings={returnSettings} />
+            </>
+          )}
         </>
       )}
     </div>

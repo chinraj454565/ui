@@ -49,6 +49,16 @@ export class ReturnOrderClient extends BaseClient {
   }
 
   /**
+   * Get return request by order ID
+   */
+  async getReturnByOrderId(
+    orderId: string,
+    options?: AxiosRequestConfig,
+  ) {
+    return this.get<any>(`/order/${orderId}`, options);
+  }
+
+  /**
    * Get return request details
    */
   async getReturnDetails(
@@ -73,3 +83,5 @@ export class ReturnOrderClient extends BaseClient {
     );
   }
 }
+
+export const returnOrderClient = new ReturnOrderClient();

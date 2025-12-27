@@ -163,11 +163,11 @@ export function ImageUploadInput<T extends FieldValues>({
         }}
         withCredentials
         style={{
-          border: error ? "1px solid #ff4d4f" : "1px dashed #d9d9d9",
+          border: error ? "1px solid #ff4d4f" : "1px dashed #ff69b4",
         }}
       >
-        <p className="ant-upload-drag-icon text-primary-500">
-          <InboxOutlined className="!text-primary-500" />
+        <p className="ant-upload-drag-icon">
+          <InboxOutlined style={{ color: "#ff69b4" }} />
         </p>
         <p className="ant-upload-text">
           Click or drag images to this area to upload

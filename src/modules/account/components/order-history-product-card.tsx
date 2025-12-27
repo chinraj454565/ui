@@ -5,10 +5,17 @@ import Link from "next/link"
 import type { FC } from "react"
 
 interface OrderProductCardProps {
-  orderItem: IOrderItem
+  orderItem: IOrderItem;
+  showActions?: {
+    support?: boolean;
+    review?: boolean;
+  };
 }
 
-const OrderProductCard: FC<OrderProductCardProps> = ({ orderItem }) => {
+const OrderProductCard: FC<OrderProductCardProps> = ({
+  orderItem,
+  showActions = { support: true, review: true },
+}) => {
   return (
     <div className='flex flex-col md:flex-row gap-2 items-center justify-between'>
       <div className='flex gap-2 items-center'>
@@ -32,32 +39,36 @@ const OrderProductCard: FC<OrderProductCardProps> = ({ orderItem }) => {
           <p className='text-xs text-primary'>₹ {orderItem.unitPrice}</p>
         </div>
       </div>
-      <div className='md:w-[230px] flex flex-col lg:flex-row w-full lg:block md:space-y-2 gap-2'>
-        <Button
-          component={Link}
-          href={`https://web.whatsapp.com/send?phone=916009573246&text=Need help with order id: ${orderItem.orderId}`}
-          target='_blank'
-          variant='filled'
-          fullWidth
-          size='xs'
-        >
-          Get Product Support
-        </Button>
-        {/* <Button variant='default' fullWidth size='xs'>
-              Print Packing Slip
-            </Button> */}
-        {orderItem.product?.reviews?.length === 0 && (
-          <Button
-            component={Link}
-            href={`/product/${orderItem.product?.handle}/review`}
-            variant='default'
-            fullWidth
-            size='xs'
-          >
-            Write Product Review
-          </Button>
-        )}
-      </div>
+      {(showActions.support || showActions.review) && (
+        <div className='md:w-[230px] flex flex-col lg:flex-row w-full lg:block md:space-y-2 gap-2'>
+          {showActions.support && (
+            <Button
+              component={Link}
+              href={`https://web.whatsapp.com/send?phone=916009573246&text=Need help with order id: ${orderItem.orderId}`}
+              target='_blank'
+              variant='filled'
+              fullWidth
+              size='xs'
+            >
+              Get Product Support
+            </Button>
+          )}
+          {/* <Button variant='default' fullWidth size='xs'>
+                Print Packing Slip
+              </Button> */}
+          {showActions.review && orderItem.product?.reviews?.length === 0 && (
+            <Button
+              component={Link}
+              href={`/product/${orderItem.product?.handle}/review`}
+              variant='default'
+              fullWidth
+              size='xs'
+            >
+              Write Product Review
+            </Button>
+          )}
+        </div>
+      )}
     </div>
   )
 }
