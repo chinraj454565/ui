@@ -115,7 +115,7 @@ const OrderCard: FC<OrderCardProps> = ({
     }
   };
 
-  const getReturnStatusLabel = (status: ReturnOrderStatus) => {
+  const getReturnStatusLabel = (status: ReturnOrderStatus, completedAt?: Date | string | null) => {
     switch (status) {
       case ReturnOrderStatus.REQUESTED:
         return "Return Requested";
@@ -126,7 +126,9 @@ const OrderCard: FC<OrderCardProps> = ({
       case ReturnOrderStatus.INITIATED:
         return "Return In Progress";
       case ReturnOrderStatus.COMPLETED:
-        return "Return Completed";
+        return completedAt
+          ? `Returned on ${dayjs(completedAt).format("DD-MMM-YYYY")}`
+          : "Returned";
       case ReturnOrderStatus.CANCELLED:
         return "Return Cancelled";
       default:
@@ -241,7 +243,7 @@ const OrderCard: FC<OrderCardProps> = ({
                 </p>
                 {hasActiveReturn && activeReturn && (
                   <Badge variant="light" color={getReturnStatusColor(activeReturn.status)}>
-                    {getReturnStatusLabel(activeReturn.status)}
+                    {getReturnStatusLabel(activeReturn.status, activeReturn.completedAt)}
                   </Badge>
                 )}
               </div>

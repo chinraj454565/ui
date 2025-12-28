@@ -203,7 +203,10 @@ export interface IOrderReturnSummary {
   requestedAt: Date;
   approvedAt?: Date;
   rejectedAt?: Date;
+  initiatedAt?: Date;
+  completedAt?: Date;
   cancelledAt?: Date;
+  refundedAt?: Date;
 }
 
 export interface IReturnOrderItem {
@@ -243,6 +246,7 @@ export interface IReturnOrder {
   initiatedAt?: Date;
   completedAt?: Date;
   cancelledAt?: Date;
+  refundedAt?: Date;
   createdAt: Date;
   updatedAt: Date;
 

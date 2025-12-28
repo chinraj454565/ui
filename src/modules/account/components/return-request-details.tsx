@@ -51,7 +51,7 @@ const getStatusLabel = (status: string) => {
     case "INITIATED":
       return "In Progress";
     case "COMPLETED":
-      return "Completed";
+      return "Returned";
     case "CANCELLED":
       return "Cancelled";
     default:
@@ -112,6 +112,24 @@ export const ReturnRequestDetails: FC<ReturnRequestDetailsProps> = ({
           <Alert color="green" title="Return Approved">
             Your return request has been approved. Please follow the
             instructions sent to your email.
+          </Alert>
+        )}
+
+        {returnRequest.status === "COMPLETED" && (
+          <Alert color="teal" title="Return Completed">
+            Your return has been processed successfully
+            {returnRequest.completedAt && (
+              <> on {new Date(returnRequest.completedAt).toLocaleDateString("en-IN", {
+                day: "numeric",
+                month: "short",
+                year: "numeric",
+              })}</>
+            )}.
+            {returnRequest.refundedAt ? (
+              <> Your refund has been processed.</>
+            ) : (
+              <> Your refund is being processed.</>
+            )}
           </Alert>
         )}
 
