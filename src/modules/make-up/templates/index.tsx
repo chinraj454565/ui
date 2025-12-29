@@ -11,10 +11,14 @@ import YourSignature from "../sections/your-signature";
 import GlassSkinFinish from "../sections/glass-skin-finish";
 import EverydayMakeupTools from "../sections/everyday-make-up-tools";
 import CombosJustForYou from "../sections/combos-just-for-you";
+import CarouselDynamic from "../sections/carousel-dynamic";
+import MakeUpIntro from "../components/make-up";
 
 const MakeUpTemplate: FC = () => {
   return (
     <div className="">
+      <MakeUpIntro />
+      <CarouselDynamic />
       <TopCategorySection />
       <FanfavouriteSection />
       <OurBestseller />

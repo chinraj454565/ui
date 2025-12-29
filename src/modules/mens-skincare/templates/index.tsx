@@ -9,11 +9,15 @@ import NotSeeingResults from "../sections/quiz-section";
 import GymOrTravelEssentialSection from "../sections/gym-or-travel-essential";
 import NotSeeingResults2 from "../sections/quiz-section2";
 import FeaturedBrandsSection from "../sections/featured-brands";
+import CarouselDynamic from "../sections/carousel-dynamic";
+import MensSkinCareIntro from "../components/mens-skincare-intro";
 
 
 const MensSkincareTemplate: FC = () => {
   return (
     <div className="">
+      <MensSkinCareIntro />
+      <CarouselDynamic />
       <TopCategorySection />
       <Popular />
       <BudgetFriendlySection />

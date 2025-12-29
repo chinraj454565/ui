@@ -8,12 +8,16 @@ export interface IDynamicLink {
   text?: string;
   metadata?: Record<string, any>;
 }
-
+export interface IDynamicLinkGroupMetadata {
+  pageTitle?: string;
+  description?: string;
+}
 export interface IDynamicLinkGroup {
   id: string;
   slug: string;
   title: string;
   links: IDynamicLink[];
+   metadata?: IDynamicLinkGroupMetadata;
 }
 
 export class DynamicLinkClient extends BaseClient {

@@ -15,10 +15,10 @@ const MakeUpBannerPage: FC = async () => {
 
   return (
     <>
-      <CategoryDetail handle={handler} />
+      {/* <CategoryDetail handle={handler} />
       {Array?.isArray(banner) && banner?.length > 0 && (
         <CategoryBanner banner={banner ?? []} />
-      )}
+      )} */}
       <MakeUpTemplate />
     </>
   );

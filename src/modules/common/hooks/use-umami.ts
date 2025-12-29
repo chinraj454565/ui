@@ -1,4 +1,5 @@
-import { useSession } from "@/modules/auth/queries/use-session";
+ 
+import { useSession } from "@/modules/auth/queries/use-session"; 
 import { ILineItem } from "@/modules/types/cart";
 import { IProduct } from "@/modules/types/product";
 import { useEffect, useState, useCallback } from "react";
@@ -21,7 +22,8 @@ export function useUmami() {
   const [umamiInstance, setUmamiInstance] = useState<UmamiInstance | null>(
     null
   );
-  const { customer } = useSession();
+  // const { customer } = useSession();
+const { customer, isAuthenticated } = useSession();
 
   useEffect(() => {
     // Guard clause for non-browser environments
@@ -48,30 +50,36 @@ export function useUmami() {
   // Sync Customer Data (Session Identification)
   // Note: Umami is privacy-first. 'identify' attaches data to the current session,
   // it does not create a permanent user profile like Klaviyo.
-  useEffect(() => {
-    if (umamiInstance?.identify && customer) {
-      const sessionData: UmamiEventData = {
-        userId: customer.id,
-        // Be careful sending PII (Email/Name) to Umami unless self-hosted/compliant
-        // userType: "registered",
-      };
-      umamiInstance.identify(sessionData);
-    }
-  }, [umamiInstance, customer]);
+ useEffect(() => {
+  if (isAuthenticated && customer?.id && umamiInstance?.identify) {
+    umamiInstance.identify({
+      userId: customer.id,
+      email: customer.email, // optional (PII warning)
+      name: `${customer.firstName} ${customer.lastName}`,
+    })
+  }
+}, [isAuthenticated, customer, umamiInstance])
+
 
   // Core Track Method
-  const trackEvent = useCallback(
-    (eventName: string, data?: UmamiEventData) => {
-      if (!umamiInstance) return;
+const trackEvent = useCallback(
+  (eventName: string, data?: UmamiEventData) => {
+    if (!umamiInstance) return;
 
-      try {
-        umamiInstance.track(eventName, data);
-      } catch (error) {
-        console.error("Umami tracking error:", error);
-      }
-    },
-    [umamiInstance]
-  );
+    umamiInstance.track(eventName, {
+      ...data,
+
+      // Attach user info explicitly (if you really need it)
+      user_id: customer?.id || null,
+      user_email: customer?.email || null,
+      user_name: customer
+        ? `${customer.firstName} ${customer.lastName}`
+        : null,
+    });
+  },
+  [umamiInstance, customer]
+);
+
 
   // Track Viewed Product
   const trackViewedProduct = useCallback(

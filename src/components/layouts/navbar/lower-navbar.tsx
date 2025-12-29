@@ -4,6 +4,7 @@ import { Anchor, Divider } from "@mantine/core";
 import Link from "next/link";
 import { FC, useMemo } from "react";
 import Menu from "../../ui/menu";
+import { usePathname } from "next/navigation";
 
 interface MenuItem {
   label: string;
@@ -15,6 +16,11 @@ interface MenuItem {
 }
 
 const LowerNavbar: FC = () => {
+  const pathname = usePathname();
+  const isActive = (href: string) => {
+  if (href === "/") return pathname === "/";
+  return pathname.startsWith(href);
+};
   const menuItems = useMemo<MenuItem[]>(
     () => [
       {
@@ -381,29 +387,68 @@ const LowerNavbar: FC = () => {
     );
   };
 
+  // const renderTopLevelCategories = () => {
+  //   return menuItems.map((item) => (
+  //     <Menu
+  //       containSubItem={!!item.subItems}
+  //       key={item.href}
+  //       href={item.href}
+  //       render={item.label}
+  //       target={item.href.startsWith("https") ? "_blank" : undefined}
+  //     >
+  //       {({ onClose }) =>
+  //         item.subItems && (
+  //           <div
+  //             className="absolute left-0 right-0 bg-white shadow-lg border-t "
+  //             style={{ zIndex: "99" }}
+  //           >
+  //             {renderSubItems(item.subItems, onClose)}
+  //           </div>
+  //         )
+  //       }
+  //     </Menu>
+  //   ));
+  // };
+
   const renderTopLevelCategories = () => {
-    return menuItems.map((item) => (
+  return menuItems.map((item) => {
+    const active = isActive(item.href);
+
+    return (
       <Menu
-        containSubItem={!!item.subItems}
         key={item.href}
+        containSubItem={!!item.subItems}
         href={item.href}
-        render={item.label}
         target={item.href.startsWith("https") ? "_blank" : undefined}
+        render={
+  <span
+    className={`relative font-medium transition-colors
+      ${
+        active
+          ? "text-black after:absolute after:left-0 after:right-0 after:-bottom-[10px] after:h-[3px] after:bg-[#7A2432] after:rounded-full after:transition-all after:duration-300"
+          : "text-gray-600 hover:text-black"
+      }
+    `}
+  >
+    {item.label}
+  </span>
+}
+
       >
         {({ onClose }) =>
           item.subItems && (
             <div
-              className="absolute left-0 right-0 bg-white shadow-lg border-t "
-              style={{ zIndex: "99" }}
+              className="absolute left-0 right-0 bg-white shadow-lg border-t"
+              style={{ zIndex: 99 }}
             >
               {renderSubItems(item.subItems, onClose)}
             </div>
           )
         }
       </Menu>
-    ));
-  };
-
+    );
+  });
+};
   return (
     <>
       <div className="hidden sticky  py-3 top-18 w-full md:flex items-center lg:top-[75px] bg-white  z-30">
