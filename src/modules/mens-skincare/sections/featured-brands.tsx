@@ -22,7 +22,9 @@ const FeaturedBrandsSection: FC<FeaturedBrandsSectionProps> = () => {
   return (
     <div className="container mb-4">
       <div className="flex items-center justify-between">
-        <SectionHeading title="Top Category" />
+         <SectionHeading
+                title={data?.data?.title || "Featured Brands"}
+              />
       </div>
 
       {/* Cards with equal gap, last one no extra space */}

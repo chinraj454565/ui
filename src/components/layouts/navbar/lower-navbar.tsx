@@ -415,21 +415,24 @@ const LowerNavbar: FC = () => {
     const active = isActive(item.href);
 
     return (
-      <Menu
+       <Menu
         key={item.href}
         containSubItem={!!item.subItems}
         href={item.href}
         target={item.href.startsWith("https") ? "_blank" : undefined}
         render={
-  <span
-    className={`relative font-medium transition-colors
-      ${
-        active
-          ? "text-black after:absolute after:left-0 after:right-0 after:-bottom-[10px] after:h-[3px] after:bg-[#7A2432] after:rounded-full after:transition-all after:duration-300"
-          : "text-gray-600 hover:text-black"
-      }
-    `}
-  >
+          <span
+            className={`
+              relative
+              font-medium
+              text-[#000000]
+              ${
+                active
+                  ? "after:absolute after:left-0 after:right-0 after:-bottom-[10px] after:h-[3px] after:bg-[#7A2432] after:rounded-full"
+                  : ""
+              }
+            `}
+          >
     {item.label}
   </span>
 }

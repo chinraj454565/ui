@@ -1,6 +1,7 @@
 import { FC } from "react";
 import dynamic from "next/dynamic";
 import CarouselDynamic from "../sections/carousel-dynamic";
+import SaleOnBrands from "../sections/sale-on-brands";
 
 // Static sections (memoized and SSR for performance)
 const SaleBanner = dynamic(() => import("../sections/banner"), { ssr: true });
@@ -36,7 +37,8 @@ const SaleTemplate: FC<SaleTemplateProps> = () => {
     <div className="">
       {/* <SaleBanner /> */}
       <CarouselDynamic />
-      <OffersSection />
+      <SaleOnBrands />
+      <OffersSection /> 
       <ShopByDiscountSection />
       {/* <SaleBannerSection /> */}
       <LimitedTimeDealsSection />
