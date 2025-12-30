@@ -1,0 +1,9 @@
+Starting CodeRabbit review in plain text mode...
+
+[2025-12-13T12:09:28.709Z] ❌ REVIEW ERROR: Review failed: Failed to get file changes: Command failed with exit code 128: git diff --name-status main...HEAD
+
+fatal: ambiguous argument 'main...HEAD': unknown revision or path not in the working tree.
+Use '--' to separate paths from revisions, like this:
+'git <command> [<revision>...] -- [<file>...]'
+Failed to start review: Review failed
+[error] stopping cli

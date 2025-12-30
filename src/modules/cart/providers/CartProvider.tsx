@@ -6,14 +6,17 @@ import { createContext, useCallback, useContext, useEffect } from "react";
 import { toast } from "react-toastify";
 import { useCartMutations } from "../mutations/use-cart-mutations";
 import { useFetchCart } from "../queries/use-fetch-cart";
+import { useCartProgress } from "../queries/use-cart-progress";
 import { AddItemToCartDto } from "../schema/add-item-to-cart.schema";
 import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo";
 import { useUmami } from "@/modules/common/hooks/use-umami";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useGTM } from "@/modules/gtm/use-gtm";
+import { CartProgressData } from "../types/progress";
 
 type CartContextType = {
   cart: ICart | null;
+  progress?: CartProgressData;
   isLoading: boolean;
   addItemToCart: (dto: AddItemToCartDto) => Promise<void>;
   addAllItemToCart: (dto: AddItemToCartDto) => Promise<void>;
@@ -68,7 +71,8 @@ export const CartProvider = ({
     refetch: refetchCart,
   } = useFetchCart(cartId);
 
-  // Analytics Hooks
+  const { data: progress } = useCartProgress(cart?.data?.id || localStorageCartId || undefined);
+
   const { trackAddedToCart, trackEvent } = useKlaviyo();
   const { 
     trackAddedToCart: trackAddedToCartUmami, 
@@ -292,13 +296,16 @@ export const CartProvider = ({
   ]);
 
   const removeItem = useCallback(
-    async (dto: { cartId: string; itemId: string }) => {
+    async (dto: { cartId: string; itemId: string; product: IProduct }) => {
       try {
         const itemToRemove = cart?.data?.lineItems?.find(
           (item) => item.id === dto.itemId
         );
 
-        await removeItemMutation.mutateAsync(dto);
+        await removeItemMutation.mutateAsync({
+          cartId: dto.cartId,
+          itemId: dto.itemId,
+        });
         refetchCart();
 
         if (itemToRemove) {
@@ -349,6 +356,7 @@ export const CartProvider = ({
         await updateItemQuantityMutation.mutateAsync(dto);
         refetchCart();
 
+        // Track quantity change event in Klaviyo (fire-and-forget, don't block UI)
         if (itemToUpdate) {
           const quantityDifference = dto.quantity - previousQuantity;
           const eventName =
@@ -356,8 +364,7 @@ export const CartProvider = ({
               ? "Increased Cart Quantity"
               : "Decreased Cart Quantity";
 
-          // Klaviyo
-          await trackEvent(eventName, {
+          trackEvent(eventName, {
             ProductID: itemToUpdate.productId,
             VariantID: itemToUpdate.variantId,
             PreviousQuantity: previousQuantity,
@@ -455,6 +462,7 @@ export const CartProvider = ({
           paymentMethod: null,
           rewardPointsApplied: 0,
         },
+        progress: progress,
         isLoading,
         addItemToCart,
         addAllItemToCart,

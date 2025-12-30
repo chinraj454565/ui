@@ -52,6 +52,7 @@ export const useCartMutations = (cartId?: string) => {
       // Always invalidate the cart queries to ensure UI is updated
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Item added to cart successfully");
     },
     onError: (error: IApiError) => {
@@ -60,6 +61,7 @@ export const useCartMutations = (cartId?: string) => {
       );
       // Even on error, try to invalidate the cart queries to ensure UI is in sync
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
     },
   });
 
@@ -93,9 +95,11 @@ export const useCartMutations = (cartId?: string) => {
 
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
     },
     onError: (error: IApiError) => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
     },
   });
 
@@ -107,6 +111,7 @@ export const useCartMutations = (cartId?: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Item removed successfully");
     },
     onError: (error: IApiError) => {
@@ -126,6 +131,7 @@ export const useCartMutations = (cartId?: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Quantity updated successfully");
     },
     onError: (error: IApiError) => {
@@ -141,6 +147,7 @@ export const useCartMutations = (cartId?: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Cart cleared successfully");
     },
     onError: (error: IApiError) => {
@@ -156,6 +163,7 @@ export const useCartMutations = (cartId?: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Coupon removed successfully");
     },
     onError: (error: IApiError) => {
@@ -171,6 +179,7 @@ export const useCartMutations = (cartId?: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Reward points applied successfully");
     },
     onError: (error: IApiError) => {
@@ -188,6 +197,7 @@ export const useCartMutations = (cartId?: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Reward points updated successfully");
     },
     onError: (error: IApiError) => {
@@ -205,6 +215,7 @@ export const useCartMutations = (cartId?: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Reward points removed successfully");
     },
     onError: (error: IApiError) => {
@@ -225,6 +236,7 @@ export const useCartMutations = (cartId?: string) => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
       toast.success("Coupon applied successfully");
     },
     onError: (error: IApiError) => {
@@ -253,6 +265,7 @@ export const useCartMutations = (cartId?: string) => {
       console.log("Payment method updated successfully:", data);
       queryClient.invalidateQueries({ queryKey: ["cart"], refetchType: "all" });
       queryClient.invalidateQueries({ queryKey: ["cart-stock-status"] });
+      queryClient.invalidateQueries({ queryKey: ["gift-progress"] });
     },
     onError: (error) => {
       toast.error("Failed to update payment method");

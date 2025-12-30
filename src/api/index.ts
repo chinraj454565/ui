@@ -6,6 +6,7 @@ import { CategoryClient } from "./clients/CategoryClient";
 import { CustomerClient } from "./clients/CustomerClient";
 import { DynamicLinkClient } from "./clients/DynamicLinkClient";
 import { FacebookClient } from "./clients/FacebookClient";
+import { IngredientClient } from "./clients/IngredientClient";
 import { OrderClient } from "./clients/OrderClient";
 import { PaymentClient } from "./clients/PaymentClient";
 import { ProductAttributeClient } from "./clients/ProductAttributeClient";
@@ -27,6 +28,7 @@ export const api = {
   auth: new AuthClient(),
   customer: new CustomerClient(),
   brand: new BrandClient(),
+  ingredient: new IngredientClient(),
   wishList: new WishListClient(),
   productAttribute: new ProductAttributeClient(),
   order: new OrderClient(),

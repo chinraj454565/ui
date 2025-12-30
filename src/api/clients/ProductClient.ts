@@ -13,6 +13,12 @@ export interface ISearchProductsResponse {
     handle: string
     productCount: number
   }[]
+  ingredients: {
+    id: string
+    name: string
+    slug: string
+    productCount: number
+  }[]
   ratingsCounts: {
     [key: number]: number
   }
@@ -51,5 +57,15 @@ export class ProductClient extends CrudClient<IProduct> {
       }
     )
     return response
+  }
+
+  async getFrequentlyBoughtTogether(
+    id: string,
+    page: number = 1,
+    limit: number = 10
+  ) {
+    return this.get<IProduct[]>(`/${id}/frequently-bought`, {
+      params: { page, limit },
+    })
   }
 }

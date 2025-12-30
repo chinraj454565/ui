@@ -3,6 +3,7 @@ export interface ISearchProductsParams {
   brands?: string | null // seperated by comma
   categories?: string | null // seperated by comma
   collections?: string | null // seperated by comma
+  ingredients?: string | null // seperated by comma
   attributes?: string | null // seperated by comma
   minPrice?: string | null
   maxPrice?: string | null
