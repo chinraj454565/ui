@@ -1,5 +1,5 @@
-import { api } from "@/api"
-import { useQuery } from "@tanstack/react-query"
+import { api } from "@/api";
+import { useQuery } from "@tanstack/react-query";
 
 export type DateRange =
   | "today"
@@ -12,7 +12,7 @@ export type DateRange =
   | "2023"
   | "2022"
   | "2021"
-  | "custom"
+  | "custom";
 
 export type OrderStatus =
   | "all"
@@ -21,20 +21,21 @@ export type OrderStatus =
   | "cancelled"
   | "delivered"
   | "processing"
+  | "returns";
 
 export interface FindAllOrderParams {
-  dateRange?: DateRange
-  startDate?: string
-  endDate?: string
-  status?: OrderStatus
-  page?: string
-  limit?: string
-  search?: string
+  dateRange?: DateRange;
+  startDate?: string;
+  endDate?: string;
+  status?: OrderStatus;
+  page?: string;
+  limit?: string;
+  search?: string;
 }
 
 export const useOrders = (params: FindAllOrderParams) => {
   return useQuery({
     queryKey: ["orders", params],
     queryFn: () => api.order.getAll(params),
-  })
-}
+  });
+};

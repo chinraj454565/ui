@@ -13,6 +13,10 @@ export enum OrderStatus {
   DELIVERED = "DELIVERED",
   DRAFT = "DRAFT",
   FAILED = "FAILED",
+  RETURN_REQUESTED = "RETURN_REQUESTED",
+  RETURN_APPROVED = "RETURN_APPROVED",
+  RETURN_INITIATED = "RETURN_INITIATED",
+  RETURNED = "RETURNED",
 }
 
 export enum OrderFulfillmentStatus {
@@ -147,6 +151,7 @@ export interface IOrder {
   shippingAddress?: IOrderAddress;
   billingAddress?: IOrderAddress;
   orderItems: IOrderItem[];
+  returnOrders?: IOrderReturnSummary[];
 
   // Timestamps
   deliveredAt?: Date;
@@ -180,4 +185,94 @@ export interface IOrderDiscount {
   amount: number;
   type: "percentage" | "fixed_amount";
   metadata?: Record<string, any>;
+}
+
+export enum ReturnOrderStatus {
+  REQUESTED = "REQUESTED",
+  APPROVED = "APPROVED",
+  REJECTED = "REJECTED",
+  INITIATED = "INITIATED",
+  COMPLETED = "COMPLETED",
+  CANCELLED = "CANCELLED",
+}
+
+export interface IOrderReturnSummary {
+  id: string;
+  status: ReturnOrderStatus;
+  reason: string;
+  requestedAt: Date;
+  approvedAt?: Date;
+  rejectedAt?: Date;
+  initiatedAt?: Date;
+  completedAt?: Date;
+  cancelledAt?: Date;
+  refundedAt?: Date;
+}
+
+export interface IReturnOrderItem {
+  id: string;
+  returnOrderId: string;
+  orderItemId: string;
+  quantity: number;
+  reason?: string;
+  createdAt: Date;
+  updatedAt: Date;
+  orderItem?: IOrderItem;
+}
+
+export interface IReturnAttachment {
+  id: string;
+  returnOrderId: string;
+  url: string;
+  createdAt: Date;
+}
+
+export interface IReturnOrder {
+  id: string;
+  orderId: string;
+  customerId: string;
+  status: ReturnOrderStatus;
+  reason: string;
+  reasonCategory?: string;
+  comments?: string;
+  adminComments?: string;
+  refundAmount?: number;
+  refundMethod?: string;
+  approvedById?: string;
+  rejectedById?: string;
+  requestedAt: Date;
+  approvedAt?: Date;
+  rejectedAt?: Date;
+  initiatedAt?: Date;
+  completedAt?: Date;
+  cancelledAt?: Date;
+  refundedAt?: Date;
+  createdAt: Date;
+  updatedAt: Date;
+
+  order?: IOrder;
+  customer?: ICustomer;
+  items?: IReturnOrderItem[];
+  attachments?: IReturnAttachment[];
+}
+
+export interface IReturnSettings {
+  enabled: boolean;
+  policyLink?: string;
+  allowReturnDays: number;
+  allowReturnDaysFrom: "order_date" | "delivery_date";
+  reasons?: string[];
+}
+
+export interface ICreateReturnRequest {
+  orderId: string;
+  reason: string;
+  reasonCategory?: string;
+  comments?: string;
+  items: {
+    orderItemId: string;
+    quantity: number;
+    reason?: string;
+  }[];
+  attachments?: string[];
 }

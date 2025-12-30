@@ -4,11 +4,12 @@ import { formatPrice } from "@/libs/util";
 import { getPaymentMethod } from "@/modules/core/lib/payment";
 import useOrder from "@/modules/order-success/queries/use-order";
 import useSetting from "@/modules/store-settings/queries/use-settings";
-import { OrderStatus, PaymentStatus } from "@/modules/types/order";
+import { OrderStatus, PaymentStatus, ReturnOrderStatus } from "@/modules/types/order";
 import {
   Anchor,
   Badge,
   Breadcrumbs,
+  Button,
   Card,
   Divider,
   Skeleton,
@@ -18,10 +19,12 @@ import {
   TableTr,
 } from "@mantine/core";
 import dayjs from "dayjs";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { useMemo, type FC } from "react";
 import OrderCard from "../components/order-card";
 import OrderCardLoading from "../components/order-card-loading";
+import { useReturnSettings } from "../queries/use-return-settings";
 
 interface OrderSingleTemplateProps {
   id: string;
@@ -52,6 +55,8 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
     key: "rewarding_module_enable",
   });
 
+  const { data: returnSettings } = useReturnSettings();
+
   const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0;
   const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true";
 
@@ -59,6 +64,67 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
     if (!data?.data?.data?.subTotal || !isRewardModuleEnabled) return 0;
     return Math.floor((data?.data?.data?.subTotal / 100) * rewardPercent);
   }, [data?.data?.data?.subTotal, rewardPercent, isRewardModuleEnabled]);
+
+  const order = data?.data?.data;
+  const activeReturn = order?.returnOrders?.[0];
+  const hasActiveReturn = !!activeReturn;
+
+  const isReturnEligible = useMemo(() => {
+    if (!order || !returnSettings?.enabled) return false;
+
+    // Only allow returns for delivered orders
+    if (order.status !== OrderStatus.DELIVERED) {
+      return false;
+    }
+
+    const referenceDate =
+      returnSettings.allowReturnDaysFrom === "delivery_date"
+        ? order.deliveredAt
+        : order.paidAt || order.createdAt;
+
+    if (!referenceDate) return false;
+
+    const daysSinceReference = dayjs().diff(dayjs(referenceDate), "day");
+    return daysSinceReference <= returnSettings.allowReturnDays;
+  }, [order, returnSettings]);
+
+  const getReturnStatusColor = (status: ReturnOrderStatus) => {
+    switch (status) {
+      case ReturnOrderStatus.REQUESTED:
+        return "yellow";
+      case ReturnOrderStatus.APPROVED:
+        return "blue";
+      case ReturnOrderStatus.INITIATED:
+        return "cyan";
+      case ReturnOrderStatus.COMPLETED:
+        return "green";
+      case ReturnOrderStatus.REJECTED:
+        return "red";
+      case ReturnOrderStatus.CANCELLED:
+        return "gray";
+      default:
+        return "gray";
+    }
+  };
+
+  const getReturnStatusLabel = (status: ReturnOrderStatus) => {
+    switch (status) {
+      case ReturnOrderStatus.REQUESTED:
+        return "Return Requested";
+      case ReturnOrderStatus.APPROVED:
+        return "Return Approved";
+      case ReturnOrderStatus.REJECTED:
+        return "Return Rejected";
+      case ReturnOrderStatus.INITIATED:
+        return "Return In Progress";
+      case ReturnOrderStatus.COMPLETED:
+        return "Return Completed";
+      case ReturnOrderStatus.CANCELLED:
+        return "Return Cancelled";
+      default:
+        return status;
+    }
+  };
 
   if (isLoading) {
     return (
@@ -68,8 +134,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
       </>
     );
   }
-  if (data?.data?.data) {
-    const order = data?.data?.data;
+  if (order) {
     return (
       <div>
         <Breadcrumbs className="my-5">
@@ -85,36 +150,65 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
             </Anchor>
           ))}
         </Breadcrumbs>
-        <h1 className="text-2xl font-bold mb-3">Order Details</h1>
-        <div className="flex flex-col md:flex-row md:items-center gap-2 mb-2">
-          <p className="text-sm text-gray-600">
-            Ordered on{" "}
-            {dayjs(
-              data?.data?.data?.paidAt || data?.data?.data?.createdAt
-            ).format("DD MMMM YYYY")}
-          </p>
-          <Divider className="hidden md:block" orientation="vertical" />
-          <p className="text-sm text-gray-600">
-            Order # {data?.data?.data?.displayId}
-          </p>
-          <Divider className="hidden md:block" orientation="vertical" />
-          <Badge
-            variant="light"
-            color={
-              order.status === OrderStatus.COMPLETED ||
-              order.status === OrderStatus.DELIVERED
-                ? "green"
-                : order.status === OrderStatus.CANCELLED
-                ? "red"
-                : order.status === OrderStatus.PROCESSING
-                ? "blue"
-                : order.status === OrderStatus.PENDING_PAYMENT
-                ? "yellow"
-                : "gray"
-            }
-          >
-            {order.status.replace("_", " ")}
-          </Badge>
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-3">
+          <div>
+            <h1 className="text-2xl font-bold mb-2">Order Details</h1>
+            <div className="flex flex-col md:flex-row md:items-center gap-2">
+              <p className="text-sm text-gray-600">
+                Ordered on{" "}
+                {dayjs(order.paidAt || order.createdAt).format("DD MMMM YYYY")}
+              </p>
+              <Divider className="hidden md:block" orientation="vertical" />
+              <p className="text-sm text-gray-600">
+                Order # {order.displayId}
+              </p>
+              <Divider className="hidden md:block" orientation="vertical" />
+              <Badge
+                variant="light"
+                color={
+                  order.status === OrderStatus.COMPLETED ||
+                  order.status === OrderStatus.DELIVERED
+                    ? "green"
+                    : order.status === OrderStatus.CANCELLED
+                    ? "red"
+                    : order.status === OrderStatus.PROCESSING
+                    ? "blue"
+                    : order.status === OrderStatus.PENDING_PAYMENT
+                    ? "yellow"
+                    : "gray"
+                }
+              >
+                {order.status === OrderStatus.COMPLETED
+                  ? "Your order is being shipped"
+                  : order.status.replace("_", " ")}
+              </Badge>
+              {hasActiveReturn && activeReturn && (
+                <Badge variant="light" color={getReturnStatusColor(activeReturn.status)}>
+                  {getReturnStatusLabel(activeReturn.status)}
+                </Badge>
+              )}
+            </div>
+          </div>
+          {!hasActiveReturn && isReturnEligible && (
+            <Button
+              component={Link}
+              href={`/account/orders/${order.id}/return`}
+              variant="outline"
+              color="orange"
+            >
+              Return Order
+            </Button>
+          )}
+          {hasActiveReturn && activeReturn && (
+            <Button
+              component={Link}
+              href={`/account/orders/${order.id}/return`}
+              variant="outline"
+              color="blue"
+            >
+              View Return Request
+            </Button>
+          )}
         </div>
 
         {isRewardModuleEnabled &&
@@ -207,18 +301,18 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
             <div className="flex flex-col md:flex-row w-full gap-2">
               <div className="lg:w-[200px]">
                 <h3 className="font-semibold mb-2">Shipping Address</h3>
-                <p>{data?.data?.data?.shippingAddress?.firstName}</p>
-                <p>{data?.data?.data?.shippingAddress?.street}</p>
+                <p>{order.shippingAddress?.firstName}</p>
+                <p>{order.shippingAddress?.street}</p>
                 <p>
-                  {data?.data?.data?.shippingAddress?.city},{" "}
-                  {data?.data?.data?.shippingAddress?.state}{" "}
-                  {data?.data?.data?.shippingAddress?.zipCode}
+                  {order.shippingAddress?.city},{" "}
+                  {order.shippingAddress?.state}{" "}
+                  {order.shippingAddress?.zipCode}
                 </p>
-                <p>{data?.data?.data?.shippingAddress?.countryCode}</p>
+                <p>{order.shippingAddress?.countryCode}</p>
               </div>
               <div>
                 <h3 className="font-semibold mb-2">Payment Methods</h3>
-                <p>{getPaymentMethod(data?.data?.data?.payments?.method)}</p>
+                <p>{getPaymentMethod(order.payments?.method)}</p>
                 {order.status === OrderStatus.CANCELLED && (
                   <Badge
                     variant="light"
@@ -321,7 +415,7 @@ const OrderSingleTemplate: FC<OrderSingleTemplateProps> = ({ id }) => {
             </Card>
           </div>
         </Card>
-        <OrderCard single order={data?.data?.data} key={data?.data?.data?.id} />
+        <OrderCard single order={order} key={order.id} />
       </div>
     );
   }
