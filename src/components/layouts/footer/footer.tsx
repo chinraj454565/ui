@@ -67,6 +67,9 @@ const Footer = () => {
               <li>
                 <Link href="/customer-service">Contact Us</Link>
               </li>
+              <li>
+                <Link href="/careers">Careers</Link>
+              </li>
               {/* <li>
                 <Link href='/store-locator'>Store Locator</Link>
               </li> */}
