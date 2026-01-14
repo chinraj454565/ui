@@ -1,7 +1,6 @@
 "use client";
 import ResponsiveModal from "@/modules/common/components/responsive-modal";
 import {
-  Accordion,
   Anchor,
   Button,
   Checkbox,
@@ -51,6 +50,8 @@ const FilterModal: FC<FilterModalProps> = ({
   const [tempMaxPriceQuery, setTempMaxPriceQuery] = useState(maxPriceQuery);
   const [tempInStockQuery, setTempInStockQuery] = useState(inStockQuery);
   const [tempSortBy, setTempSortBy] = useState(sortBy);
+  const [tempIngredientsQuery, setTempIngredientsQuery] =
+    useState(ingredientsQuery);
 
   const { brands, ingredients, attributes, ratingsCounts } = useSearch();
 
@@ -58,7 +59,8 @@ const FilterModal: FC<FilterModalProps> = ({
   const [ingredientSearch, setIngredientSearch] = useState("");
 
   const [filteredBrands, setFilteredBrands] = useState(brands);
-  const [activeTab, setActiveTab] = useState("profile");
+  const [filteredIngredients, setFilteredIngredients] = useState(ingredients);
+  const [activeTab, setActiveTab] = useState("brand");
 
   useEffect(() => {
     if (!tempBrandsQuery) {
@@ -75,6 +77,14 @@ const FilterModal: FC<FilterModalProps> = ({
   }, [brandSearch, brands]);
 
   useEffect(() => {
+    setFilteredIngredients(
+      ingredients.filter((ingredient) =>
+        ingredient.name.toLowerCase().includes(ingredientSearch.toLowerCase()),
+      ),
+    );
+  }, [ingredientSearch, ingredients]);
+
+  useEffect(() => {
     if (opened) {
       setActiveTabs([scrollTo ?? initialTab]);
       setTempBrandsQuery(brandsQuery);
@@ -83,6 +93,7 @@ const FilterModal: FC<FilterModalProps> = ({
       setTempMinPriceQuery(minPriceQuery);
       setTempMaxPriceQuery(maxPriceQuery);
       setTempSortBy(sortBy);
+      setTempIngredientsQuery(ingredientsQuery);
     }
   }, [
     opened,
@@ -94,6 +105,7 @@ const FilterModal: FC<FilterModalProps> = ({
     minPriceQuery,
     maxPriceQuery,
     sortBy,
+    ingredientsQuery,
   ]);
 
   const handleAttributeChange = (
@@ -158,6 +170,7 @@ const FilterModal: FC<FilterModalProps> = ({
     setMaxPriceQuery(maxPrice);
     setSortBy(tempSortBy);
     setInStockQuery(tempInStockQuery);
+    setIngredientsQuery(tempIngredientsQuery);
     onClose();
   };
 
@@ -167,6 +180,7 @@ const FilterModal: FC<FilterModalProps> = ({
     setTempAttributesQuery(null);
     setTempMinPriceQuery(null);
     setTempMaxPriceQuery(null);
+    setTempIngredientsQuery(null);
   };
 
   return (
@@ -184,6 +198,9 @@ const FilterModal: FC<FilterModalProps> = ({
         <Tabs.List>
           <Tabs.Tab value="brand">Brand</Tabs.Tab>
           <Tabs.Tab value="rating">Rating</Tabs.Tab>
+          {ingredients.length > 0 && (
+            <Tabs.Tab value="ingredient">Ingredient</Tabs.Tab>
+          )}
           {attributes?.map((attr) => (
             <Tabs.Tab key={attr.code} value={attr.code}>
               {attr.title}
@@ -259,85 +276,47 @@ const FilterModal: FC<FilterModalProps> = ({
           </Radio.Group>
         </Tabs.Panel>
 
-        {ingredients
-          .filter((ingredient) =>
-            ingredient.name
-              .toLowerCase()
-              .includes(ingredientSearch.toLowerCase()),
-          )
-          .slice(0, 10).length > 0 && (
-          <Accordion.Item value="ingredient">
-            <Accordion.Control
-              classNames={{
-                label: "text-sm !font-bold hover:underline",
-              }}
-            >
-              Ingredient
-            </Accordion.Control>
-            <Accordion.Panel>
-              <TextInput
-                color="primary"
-                radius="xl"
-                leftSection={<LuSearch />}
-                placeholder="Search ingredient"
-                value={ingredientSearch}
-                onChange={(e) => setIngredientSearch(e.target.value)}
-              />
-              <div className="flex flex-col gap-2 mt-4">
-                {ingredients
-                  .filter((ingredient) =>
-                    ingredient.name
-                      .toLowerCase()
-                      .includes(ingredientSearch.toLowerCase()),
-                  )
-                  .slice(0, 10)
-                  .map((ingredient) => (
-                    <Checkbox
-                      key={ingredient.id}
-                      label={`${ingredient?.name} (${ingredient.productCount})`}
-                      color="primary"
-                      onChange={(event) => {
-                        if (event.target.checked) {
-                          setIngredientsQuery((prev) => {
-                            if (prev) {
-                              return [prev, ingredient.slug].join(",");
-                            }
-                            return ingredient.slug;
-                          });
-                        } else {
-                          setIngredientsQuery((prev) => {
-                            if (prev) {
-                              return (
-                                prev
-                                  .split(",")
-                                  .filter((i) => i !== ingredient.slug)
-                                  .join(",") || null
-                              );
-                            }
-                            return null;
-                          });
-                        }
-                      }}
-                      checked={
-                        ingredientsQuery
-                          ?.split(",")
-                          .includes(ingredient.slug) || false
-                      }
-                    />
-                  ))}
-              </div>
-              {ingredients.length > 10 && (
-                <button
-                  className="text-sm text-blue-600 mt-2"
-                  onClick={() => {
-                    // Could add a modal for showing all ingredients similar to brands
+        {/* Ingredient Tab */}
+        {ingredients.length > 0 && (
+          <Tabs.Panel value="ingredient" className="ms-4">
+            <TextInput
+              placeholder="Search ingredient"
+              value={ingredientSearch}
+              onChange={(e) => setIngredientSearch(e.target.value)}
+              leftSection={<LuSearch />}
+            />
+            <div className="mt-2 grid grid-cols-2 md:grid-cols-3 gap-2">
+              {filteredIngredients.slice(0, 30).map((ingredient) => (
+                <Checkbox
+                  key={ingredient.id}
+                  label={`${ingredient.name} (${ingredient.productCount})`}
+                  checked={
+                    tempIngredientsQuery
+                      ?.split(",")
+                      .includes(ingredient.slug) || false
+                  }
+                  onChange={(event) => {
+                    if (event.target.checked) {
+                      setTempIngredientsQuery((prev) =>
+                        prev
+                          ? [prev, ingredient.slug].join(",")
+                          : ingredient.slug,
+                      );
+                    } else {
+                      setTempIngredientsQuery((prev) =>
+                        prev
+                          ? prev
+                              .split(",")
+                              .filter((i) => i !== ingredient.slug)
+                              .join(",") || null
+                          : null,
+                      );
+                    }
                   }}
-                >
-                  Show all
-                </button>
-              )}
-            </Accordion.Panel>
-          </Accordion.Item>
+                />
+              ))}
+            </div>
+          </Tabs.Panel>
         )}
 
         {/* Attribute Tabs */}
