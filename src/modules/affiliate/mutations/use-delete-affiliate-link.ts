@@ -2,7 +2,7 @@
 
 import { api } from "@/api"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { notifications } from "@mantine/notifications"
+import { toast } from "react-toastify"
 
 export const useDeleteAffiliateLink = () => {
   const queryClient = useQueryClient()
@@ -15,18 +15,10 @@ export const useDeleteAffiliateLink = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["affiliate", "links"] })
       queryClient.invalidateQueries({ queryKey: ["affiliate", "dashboard"] })
-      notifications.show({
-        title: "Link Deleted",
-        message: "Your affiliate link has been deleted.",
-        color: "green",
-      })
+      toast.success("Your affiliate link has been deleted.")
     },
     onError: (error: any) => {
-      notifications.show({
-        title: "Failed",
-        message: error?.response?.data?.message || "Failed to delete affiliate link",
-        color: "red",
-      })
+      toast.error(error?.response?.data?.message || "Failed to delete affiliate link")
     },
   })
 }

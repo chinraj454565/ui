@@ -75,7 +75,7 @@ export class AffiliateClient extends BaseClient {
    * Delete an affiliate link
    */
   async deleteLink(id: string) {
-    return this.delete<void>(`/links/${id}`)
+    return this.delete<{ message: string }>(`/links/${id}`)
   }
 
   // ===== COMMISSIONS =====

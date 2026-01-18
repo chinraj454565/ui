@@ -107,7 +107,7 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
               />
             )}
             <Text size="xs" c="dimmed">
-              Create a link for a specific product. You'll earn commission when
+              Create a link for a specific product. You&apos;ll earn commission when
               someone purchases this product through your link.
             </Text>
           </>
@@ -136,7 +136,7 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
               />
             )}
             <Text size="xs" c="dimmed">
-              Create a link for an entire brand. You'll earn commission when
+              Create a link for an entire brand. You&apos;ll earn commission when
               someone purchases any product from this brand through your link.
             </Text>
           </>

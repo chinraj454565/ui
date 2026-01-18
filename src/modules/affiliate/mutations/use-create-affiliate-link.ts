@@ -3,7 +3,7 @@
 import { api } from "@/api"
 import { CreateAffiliateLinkDto } from "@/modules/types/affiliate"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
-import { notifications } from "@mantine/notifications"
+import { toast } from "react-toastify"
 
 export const useCreateAffiliateLink = () => {
   const queryClient = useQueryClient()
@@ -16,18 +16,10 @@ export const useCreateAffiliateLink = () => {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["affiliate", "links"] })
       queryClient.invalidateQueries({ queryKey: ["affiliate", "dashboard"] })
-      notifications.show({
-        title: "Link Created",
-        message: "Your affiliate link has been created successfully.",
-        color: "green",
-      })
+      toast.success("Your affiliate link has been created successfully.")
     },
     onError: (error: any) => {
-      notifications.show({
-        title: "Failed",
-        message: error?.response?.data?.message || "Failed to create affiliate link",
-        color: "red",
-      })
+      toast.error(error?.response?.data?.message || "Failed to create affiliate link")
     },
   })
 }

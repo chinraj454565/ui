@@ -57,7 +57,7 @@ const AffiliateRegisterTemplate: FC<AffiliateRegisterTemplateProps> = () => {
                 </Badge>
                 <Text c="dimmed" ta="center">
                   Your application is currently being reviewed by our team.
-                  We'll notify you via email once a decision has been made.
+                  We&apos;ll notify you via email once a decision has been made.
                 </Text>
               </>
             )}
