@@ -8,8 +8,9 @@ import {
   CreateAffiliateRequestDto,
   AffiliateSettings,
 } from "@/modules/types/affiliate"
-import { IApiParams } from "../types"
+import { IApiParams, IApiResponse } from "../types"
 import { BaseClient } from "./templates/BaseClient"
+import { af } from "../fetcher"
 
 export class AffiliateClient extends BaseClient {
   constructor() {
@@ -20,16 +21,17 @@ export class AffiliateClient extends BaseClient {
 
   /**
    * Submit an affiliate request (for customers who want to become affiliates)
+   * Note: This uses a different endpoint path (/store/affiliate-request)
    */
   async submitRequest(data: CreateAffiliateRequestDto) {
-    return this.post<IAffiliateRequest>("/request", data)
+    return af.post<IApiResponse<IAffiliateRequest>>("/store/affiliate-request", data)
   }
 
   /**
    * Get the current customer's affiliate request status
    */
   async getMyRequest() {
-    return this.get<IAffiliateRequest>("/request")
+    return this.get<IAffiliateRequest>("/my-request")
   }
 
   // ===== AFFILIATE DASHBOARD =====
@@ -94,5 +96,21 @@ export class AffiliateClient extends BaseClient {
    */
   async getSettings() {
     return this.get<AffiliateSettings>("/settings")
+  }
+
+  // ===== TRACKING =====
+
+  /**
+   * Track an affiliate link click
+   */
+  async trackClick(code: string) {
+    return this.get<{ redirectUrl: string; affiliateLinkCode: string }>(`/track/${code}`)
+  }
+
+  /**
+   * Set affiliate link code on cart for commission tracking
+   */
+  async setCartAffiliateLink(cartId: string, linkCode: string) {
+    return this.post<{ message: string }>(`/cart/${cartId}/link`, { linkCode })
   }
 }
