@@ -137,3 +137,25 @@ export interface AffiliateSettings {
   repeatOrderPolicy: string
   repeatOrderWindowDays: number
 }
+
+export interface AffiliateProduct {
+  id: string
+  title: string
+  handle: string
+  thumbnail: string | null
+  priceStart: number
+  commissionRate: number
+  commissionType: 'PERCENTAGE' | 'FIXED'
+  hasCustomCommission: boolean
+}
+
+export interface AffiliateBrand {
+  id: string
+  title: string
+  handle: string
+  image: string | null
+  productCount: number
+  commissionRate: number
+  commissionType: 'PERCENTAGE' | 'FIXED'
+  hasCustomCommission: boolean
+}

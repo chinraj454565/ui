@@ -7,6 +7,8 @@ import {
   CreateAffiliateLinkDto,
   CreateAffiliateRequestDto,
   AffiliateSettings,
+  AffiliateProduct,
+  AffiliateBrand,
 } from "@/modules/types/affiliate"
 import { IApiParams, IApiResponse } from "../types"
 import { BaseClient } from "./templates/BaseClient"
@@ -96,6 +98,22 @@ export class AffiliateClient extends BaseClient {
    */
   async getSettings() {
     return this.get<AffiliateSettings>("/settings")
+  }
+
+  // ===== PRODUCTS & BRANDS FOR LINK CREATION =====
+
+  /**
+   * Get products with their commission rates for affiliate link creation
+   */
+  async getProductsForAffiliate(params?: IApiParams & { search?: string }) {
+    return this.get<AffiliateProduct[]>("/products", { params })
+  }
+
+  /**
+   * Get brands with their commission rates for affiliate link creation
+   */
+  async getBrandsForAffiliate(params?: IApiParams & { search?: string }) {
+    return this.get<AffiliateBrand[]>("/brands", { params })
   }
 
   // ===== TRACKING =====

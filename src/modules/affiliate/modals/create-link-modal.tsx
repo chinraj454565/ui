@@ -1,47 +1,98 @@
 "use client"
 
-import { Modal, Button, Select, TextInput, Stack, Text, Tabs, Loader, Center } from "@mantine/core"
-import { useState } from "react"
+import {
+  Modal,
+  Button,
+  TextInput,
+  Stack,
+  Text,
+  Tabs,
+  Loader,
+  Center,
+  SimpleGrid,
+  Card,
+  Image,
+  Group,
+  Badge,
+  Pagination,
+  Box,
+  UnstyledButton,
+} from "@mantine/core"
+import { useState, useMemo } from "react"
 import type { FC } from "react"
 import { useCreateAffiliateLink } from "../mutations/use-create-affiliate-link"
-import { AffiliateLinkType } from "@/modules/types/affiliate"
+import {
+  AffiliateLinkType,
+  AffiliateProduct,
+  AffiliateBrand,
+} from "@/modules/types/affiliate"
 import { useQuery } from "@tanstack/react-query"
 import { api } from "@/api"
+import { IconCheck, IconSearch } from "@tabler/icons-react"
+import { useDebouncedValue } from "@mantine/hooks"
 
 interface CreateLinkModalProps {
   opened: boolean
   onClose: () => void
 }
 
+const ITEMS_PER_PAGE = 6
+
 const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
   const [linkType, setLinkType] = useState<AffiliateLinkType>("PRODUCT")
-  const [targetId, setTargetId] = useState<string | null>(null)
+  const [selectedProduct, setSelectedProduct] = useState<AffiliateProduct | null>(null)
+  const [selectedBrand, setSelectedBrand] = useState<AffiliateBrand | null>(null)
   const [searchQuery, setSearchQuery] = useState("")
+  const [debouncedSearch] = useDebouncedValue(searchQuery, 300)
+  const [productPage, setProductPage] = useState(1)
+  const [brandPage, setBrandPage] = useState(1)
 
   const createLink = useCreateAffiliateLink()
 
-  // Fetch products for selection
-  const { data: products, isLoading: productsLoading } = useQuery({
-    queryKey: ["products", "affiliate", searchQuery],
+  // Fetch products for selection with pagination and commission info
+  const { data: productsData, isLoading: productsLoading } = useQuery({
+    queryKey: ["affiliate-products", debouncedSearch, productPage],
     queryFn: async () => {
-      const response = await api.product.all({
-        limit: 20,
-        search: searchQuery || undefined,
+      const response = await api.affiliate.getProductsForAffiliate({
+        limit: ITEMS_PER_PAGE,
+        page: productPage,
+        search: debouncedSearch || undefined,
       })
-      return response.data.data
+      return response.data
     },
     enabled: linkType === "PRODUCT" && opened,
   })
 
-  // Fetch brands for selection
-  const { data: brands, isLoading: brandsLoading } = useQuery({
-    queryKey: ["brands", "affiliate"],
+  // Fetch brands for selection with pagination and commission info
+  const { data: brandsData, isLoading: brandsLoading } = useQuery({
+    queryKey: ["affiliate-brands", brandPage],
     queryFn: async () => {
-      const response = await api.brand.all({ limit: 50 })
-      return response.data.data
+      const response = await api.affiliate.getBrandsForAffiliate({
+        limit: ITEMS_PER_PAGE,
+        page: brandPage,
+      })
+      return response.data
     },
     enabled: linkType === "BRAND" && opened,
   })
+
+  const products = productsData?.data || []
+  const productsMeta = productsData?.meta || { total: 0 }
+  const totalProductPages = Math.ceil(productsMeta.total / ITEMS_PER_PAGE)
+
+  const brands = brandsData?.data || []
+  const brandsMeta = brandsData?.meta || { total: 0 }
+  const totalBrandPages = Math.ceil(brandsMeta.total / ITEMS_PER_PAGE)
+
+  const targetId = useMemo(() => {
+    if (linkType === "PRODUCT" && selectedProduct) {
+      return selectedProduct.id
+    }
+    if (linkType === "BRAND" && selectedBrand) {
+      return selectedBrand.id
+    }
+    return null
+  }, [linkType, selectedProduct, selectedBrand])
 
   const handleSubmit = () => {
     if (!targetId) return
@@ -50,18 +101,27 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
       { linkType, targetId },
       {
         onSuccess: () => {
-          setTargetId(null)
-          setSearchQuery("")
-          onClose()
+          handleClose()
         },
       }
     )
   }
 
   const handleClose = () => {
-    setTargetId(null)
+    setSelectedProduct(null)
+    setSelectedBrand(null)
     setSearchQuery("")
+    setProductPage(1)
+    setBrandPage(1)
     onClose()
+  }
+
+  const handleTabChange = (value: string | null) => {
+    if (value) {
+      setLinkType(value as AffiliateLinkType)
+      setSelectedProduct(null)
+      setSelectedBrand(null)
+    }
   }
 
   return (
@@ -69,10 +129,10 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
       opened={opened}
       onClose={handleClose}
       title="Create Affiliate Link"
-      size="md"
+      size="lg"
     >
       <Stack gap="md">
-        <Tabs value={linkType} onChange={(v) => setLinkType(v as AffiliateLinkType)}>
+        <Tabs value={linkType} onChange={handleTabChange}>
           <Tabs.List grow>
             <Tabs.Tab value="PRODUCT">Product Link</Tabs.Tab>
             <Tabs.Tab value="BRAND">Brand Link</Tabs.Tab>
@@ -84,31 +144,50 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
             <TextInput
               placeholder="Search products..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value)
+                setProductPage(1)
+              }}
+              leftSection={<IconSearch size={16} />}
             />
+
             {productsLoading ? (
-              <Center py="md">
+              <Center py="xl">
                 <Loader size="sm" />
               </Center>
+            ) : products.length === 0 ? (
+              <Center py="xl">
+                <Text c="dimmed">No products found</Text>
+              </Center>
             ) : (
-              <Select
-                label="Select Product"
-                placeholder="Choose a product"
-                value={targetId}
-                onChange={setTargetId}
-                data={
-                  products?.map((p: any) => ({
-                    value: p.id,
-                    label: p.title,
-                  })) || []
-                }
-                searchable
-                nothingFoundMessage="No products found"
-              />
+              <>
+                <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
+                  {products.map((product: AffiliateProduct) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      selected={selectedProduct?.id === product.id}
+                      onSelect={() => setSelectedProduct(product)}
+                    />
+                  ))}
+                </SimpleGrid>
+
+                {totalProductPages > 1 && (
+                  <Center>
+                    <Pagination
+                      total={totalProductPages}
+                      value={productPage}
+                      onChange={setProductPage}
+                      size="sm"
+                    />
+                  </Center>
+                )}
+              </>
             )}
+
             <Text size="xs" c="dimmed">
-              Create a link for a specific product. You&apos;ll earn commission when
-              someone purchases this product through your link.
+              Create a link for a specific product. You&apos;ll earn commission
+              when someone purchases this product through your link.
             </Text>
           </>
         )}
@@ -116,28 +195,43 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
         {linkType === "BRAND" && (
           <>
             {brandsLoading ? (
-              <Center py="md">
+              <Center py="xl">
                 <Loader size="sm" />
               </Center>
+            ) : brands.length === 0 ? (
+              <Center py="xl">
+                <Text c="dimmed">No brands found</Text>
+              </Center>
             ) : (
-              <Select
-                label="Select Brand"
-                placeholder="Choose a brand"
-                value={targetId}
-                onChange={setTargetId}
-                data={
-                  brands?.map((b: any) => ({
-                    value: b.id,
-                    label: b.name,
-                  })) || []
-                }
-                searchable
-                nothingFoundMessage="No brands found"
-              />
+              <>
+                <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
+                  {brands.map((brand: AffiliateBrand) => (
+                    <BrandCard
+                      key={brand.id}
+                      brand={brand}
+                      selected={selectedBrand?.id === brand.id}
+                      onSelect={() => setSelectedBrand(brand)}
+                    />
+                  ))}
+                </SimpleGrid>
+
+                {totalBrandPages > 1 && (
+                  <Center>
+                    <Pagination
+                      total={totalBrandPages}
+                      value={brandPage}
+                      onChange={setBrandPage}
+                      size="sm"
+                    />
+                  </Center>
+                )}
+              </>
             )}
+
             <Text size="xs" c="dimmed">
-              Create a link for an entire brand. You&apos;ll earn commission when
-              someone purchases any product from this brand through your link.
+              Create a link for an entire brand. You&apos;ll earn commission
+              when someone purchases any product from this brand through your
+              link.
             </Text>
           </>
         )}
@@ -152,6 +246,166 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
         </Button>
       </Stack>
     </Modal>
+  )
+}
+
+interface ProductCardProps {
+  product: AffiliateProduct
+  selected: boolean
+  onSelect: () => void
+}
+
+const ProductCard: FC<ProductCardProps> = ({ product, selected, onSelect }) => {
+  const commissionLabel =
+    product.commissionType === "FIXED"
+      ? `₹${product.commissionRate}`
+      : `${product.commissionRate}%`
+
+  return (
+    <UnstyledButton onClick={onSelect} w="100%">
+      <Card
+        shadow="sm"
+        padding="sm"
+        radius="md"
+        withBorder
+        style={{
+          borderColor: selected ? "var(--mantine-color-pink-5)" : undefined,
+          borderWidth: selected ? 2 : 1,
+          position: "relative",
+        }}
+      >
+        {selected && (
+          <Box
+            pos="absolute"
+            top={8}
+            right={8}
+            style={{
+              zIndex: 1,
+              backgroundColor: "var(--mantine-color-pink-5)",
+              borderRadius: "50%",
+              width: 24,
+              height: 24,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <IconCheck size={14} color="white" />
+          </Box>
+        )}
+
+        <Card.Section>
+          <Image
+            src={product.thumbnail || "/placeholder-product.png"}
+            height={120}
+            alt={product.title}
+            fit="contain"
+            bg="gray.1"
+          />
+        </Card.Section>
+
+        <Stack gap={4} mt="sm">
+          <Text size="sm" fw={500} lineClamp={2}>
+            {product.title}
+          </Text>
+
+          <Group gap="xs">
+            {product.priceStart > 0 && (
+              <Text size="xs" c="dimmed">
+                ₹{product.priceStart.toLocaleString()}
+              </Text>
+            )}
+            <Badge
+              size="xs"
+              variant="light"
+              color={product.hasCustomCommission ? "blue" : "green"}
+            >
+              {commissionLabel} commission
+            </Badge>
+          </Group>
+        </Stack>
+      </Card>
+    </UnstyledButton>
+  )
+}
+
+interface BrandCardProps {
+  brand: AffiliateBrand
+  selected: boolean
+  onSelect: () => void
+}
+
+const BrandCard: FC<BrandCardProps> = ({ brand, selected, onSelect }) => {
+  const commissionLabel =
+    brand.commissionType === "FIXED"
+      ? `₹${brand.commissionRate}`
+      : `${brand.commissionRate}%`
+
+  return (
+    <UnstyledButton onClick={onSelect} w="100%">
+      <Card
+        shadow="sm"
+        padding="sm"
+        radius="md"
+        withBorder
+        style={{
+          borderColor: selected ? "var(--mantine-color-pink-5)" : undefined,
+          borderWidth: selected ? 2 : 1,
+          position: "relative",
+        }}
+      >
+        {selected && (
+          <Box
+            pos="absolute"
+            top={8}
+            right={8}
+            style={{
+              zIndex: 1,
+              backgroundColor: "var(--mantine-color-pink-5)",
+              borderRadius: "50%",
+              width: 24,
+              height: 24,
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "center",
+            }}
+          >
+            <IconCheck size={14} color="white" />
+          </Box>
+        )}
+
+        <Card.Section>
+          <Image
+            src={brand.image || "/placeholder-brand.png"}
+            height={100}
+            alt={brand.title}
+            fit="contain"
+            bg="gray.1"
+          />
+        </Card.Section>
+
+        <Stack gap={4} mt="sm">
+          <Text size="sm" fw={500} lineClamp={1}>
+            {brand.title}
+          </Text>
+
+          <Group gap="xs">
+            {brand.productCount !== undefined && (
+              <Text size="xs" c="dimmed">
+                {brand.productCount} products
+              </Text>
+            )}
+            <Badge
+              size="xs"
+              variant="light"
+              color={brand.hasCustomCommission ? "blue" : "green"}
+            >
+              {commissionLabel} commission
+            </Badge>
+          </Group>
+        </Stack>
+      </Card>
+    </UnstyledButton>
   )
 }
 
