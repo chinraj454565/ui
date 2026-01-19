@@ -28,7 +28,7 @@ import {
 } from "@/modules/types/affiliate"
 import { useQuery } from "@tanstack/react-query"
 import { api } from "@/api"
-import { IconCheck, IconSearch } from "@tabler/icons-react"
+import { TbCheck, TbSearch } from "react-icons/tb"
 import { useDebouncedValue } from "@mantine/hooks"
 
 interface CreateLinkModalProps {
@@ -148,7 +148,7 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
                 setSearchQuery(e.target.value)
                 setProductPage(1)
               }}
-              leftSection={<IconSearch size={16} />}
+              leftSection={<TbSearch size={16} />}
             />
 
             {productsLoading ? (
@@ -290,7 +290,7 @@ const ProductCard: FC<ProductCardProps> = ({ product, selected, onSelect }) => {
               justifyContent: "center",
             }}
           >
-            <IconCheck size={14} color="white" />
+            <TbCheck size={14} color="white" />
           </Box>
         )}
 
@@ -370,7 +370,7 @@ const BrandCard: FC<BrandCardProps> = ({ brand, selected, onSelect }) => {
               justifyContent: "center",
             }}
           >
-            <IconCheck size={14} color="white" />
+            <TbCheck size={14} color="white" />
           </Box>
         )}
 
