@@ -129,8 +129,11 @@ export interface CreateAffiliateRequestDto {
 }
 
 export interface AffiliateSettings {
-  moduleEnabled: boolean
-  commissionType: AffiliateCommissionType
-  commissionValue: number
-  attributionWindowDays: number
+  enabled: boolean
+  defaultCommissionRate: number
+  cookieDurationDays: number
+  minPayoutAmount: number
+  autoApprove: boolean
+  repeatOrderPolicy: string
+  repeatOrderWindowDays: number
 }

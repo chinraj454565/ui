@@ -23,7 +23,7 @@ const AffiliateRegisterTemplate: FC<AffiliateRegisterTemplateProps> = () => {
   }
 
   // Check if affiliate program is enabled
-  if (settings && !settings.moduleEnabled) {
+  if (settings && !settings.enabled) {
     return (
       <div className="max-w-2xl mx-auto">
         <Card shadow="sm" padding="xl" radius="md" withBorder>
@@ -152,9 +152,7 @@ const AffiliateRegisterTemplate: FC<AffiliateRegisterTemplateProps> = () => {
             >
               <Text fw={500}>Competitive Commissions</Text>
               <Text size="sm" c="dimmed">
-                Earn {settings?.commissionType === "PERCENTAGE"
-                  ? `${settings.commissionValue}%`
-                  : `₹${settings?.commissionValue}`} on every sale
+                Earn {settings?.defaultCommissionRate || 5}% on every sale
               </Text>
             </List.Item>
             <List.Item
@@ -188,9 +186,9 @@ const AffiliateRegisterTemplate: FC<AffiliateRegisterTemplateProps> = () => {
                 </ThemeIcon>
               }
             >
-              <Text fw={500}>{settings?.attributionWindowDays || 30}-Day Cookie Window</Text>
+              <Text fw={500}>{settings?.cookieDurationDays || 30}-Day Cookie Window</Text>
               <Text size="sm" c="dimmed">
-                Earn commissions on purchases within {settings?.attributionWindowDays || 30} days
+                Earn commissions on purchases within {settings?.cookieDurationDays || 30} days
               </Text>
             </List.Item>
           </List>
