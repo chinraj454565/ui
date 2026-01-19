@@ -54,6 +54,11 @@ const Footer = () => {
                   Become A Seller
                 </Link>
               </li>
+              <li>
+                <Link href="mailto:businessenquiries@beautybarn.in">
+                  Partner With Us
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -241,6 +246,16 @@ const Footer = () => {
                 </li>
                 <li>
                   <a href="mailto:wholesale@beautybarn.in">Wholesale Orders</a>
+                </li>
+                <li>
+                  <Link href="https://beautybarn.in/beautybarn-franchise">
+                    Become A Seller
+                  </Link>
+                </li>
+                <li>
+                  <Link href="mailto:businessenquiries@beautybarn.in">
+                    Partner With Us
+                  </Link>
                 </li>
               </ul>
             </div>
