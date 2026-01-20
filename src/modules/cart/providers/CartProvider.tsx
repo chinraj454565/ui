@@ -2,7 +2,7 @@ import { api } from "@/api";
 import { useSession } from "@/modules/auth/queries/use-session";
 import { ICart } from "@/modules/types/cart";
 import { IProduct } from "@/modules/types/product";
-import { createContext, useCallback, useContext, useEffect } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { toast } from "react-toastify";
 import { useCartMutations } from "../mutations/use-cart-mutations";
 import { useFetchCart } from "../queries/use-fetch-cart";
@@ -119,6 +119,68 @@ export const CartProvider = ({
       refetchCart();
     }
   }, [isAuthenticated, isLoadingSession, cart?.data, refetchCart]);
+
+  // Track which affiliate code was synced to which cart to prevent duplicate calls
+  const affiliateSyncedRef = useRef<{ cartId: string; code: string } | null>(null);
+
+  // Sync affiliate link code from localStorage to cart
+  // This function can be called from multiple places to ensure affiliate is synced
+  const syncAffiliateToCart = useCallback(async (cartId: string) => {
+    try {
+      const affiliateLinkCode = localStorage.getItem("affiliateLinkCode");
+      const affiliateLinkTimestamp = localStorage.getItem("affiliateLinkTimestamp");
+
+      if (!affiliateLinkCode) return;
+
+      // Check if we've already synced this exact combination
+      if (
+        affiliateSyncedRef.current?.cartId === cartId &&
+        affiliateSyncedRef.current?.code === affiliateLinkCode
+      ) {
+        return;
+      }
+
+      // Check if the affiliate link has expired (30 days)
+      if (affiliateLinkTimestamp) {
+        const timestamp = parseInt(affiliateLinkTimestamp, 10);
+        const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+        if (Date.now() - timestamp > thirtyDaysMs) {
+          // Expired, remove from localStorage
+          localStorage.removeItem("affiliateLinkCode");
+          localStorage.removeItem("affiliateLinkTimestamp");
+          return;
+        }
+      }
+
+      // Set affiliate link on cart
+      await api.affiliate.setCartAffiliateLink(cartId, affiliateLinkCode);
+      affiliateSyncedRef.current = { cartId, code: affiliateLinkCode };
+      console.log("[CartProvider] Affiliate link synced to cart:", affiliateLinkCode);
+    } catch (error) {
+      console.error("[CartProvider] Error syncing affiliate link to cart:", error);
+    }
+  }, []);
+
+  // Sync affiliate link when cart becomes available or changes
+  useEffect(() => {
+    const cartId = cart?.data?.id;
+    if (cartId) {
+      syncAffiliateToCart(cartId);
+    }
+  }, [cart?.data?.id, syncAffiliateToCart]);
+
+  // Also check periodically in case user clicked affiliate link after cart was created
+  // This runs every 5 seconds but the ref prevents duplicate API calls
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      const cartId = cart?.data?.id;
+      if (cartId) {
+        syncAffiliateToCart(cartId);
+      }
+    }, 5000);
+
+    return () => clearInterval(intervalId);
+  }, [cart?.data?.id, syncAffiliateToCart]);
 
   const addItemToCart = useCallback(
     async (dto: AddItemToCartDto) => {
