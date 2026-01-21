@@ -69,7 +69,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
 
   // Check if we should show units sold last month badge
   const productMetadata = product?.metadata as any;
-  const showUnitsSold = productMetadata?.show_units_sold_last_month !== false;
+  const showUnitsSold = true;
   const unitsSoldCount = productMetadata?.units_sold_last_month || 0;
   const shouldShowUnitsSoldBadge =
     isGloballyEnabled && showUnitsSold && unitsSoldCount > 0;
