@@ -86,12 +86,14 @@ export interface AffiliateCommission {
     linkType: AffiliateLinkType
   }
   order?: {
-    displayId: string
+    id: string
+    displayId: number
   }
   orderItem?: {
+    id: string
     product: {
+      id: string
       title: string
-      thumbnail?: string
     }
   }
 }
