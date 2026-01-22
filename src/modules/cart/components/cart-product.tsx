@@ -214,7 +214,27 @@ const CartProduct: FC<CartProductProps> = (props) => {
                       onChange={(e) => {
                         const newQuantity = parseInt(e.target.value, 10);
                         if (!isNaN(newQuantity)) {
-                          updateQuantityMutation.mutate(newQuantity);
+                          if (newQuantity <= 0) {
+                            // Show confirmation modal before removing
+                            modals.openConfirmModal({
+                              title: "Remove item from cart",
+                              children: (
+                                <Text>
+                                  Are you sure you want to remove this item from
+                                  your cart?
+                                </Text>
+                              ),
+                              labels: { confirm: "Remove", cancel: "Cancel" },
+                              onConfirm: () => {
+                                removeCartItem(
+                                  lineItem?.id,
+                                  lineItem?.product as any
+                                );
+                              },
+                            });
+                          } else {
+                            updateQuantityMutation.mutate(newQuantity);
+                          }
                         }
                       }}
                     />
