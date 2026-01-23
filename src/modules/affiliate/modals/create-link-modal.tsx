@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   Modal,
@@ -17,112 +17,119 @@ import {
   Pagination,
   Box,
   UnstyledButton,
-} from "@mantine/core"
-import { useState, useMemo } from "react"
-import type { FC } from "react"
-import { useCreateAffiliateLink } from "../mutations/use-create-affiliate-link"
+} from "@mantine/core";
+import { useState, useMemo } from "react";
+import type { FC } from "react";
+import { useCreateAffiliateLink } from "../mutations/use-create-affiliate-link";
 import {
   AffiliateLinkType,
   AffiliateProduct,
   AffiliateBrand,
-} from "@/modules/types/affiliate"
-import { useQuery } from "@tanstack/react-query"
-import { api } from "@/api"
-import { TbCheck, TbSearch } from "react-icons/tb"
-import { useDebouncedValue } from "@mantine/hooks"
+} from "@/modules/types/affiliate";
+import { useQuery } from "@tanstack/react-query";
+import { api } from "@/api";
+import { TbCheck, TbSearch } from "react-icons/tb";
+import { useDebouncedValue } from "@mantine/hooks";
 
 interface CreateLinkModalProps {
-  opened: boolean
-  onClose: () => void
+  opened: boolean;
+  onClose: () => void;
 }
 
-const ITEMS_PER_PAGE = 6
+const ITEMS_PER_PAGE = 6;
 
 const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
-  const [linkType, setLinkType] = useState<AffiliateLinkType>("PRODUCT")
-  const [selectedProduct, setSelectedProduct] = useState<AffiliateProduct | null>(null)
-  const [selectedBrand, setSelectedBrand] = useState<AffiliateBrand | null>(null)
-  const [searchQuery, setSearchQuery] = useState("")
-  const [debouncedSearch] = useDebouncedValue(searchQuery, 300)
-  const [productPage, setProductPage] = useState(1)
-  const [brandPage, setBrandPage] = useState(1)
+  const [linkType, setLinkType] = useState<AffiliateLinkType>("PRODUCT");
+  const [selectedProduct, setSelectedProduct] =
+    useState<AffiliateProduct | null>(null);
+  const [selectedBrand, setSelectedBrand] = useState<AffiliateBrand | null>(
+    null,
+  );
+  const [productSearchQuery, setProductSearchQuery] = useState("");
+  const [brandSearchQuery, setBrandSearchQuery] = useState("");
+  const [debouncedProductSearch] = useDebouncedValue(productSearchQuery, 300);
+  const [debouncedBrandSearch] = useDebouncedValue(brandSearchQuery, 300);
+  const [productPage, setProductPage] = useState(1);
+  const [brandPage, setBrandPage] = useState(1);
 
-  const createLink = useCreateAffiliateLink()
+  const createLink = useCreateAffiliateLink();
 
   // Fetch products for selection with pagination and commission info
   const { data: productsData, isLoading: productsLoading } = useQuery({
-    queryKey: ["affiliate-products", debouncedSearch, productPage],
+    queryKey: ["affiliate-products", debouncedProductSearch, productPage],
     queryFn: async () => {
       const response = await api.affiliate.getProductsForAffiliate({
         limit: ITEMS_PER_PAGE,
         page: productPage,
-        search: debouncedSearch || undefined,
-      })
-      return response.data
+        search: debouncedProductSearch || undefined,
+      });
+      return response.data;
     },
     enabled: linkType === "PRODUCT" && opened,
-  })
+  });
 
   // Fetch brands for selection with pagination and commission info
   const { data: brandsData, isLoading: brandsLoading } = useQuery({
-    queryKey: ["affiliate-brands", brandPage],
+    queryKey: ["affiliate-brands", debouncedBrandSearch, brandPage],
     queryFn: async () => {
       const response = await api.affiliate.getBrandsForAffiliate({
         limit: ITEMS_PER_PAGE,
         page: brandPage,
-      })
-      return response.data
+        search: debouncedBrandSearch || undefined,
+      });
+      return response.data;
     },
     enabled: linkType === "BRAND" && opened,
-  })
+  });
 
-  const products = productsData?.data || []
-  const productsMeta = productsData?.meta || { total: 0 }
-  const totalProductPages = Math.ceil(productsMeta.total / ITEMS_PER_PAGE)
+  const products = productsData?.data || [];
+  const productsMeta = productsData?.meta || { total: 0 };
+  const totalProductPages = Math.ceil(productsMeta.total / ITEMS_PER_PAGE);
 
-  const brands = brandsData?.data || []
-  const brandsMeta = brandsData?.meta || { total: 0 }
-  const totalBrandPages = Math.ceil(brandsMeta.total / ITEMS_PER_PAGE)
+  const brands = brandsData?.data || [];
+  const brandsMeta = brandsData?.meta || { total: 0 };
+  const totalBrandPages = Math.ceil(brandsMeta.total / ITEMS_PER_PAGE);
 
   const targetId = useMemo(() => {
     if (linkType === "PRODUCT" && selectedProduct) {
-      return selectedProduct.id
+      return selectedProduct.id;
     }
     if (linkType === "BRAND" && selectedBrand) {
-      return selectedBrand.id
+      return selectedBrand.id;
     }
-    return null
-  }, [linkType, selectedProduct, selectedBrand])
+    return null;
+  }, [linkType, selectedProduct, selectedBrand]);
 
   const handleSubmit = () => {
-    if (!targetId) return
+    if (!targetId) return;
 
     createLink.mutate(
       { linkType, targetId },
       {
         onSuccess: () => {
-          handleClose()
+          handleClose();
         },
-      }
-    )
-  }
+      },
+    );
+  };
 
   const handleClose = () => {
-    setSelectedProduct(null)
-    setSelectedBrand(null)
-    setSearchQuery("")
-    setProductPage(1)
-    setBrandPage(1)
-    onClose()
-  }
+    setSelectedProduct(null);
+    setSelectedBrand(null);
+    setProductSearchQuery("");
+    setBrandSearchQuery("");
+    setProductPage(1);
+    setBrandPage(1);
+    onClose();
+  };
 
   const handleTabChange = (value: string | null) => {
     if (value) {
-      setLinkType(value as AffiliateLinkType)
-      setSelectedProduct(null)
-      setSelectedBrand(null)
+      setLinkType(value as AffiliateLinkType);
+      setSelectedProduct(null);
+      setSelectedBrand(null);
     }
-  }
+  };
 
   return (
     <Modal
@@ -143,10 +150,10 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
           <>
             <TextInput
               placeholder="Search products..."
-              value={searchQuery}
+              value={productSearchQuery}
               onChange={(e) => {
-                setSearchQuery(e.target.value)
-                setProductPage(1)
+                setProductSearchQuery(e.target.value);
+                setProductPage(1);
               }}
               leftSection={<TbSearch size={16} />}
             />
@@ -194,6 +201,16 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
 
         {linkType === "BRAND" && (
           <>
+            <TextInput
+              placeholder="Search brands..."
+              value={brandSearchQuery}
+              onChange={(e) => {
+                setBrandSearchQuery(e.target.value);
+                setBrandPage(1);
+              }}
+              leftSection={<TbSearch size={16} />}
+            />
+
             {brandsLoading ? (
               <Center py="xl">
                 <Loader size="sm" />
@@ -246,20 +263,20 @@ const CreateLinkModal: FC<CreateLinkModalProps> = ({ opened, onClose }) => {
         </Button>
       </Stack>
     </Modal>
-  )
-}
+  );
+};
 
 interface ProductCardProps {
-  product: AffiliateProduct
-  selected: boolean
-  onSelect: () => void
+  product: AffiliateProduct;
+  selected: boolean;
+  onSelect: () => void;
 }
 
 const ProductCard: FC<ProductCardProps> = ({ product, selected, onSelect }) => {
   const commissionLabel =
     product.commissionType === "FIXED"
       ? `₹${product.commissionRate}`
-      : `${product.commissionRate}%`
+      : `${product.commissionRate}%`;
 
   return (
     <UnstyledButton onClick={onSelect} w="100%">
@@ -326,20 +343,20 @@ const ProductCard: FC<ProductCardProps> = ({ product, selected, onSelect }) => {
         </Stack>
       </Card>
     </UnstyledButton>
-  )
-}
+  );
+};
 
 interface BrandCardProps {
-  brand: AffiliateBrand
-  selected: boolean
-  onSelect: () => void
+  brand: AffiliateBrand;
+  selected: boolean;
+  onSelect: () => void;
 }
 
 const BrandCard: FC<BrandCardProps> = ({ brand, selected, onSelect }) => {
   const commissionLabel =
     brand.commissionType === "FIXED"
       ? `₹${brand.commissionRate}`
-      : `${brand.commissionRate}%`
+      : `${brand.commissionRate}%`;
 
   return (
     <UnstyledButton onClick={onSelect} w="100%">
@@ -406,7 +423,7 @@ const BrandCard: FC<BrandCardProps> = ({ brand, selected, onSelect }) => {
         </Stack>
       </Card>
     </UnstyledButton>
-  )
-}
+  );
+};
 
-export default CreateLinkModal
+export default CreateLinkModal;
