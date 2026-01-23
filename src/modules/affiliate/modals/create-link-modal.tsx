@@ -30,6 +30,7 @@ import { useQuery } from "@tanstack/react-query";
 import { api } from "@/api";
 import { TbCheck, TbSearch } from "react-icons/tb";
 import { useDebouncedValue } from "@mantine/hooks";
+import OImage from "@/modules/common/components/o-image";
 
 interface CreateLinkModalProps {
   opened: boolean;
@@ -312,12 +313,12 @@ const ProductCard: FC<ProductCardProps> = ({ product, selected, onSelect }) => {
         )}
 
         <Card.Section>
-          <Image
+          <OImage
             src={product.thumbnail || "/placeholder-product.png"}
             height={120}
+            width={100}
             alt={product.title}
             fit="contain"
-            bg="gray.1"
           />
         </Card.Section>
 
@@ -392,12 +393,12 @@ const BrandCard: FC<BrandCardProps> = ({ brand, selected, onSelect }) => {
         )}
 
         <Card.Section>
-          <Image
+          <OImage
             src={brand.image || "/placeholder-brand.png"}
             height={100}
             alt={brand.title}
             fit="contain"
-            bg="gray.1"
+            width={150}
           />
         </Card.Section>
 
