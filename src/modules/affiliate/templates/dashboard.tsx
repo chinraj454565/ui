@@ -27,6 +27,7 @@ import { useAffiliateDashboard } from "../queries/use-affiliate-dashboard";
 import { useAffiliateCommissions } from "../queries/use-affiliate-commissions";
 import StatsCards from "../components/stats-cards";
 import EarningsSummary from "../components/earnings-summary";
+import PaymentSettings from "../components/payment-settings";
 import LinkCard from "../components/link-card";
 import CommissionTable from "../components/commission-table";
 import CreateLinkModal from "../modals/create-link-modal";
@@ -126,9 +127,13 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
         {/* Overview Tab */}
         <Tabs.Panel value="overview" pt="md">
           <div className="grid md:grid-cols-3 gap-6">
-            {/* Earnings Summary */}
-            <div className="md:col-span-1">
+            {/* Earnings Summary & Payment Settings */}
+            <div className="md:col-span-1 space-y-6">
               <EarningsSummary stats={dashboard.stats} />
+              <PaymentSettings
+                upiId={dashboard.affiliate?.upiId}
+                approvedAmount={dashboard.stats?.approvedCommission || 0}
+              />
             </div>
 
             {/* Recent Links */}

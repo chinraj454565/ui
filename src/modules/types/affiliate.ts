@@ -4,6 +4,7 @@ export interface IAffiliate {
   id: string
   customerId: string
   website?: string
+  upiId?: string
   promotionPlatforms?: PromotionPlatform[]
   socialMediaLinks?: SocialMediaLink[]
   additionalInfo?: string

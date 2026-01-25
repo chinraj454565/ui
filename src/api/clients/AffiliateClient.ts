@@ -52,6 +52,13 @@ export class AffiliateClient extends BaseClient {
     return this.get<IAffiliate>("/profile")
   }
 
+  /**
+   * Update affiliate profile (including UPI ID)
+   */
+  async updateProfile(data: { upiId?: string }) {
+    return this.put<IAffiliate>("/profile", data)
+  }
+
   // ===== AFFILIATE LINKS =====
 
   /**
