@@ -1,15 +1,32 @@
-"use client"
+"use client";
 
-import { Card, Group, Text, Badge, ActionIcon, CopyButton, Tooltip, Stack } from "@mantine/core"
-import { FaCopy, FaCheck, FaTrash, FaExternalLinkAlt } from "react-icons/fa"
-import { FaWhatsapp, FaFacebook, FaTwitter } from "react-icons/fa"
-import type { FC } from "react"
-import { AffiliateLink } from "@/modules/types/affiliate"
-import { useDeleteAffiliateLink } from "../mutations/use-delete-affiliate-link"
+import {
+  Card,
+  Group,
+  Text,
+  Badge,
+  ActionIcon,
+  CopyButton,
+  Tooltip,
+  Stack,
+  SimpleGrid,
+} from "@mantine/core";
+import { modals } from "@mantine/modals";
+import {
+  FaCopy,
+  FaCheck,
+  FaTrash,
+  FaExternalLinkAlt,
+  FaEye,
+} from "react-icons/fa";
+import { FaWhatsapp, FaFacebook, FaTwitter } from "react-icons/fa";
+import type { FC } from "react";
+import { AffiliateLink } from "@/modules/types/affiliate";
+import { useDeleteAffiliateLink } from "../mutations/use-delete-affiliate-link";
 
 interface LinkCardProps {
-  link: AffiliateLink
-  baseUrl: string
+  link: AffiliateLink;
+  baseUrl: string;
 }
 
 const formatCurrency = (amount: number) => {
@@ -17,40 +34,135 @@ const formatCurrency = (amount: number) => {
     style: "currency",
     currency: "INR",
     maximumFractionDigits: 0,
-  }).format(amount)
-}
+  }).format(amount);
+};
 
 const LinkCard: FC<LinkCardProps> = ({ link, baseUrl }) => {
-  const deleteLink = useDeleteAffiliateLink()
-  const fullUrl = `${baseUrl}/a/${link.code}`
-  const encodedUrl = encodeURIComponent(fullUrl)
-  const shareText = encodeURIComponent("Check out this amazing product from Beauty Barn!")
+  const deleteLink = useDeleteAffiliateLink();
+  const fullUrl = `${baseUrl}/a/${link.code}`;
+  const encodedUrl = encodeURIComponent(fullUrl);
+  const shareText = encodeURIComponent(
+    "Check out this amazing product from Beauty Barn!",
+  );
+  const targetName = link.product?.title || link.brand?.name || "Unknown";
 
   const handleDelete = () => {
-    if (confirm("Are you sure you want to delete this link?")) {
-      deleteLink.mutate(link.id)
-    }
-  }
+    modals.openConfirmModal({
+      title: "Delete Affiliate Link",
+      children: (
+        <Text size="sm">
+          Are you sure you want to delete this link? This action cannot be
+          undone.
+        </Text>
+      ),
+      labels: { confirm: "Delete", cancel: "Cancel" },
+      confirmProps: { color: "red" },
+      onConfirm: () => deleteLink.mutate(link.id),
+    });
+  };
+
+  const handleViewDetails = () => {
+    modals.open({
+      title: "Affiliate Link Details",
+      size: "lg",
+      children: (
+        <Stack gap="md">
+          <Group justify="space-between" align="flex-start">
+            <div>
+              <Text fw={600}>{targetName}</Text>
+              <Text size="xs" c="dimmed">
+                {link.linkType === "PRODUCT" ? "Product" : "Brand"} link
+              </Text>
+            </div>
+            <Badge color={link.linkType === "PRODUCT" ? "blue" : "purple"}>
+              {link.linkType}
+            </Badge>
+          </Group>
+
+          <Card bg="gray.0" p="sm" radius="sm">
+            <Group justify="space-between" wrap="nowrap">
+              <Text size="xs" c="dimmed" truncate style={{ flex: 1 }}>
+                {fullUrl}
+              </Text>
+              <CopyButton value={fullUrl}>
+                {({ copied, copy }) => (
+                  <Tooltip label={copied ? "Copied!" : "Copy link"}>
+                    <ActionIcon
+                      color={copied ? "green" : "gray"}
+                      variant="subtle"
+                      onClick={copy}
+                    >
+                      {copied ? <FaCheck size={14} /> : <FaCopy size={14} />}
+                    </ActionIcon>
+                  </Tooltip>
+                )}
+              </CopyButton>
+            </Group>
+          </Card>
+
+          <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md">
+            <Card withBorder radius="md" p="sm">
+              <Text size="xs" c="dimmed">
+                Total Clicks
+              </Text>
+              <Text fw={600}>{link.totalClicks.toLocaleString()}</Text>
+            </Card>
+            <Card withBorder radius="md" p="sm">
+              <Text size="xs" c="dimmed">
+                Total Orders
+              </Text>
+              <Text fw={600}>{link.totalOrders.toLocaleString()}</Text>
+            </Card>
+            <Card withBorder radius="md" p="sm">
+              <Text size="xs" c="dimmed">
+                Total Revenue
+              </Text>
+              <Text fw={600}>{formatCurrency(link.totalRevenue)}</Text>
+            </Card>
+            <Card withBorder radius="md" p="sm">
+              <Text size="xs" c="dimmed">
+                Total Commission
+              </Text>
+              <Text fw={600} c="green">
+                {formatCurrency(link.totalCommission)}
+              </Text>
+            </Card>
+          </SimpleGrid>
+
+          <Text size="xs" c="dimmed">
+            Created {new Date(link.createdAt).toLocaleDateString()}
+          </Text>
+        </Stack>
+      ),
+    });
+  };
 
   return (
     <Card shadow="sm" padding="md" radius="md" withBorder>
-      <Group justify="space-between" mb="sm">
-        <Group gap="xs">
+      <Group justify="space-between" mb="sm" wrap="nowrap">
+        <Group gap="xs" wrap="nowrap" style={{ flex: 1, minWidth: 0 }}>
           <Badge color={link.linkType === "PRODUCT" ? "blue" : "purple"}>
             {link.linkType}
           </Badge>
-          <Text size="sm" fw={500} lineClamp={1}>
-            {link.product?.title || link.brand?.name || "Unknown"}
+          <Text size="sm" fw={500} truncate>
+            {targetName}
           </Text>
         </Group>
-        <ActionIcon
-          color="red"
-          variant="subtle"
-          onClick={handleDelete}
-          loading={deleteLink.isPending}
-        >
-          <FaTrash size={14} />
-        </ActionIcon>
+        <Group gap="xs" wrap="nowrap">
+          <Tooltip label="View details">
+            <ActionIcon variant="subtle" onClick={handleViewDetails}>
+              <FaEye size={14} />
+            </ActionIcon>
+          </Tooltip>
+          <ActionIcon
+            color="red"
+            variant="subtle"
+            onClick={handleDelete}
+            loading={deleteLink.isPending}
+          >
+            <FaTrash size={14} />
+          </ActionIcon>
+        </Group>
       </Group>
 
       {/* Link URL */}
@@ -167,7 +279,7 @@ const LinkCard: FC<LinkCardProps> = ({ link, baseUrl }) => {
         </Tooltip>
       </Group>
     </Card>
-  )
-}
+  );
+};
 
-export default LinkCard
+export default LinkCard;

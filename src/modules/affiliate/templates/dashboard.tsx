@@ -1,4 +1,4 @@
-"use client"
+"use client";
 
 import {
   Card,
@@ -12,37 +12,47 @@ import {
   Tabs,
   SimpleGrid,
   Alert,
-} from "@mantine/core"
-import { FaPlus, FaLink, FaChartLine, FaMoneyBillWave, FaExclamationTriangle } from "react-icons/fa"
-import { useState } from "react"
-import type { FC } from "react"
-import { useAffiliateDashboard } from "../queries/use-affiliate-dashboard"
-import { useAffiliateCommissions } from "../queries/use-affiliate-commissions"
-import StatsCards from "../components/stats-cards"
-import EarningsSummary from "../components/earnings-summary"
-import LinkCard from "../components/link-card"
-import CommissionTable from "../components/commission-table"
-import CreateLinkModal from "../modals/create-link-modal"
-import Link from "next/link"
+} from "@mantine/core";
+import {
+  FaPlus,
+  FaLink,
+  FaChartLine,
+  FaMoneyBillWave,
+  FaExclamationTriangle,
+} from "react-icons/fa";
+import { useState } from "react";
+import type { FC } from "react";
+import { useQueryState } from "nuqs";
+import { useAffiliateDashboard } from "../queries/use-affiliate-dashboard";
+import { useAffiliateCommissions } from "../queries/use-affiliate-commissions";
+import StatsCards from "../components/stats-cards";
+import EarningsSummary from "../components/earnings-summary";
+import LinkCard from "../components/link-card";
+import CommissionTable from "../components/commission-table";
+import CreateLinkModal from "../modals/create-link-modal";
+import Link from "next/link";
 
 interface AffiliateDashboardTemplateProps {}
 
 const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
-  const [createModalOpen, setCreateModalOpen] = useState(false)
-  const [activeTab, setActiveTab] = useState<string | null>("overview")
+  const [createModalOpen, setCreateModalOpen] = useState(false);
+  const [activeTab, setActiveTab] = useQueryState("tab", {
+    shallow: true,
+    defaultValue: "overview",
+  });
 
-  const { data: dashboard, isLoading, error } = useAffiliateDashboard()
-  const { data: allCommissions } = useAffiliateCommissions()
+  const { data: dashboard, isLoading, error } = useAffiliateDashboard();
+  const { data: allCommissions } = useAffiliateCommissions();
 
   // Get base URL for affiliate links
-  const baseUrl = typeof window !== "undefined" ? window.location.origin : ""
+  const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
 
   if (isLoading) {
     return (
       <Center py="xl">
         <Loader />
       </Center>
-    )
+    );
   }
 
   if (error) {
@@ -60,7 +70,7 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
           </Link>
         </Stack>
       </Card>
-    )
+    );
   }
 
   if (!dashboard) {
@@ -68,7 +78,7 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
       <Alert color="yellow" icon={<FaExclamationTriangle />}>
         Unable to load dashboard data. Please try again later.
       </Alert>
-    )
+    );
   }
 
   return (
@@ -94,7 +104,10 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
       <StatsCards stats={dashboard.stats} />
 
       {/* Tabs */}
-      <Tabs value={activeTab} onChange={setActiveTab}>
+      <Tabs
+        value={activeTab || "overview"}
+        onChange={(value) => setActiveTab(value ?? "overview")}
+      >
         <Tabs.List>
           <Tabs.Tab value="overview" leftSection={<FaChartLine size={14} />}>
             Overview
@@ -102,7 +115,10 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
           <Tabs.Tab value="links" leftSection={<FaLink size={14} />}>
             My Links ({dashboard.links?.length || 0})
           </Tabs.Tab>
-          <Tabs.Tab value="commissions" leftSection={<FaMoneyBillWave size={14} />}>
+          <Tabs.Tab
+            value="commissions"
+            leftSection={<FaMoneyBillWave size={14} />}
+          >
             Commissions
           </Tabs.Tab>
         </Tabs.List>
@@ -168,7 +184,9 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
                 View All
               </Button>
             </Group>
-            <CommissionTable commissions={dashboard.recentCommissions?.slice(0, 5) || []} />
+            <CommissionTable
+              commissions={dashboard.recentCommissions?.slice(0, 5) || []}
+            />
           </Card>
         </Tabs.Panel>
 
@@ -203,7 +221,10 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
                   <br />
                   Create your first link to start earning!
                 </Text>
-                <Button onClick={() => setCreateModalOpen(true)} className="bg-primary">
+                <Button
+                  onClick={() => setCreateModalOpen(true)}
+                  className="bg-primary"
+                >
                   Create Your First Link
                 </Button>
               </Stack>
@@ -214,7 +235,9 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
         {/* Commissions Tab */}
         <Tabs.Panel value="commissions" pt="md">
           <Card shadow="sm" padding="lg" radius="md" withBorder>
-            <CommissionTable commissions={allCommissions || dashboard.recentCommissions || []} />
+            <CommissionTable
+              commissions={allCommissions || dashboard.recentCommissions || []}
+            />
           </Card>
         </Tabs.Panel>
       </Tabs>
@@ -225,7 +248,7 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
         onClose={() => setCreateModalOpen(false)}
       />
     </div>
-  )
-}
+  );
+};
 
-export default AffiliateDashboardTemplate
+export default AffiliateDashboardTemplate;
