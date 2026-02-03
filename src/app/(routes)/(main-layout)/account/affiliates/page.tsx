@@ -7,12 +7,11 @@ export const metadata: Metadata = {
   description: "Manage your affiliate links, track performance, and view your earnings.",
 }
 
-interface AffiliatesPageProps {}
+interface AffiliatesPageProps { }
 
-const AffiliatesPage: FC<AffiliatesPageProps> = ({}) => {
+const AffiliatesPage: FC<AffiliatesPageProps> = ({ }) => {
   return (
     <div>
-      <h1 className="md:text-2xl text-xl font-bold pb-5">Affiliate Dashboard</h1>
       <AffiliateDashboardTemplate />
     </div>
   )
