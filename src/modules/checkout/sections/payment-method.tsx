@@ -36,7 +36,7 @@ const PAYMENT_METHOD_CONFIGS: Record<
         height={20}
       />
     ),
-    description: "Pay using UPI via PhonePe",
+    description: "All payment methods UPI, Cards, Net Banking & more.",
   },
   ccavenue: {
     label: (
