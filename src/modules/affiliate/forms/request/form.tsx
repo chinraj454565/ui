@@ -1,0 +1,273 @@
+"use client"
+
+import { useForm, Controller, useFieldArray } from "react-hook-form"
+import { zodResolver } from "@hookform/resolvers/zod"
+import {
+  TextInput,
+  Textarea,
+  Button,
+  Checkbox,
+  Select,
+  ActionIcon,
+  Group,
+  Text,
+  Paper,
+  Stack,
+} from "@mantine/core"
+import { FaPlus, FaTrash } from "react-icons/fa"
+import {
+  affiliateRequestSchema,
+  AffiliateRequestFormSchema,
+  PROMOTION_PLATFORMS,
+  SOCIAL_PLATFORMS,
+} from "./schema"
+import { useSubmitAffiliateRequest } from "../../mutations/use-submit-affiliate-request"
+import type { FC } from "react"
+
+interface AffiliateRequestFormProps {
+  onSuccess?: () => void
+}
+
+const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess }) => {
+  const submitRequest = useSubmitAffiliateRequest()
+
+  const {
+    control,
+    handleSubmit,
+    formState: { errors },
+  } = useForm<AffiliateRequestFormSchema>({
+    resolver: zodResolver(affiliateRequestSchema),
+    defaultValues: {
+      website: "",
+      promotionPlatforms: [{ platform: "", details: "" }],
+      socialMediaLinks: [],
+      additionalInfo: "",
+      acceptTerms: false,
+    },
+  })
+
+  const {
+    fields: platformFields,
+    append: appendPlatform,
+    remove: removePlatform,
+  } = useFieldArray({
+    control,
+    name: "promotionPlatforms",
+  })
+
+  const {
+    fields: socialFields,
+    append: appendSocial,
+    remove: removeSocial,
+  } = useFieldArray({
+    control,
+    name: "socialMediaLinks",
+  })
+
+  const onSubmit = async (data: AffiliateRequestFormSchema) => {
+    const { acceptTerms, ...requestData } = data
+
+    // Clean up empty values
+    const cleanData = {
+      ...requestData,
+      website: requestData.website || undefined,
+      promotionPlatforms: requestData.promotionPlatforms.filter(p => p.platform),
+      socialMediaLinks: requestData.socialMediaLinks?.filter(s => s.platform && s.url) || undefined,
+      additionalInfo: requestData.additionalInfo || undefined,
+    }
+
+    submitRequest.mutate(cleanData, {
+      onSuccess: () => {
+        onSuccess?.()
+      },
+    })
+  }
+
+  return (
+    <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+      {/* Website */}
+      <Controller
+        name="website"
+        control={control}
+        render={({ field }) => (
+          <TextInput
+            {...field}
+            label="Website/Blog URL"
+            placeholder="https://your-website.com"
+            description="Your website or blog URL (optional)"
+            error={errors.website?.message}
+          />
+        )}
+      />
+
+      {/* Promotion Platforms */}
+      <div>
+        <Text size="sm" fw={500} mb="xs">
+          How will you promote Beauty Barn? *
+        </Text>
+        <Stack gap="sm">
+          {platformFields.map((field, index) => (
+            <Paper key={field.id} p="sm" withBorder>
+              <Group align="flex-start">
+                <div className="flex-1 space-y-2">
+                  <Controller
+                    name={`promotionPlatforms.${index}.platform`}
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        placeholder="Select platform"
+                        data={PROMOTION_PLATFORMS}
+                        error={errors.promotionPlatforms?.[index]?.platform?.message}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name={`promotionPlatforms.${index}.details`}
+                    control={control}
+                    render={({ field }) => (
+                      <TextInput
+                        {...field}
+                        placeholder="Details (e.g., follower count, niche)"
+                        size="xs"
+                      />
+                    )}
+                  />
+                </div>
+                {platformFields.length > 1 && (
+                  <ActionIcon
+                    color="red"
+                    variant="subtle"
+                    onClick={() => removePlatform(index)}
+                  >
+                    <FaTrash size={14} />
+                  </ActionIcon>
+                )}
+              </Group>
+            </Paper>
+          ))}
+        </Stack>
+        {errors.promotionPlatforms?.message && (
+          <Text c="red" size="xs" mt="xs">
+            {errors.promotionPlatforms.message}
+          </Text>
+        )}
+        <Button
+          variant="subtle"
+          size="xs"
+          leftSection={<FaPlus size={12} />}
+          onClick={() => appendPlatform({ platform: "", details: "" })}
+          mt="sm"
+        >
+          Add another platform
+        </Button>
+      </div>
+
+      {/* Social Media Links */}
+      <div>
+        <Text size="sm" fw={500} mb="xs">
+          Social Media Links (Optional)
+        </Text>
+        <Stack gap="sm">
+          {socialFields.map((field, index) => (
+            <Paper key={field.id} p="sm" withBorder>
+              <Group align="flex-start">
+                <div className="flex-1 grid grid-cols-2 gap-2">
+                  <Controller
+                    name={`socialMediaLinks.${index}.platform`}
+                    control={control}
+                    render={({ field }) => (
+                      <Select
+                        {...field}
+                        placeholder="Platform"
+                        data={SOCIAL_PLATFORMS}
+                        error={errors.socialMediaLinks?.[index]?.platform?.message}
+                      />
+                    )}
+                  />
+                  <Controller
+                    name={`socialMediaLinks.${index}.url`}
+                    control={control}
+                    render={({ field }) => (
+                      <TextInput
+                        {...field}
+                        placeholder="Profile URL"
+                        error={errors.socialMediaLinks?.[index]?.url?.message}
+                      />
+                    )}
+                  />
+                </div>
+                <ActionIcon
+                  color="red"
+                  variant="subtle"
+                  onClick={() => removeSocial(index)}
+                >
+                  <FaTrash size={14} />
+                </ActionIcon>
+              </Group>
+            </Paper>
+          ))}
+        </Stack>
+        <Button
+          variant="subtle"
+          size="xs"
+          leftSection={<FaPlus size={12} />}
+          onClick={() => appendSocial({ platform: "", url: "" })}
+          mt="sm"
+        >
+          Add social media link
+        </Button>
+      </div>
+
+      {/* Additional Info */}
+      <Controller
+        name="additionalInfo"
+        control={control}
+        render={({ field }) => (
+          <Textarea
+            {...field}
+            label="Additional Information"
+            placeholder="Tell us more about yourself and how you plan to promote Beauty Barn..."
+            description="Any additional details that might help us review your application"
+            rows={4}
+            error={errors.additionalInfo?.message}
+          />
+        )}
+      />
+
+      {/* Terms Acceptance */}
+      <Controller
+        name="acceptTerms"
+        control={control}
+        render={({ field: { value, onChange, ...field } }) => (
+          <Checkbox
+            {...field}
+            checked={value}
+            onChange={(e) => onChange(e.currentTarget.checked)}
+            label={
+              <Text size="sm">
+                I agree to the{" "}
+                <a href="/pages/affiliate-terms" className="text-primary underline" target="_blank">
+                  Affiliate Program Terms & Conditions
+                </a>
+              </Text>
+            }
+            error={errors.acceptTerms?.message}
+          />
+        )}
+      />
+
+      {/* Submit Button */}
+      <Button
+        type="submit"
+        fullWidth
+        loading={submitRequest.isPending}
+        className="bg-primary hover:bg-primary/90"
+      >
+        Submit Application
+      </Button>
+    </form>
+  )
+}
+
+export default AffiliateRequestForm

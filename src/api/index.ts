@@ -1,4 +1,5 @@
 import { ActivityLogClient } from "./clients/ActivityLogClient";
+import { AffiliateClient } from "./clients/AffiliateClient";
 import { AuthClient } from "./clients/AuthClient";
 import { BrandClient } from "./clients/BrandClient";
 import { CartClient } from "./clients/CartClient";
@@ -19,6 +20,7 @@ import { PageClient } from "./clients/PageClient";
 import { SkinAnalysisClient } from "./clients/ManualSkinAnalysis";
 
 export const api = {
+  affiliate: new AffiliateClient(),
   cart: new CartClient(),
   product: new ProductClient(),
   productReview: new ProductReviewClient(),
