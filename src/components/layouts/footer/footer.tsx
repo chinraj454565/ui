@@ -9,7 +9,7 @@ import Image from "next/image";
 import { Divider } from "@mantine/core";
 
 const Footer = () => {
-  const { title } = useStoreSetting();
+  const { title, address } = useStoreSetting();
 
   return (
     <footer className="bg-[#1E1E1E] text-white text-sm ">
@@ -54,6 +54,11 @@ const Footer = () => {
                   Become A Seller
                 </Link>
               </li>
+              <li>
+                <Link href="mailto:businessenquiries@beautybarn.in">
+                  Partner With Us
+                </Link>
+              </li>
             </ul>
           </div>
 
@@ -66,6 +71,9 @@ const Footer = () => {
               </li>
               <li>
                 <Link href="/customer-service">Contact Us</Link>
+              </li>
+              <li>
+                <Link href="/careers">Careers</Link>
               </li>
               {/* <li>
                 <Link href='/store-locator'>Store Locator</Link>
@@ -145,10 +153,8 @@ const Footer = () => {
 
             {/* Column 2: Address */}
             <div className="text-sm text-white border-l border-gray-700 pl-6 pr-6">
-              <p className="font-medium leading-relaxed">
-                Address: 983/18, Middle Point Colony, Tajen Ao Road,
-                <br />
-                Dimapur – 797112, Nagaland, India.
+              <p className="font-medium leading-relaxed whitespace-pre-wrap">
+                {address}
               </p>
             </div>
 
@@ -238,6 +244,16 @@ const Footer = () => {
                 </li>
                 <li>
                   <a href="mailto:wholesale@beautybarn.in">Wholesale Orders</a>
+                </li>
+                <li>
+                  <Link href="https://beautybarn.in/beautybarn-franchise">
+                    Become A Seller
+                  </Link>
+                </li>
+                <li>
+                  <Link href="mailto:businessenquiries@beautybarn.in">
+                    Partner With Us
+                  </Link>
                 </li>
               </ul>
             </div>
