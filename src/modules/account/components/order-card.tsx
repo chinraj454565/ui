@@ -32,7 +32,7 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
         }
       },
       onError: (error) => {
-        toast.error("Failed to initiate payment. Please try again.");
+        toast.error(error?.message || "Failed to initiate payment. Please try again.");
       },
     });
   };
@@ -117,8 +117,8 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
             <p className="text-base font-bold">
               {order.deliveredAt && order.status === OrderStatus.DELIVERED
                 ? `Delivered on ${dayjs(order.deliveredAt).format(
-                    "DD-MMM-YYYY"
-                  )}`
+                  "DD-MMM-YYYY"
+                )}`
                 : order.status.replace("_", " ")}
             </p>
             <p className="text-sm">
@@ -137,25 +137,25 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                   order.payments?.method === "cashOnDelivery"
                     ? "yellow"
                     : order.payments?.status === PaymentStatus.PAID
-                    ? "green"
-                    : order.payments?.status === PaymentStatus.PENDING
-                    ? "yellow"
-                    : order.payments?.status === PaymentStatus.REFUNDED
-                    ? "blue"
-                    : "gray"
+                      ? "green"
+                      : order.payments?.status === PaymentStatus.PENDING
+                        ? "yellow"
+                        : order.payments?.status === PaymentStatus.REFUNDED
+                          ? "blue"
+                          : "gray"
                 }
               >
                 {order.payments?.method === "cashOnDelivery"
                   ? "COD"
                   : order.payments?.status === PaymentStatus.PAID
-                  ? "Paid"
-                  : order.payments?.status === PaymentStatus.PENDING
-                  ? "Payment Pending"
-                  : order.payments?.status === PaymentStatus.FAILED
-                  ? "Payment Failed"
-                  : order.payments?.status === PaymentStatus.REFUNDED
-                  ? "Refunded"
-                  : null}
+                    ? "Paid"
+                    : order.payments?.status === PaymentStatus.PENDING
+                      ? "Payment Pending"
+                      : order.payments?.status === PaymentStatus.FAILED
+                        ? "Payment Failed"
+                        : order.payments?.status === PaymentStatus.REFUNDED
+                          ? "Refunded"
+                          : null}
               </Badge>
 
               {order.payments?.status !== PaymentStatus.PAID &&
