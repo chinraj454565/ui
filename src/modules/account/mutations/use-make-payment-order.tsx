@@ -12,8 +12,5 @@ export const useMakePaymentOrderMutation = () => {
       toast.success("Payment initiated successfully")
       queryClient.invalidateQueries({ queryKey: ["orders"] })
     },
-    onError: () => {
-      toast.error("Failed to initiate payment")
-    },
   })
 }
