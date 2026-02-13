@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import { useCancelOrderMutation } from "../mutations/use-cancel-order";
 import { useMakePaymentOrderMutation } from "../mutations/use-make-payment-order";
 import OrderProductCard from "./order-history-product-card";
+import { IApiError } from "@/api/types";
 
 interface OrderCardProps {
   order: IOrder;
@@ -32,7 +33,8 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
         }
       },
       onError: (error) => {
-        toast.error(error?.message || "Failed to initiate payment. Please try again.");
+        const e = error as IApiError
+        toast.error(e?.response?.data?.message || e?.message || "Failed to initiate payment. Please try again.");
       },
     });
   };
