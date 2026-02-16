@@ -8,8 +8,16 @@ const NotSeeingResults: React.FC = () => {
   const { data } = useDynamicLink({
     slug: "web-categories-above-bestsellers",
   });
+
   const firstLink = data?.data?.links?.[0];
   const imageUrl = firstLink?.image ?? "";
+  const redirectUrl = firstLink?.url;
+
+const openLink = () => {
+  if (!redirectUrl) return;
+  window.open(redirectUrl, "_blank");
+};
+
   return (
     // <section
     //   className='relative h-[280px] w-full rounded-md overflow-hidden bg-cover bg-center flex items-center'
@@ -33,13 +41,22 @@ const NotSeeingResults: React.FC = () => {
     //     </Button>
     //   </div>
     // </section>
-    <OImage
-      alt="Consultation Doctor"
-      src={imageUrl}
-      width={1247}
-      height={279}
-      className="aspect-[1247/279]"
-    />
+<div
+  role="button"
+  tabIndex={0}
+  onClick={openLink}
+  onKeyDown={(e) => e.key === "Enter" && openLink()}
+  className="cursor-pointer hover:opacity-95 transition"
+>
+  <OImage
+    alt="Consultation Doctor"
+    src={imageUrl}
+    width={1247}
+    height={279}
+    className="aspect-[1247/279]"
+  />
+</div>
+
   );
 };
 

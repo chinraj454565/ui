@@ -9,8 +9,12 @@ export default function ShopTheLookSection() {
   const { data, isLoading } = useDynamicLink({
     slug: "web-make-up-below-trendings-products",
   });
-
+console.log("dataaaa",data)
   const cards = data?.data?.links || [];
+const openLink = (url?: string) => {
+  if (!url) return;
+  window.open(url, "_blank"); // open in new tab
+};
 
   return (
     <div className="container py-6 ">
@@ -43,7 +47,15 @@ export default function ShopTheLookSection() {
           }}
         >
           {cards.map((item: any, index: number) => (
-            <div key={index}>
+            // <div key={index}>
+            <div
+  key={index}
+  role="button"
+  tabIndex={0}
+  onClick={() => openLink(item.url)}
+  onKeyDown={(e) => e.key === "Enter" && openLink(item.url)}
+  className="cursor-pointer group"
+>
               <div className="w-[245px] h-[260px] rounded-[10px] overflow-hidden">
                 <Image
                   src={item.image}

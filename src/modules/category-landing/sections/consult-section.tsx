@@ -12,6 +12,12 @@ const ConsultSection = () => {
     });
     const firstLink = data?.data?.links?.[0];
     const imageUrl = firstLink?.image ?? "";
+      const redirectUrl = firstLink?.url;
+
+const openLink = () => {
+  if (!redirectUrl) return;
+  window.open(redirectUrl, "_blank");
+};
   return (
     // <div className='bg-[#F4F7FA] mt-12 mb-6 rounded-md'>
     //   <div className='container mx-auto px-4 md:px-8 lg:px-12 '>
@@ -51,13 +57,21 @@ const ConsultSection = () => {
     //     </div>
     //   </div>
     // </div>
-    <OImage
-      alt="Consultation Doctor"
-      src={imageUrl}
-      width={1240}
-      height={259}
-      className="aspect-[1240/259]"
-    />
+<div
+  role="button"
+  tabIndex={0}
+  onClick={openLink}
+  onKeyDown={(e) => e.key === "Enter" && openLink()}
+  className="cursor-pointer hover:opacity-95 transition"
+>
+  <OImage
+    alt="Consultation Doctor"
+    src={imageUrl}
+    width={1247}
+    height={279}
+    className="aspect-[1247/279]"
+  />
+</div>
   );
 };
 
