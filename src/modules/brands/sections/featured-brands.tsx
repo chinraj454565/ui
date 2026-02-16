@@ -39,13 +39,13 @@ export default function FeaturedBrands() {
                   {/* Image Skeleton */}
                   <Skeleton height={318} width="100%" radius="md" />
                   {/* Title & Description Skeleton */}
-                  <div className="h-[104px] w-full rounded-b-[10px] bg-[#FCE1D3] px-4 py-3 flex flex-col justify-center">
+                  {/* <div className="h-[104px] w-full rounded-b-[10px] bg-[#FCE1D3] px-4 py-3 flex flex-col justify-center">
                     <Skeleton height={22} width={180} radius="sm" />
                     <div className="mt-2 flex flex-col gap-1">
                       <Skeleton height={14} width="90%" radius="sm" />
                       <Skeleton height={14} width="70%" radius="sm" />
                     </div>
-                  </div>
+                  </div> */}
                 </div>
               </SwiperSlide>
             ))
@@ -54,7 +54,9 @@ export default function FeaturedBrands() {
               <SwiperSlide key={item.id}>
                 <Link href={item.url} className="block w-[390px]">
                   {/* IMAGE */}
-                  <div className="relative w-[390px] h-[318px] rounded-t-[10px] overflow-hidden">
+                  <div className="relative w-[390px] h-[422px] 
+                  // h-[318px] 
+                  rounded-t-[10px] overflow-hidden">
                     <Image
                       src={item.image}
                       alt={item?.text ?? "image"}
@@ -64,7 +66,7 @@ export default function FeaturedBrands() {
                   </div>
 
                   {/* TITLE + DESCRIPTION */}
-                  <div className="h-[104px] w-full rounded-b-[10px] bg-[#FCE1D3] px-4 py-3 flex flex-col justify-center overflow-hidden">
+                  {/* <div className="h-[104px] w-full rounded-b-[10px] bg-[#FCE1D3] px-4 py-3 flex flex-col justify-center overflow-hidden">
                     <h3 className="font-dm-sans font-medium text-[22px] leading-[100%] text-black">
                       {item?.text}
                     </h3>
@@ -73,7 +75,7 @@ export default function FeaturedBrands() {
                         {item?.metadata?.description}
                       </p>
                     )}
-                  </div>
+                  </div> */}
                 </Link>
               </SwiperSlide>
             ))}

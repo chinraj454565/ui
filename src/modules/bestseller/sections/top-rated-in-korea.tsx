@@ -37,7 +37,7 @@ const TopRatedInKorea: FC<TopRatedInKoreaProps> = ({ disabled = "enable" }) => {
               swiperSlideProps={{
                 className: "w-[245px] py-2 px-1 !mr-3",
               }}
-              id="newly-launched"
+              id="top-rated-in-korea"
               swiperOptions={{
                 controller: { control: swiper },
                 onSwiper: (swiper) => setSwiper(swiper),

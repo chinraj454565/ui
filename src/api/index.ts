@@ -20,6 +20,7 @@ import { StockNotificationClient } from "./clients/StockNotificationClient";
 import { PageClient } from "./clients/PageClient";
 import { SkinAnalysisClient } from "./clients/ManualSkinAnalysis";
 import { DynamicProductListingClient } from "./clients/DynamicProductClient";
+import { DynamicProductGroupsClient } from "./clients/DynamicProductGroupsClient";
 
 export const api = {
   affiliate: new AffiliateClient(),
@@ -44,4 +45,5 @@ export const api = {
   facebook: new FacebookClient(),
   dynamicLink: new DynamicLinkClient(),
   dynamicProductListing: new DynamicProductListingClient(),
+  dynamicProductListingGroups: new DynamicProductGroupsClient(),
 };
