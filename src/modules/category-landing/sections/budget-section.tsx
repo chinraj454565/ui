@@ -36,6 +36,48 @@
 // export default BudgetFriendlySection;
 
 
+// import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
+// import SectionHeading from "@/modules/landing/components/section-heading";
+// import Link from "next/link";
+// import Image from "next/image";
+
+// const BudgetFriendlySection = () => {
+//   const { data } = useDynamicLink({
+//     slug: "web-categories-above-shop-by-concern",
+//   });
+
+//   return (
+//     <div className="container mx-auto space-y-4 mt-6">
+//       <SectionHeading title={data?.data?.title || "Budget Friendly Buys"} />
+
+//       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 justify-items-center">
+//         {data?.data?.links?.map((item) =>
+//           item?.image ? (
+//             <Link
+//               href={item.url}
+//               target="_blank"
+//               key={item.id}
+//               className="block overflow-hidden border rounded-[10px] hover:shadow-md transition"
+//               style={{ width: 280, height: 217 }}
+//             >
+//               <Image
+//                 src={item.image}
+//                 alt="dynamic-link"
+//                 width={280}
+//                 height={217}
+//                 className="object-cover w-full h-full"
+//               />
+//             </Link>
+//           ) : null
+//         )}
+//       </div>
+//     </div>
+//   );
+// };
+
+// export default BudgetFriendlySection;
+
+
 import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
 import SectionHeading from "@/modules/landing/components/section-heading";
 import Link from "next/link";
@@ -50,22 +92,21 @@ const BudgetFriendlySection = () => {
     <div className="container mx-auto space-y-4 mt-6">
       <SectionHeading title={data?.data?.title || "Budget Friendly Buys"} />
 
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 justify-items-center">
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         {data?.data?.links?.map((item) =>
           item?.image ? (
             <Link
               href={item.url}
               target="_blank"
               key={item.id}
-              className="block overflow-hidden border rounded-[10px] hover:shadow-md transition"
-              style={{ width: 280, height: 217 }}
+              className="block overflow-hidden rounded-lg border hover:shadow-md transition"
             >
               <Image
                 src={item.image}
                 alt="dynamic-link"
                 width={280}
                 height={217}
-                className="object-cover w-full h-full"
+                className="w-full h-full object-cover"
               />
             </Link>
           ) : null
