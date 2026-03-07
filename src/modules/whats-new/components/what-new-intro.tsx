@@ -9,11 +9,11 @@ const WhatsNewIntro: FC = () => {
     slug: "web-what-new-top-banner",
   });
 
-  // Extract metadata safely
-  const meta = data?.data?.links?.[0]?.metadata || {};
-  const title = meta.title || "What’s New";
+  const meta = data?.data?.metadata || {};
+
+  const title = meta.pageTitle ?? "What’s New";
   const description =
-    meta.description ||
+    meta.description ??
     "Fresh drops, trending picks & latest beauty finds — explore what’s just landed!";
 
   return (

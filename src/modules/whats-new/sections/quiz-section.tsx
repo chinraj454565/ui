@@ -34,6 +34,40 @@
 // export default NotSeeingResults;
 
 
+// "use client";
+
+// import React from "react";
+// import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
+// import Skeleton from "@/modules/common/components/dynamic-skeleton/skeleton";
+// import Carousel, { BrandBanner } from "@/modules/sale/sections/carousel";
+
+// const NotSeeingResults: React.FC = () => {
+//   const { data, isLoading } = useDynamicLink({
+//     slug: "web-whats-new-below-social",
+//   });
+
+//   // Convert API → carousel format
+//   const sliders: BrandBanner[] =
+//     data?.data?.links?.map((item: any) => ({
+//       id: String(item.id),
+//       image: item.image,
+//       link: item.url,
+//     })) || [];
+
+//   return (
+//     <div className="container">
+//       {isLoading ? (
+//         <Skeleton height={279} width="100%" radius="lg" />
+//       ) : (
+//         <Carousel sliders={sliders} />
+//       )}
+//     </div>
+//   );
+// };
+
+// export default NotSeeingResults;
+
+
 "use client";
 
 import React from "react";
@@ -55,7 +89,7 @@ const NotSeeingResults: React.FC = () => {
     })) || [];
 
   return (
-    <div className="container">
+    <div className="container mt-16 md:mt-20">
       {isLoading ? (
         <Skeleton height={279} width="100%" radius="lg" />
       ) : (

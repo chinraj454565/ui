@@ -181,10 +181,82 @@
 // }
 
 
+// "use client";
+
+// import CustomSwiper from "@/modules/common/components/custom-swiper";
+// import Skeleton from "@/modules/common/components/dynamic-skeleton/skeleton";
+// import SearchCard from "@/modules/search/components/search-card";
+// import { default as DSwiper } from "swiper";
+// import { SwiperSlide } from "swiper/react";
+// import { useState } from "react";
+// import { useDynamicProductListing } from "@/modules/search/queries/use-dynamic-product-listing";
+// import SearchCardLoader from "@/modules/search/components/search-card-loader";
+
+// interface WhatsNewOnSocialSectionProps {
+//   slug: string;
+//   showTitle?: boolean;
+//   containerClassName?: string;
+// }
+
+// export default function WhatsNewOnSocialSection({
+//   slug,
+//   showTitle = true,
+//   containerClassName = "",
+// }: WhatsNewOnSocialSectionProps) {
+//   const [swiper, setSwiper] = useState<DSwiper | null>(null);
+
+//   const { data, isLoading } = useDynamicProductListing(slug);
+
+//   // Correct data access
+//   const products = data?.data?.data?.products;
+//   const listingTitle = data?.data?.data?.listing?.title;
+
+//   if (isLoading) {
+//     return (
+//       <div className="flex justify-center py-10">
+//         <SearchCardLoader/>
+//       </div>
+//     );
+//   }
+
+//   if (!products || products.length === 0) return null;
+
+//   return (
+//     <div className={`relative ${containerClassName}`}>
+//       {showTitle && (
+//         <h2 className="text-2xl font-semibold mb-6">
+//           {listingTitle || "What’s New on Social"}
+//         </h2>
+//       )}
+
+//       <CustomSwiper
+//         swiperSlideProps={{ className: "!flex-shrink-0 mb-8 mt-5" }}
+//         swiperOptions={{
+//           spaceBetween: 50,
+//           controller: { control: swiper },
+//           onSwiper: (s) => setSwiper(s as DSwiper),
+//           breakpoints: {
+//             1280: { slidesPerView: 4 },
+//             1024: { slidesPerView: 3 },
+//             768: { slidesPerView: 2 },
+//             0: { slidesPerView: 1 },
+//           },
+//         }}
+//       >
+//         {products.map((item) => (
+//           <SwiperSlide key={item.id}>
+//             {/*Change item → product or data depending on SearchCardProps */}
+//             <SearchCard product={item} />
+//           </SwiperSlide>
+//         ))}
+//       </CustomSwiper>
+//     </div>
+//   );
+// }
+
 "use client";
 
 import CustomSwiper from "@/modules/common/components/custom-swiper";
-import Skeleton from "@/modules/common/components/dynamic-skeleton/skeleton";
 import SearchCard from "@/modules/search/components/search-card";
 import { default as DSwiper } from "swiper";
 import { SwiperSlide } from "swiper/react";
@@ -207,14 +279,13 @@ export default function WhatsNewOnSocialSection({
 
   const { data, isLoading } = useDynamicProductListing(slug);
 
-  // Correct data access
   const products = data?.data?.data?.products;
   const listingTitle = data?.data?.data?.listing?.title;
 
   if (isLoading) {
     return (
       <div className="flex justify-center py-10">
-        <SearchCardLoader/>
+        <SearchCardLoader />
       </div>
     );
   }
@@ -222,34 +293,40 @@ export default function WhatsNewOnSocialSection({
   if (!products || products.length === 0) return null;
 
   return (
-    <div className={`relative ${containerClassName}`}>
-      {showTitle && (
-        <h2 className="text-2xl font-semibold mb-6">
-          {listingTitle || "What’s New on Social"}
-        </h2>
-      )}
+    <div className={`container py-4 my-5 !px-0`}> {/* ✅ !px-0 removes left gap */}
+      <div className="rounded-lg">
 
-      <CustomSwiper
-        swiperSlideProps={{ className: "!flex-shrink-0 mb-8 mt-5" }}
-        swiperOptions={{
-          spaceBetween: 50,
-          controller: { control: swiper },
-          onSwiper: (s) => setSwiper(s as DSwiper),
-          breakpoints: {
-            1280: { slidesPerView: 4 },
-            1024: { slidesPerView: 3 },
-            768: { slidesPerView: 2 },
-            0: { slidesPerView: 1 },
-          },
-        }}
-      >
-        {products.map((item) => (
-          <SwiperSlide key={item.id}>
-            {/*Change item → product or data depending on SearchCardProps */}
-            <SearchCard product={item} />
-          </SwiperSlide>
-        ))}
-      </CustomSwiper>
+        {showTitle && (
+          <div className="flex justify-between items-center px-4"> {/* ✅ px-4 only on title */}
+            <h2 className="text-2xl font-semibold mb-6">
+              {listingTitle || "What's New on Social"}
+            </h2>
+          </div>
+        )}
+
+        <div className="flex flex-col md:flex-row h-auto md:h-[410px]">
+          <div className="flex-1 w-full bg-white md:h-[410px] pb-3 h-auto max-h-[500px] lg:max-h-[450px]">
+            <CustomSwiper
+              className="bg-white"
+              swiperSlideProps={{
+                className: "w-[245px] py-2 !mr-2", // ✅ removed px-1
+              }}
+              swiperOptions={{
+                controller: { control: swiper },
+                onSwiper: (s) => setSwiper(s as DSwiper),
+                spaceBetween: 12,
+              }}
+            >
+              {products.map((item) => (
+                <SwiperSlide key={item.id}>
+                  <SearchCard product={item} />
+                </SwiperSlide>
+              ))}
+            </CustomSwiper>
+          </div>
+        </div>
+
+      </div>
     </div>
   );
 }
