@@ -11,6 +11,7 @@ import { toast } from "react-toastify";
 import { useCancelOrderMutation } from "../mutations/use-cancel-order";
 import { useMakePaymentOrderMutation } from "../mutations/use-make-payment-order";
 import OrderProductCard from "./order-history-product-card";
+import { IApiError } from "@/api/types";
 
 interface OrderCardProps {
   order: IOrder;
@@ -32,7 +33,8 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
         }
       },
       onError: (error) => {
-        toast.error("Failed to initiate payment. Please try again.");
+        const e = error as IApiError
+        toast.error(e?.response?.data?.message || e?.message || "Failed to initiate payment. Please try again.");
       },
     });
   };
@@ -117,8 +119,8 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
             <p className="text-base font-bold">
               {order.deliveredAt && order.status === OrderStatus.DELIVERED
                 ? `Delivered on ${dayjs(order.deliveredAt).format(
-                    "DD-MMM-YYYY"
-                  )}`
+                  "DD-MMM-YYYY"
+                )}`
                 : order.status.replace("_", " ")}
             </p>
             <p className="text-sm">
@@ -137,25 +139,25 @@ const OrderCard: FC<OrderCardProps> = ({ order, single }) => {
                   order.payments?.method === "cashOnDelivery"
                     ? "yellow"
                     : order.payments?.status === PaymentStatus.PAID
-                    ? "green"
-                    : order.payments?.status === PaymentStatus.PENDING
-                    ? "yellow"
-                    : order.payments?.status === PaymentStatus.REFUNDED
-                    ? "blue"
-                    : "gray"
+                      ? "green"
+                      : order.payments?.status === PaymentStatus.PENDING
+                        ? "yellow"
+                        : order.payments?.status === PaymentStatus.REFUNDED
+                          ? "blue"
+                          : "gray"
                 }
               >
                 {order.payments?.method === "cashOnDelivery"
                   ? "COD"
                   : order.payments?.status === PaymentStatus.PAID
-                  ? "Paid"
-                  : order.payments?.status === PaymentStatus.PENDING
-                  ? "Payment Pending"
-                  : order.payments?.status === PaymentStatus.FAILED
-                  ? "Payment Failed"
-                  : order.payments?.status === PaymentStatus.REFUNDED
-                  ? "Refunded"
-                  : null}
+                    ? "Paid"
+                    : order.payments?.status === PaymentStatus.PENDING
+                      ? "Payment Pending"
+                      : order.payments?.status === PaymentStatus.FAILED
+                        ? "Payment Failed"
+                        : order.payments?.status === PaymentStatus.REFUNDED
+                          ? "Refunded"
+                          : null}
               </Badge>
 
               {order.payments?.status !== PaymentStatus.PAID &&
