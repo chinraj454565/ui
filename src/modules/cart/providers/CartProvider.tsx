@@ -2,13 +2,14 @@ import { api } from "@/api";
 import { useSession } from "@/modules/auth/queries/use-session";
 import { ICart } from "@/modules/types/cart";
 import { IProduct } from "@/modules/types/product";
-import { createContext, useCallback, useContext, useEffect } from "react";
+import { createContext, useCallback, useContext, useEffect, useRef } from "react";
 import { toast } from "react-toastify";
 import { useCartMutations } from "../mutations/use-cart-mutations";
 import { useFetchCart } from "../queries/use-fetch-cart";
 import { useCartProgress } from "../queries/use-cart-progress";
 import { AddItemToCartDto } from "../schema/add-item-to-cart.schema";
 import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo";
+import { useUmami } from "@/modules/common/hooks/use-umami";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useGTM } from "@/modules/gtm/use-gtm";
 import { CartProgressData } from "../types/progress";
@@ -73,6 +74,10 @@ export const CartProvider = ({
   const { data: progress } = useCartProgress(cart?.data?.id || localStorageCartId || undefined);
 
   const { trackAddedToCart, trackEvent } = useKlaviyo();
+  const { 
+    trackAddedToCart: trackAddedToCartUmami, 
+    trackEvent: trackEventUmami 
+  } = useUmami();
   const { trackAddToCart } = usePixel();
   const { trackAddToCart: trackAddToCartGTM } = useGTM();
 
@@ -125,6 +130,68 @@ export const CartProvider = ({
     }
   }, [isAuthenticated, isLoadingSession, cart?.data, refetchCart]);
 
+  // Track which affiliate code was synced to which cart to prevent duplicate calls
+  const affiliateSyncedRef = useRef<{ cartId: string; code: string } | null>(null);
+
+  // Sync affiliate link code from localStorage to cart
+  // This function can be called from multiple places to ensure affiliate is synced
+  const syncAffiliateToCart = useCallback(async (cartId: string) => {
+    try {
+      const affiliateLinkCode = localStorage.getItem("affiliateLinkCode");
+      const affiliateLinkTimestamp = localStorage.getItem("affiliateLinkTimestamp");
+
+      if (!affiliateLinkCode) return;
+
+      // Check if we've already synced this exact combination
+      if (
+        affiliateSyncedRef.current?.cartId === cartId &&
+        affiliateSyncedRef.current?.code === affiliateLinkCode
+      ) {
+        return;
+      }
+
+      // Check if the affiliate link has expired (30 days)
+      if (affiliateLinkTimestamp) {
+        const timestamp = parseInt(affiliateLinkTimestamp, 10);
+        const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
+        if (Date.now() - timestamp > thirtyDaysMs) {
+          // Expired, remove from localStorage
+          localStorage.removeItem("affiliateLinkCode");
+          localStorage.removeItem("affiliateLinkTimestamp");
+          return;
+        }
+      }
+
+      // Set affiliate link on cart
+      await api.affiliate.setCartAffiliateLink(cartId, affiliateLinkCode);
+      affiliateSyncedRef.current = { cartId, code: affiliateLinkCode };
+      console.log("[CartProvider] Affiliate link synced to cart:", affiliateLinkCode);
+    } catch (error) {
+      console.error("[CartProvider] Error syncing affiliate link to cart:", error);
+    }
+  }, []);
+
+  // Sync affiliate link when cart becomes available or changes
+  useEffect(() => {
+    const cartId = cart?.data?.id;
+    if (cartId) {
+      syncAffiliateToCart(cartId);
+    }
+  }, [cart?.data?.id, syncAffiliateToCart]);
+
+  // Also check periodically in case user clicked affiliate link after cart was created
+  // This runs every 5 seconds but the ref prevents duplicate API calls
+  useEffect(() => {
+    const intervalId = setInterval(() => {
+      const cartId = cart?.data?.id;
+      if (cartId) {
+        syncAffiliateToCart(cartId);
+      }
+    }, 5000);
+
+    return () => clearInterval(intervalId);
+  }, [cart?.data?.id, syncAffiliateToCart]);
+
   const addItemToCart = useCallback(
     async (dto: AddItemToCartDto) => {
       try {
@@ -138,7 +205,7 @@ export const CartProvider = ({
         // Always refetch the cart after adding an item to ensure UI is updated
         await refetchCart();
 
-        // Track "Added to Cart" event in Klaviyo with available data
+        // --- TRACKING: KLAVIYO ---
         await trackAddedToCart(
           dto.product,
           dto.quantity,
@@ -151,6 +218,16 @@ export const CartProvider = ({
             grandTotal: cart?.data?.total,
           }
         );
+
+        // --- TRACKING: UMAMI ---
+        trackAddedToCartUmami(
+          dto.product,
+          dto.quantity,
+          dto.variantId,
+          { grandTotal: cart?.data?.total }
+        );
+
+        // --- TRACKING: PIXEL ---
         trackAddToCart({
           event: "AddToCart",
           value: dto.product?.priceStart * dto.quantity,
@@ -162,13 +239,14 @@ export const CartProvider = ({
           product_category:
             dto.product?.productCategories?.map((cat) => cat.category?.name) ||
             [],
-
           user_type: isAuthenticated ? "returning" : "new",
         });
+
+        // --- TRACKING: GTM ---
         trackAddToCartGTM(dto.product, dto.quantity, dto.variantId);
+
       } catch (error) {
         console.error("Error adding item to cart:", error);
-        // If there was an error, try to refetch the cart to ensure UI is in sync
         refetchCart();
         throw error;
       }
@@ -178,12 +256,14 @@ export const CartProvider = ({
       isAuthenticated,
       refetchCart,
       trackAddedToCart,
+      trackAddedToCartUmami, // Added dependency
       cart?.data?.lineItems,
       cart?.data?.subtotal,
       cart?.data?.taxTotal,
       cart?.data?.shippingTotal,
       cart?.data?.total,
       trackAddToCart,
+      trackAddToCartGTM,
       setLocalStorageCartId,
     ]
   );
@@ -193,16 +273,12 @@ export const CartProvider = ({
       try {
         const result = await addAllItemMutation.mutateAsync(dto);
 
-        // Store cart ID in localStorage for guest users
         if (result?.data?.cartId && !isAuthenticated) {
           setLocalStorageCartId(result.data.cartId);
         }
-
-        // Always refetch the cart after adding an item to ensure UI is updated
         refetchCart();
       } catch (error) {
         console.error("Error adding item to cart:", error);
-        // If there was an error, try to refetch the cart to ensure UI is in sync
         refetchCart();
         throw error;
       }
@@ -216,13 +292,20 @@ export const CartProvider = ({
         await applyCouponMutation.mutateAsync(dto);
         refetchCart();
 
-        // Track coupon application in Klaviyo
+        // Klaviyo
         await trackEvent("Applied Coupon", {
           CouponCode: dto.code,
           CartID: dto.cartId,
           CartTotal: cart?.data?.total,
           CartItems: cart?.data?.totalItems,
         });
+
+        // Umami
+        trackEventUmami("Applied Coupon", {
+          coupon_code: dto.code,
+          cart_total: cart?.data?.total || 0,
+        });
+
       } catch (error) {
         console.error("Error applying coupon:", error);
         refetchCart();
@@ -233,6 +316,7 @@ export const CartProvider = ({
       applyCouponMutation,
       refetchCart,
       trackEvent,
+      trackEventUmami, // Added dependency
       cart?.data?.total,
       cart?.data?.totalItems,
     ]
@@ -240,19 +324,24 @@ export const CartProvider = ({
 
   const removeCoupon = useCallback(async () => {
     try {
-      // Get current coupon info before removing
       const currentCoupon = cart?.data?.cartDiscounts?.[0]?.discount;
 
       await removeCouponMutation.mutateAsync();
       refetchCart();
 
-      // Track coupon removal in Klaviyo
       if (currentCoupon) {
+        // Klaviyo
         await trackEvent("Removed Coupon", {
           CouponCode: currentCoupon.code,
           CouponName: currentCoupon.name,
           CartID: cart?.data?.id,
           CartTotal: cart?.data?.total,
+        });
+
+        // Umami
+        trackEventUmami("Removed Coupon", {
+          coupon_code: currentCoupon.code,
+          cart_total: cart?.data?.total || 0
         });
       }
     } catch (error) {
@@ -260,12 +349,17 @@ export const CartProvider = ({
       refetchCart();
       throw error;
     }
-  }, [removeCouponMutation, refetchCart, trackEvent, cart?.data]);
+  }, [
+    removeCouponMutation, 
+    refetchCart, 
+    trackEvent, 
+    trackEventUmami, // Added dependency
+    cart?.data
+  ]);
 
   const removeItem = useCallback(
     async (dto: { cartId: string; itemId: string; product: IProduct }) => {
       try {
-        // Get item details before removing for tracking
         const itemToRemove = cart?.data?.lineItems?.find(
           (item) => item.id === dto.itemId
         );
@@ -276,15 +370,22 @@ export const CartProvider = ({
         });
         refetchCart();
 
-        // Track "Removed from Cart" event in Klaviyo (fire-and-forget, don't block UI)
         if (itemToRemove) {
-          trackEvent("Removed from Cart", {
+          // Klaviyo
+          await trackEvent("Removed from Cart", {
             ProductID: itemToRemove.productId,
             VariantID: itemToRemove.variantId,
             Quantity: itemToRemove.quantity,
             ProductName: itemToRemove.title || itemToRemove.product?.title,
             CartID: dto.cartId,
-          }).catch(console.error);
+          });
+
+          // Umami
+          trackEventUmami("Removed from Cart", {
+            product_name: itemToRemove.title || itemToRemove.product?.title || "",
+            variant_id: itemToRemove.variantId || "",
+            quantity: itemToRemove.quantity || 1
+          });
         }
       } catch (error) {
         console.error("Error removing item:", error);
@@ -292,7 +393,13 @@ export const CartProvider = ({
         throw error;
       }
     },
-    [removeItemMutation, refetchCart, cart?.data?.lineItems, trackEvent]
+    [
+      removeItemMutation, 
+      refetchCart, 
+      cart?.data?.lineItems, 
+      trackEvent,
+      trackEventUmami // Added dependency
+    ]
   );
 
   const updateItemQuantity = useCallback(
@@ -303,7 +410,6 @@ export const CartProvider = ({
       product?: IProduct;
     }) => {
       try {
-        // Get item details before updating for tracking
         const itemToUpdate = cart?.data?.lineItems?.find(
           (item) => item.id === dto.itemId
         );
@@ -328,7 +434,14 @@ export const CartProvider = ({
             QuantityChange: Math.abs(quantityDifference),
             ProductName: itemToUpdate.title || itemToUpdate.product?.title,
             CartID: dto.cartId,
-          }).catch(console.error);
+          });
+
+          // Umami
+          trackEventUmami(eventName, {
+            product_name: itemToUpdate.title || itemToUpdate.product?.title || "",
+            new_quantity: dto.quantity,
+            change: Math.abs(quantityDifference)
+          });
         }
       } catch (error) {
         console.error("Error updating item quantity:", error);
@@ -336,7 +449,13 @@ export const CartProvider = ({
         throw error;
       }
     },
-    [updateItemQuantityMutation, refetchCart, cart?.data?.lineItems, trackEvent]
+    [
+      updateItemQuantityMutation, 
+      refetchCart, 
+      cart?.data?.lineItems, 
+      trackEvent,
+      trackEventUmami // Added dependency
+    ]
   );
 
   const applyRewardPoints = useCallback(

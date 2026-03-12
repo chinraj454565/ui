@@ -1,10 +1,10 @@
-"use client"
-import { useQueryState } from "nuqs"
-import type { FC } from "react"
-import Banner from "../components/banner"
-import SearchBoilerplate from "./search"
+"use client";
+import { useQueryState } from "nuqs";
+import type { FC } from "react";
+import Banner from "../components/banner";
+import SearchBoilerplate from "./search";
 
-interface SearchTemplateProps { }
+interface SearchTemplateProps {}
 
 const SearchTemplate: FC<SearchTemplateProps> = ({ }) => {
   const [q] = useQueryState("q")

@@ -9,7 +9,7 @@ import Image from "next/image";
 import { Divider } from "@mantine/core";
 
 const Footer = () => {
-  const { title } = useStoreSetting();
+  const { title, address } = useStoreSetting();
 
   return (
     <footer className="bg-[#1E1E1E] text-white text-sm ">
@@ -47,11 +47,16 @@ const Footer = () => {
                 <Link href="/customer-service">Customer Service</Link>
               </li>
               <li>
-                <a href="mailto:wholesale@beautybarn.in">Wholesale Orders</a>
+                <a href="mailto:wholesale@beautybarn.in?subject=Wholesale%20Inquiry%20-%20Beauty%20Barn&body=Hello%20Beauty%20Barn%20Team%2C%0D%0A%0D%0AI%20would%20like%20to%20inquire%20about%20wholesale%20pricing%20and%20requirements.%20Please%20find%20my%20details%20below%3A%0D%0A%0D%0AName%3A%20%0D%0APhone%20Number%3A%20%0D%0AAddress%3A%20%0D%0AState%3A%20%0D%0ACity%3A%20%0D%0ACompany%3A%20%0D%0AGST%3A%20%0D%0A%0D%0AThank%20you%2C%0D%0A">Wholesale Orders</a>
               </li>
               <li>
                 <Link href="https://beautybarn.in/beautybarn-franchise">
-                  Become A Seller
+                  Franchise
+                </Link>
+              </li>
+              <li>
+                <Link href="mailto:businessenquiries@beautybarn.in">
+                  Brand Partnership
                 </Link>
               </li>
             </ul>
@@ -66,6 +71,9 @@ const Footer = () => {
               </li>
               <li>
                 <Link href="/customer-service">Contact Us</Link>
+              </li>
+              <li>
+                <Link href="/careers">Careers</Link>
               </li>
               {/* <li>
                 <Link href='/store-locator'>Store Locator</Link>
@@ -145,10 +153,8 @@ const Footer = () => {
 
             {/* Column 2: Address */}
             <div className="text-sm text-white border-l border-gray-700 pl-6 pr-6">
-              <p className="font-medium leading-relaxed">
-                Address: 983/18, Middle Point Colony, Tajen Ao Road,
-                <br />
-                Dimapur – 797112, Nagaland, India.
+              <p className="font-medium leading-relaxed whitespace-pre-wrap">
+                {address}
               </p>
             </div>
 
@@ -237,7 +243,17 @@ const Footer = () => {
                   <Link href="/customer-service">Customer Service</Link>
                 </li>
                 <li>
-                  <a href="mailto:wholesale@beautybarn.in">Wholesale Orders</a>
+                  <a href="mailto:wholesale@beautybarn.in?subject=Wholesale%20Inquiry%20-%20Beauty%20Barn&body=Hello%20Beauty%20Barn%20Team%2C%0D%0A%0D%0AI%20would%20like%20to%20inquire%20about%20wholesale%20pricing%20and%20requirements.%20Please%20find%20my%20details%20below%3A%0D%0A%0D%0AName%3A%20%0D%0APhone%20Number%3A%20%0D%0AAddress%3A%20%0D%0AState%3A%20%0D%0ACity%3A%20%0D%0ACompany%3A%20%0D%0AGST%3A%20%0D%0A%0D%0AThank%20you%2C%0D%0A">Wholesale Orders</a>
+                </li>
+                <li>
+                  <Link href="https://beautybarn.in/beautybarn-franchise">
+                    Franchise
+                  </Link>
+                </li>
+                <li>
+                  <Link href="mailto:businessenquiries@beautybarn.in">
+                    Brand Partnership
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -286,9 +302,8 @@ const Footer = () => {
             {/* Address & Business Hours */}
             <div className="flex flex-col md:flex-row justify-between gap-6">
               <div>
-                <p className="text-white font-medium">
-                  Address: 983/18, Middle Point Colony, Tajen Ao Road, Dimapur –
-                  797112, Nagaland, India.
+                <p className="text-white font-medium whitespace-pre-wrap">
+                  {address}
                 </p>
               </div>
               <div>

@@ -1,0 +1,552 @@
+Starting CodeRabbit review in plain text mode...
+
+Connecting to review service
+Setting up
+Analyzing
+Reviewing
+
+============================================================================
+File: src/app/globals.css
+Line: 345 to 346
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/app/globals.css around lines 50-52 and 345-346, .custom-swiper-next is being positioned twice (first via @apply !-right-5 at ~lines 50-52 and again with right: 1rem !important at lines 345-346), causing an override and confusion; remove the duplicate rule or consolidate into a single declaration (keep the intended positioning, either the @apply tailwind utility or the explicit right value), and if the override must remain add a short inline comment explaining why it overrides the earlier rule (or preferably refactor to a single source of truth for positioning).
+
+
+
+============================================================================
+File: src/app/globals.css
+Line: 333 to 337
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/app/globals.css around lines 333 to 337, the code uses SCSS-style nested selectors which is invalid in plain CSS; replace the nested block with a single flattened selector combining both classes (i.e., ".review-swiper .swiper-button-disabled .custom-swiper-next-offers") and move the @apply declaration into that flattened rule so the CSS parses correctly; also ensure the Tailwind @apply usage and the "!-right-[108px]" utility is valid in your config.
+
+
+
+============================================================================
+File: CART_BEST_PAIRED_UI.md
+Line: 8 to 25
+Type: refactor_suggestion
+
+Prompt for AI Agent:
+In CART_BEST_PAIRED_UI.md around lines 8 to 25, the doc lists three new files but omits example code; add minimal, copy-pasteable examples for each: 1) For src/modules/cart/queries/use-best-paired-together.tsx provide the hook signature with TypeScript generics, parameter types (cartId?: string, page?: number, limit?: number), a return type matching React Query (useQuery return), an enabled condition (enabled: !!cartId), and a sample queryKey and fetcher call; 2) For src/modules/cart/components/best-paired-together.tsx include the component prop interface (cartId, page?, limit?), default props, basic render skeleton showing loading (shimmer), error handling, empty state, and mapping to ProductHorizontalCard inside a horizontal swiper wrapper with a title "Complete Your Look"; 3) For src/api/clients/CartClient.ts add the getBestPairedTogether method signature with types for response and params, example fetch/axios call to /store/carts/${cartId}/best-paired using page and limit as query params, and ensure the method returns typed data; place each example under its respective heading so developers can copy the minimal implementation and integrate it with the hook and component.
+
+
+
+============================================================================
+File: RETURN_ORDER_CHECKLIST.md
+Line: 304 to 306
+Type: potential_issue
+
+Prompt for AI Agent:
+In RETURN_ORDER_CHECKLIST.md around lines 304 to 306, update the metadata: change "Last Updated: December 2024" to "Last Updated: 2025-12-26", replace "Developer: AI Assistant" with the actual implementing person or team name (e.g., "Developer: "), and keep "Reviewer: Pending" for now but change it to "Reviewer: " as soon as the code review is scheduled; save and commit the updated metadata with a brief commit message referencing this PR.
+
+
+
+============================================================================
+File: src/api/clients/DiscountClient.ts
+Line: 10 to 19
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/api/clients/DiscountClient.ts around lines 10 to 19, line 16 contains a no-op comparison (params.platform === "WEB") and the platform is never sent; remove that comparison and, if params.platform is defined, append it to the URLSearchParams (e.g., searchParams.append("platform", params.platform)) before building the query string so the backend receives the platform value.
+
+
+
+============================================================================
+File: src/modules/cart/template/index.tsx
+Line: 19
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/template/index.tsx around line 19, the GiftProgressBar import is unused; remove the line "import GiftProgressBar from \"../components/gift-progress-bar\";" to eliminate the dead import and keep the file clean; ensure there are no other references to GiftProgressBar in this file and run a quick lint/TS check after removing the import.
+
+
+
+============================================================================
+File: src/modules/store-settings/hooks/use-show-product-sold-last-month.tsx
+Line: 4 to 6
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/store-settings/hooks/use-show-product-sold-last-month.tsx around lines 4 to 12, the hook currently computes loading with !settings which will stay true if the query returns null/undefined, errors, or the setting is absent; instead destructure isLoading (and optionally isError) from the useSetting return and use that isLoading value for the hook's loading state, falling back to a sensible default only if the hook doesn't provide isLoading; adjust any downstream logic to handle null/undefined setting values separately rather than treating them as loading.
+
+
+
+============================================================================
+File: src/modules/product-review/schema/index.ts
+Line: 7
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/product-review/schema/index.ts around line 7, the imagePaths schema currently allows any number of arbitrary strings; update it to validate and constrain entries by (1) limiting array length (e.g., max items), (2) enforcing non-empty trimmed strings with min/max length, (3) applying an appropriate pattern (e.g., .url() if these are URLs or a safe regex for storage keys/file paths) and rejecting patterns that indicate path traversal (../), and (4) keep the field optional only if callers handle missing values; implement these checks using Zod combinators (array .max/.min, string .trim().min().max(), .regex() or .url(), and a refinement to reject "../" sequences) so the schema prevents malformed, empty or malicious paths and protects against resource exhaustion.
+
+
+
+============================================================================
+File: src/api/clients/ReturnOrderClient.ts
+Line: 10 to 18
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/api/clients/ReturnOrderClient.ts around lines 10-18, the exported IReturnOrderListResponse interface describing data+meta is declared but not used by getCustomerReturns which currently returns IApiResponse; inspect the actual API response payload — if the API returns pagination metadata, change the method return type to IApiResponse (or IReturnOrderListResponse where appropriate) and update any callers/types; otherwise remove the unused interface and its export (or add a JSDoc comment explaining it’s intentionally provided for external consumers); run TypeScript typecheck and update related tests/usages after the change.
+
+
+
+============================================================================
+File: src/modules/ingredients/templates/single.tsx
+Line: 101 to 104
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/ingredients/templates/single.tsx around lines 101 to 104, the component uses dangerouslySetInnerHTML with ingredient?.description which can introduce XSS; ensure the description is sanitized before rendering by either sanitizing it server-side when saving/serving the ingredient or sanitizing it client-side before assignment (e.g., run the HTML through a trusted sanitizer such as DOMPurify and store the sanitized string in a variable), and as a fallback render a plain-text-escaped description when no sanitizer is available; update the data flow so the component receives only sanitized HTML or perform sanitization at this call site prior to using dangerouslySetInnerHTML.
+
+
+
+============================================================================
+File: src/modules/cart/components/gift-progress-bar.tsx
+Line: 161 to 166
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/components/gift-progress-bar.tsx around lines 161 to 166, the description function uses the singular "gift" for multiple products; change the pluralization so when products.length > 1 it returns ${products.length} Free gifts (plural), keep the existing "25% Discount" for 0 and "1 Free gift" for 1; update the return for the default case to use "gifts".
+
+
+
+============================================================================
+File: src/modules/ingredients/components/banner.tsx
+Line: 30
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/ingredients/components/banner.tsx around lines 30 and 68, the aspect ratio class is inconsistent and does not match the OImage width/height props (1200x400 => 3:1); update both occurrences to use an aspect ratio that matches the actual image dimensions (e.g., aspect-[3/1] or aspect-[1200/400]) and fix the typo on line 68 by adding the missing closing bracket so both single banner and carousel use the exact same aspect class.
+
+
+
+============================================================================
+File: src/modules/cart/providers/CartProvider.tsx
+Line: 73 to 74
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/providers/CartProvider.tsx around lines 73-74, the current call passes localStorageCartId even when it equals the literal string "undefined", which can lead to invalid API requests; update the argument so it only passes localStorageCartId when it's a truthy value and not the string "undefined" (otherwise pass undefined) — e.g. normalize the id before calling useCartProgress by checking localStorageCartId !== "undefined" and using that normalized value as the fallback.
+
+
+
+============================================================================
+File: src/modules/common/components/review-image-upload.tsx
+Line: 63 to 71
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/common/components/review-image-upload.tsx around lines 63 to 71, the upload completion handler only collects URLs from files that have a response, which drops pre-existing files that only have a url property; update the collection logic to include either the uploaded response URL or the existing file.url (e.g. extract f.response?.data?.url ?? f.url), continue to filter out falsy values, and ensure you only include uploaded files whose response indicates success (if checking per-file), then pass the combined array of URLs to onChange so initial images are preserved when new files are uploaded.
+
+
+
+============================================================================
+File: src/modules/ingredients/components/banner.tsx
+Line: 68
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/ingredients/components/banner.tsx around line 68, the className string "w-full h-auto object-cover rounded-lg aspect-[1240/296" is missing the closing bracket for the aspect ratio token; fix it by adding the closing "]" so the class becomes aspect-[1240/296], ensuring the className string remains properly quoted.
+
+
+
+============================================================================
+File: src/modules/common/components/review-image-upload.tsx
+Line: 99 to 103
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/common/components/review-image-upload.tsx around lines 99 to 103, the current URL extraction only uses files with a response property and drops pre-existing files that only have a url; update the mapping to read the URL from either (f.response as FileResponse).data?.url OR f.url, then filter out falsy values with a type guard so pre-existing images are preserved when files are removed; keep existing status filtering if desired (e.g., f.status === "done") and then call onChange with the combined list of string URLs.
+
+
+
+============================================================================
+File: src/modules/product/components/product-images.tsx
+Line: 39
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/product/components/product-images.tsx around line 39, remove the debug console.log("Product=========================", product); statement; replace it with no logging or, if runtime telemetry is required, use the app's logger at an appropriate level (e.g., logger.debug) behind a feature flag. Ensure no leftover console.* calls remain in this file before committing.
+
+
+
+============================================================================
+File: src/modules/ingredients/templates/single.tsx
+Line: 60
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/ingredients/templates/single.tsx around line 60 the className is malformed because a URL was accidentally pasted into the Tailwind class string ("text-gray-http://localhost:3001/product-ingredient/glycerin00"); remove the embedded URL and replace it with a valid Tailwind color class (for example text-gray-500 or whatever project standard shade you use) leaving the other classes (text-xs whitespace-nowrap hover:no-underline) intact so the element's styling and behavior are restored.
+
+
+
+============================================================================
+File: src/modules/cart/components/gift-progress-bar.tsx
+Line: 19 to 29
+Type: refactor_suggestion
+
+Prompt for AI Agent:
+In src/modules/cart/components/gift-progress-bar.tsx around lines 19 to 29 (and also remove the other debug logs at lines 38 and 44), remove the console.log debug statements that expose internal state and either delete them or replace them with a proper logger call that is gated by environment (e.g., only logs when NODE_ENV !== 'production' or via a debug flag); ensure no console.log calls remain in the file and, if needed, use the app's centralized logging utility with structured messages and error levels so logs can be disabled in production.
+
+
+
+============================================================================
+File: src/modules/product/components/coupon-card.tsx
+Line: 66 to 68
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/product/components/coupon-card.tsx around lines 66 to 68, the string for uses-per-customer always reads "use per customer" which is incorrect for plural values; update the rendering to choose "use" when coupon.usesPerCustomer === 1 and "uses" otherwise (e.g., build the string using a conditional pluralization or a helper like ${coupon.usesPerCustomer} ${coupon.usesPerCustomer === 1 ? 'use' : 'uses'} per customer) so counts pluralize correctly.
+
+
+
+============================================================================
+File: src/modules/common/components/review-image-upload.tsx
+Line: 42 to 58
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/common/components/review-image-upload.tsx around lines 42 to 58, the fileList state is initialized from the prop value only on mount so it will not update if the form resets or value changes externally; add a useEffect that runs when value changes and calls setFileList with the same mapping logic used in the initializer (handle null/undefined, handle array of URLs, build UploadFile objects with uid/name/status/url/thumbUrl using NEXT_PUBLIC_ASSETS_URL when needed) so the local state stays in sync with the form value, and guard against unnecessary updates by early-returning if the new mapped array is deeply equal to the current fileList.
+
+
+
+============================================================================
+File: src/modules/types/order.ts
+Line: 16 to 19
+Type: potential_issue
+
+
+
+
+============================================================================
+File: src/modules/cart/components/best-paired-together.tsx
+Line: 69
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/components/best-paired-together.tsx around line 69, the map callback types the product parameter as any; replace that with a proper Product type by importing or declaring an interface (e.g. import type { Product } from '@/types/product' or add a local interface) and update the map signature to use (product: Product, index: number) => { ... }; adjust any property accesses inside the callback to match the Product definition and update or add the import at the top of the file as needed.
+
+
+
+============================================================================
+File: src/modules/search/components/search/filter-bar.tsx
+Line: 332 to 408
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/search/components/search/filter-bar.tsx around lines 332 to 408, add a cleanup effect that mirrors the existing brandSearch cleanup: when ingredientsQuery becomes null/empty, reset ingredientSearch to an empty string; implement this with a useEffect that depends on ingredientsQuery and calls setIngredientSearch("") when ingredientsQuery is falsy, ensuring the ingredient search input is cleared whenever all ingredient filters are removed.
+
+
+
+============================================================================
+File: src/modules/product/components/offer-card.tsx
+Line: 25 to 41
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/product/components/offer-card.tsx around lines 25 to 41, the rupee symbol (₹) is hardcoded which breaks i18n; update the component to accept currency and locale (or a currency formatter function) via props (with sensible defaults) and replace the string interpolation using ₹ with formatting via Intl.NumberFormat (or the provided formatter) when rendering monetary values; update the OfferCardProps interface to include currency and locale (or formatter), use Intl.NumberFormat(locale, { style: 'currency', currency, maximumFractionDigits: 0 }) to format offer.value, and ensure both the "% OFF" and "Free Shipping" branches use the formatted currency where needed.
+
+
+
+============================================================================
+File: src/modules/cart/components/best-paired-together.tsx
+Line: 20 to 21
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/components/best-paired-together.tsx around lines 15 to 21, the early return "if (!cartId) return null" is placed after hooks are invoked which breaks React's Rules of Hooks; move the guard so the check for cartId happens before any hook calls, then call the hooks with the now-guaranteed cartId (e.g., pass cartId directly to useBestPairedTogether) so hooks run unconditionally and in the same order on every render.
+
+
+
+============================================================================
+File: src/modules/cart/components/progress-bar.tsx
+Line: 5
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/components/progress-bar.tsx around line 5, the value: number; prop lacks range validation; ensure value is constrained to 0-100 by adding a runtime clamp (e.g., Math.min(Math.max(value, 0), 100)) before it is used for rendering and emit a console.warn or throw a clear error when an out-of-range value is passed during development; optionally update the prop/type docs or add a PropTypes check for runtime validation in non-TS environments so callers know the expected 0-100 range.
+
+
+
+============================================================================
+File: src/modules/account/templates/return-order-form.tsx
+Line: 140 to 144
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/account/templates/return-order-form.tsx around lines 140 to 144, the createReturnMutation call only handles success and has no onError path, so failures provide no user feedback; add an onError handler that receives the error, stops any loading/submitting state, and surface a user-friendly message (e.g., call notifications.show or set an error state to render an alert) and optionally log the error for diagnostics; ensure the UI is re-enabled after error so the user can retry.
+
+
+
+============================================================================
+File: src/modules/product/components/coupon-card.tsx
+Line: 105 to 109
+Type: refactor_suggestion
+
+Prompt for AI Agent:
+In src/modules/product/components/coupon-card.tsx around lines 105 to 109, avoid calling getConditions() twice; compute const conditions = getConditions() once before the JSX conditional, then use conditions in both the conditional check and inside the  render so the function runs only once and the JSX reads {conditions && ({conditions})}.
+
+
+
+============================================================================
+File: src/modules/account/templates/return-order-form.tsx
+Line: 224 to 226
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/account/templates/return-order-form.tsx around lines 224 to 226, the code uses order.status.replace("_", " ") which only replaces the first underscore; update it to replace all underscores (e.g., order.status.replaceAll("_", " ") or order.status.split("_").join(" ")) so multi-underscore statuses render correctly, and ensure order.status is a string (or null-safe) before calling the method.
+
+
+
+============================================================================
+File: src/modules/product/components/review-image-modal.tsx
+Line: 66 to 84
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/product/components/review-image-modal.tsx around lines 66 to 84, the thumbnail items are plain divs but CustomSwiper requires SwiperSlide children; wrap each thumbnail div in a SwiperSlide (import { SwiperSlide } from 'swiper/react' if not already imported), move the key prop to the SwiperSlide (or keep a unique key there), keep the inner div for styling and onClick, and ensure existing classNames and Image props remain unchanged so the slider receives SwiperSlide children and thumbnails render/stay interactive.
+
+
+
+============================================================================
+File: src/modules/account/templates/return-order-form.tsx
+Line: 115 to 124
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/account/templates/return-order-form.tsx around lines 115 to 124, the effect sets eligibilityError when the order is not eligible but never clears that state when eligibility becomes valid; update the effect so that after calling checkEligibility() it calls setEligibilityError(null) when isEligible.eligible is true (and also clear the error if order or returnSettings are missing) to ensure the error state is reset when conditions change.
+
+
+
+============================================================================
+File: src/modules/cart/components/progress-bar.tsx
+Line: 23 to 25
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/components/progress-bar.tsx around lines 23 to 25, the percentage text currently renders raw Math.round(value) which can produce "NaN%" or "Infinity%"; validate the numeric value before rendering and fall back to a safe display (e.g., 0 or '--'). Specifically, replace the direct Math.round usage with a check like Number.isFinite(value) and only round when valid, otherwise render a fallback string, ensuring the showPercentage conditional still respects this validation so invalid numbers don't show misleading text.
+
+
+
+============================================================================
+File: src/modules/cart/components/gift-progress.tsx
+Line: 63 to 71
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/components/gift-progress.tsx around lines 63 to 71 the Tailwind class fw-bold is invalid; replace fw-bold with font-bold in the Box component's className string so the correct Tailwind utility is applied, and scan nearby JSX for any other fw-bold occurrences to correct them as well.
+
+
+
+============================================================================
+File: src/modules/common/components/image-upload-input.tsx
+Line: 104 to 113
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/common/components/image-upload-input.tsx around lines 104–113, the onRemove handler drops initial files because it only reads URLs from file.response; initial files don’t have response so their URLs become undefined and are filtered out. Update the URL extraction to fall back to the file.url (or thumbUrl) when response is absent (e.g., const url = (f.response as FileResponse)?.data?.url ?? f.url ?? f.thumbUrl), then use a type guard to keep only string URLs and call onChange with that list; this preserves initial-file URLs when any file is removed.
+
+
+
+============================================================================
+File: src/modules/types/discount.ts
+Line: 11 to 16
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/types/discount.ts around lines 11 to 16 the Platform enum is ambiguous: BOTH is unclear given WEB, MOBILE, and APP and MOBILE vs APP overlap; update the type to be explicit by either (a) replacing the enum with a Platform union and changing the consuming interface to accept Platform[] (array) so multiple platforms can be specified, or (b) if BOTH truly meant "all platforms" rename BOTH to ALL, or (c) remove BOTH and add clearer values (e.g., WEB, NATIVE_MOBILE, MOBILE_WEB, ALL) and update all usages and validation accordingly so discount application logic unambiguously knows which platforms a discount applies to.
+
+
+
+============================================================================
+File: src/modules/ingredients/components/banner.tsx
+Line: 53 to 58
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/ingredients/components/banner.tsx around lines 53 to 58, the controller.control is being set to the same swiper instance (creating a self-reference); remove the controller object or at least the controller.control property so the swiper is not configured to control itself, keep the onSwiper callback (setSwiper) if you need to store the instance for external control (e.g., custom buttons), and if your intent was to sync two swipers instead, set controller.control to the other saved swiper instance rather than the current one.
+
+
+
+============================================================================
+File: src/modules/cart/components/gift-progress.tsx
+Line: 18 to 26
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/cart/components/gift-progress.tsx around lines 18 to 26, the progress logic incorrectly returns 100% whenever currentTier exists without checking if currentTier.achieved, and it risks division-by-zero when nextTier.threshold equals currentTier.threshold; update the logic so that if nextTier exists you first guard against nextThreshold === prevThreshold (when equal, return 0 if cartSubtotal <= prevThreshold else 100) otherwise compute progress = ((cartSubtotal - prevThreshold) / (nextThreshold - prevThreshold))  100 and clamp to [0,100]; if nextTier is absent but currentTier exists and currentTier.achieved is false compute progress = (cartSubtotal / currentTier.threshold)  100 and clamp to [0,100], and if currentTier.achieved is true return 100, otherwise return 0 when no tiers.
+
+
+
+============================================================================
+File: src/modules/common/components/image-upload-input.tsx
+Line: 66 to 86
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/common/components/image-upload-input.tsx around lines 66 to 86, the handler currently assumes every "done" file has file.response.data.url and overwrites initial files that have a top-level url property; also it checks response.success but doesn't handle false. Update the extraction logic to collect URLs from both shapes: use file.response.data.url when response exists, otherwise use file.url (or another top-level URL field) for initial files; filter out falsy values and deduplicate before calling onChange. Additionally, when file.response exists and response.success is false, surface an error (e.g., toast.error with the response message) and do not include that file's URL.
+
+
+
+============================================================================
+File: src/modules/common/components/image-upload-input.tsx
+Line: 48 to 64
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/common/components/image-upload-input.tsx around lines 48 to 64, the fileList state is initialized from the incoming value only once which causes it to go stale when the parent/form updates the value, and it also builds asset URLs without guarding against NEXT_PUBLIC_ASSETS_URL being undefined; update the component to derive fileList on mount but also synchronize it whenever the value prop changes by adding a useEffect that maps the current value into the UploadFile[] shape and calls setFileList, and when constructing asset URLs, guard against a missing NEXT_PUBLIC_ASSETS_URL by falling back to an empty string or a safe default before joining with the asset path so you never produce "undefined/..." URLs.
+
+
+
+============================================================================
+File: src/modules/landing/components/ingredient-card.tsx
+Line: 26 to 28
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/landing/components/ingredient-card.tsx around lines 26 to 28, the Tailwind className contains a typo text:sm; change it to text-sm so the utility applies correctly (replace the colon with a hyphen). Ensure the resulting className string reads "text-xs md:text-xl text-sm font-bold" (or equivalent ordering) to restore the intended font sizing.
+
+
+
+============================================================================
+File: src/modules/landing/components/ingredient-card.tsx
+Line: 33 to 52
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/landing/components/ingredient-card.tsx around lines 33 to 52, the current image-type detection calls ingredient.image.includes("https://") (risking TypeError if image is null/undefined), is fragile for protocol detection, and uses inconsistent optional chaining; replace that with a safe guard that first checks typeof ingredient?.image === "string" and then tests startsWith("http://") || startsWith("https://") to determine external images, use that boolean to choose between Image and OImage, and normalize optional chaining for ingredient.image and ingredient.text so no raw property access can throw.
+
+
+
+============================================================================
+File: src/modules/product/components/applicable-coupons.tsx
+Line: 69 to 71
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/product/components/applicable-coupons.tsx around lines 69 to 71, the heading currently reads "Available Offer" (singular) but should be plural because multiple coupons may be shown; update the displayed text to "Available Offers" to use the correct plural form and ensure any related accessibility labels or tests that reference the exact string are updated accordingly.
+
+
+
+============================================================================
+File: src/modules/ingredients/queries/use-ingredient.tsx
+Line: 5 to 12
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/ingredients/queries/use-ingredient.tsx around lines 5 to 12, the hook currently only returns isLoading from the useQuery call which hides API error state; update the hook to also destructure and return error and isError (or map them to a clearer name if needed) from the useQuery result so consumers can detect and handle failures, and ensure the hook's return type/signature includes these fields.
+
+
+
+============================================================================
+File: src/modules/product/components/applicable-coupons.tsx
+Line: 58 to 65
+Type: potential_issue
+
+
+
+
+============================================================================
+File: src/modules/landing/components/shop-by-ingredient-card.tsx
+Line: 46 to 61
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/landing/components/shop-by-ingredient-card.tsx around lines 46 to 61, there's a Button rendered inside a Link creating a nested interactive element; remove the nested interactive element by replacing the Button with a non-interactive element (e.g., a styled div or span) or by moving the aria-label to the parent Link and rendering a decorative element instead; ensure the visual arrow remains but is non-interactive, keep the same styling and accessibility label on the Link so screen readers and keyboard users get the correct target.
+
+
+
+============================================================================
+File: src/modules/landing/components/shop-by-ingredient-card.tsx
+Line: 20 to 25
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/landing/components/shop-by-ingredient-card.tsx around lines 20 to 25, the Link opens in a new tab with target="_blank" but lacks rel="noopener noreferrer"; update the Link element to include rel="noopener noreferrer" (preserve existing href, target, className, prefetch props) so the opened page cannot access window.opener and to prevent tabnabbing.
+
+
+
+============================================================================
+File: src/modules/landing/components/shop-by-ingredient-card.tsx
+Line: 26
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/landing/components/shop-by-ingredient-card.tsx around line 26, the code uses image.includes("https://") which can match "https://" anywhere in the string and misses "http://" URLs; replace that check with a protocol-prefix test such as image.startsWith("https://") || image.startsWith("http://") (and ensure image is a string/non-null before calling startsWith, e.g., guard with image && ...) so only true absolute HTTP(S) URLs are treated as external images.
+
+
+
+============================================================================
+File: src/modules/landing/components/shop-by-ingredient-card.tsx
+Line: 27 to 44
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/landing/components/shop-by-ingredient-card.tsx around lines 27 to 44, the Image and OImage alt attributes are using the image URL which is not descriptive or accessible; update the component API to accept an altText prop (or derive a descriptive string from the ingredient/name prop) and use that value for the alt attribute on both Image and OImage, and provide a sensible fallback such as " ingredient" when altText is not supplied so screen readers get meaningful descriptions.
+
+
+
+============================================================================
+File: src/modules/account/components/order-card.tsx
+Line: 161 to 174
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/account/components/order-card.tsx around lines 161 to 174, the status text is duplicated when isReturnStatus is true; change the main text branch so that it shows the delivery date when order.deliveredAt is present OR when isReturnStatus is true (so return statuses will show the delivered date instead of the status string), keep the Badge rendering for return statuses, and replace .replace("_", " ") with .replaceAll("_", " ") to handle multiple underscores.
+
+
+
+============================================================================
+File: src/modules/account/templates/return-order.tsx
+Line: 484 to 487
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/account/templates/return-order.tsx around lines 484 to 487 the ImageUploadInput component is truncated: the name prop is left open as name="attach which causes a syntax error; fix by completing the prop (e.g., name="attachments"), ensure the JSX attribute is properly quoted, and close the component tag (self-close or add a matching closing tag) so the component becomes a valid JSX element.
+
+
+
+============================================================================
+File: src/modules/account/templates/return-order.tsx
+Line: 163 to 188
+Type: potential_issue
+
+Prompt for AI Agent:
+In src/modules/account/templates/return-order.tsx around lines 163 to 188, the createReturnMutation.mutate call only handles onSuccess and lacks error handling; add an onError callback to the mutate call that shows user feedback (e.g., toast.error) with a meaningful message or the server error message when available, optionally log the error for debugging and consider disabling the submit UI state while the mutation is in-flight (use mutation.isLoading) to prevent duplicate submissions.
+
+
+
+============================================================================
+File: src/modules/account/templates/return-order.tsx
+Line: 221 to 269
+Type: refactor_suggestion
+
+
+
+
+============================================================================
+File: src/modules/account/templates/return-order.tsx
+Line: 151 to 161
+Type: refactor_suggestion
+
+Prompt for AI Agent:
+In src/modules/account/templates/return-order.tsx around lines 151 to 161, handleQuantityChange currently sets a new quantity without validating against the item's maxQuantity; update the function to read the item's maxQuantity from selectedItems[itemId] and clamp the incoming quantity to that max (or ignore updates that exceed it), then call setSelectedItems with the validated quantity so programmatic/edge-case changes cannot set a quantity greater than maxQuantity.
+
+
+
+============================================================================
+File: src/modules/account/templates/return-order.tsx
+Line: 100 to 128
+Type: refactor_suggestion
+
+Prompt for AI Agent:
+In src/modules/account/templates/return-order.tsx around lines 100 to 128, the isEligibleForReturn function performs date calculations and runs on every render; replace it with a memoized boolean using React's useMemo so the computation only re-runs when its inputs change. Convert the function into: const isEligibleForReturn = useMemo(() => { / same checks and return boolean / }, [order, settings]) and update any call sites that invoked it as a function to use the memoized boolean value instead.
+
+
+
+Review completed ✔

@@ -13,8 +13,12 @@ import Link from "next/link";
 import { shopByCategories } from "../data/categories"; // Assuming this data structure is correct
 import { LuChevronRight } from "react-icons/lu";
 import OImage from "@/modules/common/components/o-image";
+import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
 
 export default function ShopByCategory() {
+  const { data } = useDynamicLink({
+    slug: "web-categories-below-limited-time-deals",
+  });
   return (
     <Box py="xl" px="md" className="container rounded-lg  space-y-4">
       <div className="bg-[#F6E4E8] py-4 rounded-lg px-6">
@@ -30,7 +34,7 @@ export default function ShopByCategory() {
           </Link>
         </div>
         <Grid gutter="lg">
-          {shopByCategories.map((category, index) => (
+          {data?.data?.links?.map((category, index) => (
             <Grid.Col span={{ base: 12, xs: 6, sm: 6, md: 4 }} key={index}>
               <Paper radius="md" p="md" bg="#F6E4E8" className="m-auto">
                 {/* Image Container with Overlay */}
@@ -62,7 +66,7 @@ export default function ShopByCategory() {
                     ta="center"
                     className="absolute -bottom-2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-semibold text-white"
                   >
-                    {category.name}
+                    {category.text}
                   </Text>
 
                   {/* Logo on top of overlay */}
@@ -87,7 +91,7 @@ export default function ShopByCategory() {
                   className="max-w-[90%] mx-auto"
                 >
                   <Text size="xl" ta="center">
-                    {category.description}
+                    {category.metadata?.description}
                   </Text>
                   <Link href={category.url} passHref>
                     <Button

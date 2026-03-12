@@ -1,5 +1,8 @@
 import { getBanner } from "@/modules/banners/queries/get-banner";
 import CategoryBanner from "@/modules/categories/components/banner";
+
+import CategoryDetail from "@/modules/categories/components/category-detail";
+
 import CategoryTemplate from "@/modules/categories/templates/single";
 import { BannerEntity } from "@/modules/types/banner";
 import type { FC } from "react";
@@ -25,11 +28,16 @@ const Page: FC<PageProps> = async ({ params }) => {
   console.log("Category page, banner", bannerResponse);
   return (
     <>
-      {/* {banner && <CategoryBanner banner={banner} />} */}
+      <CategoryDetail handle={handler} />
+      {/* {banner?.[0] && <CategoryBanner banner={banner?.[0]} />} */}
+      {Array?.isArray(banner) && banner?.length > 0 && (
+        <CategoryBanner banner={banner ?? []} />
+      )}
+
       <CategoryTemplate
         type="products"
         handler={handler}
-        // banner={banner || undefined}
+        banner={banner?.[0] || undefined}
       />
     </>
   );

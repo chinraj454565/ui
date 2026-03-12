@@ -479,16 +479,16 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           />
           <p className="text-xs">
             {product?.averageRating?.toFixed(1)}
-            {product?.reviews?.length > 0 &&
-              (product?.reviews?.length > 999 ? (
+            {(product?.reviewsCount || 0) > 0 &&
+              ((product?.reviewsCount || 0) > 999 ? (
                 <span className="text-gray-500">
                   {" "}
-                  ({(product?.reviews?.length / 1000).toFixed(1)})K
+                  ({((product?.reviewsCount || 0) / 1000).toFixed(1)})K
                 </span>
               ) : (
                 <span className="text-gray-500">
                   {" "}
-                  ({product?.reviews?.length})
+                  ({product?.reviewsCount})
                 </span>
               ))}
           </p>

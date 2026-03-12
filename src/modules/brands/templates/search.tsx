@@ -8,7 +8,7 @@ import BrandBanner from "../components/brand-banner"
 
 interface BrandsSearchProps {
   brands: string
-  banner?: IBanner | null
+  banner?: IBanner[] | null
   brand?: IBrand | null
 }
 
@@ -30,9 +30,9 @@ const BrandsSearchTemplate: FC<BrandsSearchProps> = ({
   return (
     <>
       <SearchBoilerplate
-        headerContent={
-          brand && <BrandBanner brand={brand} banner={banner ?? undefined} />
-        }
+        // headerContent={
+        //   brand && <BrandBanner brand={brand} banner={banner ?? undefined} />
+        // }
         categories={categories}
         collections={collections}
         attributes={attributes}

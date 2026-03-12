@@ -20,6 +20,7 @@ import DiscountFormCheckout from "@/modules/cart/forms/discount-form-checkout";
 import { PlaceOrder } from "../sections/place-order";
 import DeliveryMobile from "../sections/delivery-mobile";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
+import { useUmami } from "@/modules/common/hooks/use-umami";
 
 const CheckoutTemplate: FC = () => {
   const { cart, isLoading } = useCartManager();
@@ -28,6 +29,7 @@ const CheckoutTemplate: FC = () => {
 
   const { trackInitiateCheckout } = usePixel();
   const { trackInitiateCheckout: trackInitiateCheckoutGTM } = usePixel();
+  const { trackStartedCheckout, trackPlacedOrder } = useUmami();
 
   // useEffect(() => {
   //   if (!cart || !customer) {
@@ -46,6 +48,18 @@ const CheckoutTemplate: FC = () => {
     orderNote,
   } = useCheckoutStore();
 
+    /* 🔹 UMAMI: STARTED CHECKOUT (ADDED, NON-INTRUSIVE) */
+    useEffect(() => {
+      if (!cart || !cart.lineItems?.length) return;
+  
+      trackStartedCheckout(
+        cart.lineItems.map((item: any) => ({
+          ProductName: item.title,
+        })),
+        cart.total ?? 0
+      );
+    }, [cart, trackStartedCheckout]);
+
   const completeCartMutation = useMutation({
     mutationFn: (cartId: string) =>
       api.cart.completeCart(cartId, {
@@ -56,7 +70,11 @@ const CheckoutTemplate: FC = () => {
       }),
     onSuccess: (response) => {
       toast.success("Order placed successfully");
-
+/* 🔹 UMAMI: PLACED ORDER (ADDED) */
+      const orderData = response?.data?.data;
+      if (orderData?.id) {
+        trackPlacedOrder(orderData.id, orderData.total ?? 0);
+      }
       trackInitiateCheckout({
         value: cart?.total,
         currency: "INR",

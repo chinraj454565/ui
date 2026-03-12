@@ -4,6 +4,7 @@ import { Anchor, Divider } from "@mantine/core";
 import Link from "next/link";
 import { FC, useMemo } from "react";
 import Menu from "../../ui/menu";
+import { usePathname } from "next/navigation";
 
 interface MenuItem {
   label: string;
@@ -15,11 +16,16 @@ interface MenuItem {
 }
 
 const LowerNavbar: FC = () => {
+  const pathname = usePathname();
+  const isActive = (href: string) => {
+  if (href === "/") return pathname === "/";
+  return pathname.startsWith(href);
+};
   const menuItems = useMemo<MenuItem[]>(
     () => [
       {
         label: "What's New",
-        href: "/search?sortBy=new",
+        href: "/new-arrivals",
       },
       {
         label: "Skin",
@@ -273,7 +279,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Makeup",
-        href: `/product-category/makeup-tools`,
+        href: `/make-up`,
       },
       {
         label: "Hair",
@@ -285,7 +291,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Men’s Skincare",
-        href: `/product-tag/mens-routine`,
+        href: `/mens-skincare`,
       },
       {
         label: "Brands",
@@ -293,7 +299,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Bestsellers",
-        href: "/product-tag/bestsellers",
+        href: "/bestseller",
       },
       {
         label: "Travel Kits & Minis",
@@ -301,7 +307,7 @@ const LowerNavbar: FC = () => {
       },
       {
         label: "Bundles",
-        href: "/product-tag/bundles",
+        href: "/bundles",
       },
       {
         label: "Clearance",
@@ -381,29 +387,71 @@ const LowerNavbar: FC = () => {
     );
   };
 
+  // const renderTopLevelCategories = () => {
+  //   return menuItems.map((item) => (
+  //     <Menu
+  //       containSubItem={!!item.subItems}
+  //       key={item.href}
+  //       href={item.href}
+  //       render={item.label}
+  //       target={item.href.startsWith("https") ? "_blank" : undefined}
+  //     >
+  //       {({ onClose }) =>
+  //         item.subItems && (
+  //           <div
+  //             className="absolute left-0 right-0 bg-white shadow-lg border-t "
+  //             style={{ zIndex: "99" }}
+  //           >
+  //             {renderSubItems(item.subItems, onClose)}
+  //           </div>
+  //         )
+  //       }
+  //     </Menu>
+  //   ));
+  // };
+
   const renderTopLevelCategories = () => {
-    return menuItems.map((item) => (
-      <Menu
-        containSubItem={!!item.subItems}
+  return menuItems.map((item) => {
+    const active = isActive(item.href);
+
+    return (
+       <Menu
         key={item.href}
+        containSubItem={!!item.subItems}
         href={item.href}
-        render={item.label}
         target={item.href.startsWith("https") ? "_blank" : undefined}
+        render={
+          <span
+            className={`
+              relative
+              font-medium
+              text-[#000000]
+              ${
+                active
+                  ? "after:absolute after:left-0 after:right-0 after:-bottom-[10px] after:h-[3px] after:bg-[#7A2432] after:rounded-full"
+                  : ""
+              }
+            `}
+          >
+    {item.label}
+  </span>
+}
+
       >
         {({ onClose }) =>
           item.subItems && (
             <div
-              className="absolute left-0 right-0 bg-white shadow-lg border-t "
-              style={{ zIndex: "99" }}
+              className="absolute left-0 right-0 bg-white shadow-lg border-t"
+              style={{ zIndex: 99 }}
             >
               {renderSubItems(item.subItems, onClose)}
             </div>
           )
         }
       </Menu>
-    ));
-  };
-
+    );
+  });
+};
   return (
     <>
       <div className="hidden sticky  py-3 top-18 w-full md:flex items-center lg:top-[75px] bg-white  z-30">

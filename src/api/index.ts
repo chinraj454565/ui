@@ -1,4 +1,5 @@
 import { ActivityLogClient } from "./clients/ActivityLogClient";
+import { AffiliateClient } from "./clients/AffiliateClient";
 import { AuthClient } from "./clients/AuthClient";
 import { BrandClient } from "./clients/BrandClient";
 import { CartClient } from "./clients/CartClient";
@@ -18,8 +19,11 @@ import { WishListClient } from "./clients/WishListClient";
 import { StockNotificationClient } from "./clients/StockNotificationClient";
 import { PageClient } from "./clients/PageClient";
 import { SkinAnalysisClient } from "./clients/ManualSkinAnalysis";
+import { DynamicProductListingClient } from "./clients/DynamicProductClient";
+import { DynamicProductGroupsClient } from "./clients/DynamicProductGroupsClient";
 
 export const api = {
+  affiliate: new AffiliateClient(),
   cart: new CartClient(),
   product: new ProductClient(),
   productReview: new ProductReviewClient(),
@@ -40,4 +44,6 @@ export const api = {
   skinAnalysis: new SkinAnalysisClient(),
   facebook: new FacebookClient(),
   dynamicLink: new DynamicLinkClient(),
+  dynamicProductListing: new DynamicProductListingClient(),
+  dynamicProductListingGroups: new DynamicProductGroupsClient(),
 };

@@ -22,6 +22,7 @@ export interface ICustomer {
 }
 
 export interface ICustomerWithReward extends ICustomer {
+  loyaltyPoints: number
   rewardAccount?: {
     points: number
   }

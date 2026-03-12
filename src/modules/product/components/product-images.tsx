@@ -69,10 +69,11 @@ const ProductImages: FC<ProductImagesProps> = () => {
 
   // Check if we should show units sold last month badge
   const productMetadata = product?.metadata as any;
-  const showUnitsSold = productMetadata?.show_units_sold_last_month !== false;
-  const unitsSoldCount = productMetadata?.units_sold_last_month || 0;
+  const showUnitsSold = true;
+  const unitsSoldCount =
+    productMetadata?.units_sold_last_month || ("0" as string);
   const shouldShowUnitsSoldBadge =
-    isGloballyEnabled && showUnitsSold && unitsSoldCount > 0;
+    isGloballyEnabled && showUnitsSold && unitsSoldCount !== "0";
 
   return (
     <div className="flex flex-col lg:flex-row gap-4">
@@ -227,7 +228,7 @@ const ProductImages: FC<ProductImagesProps> = () => {
                 className="sm:w-[18px] sm:h-[18px] shrink-0"
               />
               <span className="truncate">
-                {unitsSoldCount}+ units sold last month
+                {unitsSoldCount} units sold last month
               </span>
             </span>
           </div>

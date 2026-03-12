@@ -5,7 +5,7 @@ import { FC, useState } from "react";
 import { default as DSwiper } from "swiper";
 import { useParentCategory } from "../queries/use-parent-categories";
 import SwiperCategoryCard from "../components/swiper-category-card";
-import { categories } from "../data/categories";
+import { useDynamicLink } from "@/modules/dynamic-link/queries/use-dynamic-link";
 
 interface TopCategorySectionProps {}
 
@@ -14,21 +14,14 @@ const TopCategorySection: FC<TopCategorySectionProps> = () => {
   const page = 1;
   const limit = 10;
   const params = { page, limit };
-
-  const shimmerCards = Array.from({ length: limit }, (_, i) => (
-    <div
-      key={i}
-      className="w-[220px] h-[260px] bg-white shadow-faint rounded-lg overflow-hidden animate-pulse"
-    >
-      <div className="w-full h-[220px] bg-gray-200" />
-      <div className="h-6 mt-3 mx-6 rounded bg-gray-200" />
-    </div>
-  ));
+  const { data } = useDynamicLink({
+    slug: "web-categories-top",
+  });
 
   return (
     <div className="container">
       <div className="flex items-center justify-between">
-        <SectionHeading title="Categories" />
+        <SectionHeading title={data?.data?.title || "Top Categories"} />
       </div>
 
       <CustomSwiper
@@ -38,11 +31,11 @@ const TopCategorySection: FC<TopCategorySectionProps> = () => {
           onSwiper: (swiper) => setSwiper(swiper as DSwiper),
         }}
       >
-        {categories?.map((category) => (
+        {data?.data?.links?.map((category) => (
           <SwiperCategoryCard
             key={category.id}
             image={category.image ?? ""}
-            name={category.name ?? ""}
+            name={category.text ?? ""}
             url={category.url ?? ""}
           />
         ))}

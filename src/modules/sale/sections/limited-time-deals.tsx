@@ -20,6 +20,8 @@ const LimitedTimeDealsSection: FC<LimitedTimeDealsSectionProps> = () => {
   const { data: products, isLoading } = useSearchProducts({
     limit: "10",
     page: "1",
+    tag: "limited-time-deals",
+
   });
   const [swiper, setSwiper] = useState<DSwiper | null>(null);
 

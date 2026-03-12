@@ -1,4 +1,9 @@
-import { IOrder, OrderStatus, PaymentStatus, ReturnOrderStatus } from "@/modules/types/order";
+import {
+  IOrder,
+  OrderStatus,
+  PaymentStatus,
+  ReturnOrderStatus,
+} from "@/modules/types/order";
 import { Anchor, Badge, Button, Card, Popover } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { modals } from "@mantine/modals";
@@ -12,20 +17,25 @@ import { useCancelOrderMutation } from "../mutations/use-cancel-order";
 import { useMakePaymentOrderMutation } from "../mutations/use-make-payment-order";
 import { useReturnSettings } from "../queries/use-return-settings";
 import OrderProductCard from "./order-history-product-card";
+import { IApiError } from "@/api/types";
 
 interface OrderCardProps {
   order: IOrder;
   single?: boolean;
-  showOrderActions?: boolean | {
-    track?: boolean;
-    cancel?: boolean;
-    return?: boolean;
-    retryPayment?: boolean;
-  };
-  showItemActions?: boolean | {
-    support?: boolean;
-    review?: boolean;
-  };
+  showOrderActions?:
+    | boolean
+    | {
+        track?: boolean;
+        cancel?: boolean;
+        return?: boolean;
+        retryPayment?: boolean;
+      };
+  showItemActions?:
+    | boolean
+    | {
+        support?: boolean;
+        review?: boolean;
+      };
   showOrderHeader?: boolean;
   showDeliveryStatus?: boolean;
   showPaymentStatus?: boolean;
@@ -115,7 +125,10 @@ const OrderCard: FC<OrderCardProps> = ({
     }
   };
 
-  const getReturnStatusLabel = (status: ReturnOrderStatus, completedAt?: Date | string | null) => {
+  const getReturnStatusLabel = (
+    status: ReturnOrderStatus,
+    completedAt?: Date | string | null,
+  ) => {
     switch (status) {
       case ReturnOrderStatus.REQUESTED:
         return "Return Requested";
@@ -145,7 +158,12 @@ const OrderCard: FC<OrderCardProps> = ({
         }
       },
       onError: (error) => {
-        toast.error("Failed to initiate payment. Please try again.");
+        const e = error as IApiError;
+        toast.error(
+          e?.response?.data?.message ||
+            e?.message ||
+            "Failed to initiate payment. Please try again.",
+        );
       },
     });
   };
@@ -196,9 +214,9 @@ const OrderCard: FC<OrderCardProps> = ({
                     </strong>
                   </p>
                   <p>
-                    {order.shippingAddress?.street},{order.shippingAddress?.city},
-                    {order.shippingAddress?.state},
-                    {order.shippingAddress?.zipCode}
+                    {order.shippingAddress?.street},
+                    {order.shippingAddress?.city},{order.shippingAddress?.state}
+                    ,{order.shippingAddress?.zipCode}
                   </p>
 
                   {order.shippingAddress?.phone && (
@@ -238,12 +256,18 @@ const OrderCard: FC<OrderCardProps> = ({
                         "DD-MMM-YYYY",
                       )}`
                     : order.status === OrderStatus.COMPLETED
-                    ? "Your order is being shipped"
-                    : order.status.split("_").join(" ")}
+                      ? "Your order is being shipped"
+                      : order.status.split("_").join(" ")}
                 </p>
                 {hasActiveReturn && activeReturn && (
-                  <Badge variant="light" color={getReturnStatusColor(activeReturn.status)}>
-                    {getReturnStatusLabel(activeReturn.status, activeReturn.completedAt)}
+                  <Badge
+                    variant="light"
+                    color={getReturnStatusColor(activeReturn.status)}
+                  >
+                    {getReturnStatusLabel(
+                      activeReturn.status,
+                      activeReturn.completedAt,
+                    )}
                   </Badge>
                 )}
               </div>
@@ -256,9 +280,8 @@ const OrderCard: FC<OrderCardProps> = ({
               </p>
             </div>
           )}
-          {showPaymentStatus &&
-            order.status !== OrderStatus.CANCELLED && (
-              <div className="flex lg:flex-col lg:justify-center gap-2 items-center">
+          {showPaymentStatus && order.status !== OrderStatus.CANCELLED && (
+            <div className="flex lg:flex-col lg:justify-center gap-2 items-center">
               <Badge
                 variant="light"
                 color={

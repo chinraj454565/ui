@@ -285,9 +285,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
             subItems: [
               {
                 label: "Makeup and Tools",
-                href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-                  "Makeup and Tools"
-                )}"]}`,
+                href: `/product-category/makeup-tools`,
               },
             ],
           },
@@ -327,17 +325,15 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
       },
       {
         label: "Makeup",
-        href: `/search?attributes={"PRODUCT_TYPE":["${urlEncode(
-          "Makeup and Tools"
-        )}"]}`,
+        href: `/make-up`,
       },
       {
         label: "Hair",
-        href: "/search?q=hair",
+        href: "/product-category/hair-care",
       },
       {
         label: "Men’s Skincare",
-        href: `/product-tag/mens-routine`,
+        href: `/mens-skincare`,
       },
       {
         label: "Brands",
@@ -345,7 +341,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
       },
       {
         label: "Bestsellers",
-        href: "/product-tag/bestsellers",
+        href: "/bestseller",
       },
       {
         label: "Travel Kits & Minis",
@@ -353,7 +349,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
       },
       {
         label: "Bundles",
-        href: "/product-tag/bundles",
+        href: "/bundles",
       },
       {
         label: "Clearance",
@@ -520,7 +516,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
         onClick={(e) => e.stopPropagation()}
       >
         <div className='flex justify-between items-center mb-4'>
-          <Link href={"/search?sortBy=new"} onClick={onClose}>
+          <Link href={"/new-arrivals"} onClick={onClose}>
             What&apos;s New
           </Link>
           <button onClick={onClose}>
