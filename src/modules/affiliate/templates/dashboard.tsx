@@ -12,6 +12,7 @@ import {
   Tabs,
   SimpleGrid,
   Alert,
+  Pagination,
 } from "@mantine/core";
 import {
   FaPlus,
@@ -20,11 +21,12 @@ import {
   FaMoneyBillWave,
   FaExclamationTriangle,
 } from "react-icons/fa";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import type { FC } from "react";
 import { useQueryState } from "nuqs";
 import { useAffiliateDashboard } from "../queries/use-affiliate-dashboard";
 import { useAffiliateCommissions } from "../queries/use-affiliate-commissions";
+import { useAffiliateLinks } from "../queries/use-affiliate-links";
 import StatsCards from "../components/stats-cards";
 import EarningsSummary from "../components/earnings-summary";
 import PaymentSettings from "../components/payment-settings";
@@ -35,18 +37,55 @@ import Link from "next/link";
 
 interface AffiliateDashboardTemplateProps {}
 
+const LINKS_PER_PAGE = 9;
+
 const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
   const [createModalOpen, setCreateModalOpen] = useState(false);
-  const [activeTab, setActiveTab] = useQueryState("tab", {
+  const [tabParam, setTabParam] = useQueryState("tab", {
     shallow: true,
-    defaultValue: "overview",
   });
+  const [legacyTab, setLegacyTab] = useQueryState("tabs", {
+    shallow: true,
+  });
+  const [linksPage, setLinksPage] = useQueryState("page", {
+    shallow: true,
+  });
+  const activeTab = tabParam || legacyTab || "overview";
+  const currentLinksPage = Math.max(1, Number(linksPage) || 1);
 
   const { data: dashboard, isLoading, error } = useAffiliateDashboard();
   const { data: allCommissions } = useAffiliateCommissions();
+  const { data: linksResponse, isLoading: isLinksLoading } = useAffiliateLinks(
+    {
+      page: currentLinksPage,
+      limit: LINKS_PER_PAGE,
+    },
+    { enabled: activeTab === "links" }
+  );
+
+  const paginatedLinks = linksResponse?.data ?? [];
+  const linksMeta = linksResponse?.meta;
+  const totalLinks = linksMeta?.total ?? dashboard?.links?.length ?? 0;
 
   // Get base URL for affiliate links
   const baseUrl = typeof window !== "undefined" ? window.location.origin : "";
+
+  useEffect(() => {
+    if (!tabParam && legacyTab) {
+      setTabParam(legacyTab);
+      setLegacyTab(null);
+    }
+  }, [legacyTab, setLegacyTab, setTabParam, tabParam]);
+
+  useEffect(() => {
+    if (
+      activeTab === "links" &&
+      linksMeta?.lastPage &&
+      currentLinksPage > linksMeta.lastPage
+    ) {
+      setLinksPage(linksMeta.lastPage.toString());
+    }
+  }, [activeTab, currentLinksPage, linksMeta?.lastPage, setLinksPage]);
 
   if (isLoading) {
     return (
@@ -106,15 +145,18 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
 
       {/* Tabs */}
       <Tabs
-        value={activeTab || "overview"}
-        onChange={(value) => setActiveTab(value ?? "overview")}
+        value={activeTab}
+        onChange={(value) => {
+          setTabParam(value ?? "overview");
+          setLegacyTab(null);
+        }}
       >
         <Tabs.List>
           <Tabs.Tab value="overview" leftSection={<FaChartLine size={14} />}>
             Overview
           </Tabs.Tab>
           <Tabs.Tab value="links" leftSection={<FaLink size={14} />}>
-            My Links ({dashboard.links?.length || 0})
+            My Links ({totalLinks})
           </Tabs.Tab>
           <Tabs.Tab
             value="commissions"
@@ -146,7 +188,7 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
                   <Button
                     variant="subtle"
                     size="xs"
-                    onClick={() => setActiveTab("links")}
+                    onClick={() => setTabParam("links")}
                   >
                     View All
                   </Button>
@@ -184,7 +226,7 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
               <Button
                 variant="subtle"
                 size="xs"
-                onClick={() => setActiveTab("commissions")}
+                onClick={() => setTabParam("commissions")}
               >
                 View All
               </Button>
@@ -212,12 +254,39 @@ const AffiliateDashboardTemplate: FC<AffiliateDashboardTemplateProps> = () => {
               </Button>
             </Group>
 
-            {dashboard.links && dashboard.links.length > 0 ? (
-              <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
-                {dashboard.links.map((link) => (
-                  <LinkCard key={link.id} link={link} baseUrl={baseUrl} />
-                ))}
-              </SimpleGrid>
+            {isLinksLoading ? (
+              <Center py="xl">
+                <Loader size="sm" />
+              </Center>
+            ) : paginatedLinks.length > 0 ? (
+              <Stack gap="lg">
+                <SimpleGrid cols={{ base: 1, sm: 2, md: 3 }} spacing="md">
+                  {paginatedLinks.map((link) => (
+                    <LinkCard key={link.id} link={link} baseUrl={baseUrl} />
+                  ))}
+                </SimpleGrid>
+
+                {linksMeta && (
+                  <Group justify="space-between" align="center">
+                    <Text size="sm" c="dimmed">
+                      Showing{" "}
+                      {(linksMeta.currentPage - 1) * linksMeta.perPage + 1}-
+                      {Math.min(
+                        linksMeta.currentPage * linksMeta.perPage,
+                        linksMeta.total
+                      )}{" "}
+                      of {linksMeta.total} links
+                    </Text>
+
+                    <Pagination
+                      total={linksMeta.lastPage}
+                      value={linksMeta.currentPage}
+                      onChange={(page) => setLinksPage(page.toString())}
+                      size="sm"
+                    />
+                  </Group>
+                )}
+              </Stack>
             ) : (
               <Stack align="center" py="xl">
                 <FaLink size={48} className="text-gray-300" />
