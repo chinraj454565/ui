@@ -9,12 +9,19 @@ export enum BannerEntity {
   TAG = "TAG",
 }
 
+export enum BannerPlatform {
+  BOTH = "BOTH",
+  WEB = "WEB",
+  APP = "APP",
+}
+
 export interface IBanner {
   id: string
   image: string
   link: string | null
   entity: BannerEntity
   value: string | null
+  platform: BannerPlatform
   createdAt: Date
   updatedAt: Date
   deletedAt: Date | null

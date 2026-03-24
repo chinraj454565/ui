@@ -1,4 +1,4 @@
-import { BannerEntity, IBanner } from "@/modules/types/banner"
+import { BannerEntity, BannerPlatform, IBanner } from "@/modules/types/banner"
 import { CrudClient } from "./templates/CrudClient"
 
 export class BannerClient extends CrudClient<IBanner> {
@@ -7,6 +7,8 @@ export class BannerClient extends CrudClient<IBanner> {
   }
 
   async findByEntity(entity: BannerEntity, value: string) {
-    return this.get<IBanner>(`/by-entity/${entity}/${value}`)
+    return this.get<IBanner>(`/by-entity/${entity}/${value}`, {
+      params: { platform: BannerPlatform.WEB },
+    })
   }
 }
