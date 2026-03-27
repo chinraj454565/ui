@@ -142,17 +142,18 @@
 import { SolarUserLinear } from "@/components/icons/solar/user-linear";
 import { useSignOut } from "@/modules/auth/mutations/use-sign-out";
 import { useAuthModalStore } from "@/modules/auth/store";
-import { ICustomer, ICustomerWithReward } from "@/modules/types/customer"; // Import base ICustomer
+import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points";
+import { ICustomer } from "@/modules/types/customer";
 import { Menu } from "@mantine/core";
 import Link from "next/link";
 import { FC } from "react";
-import { 
-  LuBox, 
-  LuHeart, 
-  LuUserCog, 
-  LuGift, 
-  LuPhone, 
-  LuLogOut 
+import {
+  LuBox,
+  LuHeart,
+  LuUserCog,
+  LuGift,
+  LuPhone,
+  LuLogOut
 } from "react-icons/lu";
 
 interface UserDropdownProps {
@@ -171,8 +172,7 @@ const UserDropdown: FC<UserDropdownProps> = ({ customer }) => {
     setIsModalOpened(true);
   };
 
-  // Safely access points by treating customer as WithReward potentially, defaulting to 0
-  const points = (customer as ICustomerWithReward)?.loyaltyPoints || 0;
+  const points = useCustomerRewardPoints();
 
   return (
     <Menu
