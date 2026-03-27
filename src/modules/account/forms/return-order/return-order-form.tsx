@@ -43,11 +43,17 @@ export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
       reasonCategory: "",
       comments: "",
       items: defaultItems,
-      attachments: [],
+      invoiceImages: [],
+      productImages: [],
     },
   });
 
   const handleFormSubmit = (data: ReturnFormData) => {
+    const attachments = [
+      ...(data.invoiceImages || []),
+      ...(data.productImages || []),
+    ];
+
     createReturnMutation.mutate(
       {
         orderId: data.orderId,
@@ -55,7 +61,7 @@ export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
         reasonCategory: data.reasonCategory,
         comments: data.comments,
         items: defaultItems,
-        attachments: data.attachments,
+        attachments,
       },
       {
         onSuccess: () => {

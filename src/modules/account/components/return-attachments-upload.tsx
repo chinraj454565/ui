@@ -14,19 +14,50 @@ export const ReturnAttachmentsUpload: FC<ReturnAttachmentsUploadProps> = ({
   return (
     <Card withBorder className="mb-6">
       <h2 className="text-lg font-semibold mb-4">
-        Upload Images (Optional)
+        Upload Images <span className="text-red-500">*</span>
       </h2>
       <p className="text-sm text-gray-600 mb-4">
-        Upload images of the product if there are any defects or issues
+        Please upload at least one image of the invoice and one image of the
+        product/package to proceed with your return request.
       </p>
 
-      <ImageUploadInput
-        control={control}
-        name="attachments"
-        maxCount={5}
-        maxSize={5}
-        description="You can upload up to 5 images to support your return request"
-      />
+      <div className="space-y-6">
+        <div>
+          <h3 className="text-sm font-medium mb-2">
+            Invoice Image <span className="text-red-500">*</span>
+          </h3>
+          <ImageUploadInput
+            control={control}
+            name="invoiceImages"
+            maxCount={3}
+            maxSize={5}
+            description="Upload a photo of your invoice/receipt"
+            rules={{
+              validate: (value) =>
+                (Array.isArray(value) && value.length >= 1) ||
+                "At least one invoice image is required",
+            }}
+          />
+        </div>
+
+        <div>
+          <h3 className="text-sm font-medium mb-2">
+            Product/Package Image <span className="text-red-500">*</span>
+          </h3>
+          <ImageUploadInput
+            control={control}
+            name="productImages"
+            maxCount={5}
+            maxSize={5}
+            description="Upload a photo of the product or package"
+            rules={{
+              validate: (value) =>
+                (Array.isArray(value) && value.length >= 1) ||
+                "At least one product/package image is required",
+            }}
+          />
+        </div>
+      </div>
     </Card>
   );
 };

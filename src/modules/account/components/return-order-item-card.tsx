@@ -5,21 +5,11 @@ import { Badge, Card, Checkbox } from "@mantine/core";
 import Image from "next/image";
 import { type FC } from "react";
 import { Control, useController } from "react-hook-form";
+import { ReturnFormData } from "../forms/return-order/types";
 
 interface ReturnOrderItemCardProps {
   orderItem: IOrderItem;
-  control: Control<{
-    orderId: string;
-    reason: string;
-    reasonCategory?: string;
-    comments?: string;
-    items: {
-      orderItemId: string;
-      quantity: number;
-      reason?: string;
-    }[];
-    attachments?: string[];
-  }>;
+  control: Control<ReturnFormData>;
   itemIndex: number;
 }
 

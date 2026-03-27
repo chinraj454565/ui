@@ -8,7 +8,8 @@ export interface ReturnFormData {
     quantity: number;
     reason?: string;
   }[];
-  attachments?: string[];
+  invoiceImages: string[];
+  productImages: string[];
 }
 
 export interface ReturnEligibility {
