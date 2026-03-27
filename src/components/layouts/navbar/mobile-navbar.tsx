@@ -390,19 +390,20 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
   const renderItems = (items: SidebarItem[], level = 0, parentPath = "") => (
     <ul className={clsx("space-y-1", level > 0 && "text-sm")}>
       {items.map((item, index) => {
-        const fullPath =
+        const currentUrl =
           pathname +
           (searchParams.toString() ? `?${searchParams.toString()}` : "")
-        const isExpanded = expandedPaths.has(fullPath)
+        const itemPath = parentPath ? `${parentPath}-${index}` : `${index}`
+        const isExpanded = expandedPaths.has(itemPath)
         const isLeaf = !item.subItems
 
         const isActiveRoute = (() => {
           if (!item.href) return false
 
-          const currentUrl = new URL(fullPath, "http://dummy")
+          const currentUrlObj = new URL(currentUrl, "http://dummy")
           const targetUrl = new URL(item.href, "http://dummy")
 
-          const currentAttrs = currentUrl.searchParams.get("attributes")
+          const currentAttrs = currentUrlObj.searchParams.get("attributes")
           const targetAttrs = targetUrl.searchParams.get("attributes")
 
           if (currentAttrs && targetAttrs) {
@@ -417,7 +418,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
           }
 
           // fallback to direct path + query comparison
-          return fullPath === item.href
+          return currentUrl === item.href
         })()
 
         return (
@@ -425,19 +426,19 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
             {level === 0 && <Divider className='my-1' />}
             <div
               className='flex justify-between items-center py-2 transition-colors cursor-pointer'
-              onClick={(e) => {
-                if (!(e.target as HTMLElement).closest("a")) {
-                  toggleExpand(fullPath)
+              onClick={() => {
+                if (item.subItems) {
+                  toggleExpand(itemPath)
                 }
               }}
             >
-              {item.href ? (
-                <Link href={item.href} onClick={onClose}>
+              {item.href && item.href !== "#" && !item.subItems ? (
+                <Link href={item.href} onClick={onClose} className="flex-1">
                   <span
                     className={clsx(
                       "font-medium inline-block",
                       isActiveRoute
-                        ? "text-black border-b-2 border-red-500" // ✅ underline only active route
+                        ? "text-black border-b-2 border-red-500"
                         : level > 1
                         ? "text-gray-400"
                         : "text-gray-800"
@@ -449,7 +450,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
               ) : (
                 <span
                   className={clsx(
-                    "font-medium inline-block",
+                    "font-medium inline-block flex-1",
                     isExpanded
                       ? "text-black"
                       : level > 1
@@ -485,7 +486,7 @@ const MobileNavbar: FC<{ isOpen: boolean; onClose: () => void }> = ({
                   isExpanded ? "max-h-[1000px]" : "max-h-0"
                 )}
               >
-                {renderItems(item.subItems, level + 1, fullPath)}
+                {renderItems(item.subItems, level + 1, itemPath)}
               </div>
             )}
           </li>
