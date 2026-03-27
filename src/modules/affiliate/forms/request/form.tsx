@@ -39,6 +39,7 @@ const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess }) => {
     resolver: zodResolver(affiliateRequestSchema),
     defaultValues: {
       website: "",
+      instagramUrl: "",
       promotionPlatforms: [{ platform: "", details: "" }],
       socialMediaLinks: [],
       additionalInfo: "",
@@ -65,14 +66,20 @@ const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess }) => {
   })
 
   const onSubmit = async (data: AffiliateRequestFormSchema) => {
-    const { acceptTerms, ...requestData } = data
+    const { acceptTerms, instagramUrl, ...requestData } = data
+
+    // Merge Instagram URL into social media links
+    const instagramLink = { platform: "instagram", url: instagramUrl }
+    const otherSocialLinks = requestData.socialMediaLinks?.filter(
+      s => s.platform && s.url && s.platform !== "instagram"
+    ) || []
 
     // Clean up empty values
     const cleanData = {
       ...requestData,
       website: requestData.website || undefined,
       promotionPlatforms: requestData.promotionPlatforms.filter(p => p.platform),
-      socialMediaLinks: requestData.socialMediaLinks?.filter(s => s.platform && s.url) || undefined,
+      socialMediaLinks: [instagramLink, ...otherSocialLinks],
       additionalInfo: requestData.additionalInfo || undefined,
     }
 
@@ -96,6 +103,22 @@ const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess }) => {
             placeholder="https://your-website.com"
             description="Your website or blog URL (optional)"
             error={errors.website?.message}
+          />
+        )}
+      />
+
+      {/* Instagram Account */}
+      <Controller
+        name="instagramUrl"
+        control={control}
+        render={({ field }) => (
+          <TextInput
+            {...field}
+            label="Instagram Account Link"
+            placeholder="https://instagram.com/yourprofile"
+            description="Your Instagram profile URL (required)"
+            error={errors.instagramUrl?.message}
+            withAsterisk
           />
         )}
       />
