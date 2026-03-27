@@ -2,6 +2,13 @@ import { z } from "zod"
 
 export const affiliateRequestSchema = z.object({
   website: z.string().url("Please enter a valid URL").optional().or(z.literal("")),
+  instagramUrl: z.string()
+    .min(1, "Instagram account link is required")
+    .url("Please enter a valid Instagram URL")
+    .refine(
+      (url) => url.includes("instagram.com"),
+      "Please enter a valid Instagram URL (e.g., https://instagram.com/yourprofile)"
+    ),
   promotionPlatforms: z.array(
     z.object({
       platform: z.string().min(1, "Platform is required"),
