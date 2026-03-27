@@ -159,9 +159,6 @@ export function ImageUploadInput<T extends FieldValues>({
       onProgress?.({ percent: 100 });
       onSuccess?.(response);
     } catch (error: any) {
-      const errorMessage =
-        error?.message || "Image upload failed. Please try again.";
-      toast.error(errorMessage);
       onError?.(error as Error);
     }
   };
