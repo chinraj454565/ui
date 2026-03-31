@@ -1,105 +1,28 @@
 "use client";
 
-import OImage from "@/modules/common/components/o-image";
 import { useStoreSetting } from "@/providers/store-setting-provider";
 import Link from "next/link";
 import { FaFacebookF, FaInstagram, FaYoutube } from "react-icons/fa";
 import { RiTwitterXLine } from "react-icons/ri";
 import Image from "next/image";
-import { Divider } from "@mantine/core";
+import FooterLinkSection from "./footer-link-section";
+import { useDynamicFooterLinks } from "./use-dynamic-footer-links";
 
 const Footer = () => {
   const { title, address } = useStoreSetting();
+  const account = useDynamicFooterLinks("footer-account", "My Account");
+  const help = useDynamicFooterLinks("footer-help", "Help");
+  const about = useDynamicFooterLinks("footer-about", "About Beauty Barn");
+  const terms = useDynamicFooterLinks("footer-terms", "Terms & Policies");
 
   return (
     <footer className="bg-[#1E1E1E] text-white text-sm ">
       <div className="container">
         <div className=" py-10 hidden md:flex   justify-around  ">
-          {/* My Account */}
-          <div>
-            <h3 className="font-bold mb-4">My Account</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="https://track.beautybarn.in/">Track Order</Link>
-              </li>
-              <li>
-                <Link href="/faq">FAQs</Link>
-              </li>
-              <li>
-                <Link href="/shipping">Shipping</Link>
-              </li>
-              <li>
-                <Link href="/return-and-exchange">
-                  Exchange & Refund Policy
-                </Link>
-              </li>
-              <li>
-                <Link href="/rewards">Rewards</Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Help */}
-          <div>
-            <h3 className="font-bold mb-4">Help</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/customer-service">Customer Service</Link>
-              </li>
-              <li>
-                <a href="mailto:wholesale@beautybarn.in?subject=Wholesale%20Inquiry%20-%20Beauty%20Barn&body=Hello%20Beauty%20Barn%20Team%2C%0D%0A%0D%0AI%20would%20like%20to%20inquire%20about%20wholesale%20pricing%20and%20requirements.%20Please%20find%20my%20details%20below%3A%0D%0A%0D%0AName%3A%20%0D%0APhone%20Number%3A%20%0D%0AAddress%3A%20%0D%0AState%3A%20%0D%0ACity%3A%20%0D%0ACompany%3A%20%0D%0AGST%3A%20%0D%0A%0D%0AThank%20you%2C%0D%0A">Wholesale Orders</a>
-              </li>
-              <li>
-                <Link href="https://beautybarn.in/beautybarn-franchise">
-                  Franchise
-                </Link>
-              </li>
-              <li>
-                <Link href="mailto:businessenquiries@beautybarn.in">
-                  Brand Partnership
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* About */}
-          <div>
-            <h3 className="font-bold mb-4">About Beauty Barn</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/about-us">About Us</Link>
-              </li>
-              <li>
-                <Link href="/customer-service">Contact Us</Link>
-              </li>
-              <li>
-                <Link href="/careers">Careers</Link>
-              </li>
-              {/* <li>
-                <Link href='/store-locator'>Store Locator</Link>
-              </li> */}
-              <li>
-                <Link href="/affiliate">Affiliate</Link>
-              </li>
-              <li>
-                <Link href="https://blog.beautybarn.in/" target="_blank">
-                  Blog
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Terms */}
-          <div>
-            <h3 className="font-bold mb-4">Terms & Policies</h3>
-            <ul className="space-y-2">
-              <li>
-                <Link href="/terms-and-conditions">Terms & Conditions</Link>
-              </li>
-              <li>
-                <Link href="/privacy-policy">Privacy Policy</Link>
-              </li>
-            </ul>
+          <FooterLinkSection {...account} />
+          <FooterLinkSection {...help} />
+          <FooterLinkSection {...about} />
+          <FooterLinkSection {...terms}>
             <div className="mt-4">
               <p className="mb-2">Now on Android & iOS</p>
               <div className="flex gap-3">
@@ -127,7 +50,7 @@ const Footer = () => {
                 </Link>
               </div>
             </div>
-          </div>
+          </FooterLinkSection>
         </div>
 
         {/* Bottom Bar */}
@@ -211,87 +134,10 @@ const Footer = () => {
 
           {/* Main Columns (Stacked on mobile, grid on medium+) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-            {/* My Account */}
-            <div>
-              <h3 className="font-bold mb-4">My Account</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="https://track.beautybarn.in/">Track Order</Link>
-                </li>
-                <li>
-                  <Link href="/faq">FAQs</Link>
-                </li>
-                <li>
-                  <Link href="/shipping">Shipping</Link>
-                </li>
-                <li>
-                  <Link href="/return-and-exchange">
-                    Exchange & Refund Policy
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/rewards">Rewards</Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Help */}
-            <div>
-              <h3 className="font-bold mb-4">Help</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="/customer-service">Customer Service</Link>
-                </li>
-                <li>
-                  <a href="mailto:wholesale@beautybarn.in?subject=Wholesale%20Inquiry%20-%20Beauty%20Barn&body=Hello%20Beauty%20Barn%20Team%2C%0D%0A%0D%0AI%20would%20like%20to%20inquire%20about%20wholesale%20pricing%20and%20requirements.%20Please%20find%20my%20details%20below%3A%0D%0A%0D%0AName%3A%20%0D%0APhone%20Number%3A%20%0D%0AAddress%3A%20%0D%0AState%3A%20%0D%0ACity%3A%20%0D%0ACompany%3A%20%0D%0AGST%3A%20%0D%0A%0D%0AThank%20you%2C%0D%0A">Wholesale Orders</a>
-                </li>
-                <li>
-                  <Link href="https://beautybarn.in/beautybarn-franchise">
-                    Franchise
-                  </Link>
-                </li>
-                <li>
-                  <Link href="mailto:businessenquiries@beautybarn.in">
-                    Brand Partnership
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* About Beauty Barn */}
-            <div>
-              <h3 className="font-bold mb-4">About Beauty Barn</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="/about-us">About Us</Link>
-                </li>
-                <li>
-                  <Link href="/customer-service">Contact Us</Link>
-                </li>
-
-                <li>
-                  <Link href="/affiliate">Affiliate</Link>
-                </li>
-                <li>
-                  <Link href="https://blog.beautybarn.in/" target="_blank">
-                    Blog
-                  </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Terms & Policies */}
-            <div>
-              <h3 className="font-bold mb-4">Terms & Policies</h3>
-              <ul className="space-y-2">
-                <li>
-                  <Link href="/terms-and-conditions">Terms & Conditions</Link>
-                </li>
-                <li>
-                  <Link href="/privacy-policy">Privacy Policy</Link>
-                </li>
-              </ul>
-            </div>
+            <FooterLinkSection {...account} />
+            <FooterLinkSection {...help} />
+            <FooterLinkSection {...about} />
+            <FooterLinkSection {...terms} />
           </div>
 
           {/* Divider */}
