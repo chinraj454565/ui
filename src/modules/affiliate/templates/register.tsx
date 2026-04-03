@@ -1,8 +1,8 @@
 "use client"
 
-import { Card, Text, Title, Badge, Loader, Center, Stack, List, ThemeIcon } from "@mantine/core"
+import { Card, Text, Title, Badge, Loader, Center, Stack, List, ThemeIcon, Button } from "@mantine/core"
 import { FaCheck, FaClock, FaTimes, FaGift, FaChartLine, FaLink, FaMoneyBillWave } from "react-icons/fa"
-import type { FC } from "react"
+import { useState, type FC } from "react"
 import { useAffiliateRequest } from "../queries/use-affiliate-request"
 import { useAffiliateSettings } from "../queries/use-affiliate-settings"
 import AffiliateRequestForm from "../forms/request/form"
@@ -13,6 +13,7 @@ interface AffiliateRegisterTemplateProps {}
 const AffiliateRegisterTemplate: FC<AffiliateRegisterTemplateProps> = () => {
   const { data: request, isLoading: requestLoading, error } = useAffiliateRequest()
   const { data: settings, isLoading: settingsLoading } = useAffiliateSettings()
+  const [showReapplyForm, setShowReapplyForm] = useState(false)
 
   if (requestLoading || settingsLoading) {
     return (
@@ -83,7 +84,7 @@ const AffiliateRegisterTemplate: FC<AffiliateRegisterTemplateProps> = () => {
               </>
             )}
 
-            {request.status === "REJECTED" && (
+            {request.status === "REJECTED" && !showReapplyForm && (
               <>
                 <Badge
                   size="xl"
@@ -102,11 +103,26 @@ const AffiliateRegisterTemplate: FC<AffiliateRegisterTemplateProps> = () => {
                     </Text>
                   </Card>
                 )}
-                <Text size="sm" c="dimmed">
-                  If you believe this was a mistake or have additional information,
-                  please contact our support team.
+                <Text size="sm" c="dimmed" ta="center">
+                  You can update your information and reapply below.
                 </Text>
+                <Button
+                  onClick={() => setShowReapplyForm(true)}
+                  className="bg-primary hover:bg-primary/90"
+                >
+                  Reapply
+                </Button>
               </>
+            )}
+
+            {request.status === "REJECTED" && showReapplyForm && (
+              <div className="w-full">
+                <AffiliateRequestForm
+                  reapply
+                  existingRequest={request}
+                  onSuccess={() => setShowReapplyForm(false)}
+                />
+              </div>
             )}
 
             <Text size="sm" c="dimmed" mt="md">
