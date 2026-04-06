@@ -22,14 +22,37 @@ import {
   SOCIAL_PLATFORMS,
 } from "./schema"
 import { useSubmitAffiliateRequest } from "../../mutations/use-submit-affiliate-request"
+import { useReapplyAffiliateRequest } from "../../mutations/use-reapply-affiliate-request"
 import type { FC } from "react"
+import type { IAffiliateRequest, PromotionPlatform, SocialMediaLink } from "@/modules/types/affiliate"
+
+function parseJsonField<T>(value: unknown): T[] {
+  if (!value) return []
+  if (Array.isArray(value)) return value
+  if (typeof value === "string") {
+    try { return JSON.parse(value) } catch { return [] }
+  }
+  return []
+}
 
 interface AffiliateRequestFormProps {
   onSuccess?: () => void
+  reapply?: boolean
+  existingRequest?: IAffiliateRequest
 }
 
-const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess }) => {
+const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess, reapply, existingRequest }) => {
   const submitRequest = useSubmitAffiliateRequest()
+  const reapplyRequest = useReapplyAffiliateRequest()
+  const mutation = reapply ? reapplyRequest : submitRequest
+
+  const existingPlatforms = existingRequest
+    ? parseJsonField<PromotionPlatform>(existingRequest.promotionPlatforms)
+    : []
+  const existingSocialLinks = existingRequest
+    ? parseJsonField<SocialMediaLink>(existingRequest.socialMediaLinks)
+    : []
+  const existingInstagram = existingSocialLinks.find(l => l.platform === "instagram")
 
   const {
     control,
@@ -38,11 +61,15 @@ const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess }) => {
   } = useForm<AffiliateRequestFormSchema>({
     resolver: zodResolver(affiliateRequestSchema),
     defaultValues: {
-      website: "",
-      instagramUrl: "",
-      promotionPlatforms: [{ platform: "", details: "" }],
-      socialMediaLinks: [],
-      additionalInfo: "",
+      website: existingRequest?.website || "",
+      instagramUrl: existingInstagram?.url || "",
+      promotionPlatforms: existingPlatforms.length > 0
+        ? existingPlatforms.map(p => ({ platform: p.platform, details: p.details || "" }))
+        : [{ platform: "", details: "" }],
+      socialMediaLinks: existingSocialLinks
+        .filter(l => l.platform !== "instagram")
+        .map(l => ({ platform: l.platform, url: l.url })),
+      additionalInfo: existingRequest?.additionalInfo || "",
       acceptTerms: false,
     },
   })
@@ -83,7 +110,7 @@ const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess }) => {
       additionalInfo: requestData.additionalInfo || undefined,
     }
 
-    submitRequest.mutate(cleanData, {
+    mutation.mutate(cleanData, {
       onSuccess: () => {
         onSuccess?.()
       },
@@ -284,10 +311,10 @@ const AffiliateRequestForm: FC<AffiliateRequestFormProps> = ({ onSuccess }) => {
       <Button
         type="submit"
         fullWidth
-        loading={submitRequest.isPending}
+        loading={mutation.isPending}
         className="bg-primary hover:bg-primary/90"
       >
-        Submit Application
+        {reapply ? "Resubmit Application" : "Submit Application"}
       </Button>
     </form>
   )

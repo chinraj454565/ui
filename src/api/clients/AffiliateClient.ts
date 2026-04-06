@@ -36,6 +36,13 @@ export class AffiliateClient extends BaseClient {
     return this.get<IAffiliateRequest>("/my-request")
   }
 
+  /**
+   * Reapply after a rejected affiliate request
+   */
+  async reapplyRequest(data: CreateAffiliateRequestDto) {
+    return af.put<IApiResponse<IAffiliateRequest>>("/store/affiliate-request/reapply", data)
+  }
+
   // ===== AFFILIATE DASHBOARD =====
 
   /**
