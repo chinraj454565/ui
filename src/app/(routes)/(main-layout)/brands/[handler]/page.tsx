@@ -21,8 +21,8 @@ const BrandsPage: FC<BrandsPageProps> = async ({ params }) => {
       <h1 className="text-2xl  text-center my-6 mb-2 capitalize text-[#AE235B] font-bold">
         {brand?.data?.title}
       </h1>
-      {Array?.isArray(banners) && banners?.length > 0 && (
-        <BannerSwiper banners={banners ?? []} />
+      {Array?.isArray(banners?.data) && banners?.data?.length > 0 && (
+        <BannerSwiper banners={banners?.data ?? []} />
       )}
       <BrandsSearchTemplate
         // banner={banners?.data}
