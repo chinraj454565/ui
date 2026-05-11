@@ -1,8 +1,8 @@
-import { z } from "zod"
+import { z } from "zod";
 
 export const removeItemFromCartSchema = z.object({
-  cartId: z.string(),
   itemId: z.string(),
-})
+  cartId: z.string().optional(),
+});
 
-export type RemoveItemFromCartDto = z.infer<typeof removeItemFromCartSchema>
+export type RemoveItemFromCartDto = z.infer<typeof removeItemFromCartSchema>;

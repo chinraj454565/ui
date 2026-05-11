@@ -3,46 +3,77 @@ import { useSession } from "@/modules/auth/queries/use-session";
 import { ICart } from "@/modules/types/cart";
 import { IProduct } from "@/modules/types/product";
 import { createContext, useCallback, useContext, useEffect, useRef } from "react";
-import { toast } from "react-toastify";
 import { useCartMutations } from "../mutations/use-cart-mutations";
 import { useFetchCart } from "../queries/use-fetch-cart";
-import { useCartProgress } from "../queries/use-cart-progress";
 import { AddItemToCartDto } from "../schema/add-item-to-cart.schema";
 import { useKlaviyo } from "@/modules/common/hooks/use-klaviyo";
 import { useUmami } from "@/modules/common/hooks/use-umami";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useGTM } from "@/modules/gtm/use-gtm";
-import { CartProgressData } from "../types/progress";
+
+const emptyCart: ICart = {
+  cartId: "",
+  cartToken: "",
+  customerId: null,
+  status: "active",
+  platform: "WEB",
+  version: 0,
+  bags: [],
+  cartTotals: { subtotal: 0, discountTotal: 0, total: 0 },
+  appliedCoupons: [],
+  pendingGifts: [],
+  lastActivityAt: new Date().toISOString(),
+  createdAt: new Date().toISOString(),
+  id: "",
+  total: 0,
+  subtotal: 0,
+  discountTotal: 0,
+  totalItems: 0,
+  lineItems: [],
+  cartDiscounts: [],
+  shippingMethods: [],
+  shippingTotal: 0,
+  rawDiscountTotal: 0,
+  itemTaxTotal: 0,
+  shippingTaxTotal: 0,
+  taxTotal: 0,
+  refundedTotal: 0,
+  refundableAmount: 0,
+  rewardPointsApplied: 0,
+  rewardPointValue: 0,
+  paymentMethod: null,
+};
 
 type CartContextType = {
-  cart: ICart | null;
-  progress?: CartProgressData;
+  cart: ICart;
   isLoading: boolean;
   addItemToCart: (dto: AddItemToCartDto) => Promise<void>;
   addAllItemToCart: (dto: AddItemToCartDto) => Promise<void>;
-  applyCoupon: (dto: { cartId: string; code: string }) => Promise<void>;
-  removeCoupon: () => Promise<void>;
+  applyCoupon: (arg: string | { cartId?: string; code: string }) => Promise<void>;
+  removeCoupon: (arg?: string) => Promise<void>;
   removeItem: (dto: {
-    cartId: string;
     itemId: string;
-    product: IProduct;
+    cartId?: string;
+    product?: IProduct;
   }) => Promise<void>;
   updateItemQuantity: (dto: {
-    cartId: string;
     itemId: string;
     quantity: number;
-    product: IProduct;
+    cartId?: string;
+    product?: IProduct;
   }) => Promise<void>;
-  applyRewardPoints: (dto: { cartId: string; points: number }) => Promise<void>;
-  updateRewardPoints: (dto: {
-    cartId: string;
-    points: number;
-  }) => Promise<void>;
+  clearCart: () => Promise<void>;
+  selectGift: (dto: { ruleId: string; variantId: string }) => Promise<void>;
+  revokeGift: (dto: { ruleId: string; variantId: string }) => Promise<void>;
+  setDeliveryAddress: (addressId: string | null) => Promise<void>;
+  // Deprecated no-ops kept for legacy callers (rewards, payment, address).
+  applyRewardPoints: (dto: { cartId?: string; points: number }) => Promise<void>;
+  updateRewardPoints: (dto: { cartId?: string; points: number }) => Promise<void>;
   removeRewardPoints: () => Promise<void>;
 };
 
 export const CartContext = createContext<CartContextType>({
-  cart: null,
+  cart: emptyCart,
   isLoading: false,
   addItemToCart: async () => {},
   addAllItemToCart: async () => {},
@@ -50,33 +81,95 @@ export const CartContext = createContext<CartContextType>({
   removeCoupon: async () => {},
   removeItem: async () => {},
   updateItemQuantity: async () => {},
+  clearCart: async () => {},
+  selectGift: async () => {},
+  revokeGift: async () => {},
+  setDeliveryAddress: async () => {},
   applyRewardPoints: async () => {},
   updateRewardPoints: async () => {},
   removeRewardPoints: async () => {},
 });
 
-export const CartProvider = ({
-  children,
-  cartId,
-}: {
-  children: React.ReactNode;
-  cartId?: string;
-}) => {
+const hydrateCart = (raw: any): ICart => {
+  const data: any = raw?.data ?? raw ?? {};
+  const bags = data.bags ?? [];
+  const allLines = bags.flatMap((b: any) => b.lines ?? []);
+  const totalItems = allLines.reduce(
+    (n: number, l: any) => n + (l.quantity ?? 0),
+    0,
+  );
+
+  // Legacy-shape adapters so unmigrated callers keep working.
+  const lineItems = allLines.map((l: any) => ({
+    id: l.id,
+    title: null,
+    cartId: data.cartId,
+    productId: l.productId,
+    allowDiscounts: true,
+    variantId: l.variantId,
+    quantity: l.quantity,
+    unitPrice: l.unitPrice ?? 0,
+    type: l.type,
+    freeGiftId: l.freeGiftRuleId ?? undefined,
+    isReturn: false,
+    productVariant: undefined as any,
+    product: {},
+  }));
+
+  const cartDiscounts = (data.appliedCoupons ?? []).map((c: any) => ({
+    cartId: data.cartId,
+    discount: {
+      id: c.discountId,
+      code: c.code,
+      name: c.code,
+      amount: 0,
+      type: "fixed_amount" as const,
+      totalAmount: (c.allocations ?? []).reduce(
+        (sum: number, a: any) => sum + (a.amount ?? 0),
+        0,
+      ),
+    },
+  }));
+
+  return {
+    ...emptyCart,
+    ...data,
+    id: data.cartId ?? "",
+    total: data.cartTotals?.total ?? 0,
+    subtotal: data.cartTotals?.subtotal ?? 0,
+    discountTotal: data.cartTotals?.discountTotal ?? 0,
+    totalItems,
+    // Legacy fields
+    lineItems,
+    cartDiscounts,
+    shippingTotal: 0,
+    rawDiscountTotal: data.cartTotals?.discountTotal ?? 0,
+    itemTaxTotal: 0,
+    shippingTaxTotal: 0,
+    taxTotal: 0,
+    refundedTotal: 0,
+    refundableAmount: 0,
+    rewardPointsApplied: 0,
+    rewardPointValue: 0,
+    shippingMethods: [],
+    paymentMethod: null,
+  };
+};
+
+export const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const { isAuthenticated, isLoading: isLoadingSession } = useSession();
   const {
-    data: cart,
+    data: cartResponse,
     isLoading,
-    localStorageCartId,
-    setLocalStorageCartId,
     refetch: refetchCart,
-  } = useFetchCart(cartId);
+  } = useFetchCart();
 
-  const { data: progress } = useCartProgress(cart?.data?.id || localStorageCartId || undefined);
+  const cart = cartResponse ? hydrateCart(cartResponse) : emptyCart;
 
   const { trackAddedToCart, trackEvent } = useKlaviyo();
-  const { 
-    trackAddedToCart: trackAddedToCartUmami, 
-    trackEvent: trackEventUmami 
+  const {
+    trackAddedToCart: trackAddedToCartUmami,
+    trackEvent: trackEventUmami,
   } = useUmami();
   const { trackAddToCart } = usePixel();
   const { trackAddToCart: trackAddToCartGTM } = useGTM();
@@ -88,61 +181,32 @@ export const CartProvider = ({
     removeCouponMutation,
     removeItemMutation,
     updateItemQuantityMutation,
-    applyRewardPointsMutation,
-    updateRewardPointsMutation,
-    removeRewardPointsMutation,
-  } = useCartMutations(cart?.data?.id || localStorageCartId);
-
-  // Handle cart sync on login
-  useEffect(() => {
-    if (
-      isAuthenticated &&
-      !isLoadingSession &&
-      localStorageCartId &&
-      localStorageCartId !== "undefined"
-    ) {
-      api.cart
-        .syncCartWithLocalStorage(localStorageCartId)
-        .then(() => {
-          setLocalStorageCartId("");
-          refetchCart();
-          toast.success("Cart synchronized successfully");
-        })
-        .catch((error) => {
-          console.error("Cart sync error:", error);
-          // Even if sync fails, try to refetch the cart
-          refetchCart();
-        });
-    }
-  }, [
-    isAuthenticated,
-    isLoadingSession,
-    localStorageCartId,
-    setLocalStorageCartId,
-    refetchCart,
-  ]);
+    clearCartMutation,
+    selectGiftMutation,
+    revokeGiftMutation,
+  } = useCartMutations(cart.cartId);
 
   // Ensure we always have a valid cart for authenticated users
   useEffect(() => {
-    if (isAuthenticated && !isLoadingSession && !cart?.data) {
-      // If we don't have a cart, try to fetch it
+    if (isAuthenticated && !isLoadingSession && !cart.cartId) {
       refetchCart();
     }
-  }, [isAuthenticated, isLoadingSession, cart?.data, refetchCart]);
+  }, [isAuthenticated, isLoadingSession, cart.cartId, refetchCart]);
 
-  // Track which affiliate code was synced to which cart to prevent duplicate calls
-  const affiliateSyncedRef = useRef<{ cartId: string; code: string } | null>(null);
+  // Affiliate sync (kept as-is, scoped to the new cartId)
+  const affiliateSyncedRef = useRef<{ cartId: string; code: string } | null>(
+    null,
+  );
 
-  // Sync affiliate link code from localStorage to cart
-  // This function can be called from multiple places to ensure affiliate is synced
   const syncAffiliateToCart = useCallback(async (cartId: string) => {
     try {
       const affiliateLinkCode = localStorage.getItem("affiliateLinkCode");
-      const affiliateLinkTimestamp = localStorage.getItem("affiliateLinkTimestamp");
+      const affiliateLinkTimestamp = localStorage.getItem(
+        "affiliateLinkTimestamp",
+      );
 
       if (!affiliateLinkCode) return;
 
-      // Check if we've already synced this exact combination
       if (
         affiliateSyncedRef.current?.cartId === cartId &&
         affiliateSyncedRef.current?.code === affiliateLinkCode
@@ -150,101 +214,73 @@ export const CartProvider = ({
         return;
       }
 
-      // Check if the affiliate link has expired (30 days)
       if (affiliateLinkTimestamp) {
         const timestamp = parseInt(affiliateLinkTimestamp, 10);
         const thirtyDaysMs = 30 * 24 * 60 * 60 * 1000;
         if (Date.now() - timestamp > thirtyDaysMs) {
-          // Expired, remove from localStorage
           localStorage.removeItem("affiliateLinkCode");
           localStorage.removeItem("affiliateLinkTimestamp");
           return;
         }
       }
 
-      // Set affiliate link on cart
       await api.affiliate.setCartAffiliateLink(cartId, affiliateLinkCode);
       affiliateSyncedRef.current = { cartId, code: affiliateLinkCode };
-      console.log("[CartProvider] Affiliate link synced to cart:", affiliateLinkCode);
     } catch (error) {
-      console.error("[CartProvider] Error syncing affiliate link to cart:", error);
+      console.error("[CartProvider] Error syncing affiliate link:", error);
     }
   }, []);
 
-  // Sync affiliate link when cart becomes available or changes
   useEffect(() => {
-    const cartId = cart?.data?.id;
-    if (cartId) {
-      syncAffiliateToCart(cartId);
-    }
-  }, [cart?.data?.id, syncAffiliateToCart]);
-
-  // Also check periodically in case user clicked affiliate link after cart was created
-  // This runs every 5 seconds but the ref prevents duplicate API calls
-  useEffect(() => {
-    const intervalId = setInterval(() => {
-      const cartId = cart?.data?.id;
-      if (cartId) {
-        syncAffiliateToCart(cartId);
-      }
-    }, 5000);
-
-    return () => clearInterval(intervalId);
-  }, [cart?.data?.id, syncAffiliateToCart]);
+    if (cart.cartId) syncAffiliateToCart(cart.cartId);
+  }, [cart.cartId, syncAffiliateToCart]);
 
   const addItemToCart = useCallback(
     async (dto: AddItemToCartDto) => {
       try {
-        const result = await addItemMutation.mutateAsync(dto);
-
-        // Store cart ID in localStorage for guest users
-        if (result?.data?.cartId && !isAuthenticated) {
-          setLocalStorageCartId(result.data.cartId);
-        }
-
-        // Always refetch the cart after adding an item to ensure UI is updated
+        await addItemMutation.mutateAsync(dto);
         await refetchCart();
 
-        // --- TRACKING: KLAVIYO ---
-        await trackAddedToCart(
-          dto.product,
-          dto.quantity,
-          dto.variantId,
-          cart?.data?.lineItems,
-          {
-            subTotal: cart?.data?.subtotal,
-            taxTotal: cart?.data?.taxTotal,
-            shippingTotal: cart?.data?.shippingTotal,
-            grandTotal: cart?.data?.total,
-          }
-        );
+        const product = dto.product;
+        if (product) {
+          // Klaviyo
+          await trackAddedToCart(
+            product,
+            dto.quantity,
+            dto.variantId,
+            cart.bags.flatMap((b) => b.lines) as any,
+            {
+              subTotal: cart.cartTotals.subtotal,
+              taxTotal: 0,
+              shippingTotal: 0,
+              grandTotal: cart.cartTotals.total,
+            },
+          );
 
-        // --- TRACKING: UMAMI ---
-        trackAddedToCartUmami(
-          dto.product,
-          dto.quantity,
-          dto.variantId,
-          { grandTotal: cart?.data?.total }
-        );
+          // Umami
+          trackAddedToCartUmami(product, dto.quantity, dto.variantId, {
+            grandTotal: cart.cartTotals.total,
+          });
 
-        // --- TRACKING: PIXEL ---
-        trackAddToCart({
-          event: "AddToCart",
-          value: dto.product?.priceStart * dto.quantity,
-          currency: "INR",
-          content_id: `variant_${dto.variantId}`,
-          content_name: dto.title,
-          num_items: dto.quantity,
-          brands: dto.product?.brand ? [dto.product.brand.title] : [],
-          product_category:
-            dto.product?.productCategories?.map((cat) => cat.category?.name) ||
-            [],
-          user_type: isAuthenticated ? "returning" : "new",
-        });
+          // Pixel
+          trackAddToCart({
+            event: "AddToCart",
+            value: ((product as any)?.priceStart ?? 0) * dto.quantity,
+            currency: "INR",
+            content_id: `variant_${dto.variantId}`,
+            content_name: dto.title,
+            num_items: dto.quantity,
+            brands: product?.brand ? [product.brand.title] : [],
+            product_category:
+              product?.productCategories?.map(
+                (cat: any) => cat.category?.name,
+              ) || [],
+            user_type: isAuthenticated ? "returning" : "new",
+          });
 
-        // --- TRACKING: GTM ---
-        trackAddToCartGTM(dto.product, dto.quantity, dto.variantId);
-
+          // GTM
+          trackAddToCartGTM(product, dto.quantity, dto.variantId);
+        }
       } catch (error) {
         console.error("Error adding item to cart:", error);
         refetchCart();
@@ -256,56 +292,47 @@ export const CartProvider = ({
       isAuthenticated,
       refetchCart,
       trackAddedToCart,
-      trackAddedToCartUmami, // Added dependency
-      cart?.data?.lineItems,
-      cart?.data?.subtotal,
-      cart?.data?.taxTotal,
-      cart?.data?.shippingTotal,
-      cart?.data?.total,
+      trackAddedToCartUmami,
+      cart.bags,
+      cart.cartTotals.subtotal,
+      cart.cartTotals.total,
       trackAddToCart,
       trackAddToCartGTM,
-      setLocalStorageCartId,
-    ]
+    ],
   );
 
   const addAllItemToCart = useCallback(
     async (dto: AddItemToCartDto) => {
       try {
-        const result = await addAllItemMutation.mutateAsync(dto);
-
-        if (result?.data?.cartId && !isAuthenticated) {
-          setLocalStorageCartId(result.data.cartId);
-        }
-        refetchCart();
+        await addAllItemMutation.mutateAsync(dto);
+        await refetchCart();
       } catch (error) {
         console.error("Error adding item to cart:", error);
         refetchCart();
         throw error;
       }
     },
-    [addAllItemMutation, isAuthenticated, setLocalStorageCartId, refetchCart]
+    [addAllItemMutation, refetchCart],
   );
 
   const applyCoupon = useCallback(
-    async (dto: { cartId: string; code: string }) => {
+    async (arg: string | { cartId?: string; code: string }) => {
+      const code = typeof arg === "string" ? arg : arg.code;
       try {
-        await applyCouponMutation.mutateAsync(dto);
-        refetchCart();
+        await applyCouponMutation.mutateAsync({ code });
+        await refetchCart();
 
-        // Klaviyo
         await trackEvent("Applied Coupon", {
-          CouponCode: dto.code,
-          CartID: dto.cartId,
-          CartTotal: cart?.data?.total,
-          CartItems: cart?.data?.totalItems,
+          CouponCode: code,
+          CartID: cart.cartId,
+          CartTotal: cart.cartTotals.total,
+          CartItems: cart.totalItems,
         });
 
-        // Umami
         trackEventUmami("Applied Coupon", {
-          coupon_code: dto.code,
-          cart_total: cart?.data?.total || 0,
+          coupon_code: code,
+          cart_total: cart.cartTotals.total || 0,
         });
-
       } catch (error) {
         console.error("Error applying coupon:", error);
         refetchCart();
@@ -316,75 +343,68 @@ export const CartProvider = ({
       applyCouponMutation,
       refetchCart,
       trackEvent,
-      trackEventUmami, // Added dependency
-      cart?.data?.total,
-      cart?.data?.totalItems,
-    ]
+      trackEventUmami,
+      cart.cartId,
+      cart.cartTotals.total,
+      cart.totalItems,
+    ],
   );
 
-  const removeCoupon = useCallback(async () => {
-    try {
-      const currentCoupon = cart?.data?.cartDiscounts?.[0]?.discount;
+  const removeCoupon = useCallback(
+    async (code?: string) => {
+      const target = code ?? cart.appliedCoupons[0]?.code;
+      if (!target) return;
+      try {
+        await removeCouponMutation.mutateAsync(target);
+        await refetchCart();
 
-      await removeCouponMutation.mutateAsync();
-      refetchCart();
-
-      if (currentCoupon) {
-        // Klaviyo
         await trackEvent("Removed Coupon", {
-          CouponCode: currentCoupon.code,
-          CouponName: currentCoupon.name,
-          CartID: cart?.data?.id,
-          CartTotal: cart?.data?.total,
+          CouponCode: target,
+          CartID: cart.cartId,
+          CartTotal: cart.cartTotals.total,
         });
 
-        // Umami
         trackEventUmami("Removed Coupon", {
-          coupon_code: currentCoupon.code,
-          cart_total: cart?.data?.total || 0
+          coupon_code: target,
+          cart_total: cart.cartTotals.total || 0,
         });
+      } catch (error) {
+        console.error("Error removing coupon:", error);
+        refetchCart();
+        throw error;
       }
-    } catch (error) {
-      console.error("Error removing coupon:", error);
-      refetchCart();
-      throw error;
-    }
-  }, [
-    removeCouponMutation, 
-    refetchCart, 
-    trackEvent, 
-    trackEventUmami, // Added dependency
-    cart?.data
-  ]);
+    },
+    [
+      removeCouponMutation,
+      refetchCart,
+      trackEvent,
+      trackEventUmami,
+      cart.cartId,
+      cart.cartTotals.total,
+    ],
+  );
 
   const removeItem = useCallback(
-    async (dto: { cartId: string; itemId: string; product: IProduct }) => {
+    async (dto: { itemId: string; cartId?: string; product?: IProduct }) => {
       try {
-        const itemToRemove = cart?.data?.lineItems?.find(
-          (item) => item.id === dto.itemId
-        );
+        const allLines = cart.bags.flatMap((b) => b.lines);
+        const itemToRemove = allLines.find((line) => line.id === dto.itemId);
 
-        await removeItemMutation.mutateAsync({
-          cartId: dto.cartId,
-          itemId: dto.itemId,
-        });
-        refetchCart();
+        await removeItemMutation.mutateAsync({ itemId: dto.itemId });
+        await refetchCart();
 
         if (itemToRemove) {
-          // Klaviyo
           await trackEvent("Removed from Cart", {
             ProductID: itemToRemove.productId,
             VariantID: itemToRemove.variantId,
             Quantity: itemToRemove.quantity,
-            ProductName: itemToRemove.title || itemToRemove.product?.title,
-            CartID: dto.cartId,
+            CartID: cart.cartId,
           });
 
-          // Umami
           trackEventUmami("Removed from Cart", {
-            product_name: itemToRemove.title || itemToRemove.product?.title || "",
+            product_name: dto.product?.title || "",
             variant_id: itemToRemove.variantId || "",
-            quantity: itemToRemove.quantity || 1
+            quantity: itemToRemove.quantity || 1,
           });
         }
       } catch (error) {
@@ -394,31 +414,33 @@ export const CartProvider = ({
       }
     },
     [
-      removeItemMutation, 
-      refetchCart, 
-      cart?.data?.lineItems, 
+      removeItemMutation,
+      refetchCart,
+      cart.bags,
+      cart.cartId,
       trackEvent,
-      trackEventUmami // Added dependency
-    ]
+      trackEventUmami,
+    ],
   );
 
   const updateItemQuantity = useCallback(
     async (dto: {
-      cartId: string;
       itemId: string;
       quantity: number;
+      cartId?: string;
       product?: IProduct;
     }) => {
       try {
-        const itemToUpdate = cart?.data?.lineItems?.find(
-          (item) => item.id === dto.itemId
-        );
+        const allLines = cart.bags.flatMap((b) => b.lines);
+        const itemToUpdate = allLines.find((line) => line.id === dto.itemId);
         const previousQuantity = itemToUpdate?.quantity || 0;
 
-        await updateItemQuantityMutation.mutateAsync(dto);
-        refetchCart();
+        await updateItemQuantityMutation.mutateAsync({
+          itemId: dto.itemId,
+          quantity: dto.quantity,
+        });
+        await refetchCart();
 
-        // Track quantity change event in Klaviyo (fire-and-forget, don't block UI)
         if (itemToUpdate) {
           const quantityDifference = dto.quantity - previousQuantity;
           const eventName =
@@ -432,15 +454,13 @@ export const CartProvider = ({
             PreviousQuantity: previousQuantity,
             NewQuantity: dto.quantity,
             QuantityChange: Math.abs(quantityDifference),
-            ProductName: itemToUpdate.title || itemToUpdate.product?.title,
-            CartID: dto.cartId,
+            CartID: cart.cartId,
           });
 
-          // Umami
           trackEventUmami(eventName, {
-            product_name: itemToUpdate.title || itemToUpdate.product?.title || "",
+            product_name: dto.product?.title || "",
             new_quantity: dto.quantity,
-            change: Math.abs(quantityDifference)
+            change: Math.abs(quantityDifference),
           });
         }
       } catch (error) {
@@ -450,81 +470,66 @@ export const CartProvider = ({
       }
     },
     [
-      updateItemQuantityMutation, 
-      refetchCart, 
-      cart?.data?.lineItems, 
+      updateItemQuantityMutation,
+      refetchCart,
+      cart.bags,
+      cart.cartId,
       trackEvent,
-      trackEventUmami // Added dependency
-    ]
+      trackEventUmami,
+    ],
   );
 
-  const applyRewardPoints = useCallback(
-    async (dto: { cartId: string; points: number }) => {
-      try {
-        await applyRewardPointsMutation.mutateAsync(dto);
-        refetchCart();
-      } catch (error) {
-        console.error("Error applying reward points:", error);
-        refetchCart();
-        throw error;
-      }
-    },
-    [applyRewardPointsMutation, refetchCart]
-  );
-
-  const updateRewardPoints = useCallback(
-    async (dto: { cartId: string; points: number }) => {
-      try {
-        await updateRewardPointsMutation.mutateAsync(dto);
-        refetchCart();
-      } catch (error) {
-        console.error("Error updating reward points:", error);
-        refetchCart();
-        throw error;
-      }
-    },
-    [updateRewardPointsMutation, refetchCart]
-  );
-
-  const removeRewardPoints = useCallback(async () => {
+  const clearCart = useCallback(async () => {
     try {
-      await removeRewardPointsMutation.mutateAsync();
-      refetchCart();
+      await clearCartMutation.mutateAsync();
+      await refetchCart();
     } catch (error) {
-      console.error("Error removing reward points:", error);
+      console.error("Error clearing cart:", error);
       refetchCart();
       throw error;
     }
-  }, [removeRewardPointsMutation, refetchCart]);
+  }, [clearCartMutation, refetchCart]);
+
+  const selectGift = useCallback(
+    async (dto: { ruleId: string; variantId: string }) => {
+      await selectGiftMutation.mutateAsync(dto);
+      await refetchCart();
+    },
+    [selectGiftMutation, refetchCart],
+  );
+
+  const revokeGift = useCallback(
+    async (dto: { ruleId: string; variantId: string }) => {
+      await revokeGiftMutation.mutateAsync(dto);
+      await refetchCart();
+    },
+    [revokeGiftMutation, refetchCart],
+  );
+
+  const setDeliveryAddress = useCallback(
+    async (addressId: string | null) => {
+      try {
+        await api.cart.setDeliveryAddress(addressId);
+        await refetchCart();
+      } catch (error) {
+        console.error("Error updating delivery address:", error);
+        refetchCart();
+        throw error;
+      }
+    },
+    [refetchCart],
+  );
+
+  const noopReward = useCallback(async () => {
+    console.warn(
+      "[CartProvider] reward-points endpoints are not available on the new cart API",
+    );
+  }, []);
 
   return (
     <CartContext.Provider
       value={{
-        cart: cart?.data || {
-          id: "",
-          lineItems: [],
-          cartDiscounts: [],
-          rewardPointValue: 0,
-          discountTotal: 0,
-          totalItems: 0,
-          total: 0,
-          customerId: "",
-          shippingMethods: [],
-          shippingTotal: 0,
-          rawDiscountTotal: 0,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-          type: "",
-          itemTaxTotal: 0,
-          shippingTaxTotal: 0,
-          taxTotal: 0,
-          refundedTotal: 0,
-          subtotal: 0,
-          refundableAmount: 0,
-          paymentMethod: null,
-          rewardPointsApplied: 0,
-        },
-        progress: progress,
+        cart,
         isLoading,
         addItemToCart,
         addAllItemToCart,
@@ -532,9 +537,13 @@ export const CartProvider = ({
         removeCoupon,
         removeItem,
         updateItemQuantity,
-        applyRewardPoints,
-        updateRewardPoints,
-        removeRewardPoints,
+        clearCart,
+        selectGift,
+        revokeGift,
+        setDeliveryAddress,
+        applyRewardPoints: noopReward,
+        updateRewardPoints: noopReward,
+        removeRewardPoints: noopReward,
       }}
     >
       {children}

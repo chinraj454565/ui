@@ -55,7 +55,7 @@ const DiscountForm = ({
   const removeCouponMutation = useMutation({
     mutationFn: async () => {
       if (!cart?.id) throw new Error("Cart not found")
-      return api.cart.removeCoupon(cart.id)
+      return api.cart.removeCoupon(cart.id, cart.cartDiscounts?.[0]?.discount?.code ?? "")
     },
     onSuccess: () => {
       toast.success("Coupon removed successfully")

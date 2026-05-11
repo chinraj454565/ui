@@ -1,6 +1,3 @@
-import { api } from "@/api";
-import { useQuery } from "@tanstack/react-query";
-
 export interface GiftMilestone {
   id: string;
   name: string;
@@ -23,16 +20,14 @@ export interface GiftProgressResponse {
   amountToNextMilestone: number | null;
 }
 
-export const useGiftProgress = (cartId: string | undefined) => {
-  return useQuery({
-    queryKey: ["gift-progress", cartId],
-    queryFn: async () => {
-      if (!cartId) return null;
-      const response = await api.cart.getProgress(cartId);
-      return response.data?.data as GiftProgressResponse | null;
-    },
-    enabled: !!cartId,
-    staleTime: 60000, // 1 minute - milestones don't change often
-    retry: false,
-  });
+/**
+ * @deprecated /progress endpoint no longer exists. Free-gift state now comes
+ * from `cart.pendingGifts` and GIFT-typed lines in `cart.bags[].lines`.
+ */
+export const useGiftProgress = (_cartId: string | undefined) => {
+  return {
+    data: null as GiftProgressResponse | null,
+    isLoading: false,
+    isError: false,
+  };
 };

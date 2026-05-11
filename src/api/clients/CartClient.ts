@@ -1,203 +1,270 @@
 import { AddItemToCartDto } from "@/modules/cart/schema/add-item-to-cart.schema";
-import { IUpdateCart } from "@/modules/cart/types/update-cart";
 import { ICart } from "@/modules/types/cart";
-import { IAddItemToWishlist } from "../../modules/cart/types/add-item.wishlist";
 import { CrudClient } from "./templates/CrudClient";
-import { CartProgressData } from "@/modules/cart/types/progress";
+
+const CART_TOKEN_KEY = "cartToken";
+const PLATFORM = "WEB";
+
+type PrepareCheckoutResponse = ICart & {
+  reservationBatchId: string;
+  reservationExpiresAt: string;
+};
+
+type EligibleCoupon = {
+  code: string;
+  name: string;
+  discountId: string;
+  discountType: "PERCENTAGE" | "FIXED" | string;
+  value: number;
+  freeShipping: boolean;
+  individualUse: boolean;
+  showOnCart: boolean;
+  estimatedDiscountAmount: number;
+  reason?: string;
+};
+
+type PendingGift = {
+  ruleId: string;
+  slotCount: number;
+  alreadySelectedVariantIds: string[];
+  optionVariantIds: string[];
+};
 
 export class CartClient extends CrudClient<ICart> {
   constructor() {
-    super("store/carts");
+    super("store/cart");
   }
 
+  private cartHeaders(extraHeaders?: Record<string, string>) {
+    const token =
+      typeof window !== "undefined"
+        ? localStorage.getItem(CART_TOKEN_KEY)
+        : null;
+    const headers: Record<string, string> = {
+      "x-platform": PLATFORM,
+      ...extraHeaders,
+    };
+    if (token) headers["x-cart-token"] = token;
+    return headers;
+  }
+
+  private saveTokenFromResponse(response: any) {
+    const token =
+      response?.headers?.["x-cart-token"] ??
+      response?.data?.data?.cartToken;
+    if (token && typeof window !== "undefined") {
+      localStorage.setItem(CART_TOKEN_KEY, token);
+    }
+  }
+
+  // GET /store/cart
   async mine() {
-    const response = await this.get<ICart>("/me", {
-      params: { platform: "web" },
+    const response = await this.get<ICart>("", {
+      headers: this.cartHeaders(),
     });
+    this.saveTokenFromResponse(response);
     return response;
   }
 
-  async one(id: string) {
-    return this.get<ICart>(`/one/${id}`, {
-      params: { platform: "web" },
-    });
-  }
-
+  // POST /store/cart/lines
   async addItem(dto: AddItemToCartDto) {
-    // Only create a new cart if we don't have a valid cartId
-    if (!dto.cartId || dto.cartId === "undefined") {
-      return this.post<ICart>("/me", {
-        ...dto,
-        type: dto.type || "PRODUCT",
-        cartId: undefined, // Let the API create a new cart
-      });
-    }
-
-    return this.post<ICart>("/me", {
-      ...dto,
-      type: dto.type || "PRODUCT",
-      cartId: dto.cartId,
-    });
-  }
-
-  async getCartStockStatus(id: string) {
-    if (!id || id === "undefined") {
-      console.error("CartClient.getCartStockStatus - Invalid cart ID:", id);
-      throw new Error("Invalid cart ID provided to getCartStockStatus");
-    }
-    console.log(
-      "CartClient.getCartStockStatus - Checking stock status for cart:",
-      id,
+    const response = await this.post<ICart>(
+      "/lines",
+      { variantId: dto.variantId, quantity: dto.quantity ?? 1 },
+      { headers: this.cartHeaders() },
     );
-    return this.get<{
-      status: {
-        status: boolean;
-      };
-    }>(`/stock-status/${id}`);
+    this.saveTokenFromResponse(response);
+    return response;
   }
 
-  async updateItemQuantity(id: string, lineId: string, quantity: number) {
-    return this.put<ICart>(`/${id}/line-items/${lineId}`, { quantity });
-  }
-
-  async clearCart(id: string) {
-    return this.delete<ICart>(`/${id}`);
-  }
-
-  async applyCoupon(dto: { cartId: string; code: string }) {
-    return this.post<ICart>("/coupon", {
-      ...dto,
-      platform: "web",
-    });
-  }
-
-  async findByCustomerId() {
-    return await this.get<ICart>(`/customer`);
-  }
-
-  async applyRewardPoints(id: string, points: number) {
-    return this.post<ICart>(`/${id}/reward-points`, { points });
-  }
-
-  async updateRewardPoints(id: string, points: number) {
-    return this.put<ICart>(`/${id}/reward-points`, { points });
-  }
-
-  async removeItem(id: string, line_id: string) {
-    return this.delete<ICart>(`/${id}/line-items/${line_id}`);
-  }
-
-  async removeCoupon(id: string, code?: string) {
-    return this.delete<ICart>(`/${id}/coupon`, {
-      params: code ? { code } : undefined,
-    });
-  }
-
-  async removeRewardPoints(id: string) {
-    return this.delete<ICart>(`/${id}/reward-points`);
-  }
-
-  async applyDiscounts(id: string, code: string) {
-    return this.post<ICart>(`/${id}/apply-discounts`, { code });
+  // PATCH /store/cart/lines/:lineId
+  async updateItemQuantity(_cartId: string, lineId: string, quantity: number) {
+    const response = await this.patch<ICart>(
+      `/lines/${lineId}`,
+      { quantity },
+      { headers: this.cartHeaders() },
+    );
+    this.saveTokenFromResponse(response);
+    return response;
   }
 
   async updateCartItemQuantityById(
-    id: string,
+    _cartId: string,
     lineId: string,
     quantity: number,
   ) {
-    return this.put<ICart>(`/${id}/line-items/${lineId}`, { quantity });
+    return this.updateItemQuantity(_cartId, lineId, quantity);
   }
 
-  async updateCartById(id: string, data: IUpdateCart) {
-    console.log(
-      "CartClient.updateCartById - Updating cart:",
-      id,
-      "with data:",
-      data,
-    );
-    if (!id || id === "undefined") {
-      console.error("CartClient.updateCartById - Invalid cart ID:", id);
-      throw new Error("Invalid cart ID provided to updateCartById");
-    }
-    const response = await this.put<ICart>(`/${id}`, data);
-    console.log(
-      "CartClient.updateCartById - Response:",
-      response.data?.data?.id,
-    );
+  // DELETE /store/cart/lines/:lineId
+  async removeItem(_cartId: string, lineId: string) {
+    const response = await this.delete<ICart>(`/lines/${lineId}`, {
+      headers: this.cartHeaders(),
+    });
+    this.saveTokenFromResponse(response);
     return response;
   }
 
-  async addItemToWishlist(data: IAddItemToWishlist) {
-    return this.post<ICart>(`/${data.id}/line-items/wishlist`, {
-      lineItemId: data.lineItemId,
-      variantId: data.variantId,
+  // DELETE /store/cart
+  async clearCart(_cartId?: string) {
+    const response = await this.delete<ICart>("", {
+      headers: this.cartHeaders(),
     });
+    this.saveTokenFromResponse(response);
+    return response;
   }
 
-  async addLineItem(
-    cartId: string,
-    data: { variantId: string; quantity: number; productId: string },
-  ) {
-    return this.post<ICart>(`/${cartId}/line-items`, data);
+  // POST /store/cart/coupons
+  async applyCoupon(dto: { cartId?: string; code: string }) {
+    const response = await this.post<ICart>(
+      "/coupons",
+      { code: dto.code },
+      { headers: this.cartHeaders() },
+    );
+    this.saveTokenFromResponse(response);
+    return response;
   }
 
-  async completeCart(
-    cartId: string,
-    data: {
-      orderNote: string;
-      referral?: string;
-      userAgent?: string;
-      source?: string;
-    },
-  ) {
-    return this.post<ICart & { paymentUrl: string }>(`/${cartId}/complete`, {
-      ...data,
-      platform: "web",
-    });
+  // DELETE /store/cart/coupons/:code
+  async removeCoupon(_cartId: string, code: string) {
+    const response = await this.delete<ICart>(
+      `/coupons/${encodeURIComponent(code)}`,
+      { headers: this.cartHeaders() },
+    );
+    this.saveTokenFromResponse(response);
+    return response;
   }
 
-  async syncCartWithLocalStorage(localStorageCartId: string) {
-    try {
-      // Only attempt to sync if we have a valid localStorageCartId
-      if (localStorageCartId && localStorageCartId !== "undefined") {
-        return this.post<ICart>("/sync", { localStorageCartId });
-      } else {
-        // If no valid localStorageCartId, just get the current cart
-        return this.mine();
-      }
-    } catch (error) {
-      console.error("Error syncing cart with localStorage:", error);
-      // If sync fails, try to get the current cart
+  // GET /store/cart/coupons/eligible
+  async getEligibleCoupons(_cartId?: string) {
+    return this.get<{ eligible: EligibleCoupon[]; ineligible: EligibleCoupon[] }>(
+      "/coupons/eligible",
+      { headers: this.cartHeaders() },
+    );
+  }
+
+  // POST /store/cart/sync
+  async syncCartWithLocalStorage(guestCartToken: string) {
+    if (!guestCartToken || guestCartToken === "undefined") {
       return this.mine();
     }
+    const response = await this.post<ICart>(
+      "/sync",
+      { guestCartToken },
+      { headers: this.cartHeaders() },
+    );
+    this.saveTokenFromResponse(response);
+    return response;
   }
 
-  async getEligibleCoupons(cartId: string) {
-    return this.get<{
-      eligible: any[];
-      ineligible: any[];
-    }>(`/${cartId}/eligible-coupons`, {
-      headers: {
-        "x-platform": "web",
-      },
+  // POST /store/cart/prepare-checkout
+  async prepareCheckout() {
+    const response = await this.post<PrepareCheckoutResponse>(
+      "/prepare-checkout",
+      {},
+      { headers: this.cartHeaders() },
+    );
+    this.saveTokenFromResponse(response);
+    return response;
+  }
+
+  // POST /store/cart/gifts/select
+  async selectGift(dto: { ruleId: string; variantId: string }) {
+    const response = await this.post<ICart>(
+      "/gifts/select",
+      dto,
+      { headers: this.cartHeaders() },
+    );
+    this.saveTokenFromResponse(response);
+    return response;
+  }
+
+  // DELETE /store/cart/gifts/select/:ruleId/:variantId
+  async revokeGift(ruleId: string, variantId: string) {
+    const response = await this.delete<ICart>(
+      `/gifts/select/${encodeURIComponent(ruleId)}/${encodeURIComponent(variantId)}`,
+      { headers: this.cartHeaders() },
+    );
+    this.saveTokenFromResponse(response);
+    return response;
+  }
+
+  // GET /store/cart/gifts/pending
+  async getPendingGifts() {
+    return this.get<{ pendingGifts: PendingGift[] }>("/gifts/pending", {
+      headers: this.cartHeaders(),
     });
   }
 
-  async getBestPairedTogether(
-    cartId: string,
-    page: number = 1,
-    limit: number = 10,
-  ) {
-    return this.get<any>(`/${cartId}/best-paired`, {
-      params: {
-        page,
-        limit,
-      },
-    });
+  // PATCH /store/cart/delivery-address — set (addressId) or clear (null)
+  async setDeliveryAddress(addressId: string | null) {
+    const response = await this.patch<ICart>(
+      "/delivery-address",
+      { addressId },
+      { headers: this.cartHeaders() },
+    );
+    this.saveTokenFromResponse(response);
+    return response;
   }
 
-  async getProgress(cartId: string) {
-    return this.get<CartProgressData>(`/${cartId}/progress`);
+  // --------------------------------------------------------------------
+  // Deprecated shims. The new /store/cart API does not provide these.
+  // Kept so legacy callers compile; they no-op or throw at runtime.
+  // --------------------------------------------------------------------
+
+  /** @deprecated stock signal is now surfaced via INSUFFICIENT_INVENTORY on mutations. */
+  async getCartStockStatus(_id: string) {
+    return {
+      data: { data: { status: { status: true } } },
+    } as any;
+  }
+
+  /** @deprecated cart progress is computed client-side now. */
+  async getProgress(_cartId: string) {
+    return { data: { data: null } } as any;
+  }
+
+  /** @deprecated best-paired-together belongs in a recommendations client. */
+  async getBestPairedTogether(_cartId: string, _page = 1, _limit = 10) {
+    return { data: { data: { items: [] } } } as any;
+  }
+
+  /** @deprecated wishlist is now its own module. */
+  async addItemToWishlist(_data: {
+    id: string;
+    lineItemId: string;
+    variantId: string;
+  }) {
+    return { data: { data: null } } as any;
+  }
+
+  /** @deprecated discounts are applied via applyCoupon. */
+  async applyDiscounts(_id: string, code: string) {
+    return this.applyCoupon({ code });
+  }
+
+  /** @deprecated cart is no longer mutated by arbitrary updates. */
+  async updateCartById(_id: string, _data: any) {
+    return { data: { data: null } } as any;
+  }
+
+  /** @deprecated checkout is now started via prepareCheckout(). */
+  async completeCart(_cartId: string, _data: any) {
+    return { data: { data: null } } as any;
+  }
+
+  /** @deprecated reward-points endpoints no longer exist. */
+  async applyRewardPoints(_id: string, _points: number) {
+    return { data: { data: null } } as any;
+  }
+
+  /** @deprecated reward-points endpoints no longer exist. */
+  async updateRewardPoints(_id: string, _points: number) {
+    return { data: { data: null } } as any;
+  }
+
+  /** @deprecated reward-points endpoints no longer exist. */
+  async removeRewardPoints(_id: string) {
+    return { data: { data: null } } as any;
   }
 }

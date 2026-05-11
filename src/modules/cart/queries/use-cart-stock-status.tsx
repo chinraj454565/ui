@@ -1,12 +1,12 @@
-import { api } from "@/api"
-import { useQuery } from "@tanstack/react-query"
-
-export const useCartStockStatus = ({ cartId }: { cartId: string }) => {
-  return useQuery({
-    queryKey: ["cart-stock-status", cartId],
-    queryFn: () => api.cart.getCartStockStatus(cartId),
-    enabled: !!cartId && cartId !== "undefined",
-    refetchInterval: 10000,
-    refetchOnWindowFocus: true,
-  })
-}
+/**
+ * @deprecated The new /store/cart API surfaces stock issues via INSUFFICIENT_INVENTORY
+ * on the failing mutation instead. This hook is kept as a no-op shim so legacy
+ * callers compile.
+ */
+export const useCartStockStatus = (_args: { cartId?: string } = {}) => {
+  return {
+    data: { data: { data: { status: { status: true } } } } as any,
+    isLoading: false,
+    isError: false,
+  };
+};

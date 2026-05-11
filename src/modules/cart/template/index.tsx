@@ -1,26 +1,18 @@
 "use client";
-import { useAuthModalStore } from "@/modules/auth/store";
-import { Alert, Button, Card, Loader } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
-import { type FC, useEffect, useState } from "react";
-import { PiInfoLight, PiPackageThin, PiX } from "react-icons/pi";
+import { Loader } from "@mantine/core";
+import { type FC, useEffect } from "react";
+import { PiX } from "react-icons/pi";
 import Link from "next/link";
 
-import SignedOut from "@/modules/auth/components/signed-out";
 import { ICart } from "@/modules/types/cart";
+import { useStoreSetting } from "@/providers/store-setting-provider";
+import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import CostSummary from "../components/cost-summary";
 import StandardCart from "../components/standard-cart";
-import DiscountForm from "../forms/discount-form";
 import FreeReturnsModal from "../models/free-returns-modal";
+import PendingGiftPicker from "../components/pending-gift-picker";
 import { useCart } from "../providers/CartProvider";
-import { kyApi } from "@/api/ky-api";
-import { useStoreSetting } from "@/providers/store-setting-provider";
-import RewardProgress from "../components/reward-progress";
-import GiftProgressBar from "../components/gift-progress-bar";
-import SimilarProducts from "@/modules/product/sections/bought-together";
-import { usePixel } from "@/modules/pixel/hooks/use-pixel";
-import BestPairedTogether from "../components/best-paired-together";
-import CartProgressBars from "../components/cart-progress-bars";
 
 interface CartTemplateProps {
   paymentFailed?: string;
@@ -29,51 +21,30 @@ interface CartTemplateProps {
 const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
   const [
     freeReturnsModalOpened,
-    { close: closeFreeReturnsModal, open: openFreeReturnsModal },
+    { close: closeFreeReturnsModal },
   ] = useDisclosure(false);
 
   const { trackViewCart } = usePixel();
-
   const { cart, isLoading } = useCart();
+  const allLines = cart.bags.flatMap((b) => b.lines);
 
-  const items = cart?.lineItems;
-
-  const { title } = useStoreSetting();
+  useStoreSetting();
 
   useEffect(() => {
-    if (!cart) return;
-
-    // Extract parameters
-    const orderValue = cart.total;
-    const currency = "INR";
-    const contentIds =
-      cart.lineItems?.map((item) => `variant_${item.variantId}`) || [];
-    const contentNames = cart.lineItems?.map((item) => item.title) || [];
-    const numItems =
-      cart.lineItems?.reduce((sum, item) => sum + (item.quantity || 1), 0) || 0;
-    const brands =
-      cart.lineItems
-        ?.map((item) => item.product?.brand?.title)
-        .filter(Boolean) || [];
-    const productCategories =
-      cart.lineItems
-        ?.map((item) =>
-          item.product?.productCategories?.map((pc) => pc.category.name)
-        )
-        .filter(Boolean) || [];
+    if (!cart.cartId) return;
 
     trackViewCart({
-      value: orderValue,
-      currency,
-      content_ids: contentIds,
-      content_names: contentNames,
-      num_items: numItems,
-      brands,
-      product_categories: productCategories,
+      value: cart.cartTotals.total,
+      currency: "INR",
+      content_ids: allLines.map((l) => `variant_${l.variantId}`),
+      content_names: [],
+      num_items: allLines.reduce((n, l) => n + l.quantity, 0),
+      brands: [],
+      product_categories: [],
     });
   }, [cart, trackViewCart]);
 
-  if (isLoading && !cart) return <Loader />;
+  if (isLoading && !cart.cartId) return <Loader />;
 
   return (
     <>
@@ -100,15 +71,12 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
         <div className="flex flex-col gap-6 mb-5">
           <h1 className="md:text-2xl text-xl font-bold">
             My Cart{" "}
-            {items?.length && items?.length < 9
-              ? `(0${items.length} Items)`
-              : `(${items?.length} Items)`}
+            {allLines.length > 0 && allLines.length < 10
+              ? `(0${allLines.length} Items)`
+              : `(${allLines.length} Items)`}
           </h1>
 
-          {/* Progress Bars - Above the items list */}
-          <CartProgressBars />
-
-          {/* <RewardProgress /> */}
+          <PendingGiftPicker />
 
           <StandardCart cart={cart} />
         </div>
@@ -121,11 +89,6 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
       <div className="xl:hidden flex-col flex gap-6 mb-5">
         <CostSummary cart={cart as ICart} />
       </div>
-
-      {/* Best Paired Together - Shows products that go well with cart items */}
-      {cart?.id && cart.lineItems && cart.lineItems.length > 0 && (
-        <BestPairedTogether cartId={cart.id} />
-      )}
     </>
   );
 };
