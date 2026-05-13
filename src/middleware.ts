@@ -2,7 +2,7 @@ import ky, { HTTPError } from "ky"
 import { cookies } from "next/headers"
 import { NextRequest, NextResponse } from "next/server"
 import { IApiResponse } from "./api/types"
-import { ISession } from "./modules/types/auth"
+import { IBetterAuthSessionResponse } from "./api/clients/AuthClient"
 
 const authProtectedRoutes = ["/checkout", "/wish-list"]
 
@@ -109,8 +109,8 @@ export async function middleware(req: NextRequest) {
   }
 
   try {
-    const user = await ky<IApiResponse<ISession>>(
-      process.env.NEXT_PUBLIC_BASE_URL + "/api/v1/store/auth/session",
+    const session = await ky<IBetterAuthSessionResponse>(
+      process.env.NEXT_PUBLIC_BASE_URL + "/api/auth/get-session",
       {
         credentials: "include",
         headers: {
@@ -120,7 +120,7 @@ export async function middleware(req: NextRequest) {
     ).json()
 
     // User is logged in
-    if (user.data?.customer) {
+    if (session?.user) {
       // Always remove sign-in-email view parameter if user is logged in
       if (isAuthView) {
         const url = new URL(req.url)

@@ -2,75 +2,112 @@ import { ForgotPasswordEmailFormSchema } from "@/modules/auth/forgot-password/fo
 import { ResetPasswordSchema } from "@/modules/auth/reset-password/form/schema";
 import { SigninEmailFormSchema } from "@/modules/auth/sign-in/form/schema/sign-in-email";
 import { SignUpEmailFormSchema } from "@/modules/auth/sign-up/form/email/schema";
-import { ISession } from "@/modules/types/auth";
+import { IBetterAuthSession, IBetterAuthUser } from "@/modules/types/auth";
 import { AxiosRequestConfig } from "axios";
-import { BaseClient } from "./templates/BaseClient";
+import { afAuth } from "../fetcher";
 
-export class AuthClient extends BaseClient {
-  constructor() {
-    super("store/auth");
-  }
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
+export interface IBetterAuthSessionResponse {
+  user: IBetterAuthUser;
+  session: IBetterAuthSession;
+}
+
+export class AuthClient {
   async loginWithEmail(data: SigninEmailFormSchema) {
-    return await this.post("/login/email", data);
+    return afAuth.post("/sign-in/email", {
+      email: data.email,
+      password: data.password,
+    });
   }
 
   async logout() {
-    return await this.post("/logout");
-  }
-
-  async refresh() {
-    return await this.post<ISession>("/refresh");
+    return afAuth.post("/sign-out");
   }
 
   async session(options?: AxiosRequestConfig) {
-    return await this.get<ISession>("/session", options);
+    return afAuth.get<IBetterAuthSessionResponse>("/get-session", options);
   }
 
   async registerWithEmail(data: SignUpEmailFormSchema) {
-    return await this.post("/register/email", data);
+    // Better Auth's default `/sign-up/email` only accepts:
+    //   email, password, name, image?, callbackURL?
+    // Adding unknown fields (firstName/lastName/phone) causes a 400 unless
+    // the server has `additionalFields` configured on the user model.
+    // If you need those, configure them server-side and re-add here.
+    return afAuth.post("/sign-up/email", {
+      email: data.email,
+      password: data.password,
+      name: `${data.firstName} ${data.lastName}`.trim(),
+    });
   }
 
   async loginWithGoogle() {
-    return (window.location.href = `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/store/auth/login/google?redirect_uri=${window.location.href}`);
+    const callbackURL = encodeURIComponent(
+      `${BASE_URL ?? window.location.origin}${window.location.pathname}${
+        window.location.search
+      }`
+    );
+    window.location.href = `${BASE_URL}/api/auth/sign-in/social?provider=google&callbackURL=${callbackURL}`;
   }
 
   async loginWithApple() {
-    return (window.location.href = `${process.env.NEXT_PUBLIC_BASE_URL}/api/v1/store/auth/login/apple?redirect_uri=${window.location.href}`);
+    const callbackURL = encodeURIComponent(
+      `${BASE_URL ?? window.location.origin}${window.location.pathname}${
+        window.location.search
+      }`
+    );
+    window.location.href = `${BASE_URL}/api/auth/sign-in/social?provider=apple&callbackURL=${callbackURL}`;
   }
 
   async forgotPasswordEmail(data: ForgotPasswordEmailFormSchema) {
-    return await this.post("/forgot-password/email", {
+    return afAuth.post("/forget-password", {
       email: data.email,
-      type: "link",
+      redirectTo: `${BASE_URL}/reset-password`,
     });
   }
 
   async resendVerificationEmail(email: string) {
-    return await this.post("/resend-verification-email", { email });
+    return afAuth.post("/send-verification-email", {
+      email,
+      callbackURL: `${BASE_URL}/verify-email`,
+    });
   }
 
-  async verifyEmail(email: string, token: string) {
-    return await this.post("/verify-email", { email, token });
+  async verifyEmail(_email: string, token: string) {
+    return afAuth.get("/verify-email", { params: { token } });
   }
 
   async resetPassword(data: ResetPasswordSchema) {
-    return await this.post("/reset-password/email", data);
+    return afAuth.post("/reset-password", {
+      newPassword: data.password,
+      token: data.token,
+    });
   }
 
   async requestDeleteAccount() {
-    return await this.post("/request-delete-account");
+    return afAuth.post("/delete-user", {
+      callbackURL: `${BASE_URL}/account-deleted`,
+    });
   }
 
-  async verifyDeleteAccountOtp(otp: string) {
-    return await this.post("/verify-delete-account-otp", { otp });
+  async verifyDeleteAccountOtp(_otp: string) {
+    // Better Auth uses a verification link sent to email after `/delete-user`.
+    // No OTP-verify endpoint exists by default — kept as a noop for API
+    // backwards-compat. Replace with a custom server plugin if OTP is required.
+    return Promise.resolve({ data: { success: true } });
   }
 
-  async confirmDeleteAccount(otp: string) {
-    return await this.post("/confirm-delete-account", { otp });
+  async confirmDeleteAccount(token: string) {
+    return afAuth.post("/delete-user/callback", { token });
   }
 
   async getAccountStatus() {
-    return await this.get("/account-status");
+    // Better Auth has no equivalent default endpoint. Returning a stub so
+    // existing consumers don't crash; replace with a real customer-status
+    // endpoint on your application API when needed.
+    return Promise.resolve({
+      data: { data: { isDeleted: false } as { isDeleted: boolean } },
+    });
   }
 }

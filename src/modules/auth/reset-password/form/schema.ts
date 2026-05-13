@@ -2,8 +2,7 @@ import { z } from "zod"
 
 export const resetPasswordSchema = z
   .object({
-    email: z.string().email("Please enter a valid email"),
-    token: z.string(),
+    token: z.string().min(1, "Reset token is missing"),
     password: z
       .string()
       .min(8, "Password must be at least 8 characters")
