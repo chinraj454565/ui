@@ -29,6 +29,11 @@ const calculateDiscount = (
   return Math.round(((originalPrice - currentPrice) / originalPrice) * 100);
 };
 
+// Search API returns money in integer minor units (paise). Convert to rupees
+// for display.
+const toRupees = (paise?: number | null): number =>
+  Math.floor(((paise ?? 0) as number) / 100);
+
 interface SearchCardProps {
   product: IProduct;
 }
@@ -68,8 +73,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
     if (product.variants.length === 1) return null;
     const prices = product.variants.map((v) => v.currentPrice || 0);
     return {
-      min: Math.floor(Math.min(...prices)),
-      max: Math.floor(Math.max(...prices)),
+      min: toRupees(Math.min(...prices)),
+      max: toRupees(Math.max(...prices)),
     };
   }, [product.variants]);
 
@@ -233,6 +238,9 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
       setShowVariants(false);
       setIsAdded(true);
       setSelectedVariantId(null);
+    } catch {
+      // Toast is shown by the addItemMutation onError handler. Swallow here
+      // so the rejection doesn't surface as an unhandled runtime error.
     } finally {
       await delay(400);
       setIsLoading(false);
@@ -261,6 +269,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
         quantity: cartItem.quantity + 1,
         product,
       });
+    } catch {
+      // Toast handled by mutation onError.
     } finally {
       await delay(400);
       setIsLoading(false);
@@ -287,6 +297,8 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           product,
         });
       }
+    } catch {
+      // Toast handled by mutation onError.
     } finally {
       await delay(400);
       setIsLoading(false);
@@ -388,7 +400,7 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
                           {variant.title}
                         </Text> */}
                         <p className="text-xs text-center text-gray-600">
-                          Rs. {Math.floor(variant.currentPrice || 0)}
+                          Rs. {toRupees(variant.currentPrice)}
                         </p>
                       </div>
                     );
@@ -497,11 +509,11 @@ const SearchCard: FC<SearchCardProps> = ({ product }) => {
           {!priceRange ? (
             <>
               <p className="font-bold">
-                Rs. {Math.floor(firstVariant?.currentPrice || 0)}
+                Rs. {toRupees(firstVariant?.currentPrice)}
               </p>
               {discountPercentage && firstVariant?.originalPrice && (
                 <p className="text-gray-500 line-through">
-                  Rs. {Math.floor(firstVariant.originalPrice)}
+                  Rs. {toRupees(firstVariant.originalPrice)}
                 </p>
               )}
             </>

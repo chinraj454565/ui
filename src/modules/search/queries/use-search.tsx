@@ -9,7 +9,10 @@ export const useSearchProducts = (params: ISearchProductsParams) => {
       api.product.search({
         ...params,
         page: pageParam.toString(),
-        inStock: params.inStock === "true" ? "true" : "false",
+        inStock:
+          params.inStock === "true" || params.inStock === "false"
+            ? params.inStock
+            : undefined,
       }),
     getNextPageParam: (lastPage, allPages) => {
       const nextPage = allPages.length + 1
