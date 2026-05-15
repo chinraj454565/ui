@@ -22,24 +22,16 @@ export async function generateSitemaps() {
 export default async function sitemap({
   id,
 }: {
-  id: number;
+  id: Promise<number>;
 }): Promise<MetadataRoute.Sitemap> {
-  const page = id + 1;
-  try {
-    const r = await client.all({ limit: PAGE_SIZE, page });
-    const items = r.data ?? [];
-    const BASE = process.env.NEXT_PUBLIC_BASE_URL!;
-    return items
-      .filter((b: any) => !!b?.handle)
-      .map((b: any) => ({
-        url: `${BASE}/brands/${b.handle}`,
-        lastModified: b?.updatedAt ? new Date(b.updatedAt) : undefined,
-      }));
-  } catch (err) {
-    console.warn(
-      "[brands sitemap] sitemap fetch failed, emitting empty sitemap:",
-      (err as any)?.message ?? err,
-    );
-    return [];
-  }
+  const page = (await id) + 1;
+  const r = await client.all({ limit: PAGE_SIZE, page });
+  const items = r.data ?? [];
+  const BASE = process.env.NEXT_PUBLIC_BASE_URL!;
+  return items
+    .filter((b: any) => !!b?.handle)
+    .map((b: any) => ({
+      url: `${BASE}/brands/${b.handle}`,
+      lastModified: b?.updatedAt ? new Date(b.updatedAt) : undefined,
+    }));
 }

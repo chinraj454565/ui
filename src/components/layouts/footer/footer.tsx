@@ -35,6 +35,10 @@ const Footer = () => {
                     alt="Google Play"
                     width={120}
                     height={40}
+                    style={{
+                      height: "auto",
+                      width: "auto"
+                    }}
                   />
                 </Link>
                 <Link
@@ -46,6 +50,10 @@ const Footer = () => {
                     alt="App Store"
                     width={120}
                     height={40}
+                    style={{
+                      height: "auto",
+                      width: "auto"
+                    }}
                   />
                 </Link>
               </div>
@@ -63,6 +71,10 @@ const Footer = () => {
                 alt={title || "Beauty Barn"}
                 width={160}
                 height={60}
+                style={{
+                  width: "auto",
+                  height: "auto"
+                }}
                 className="w-40 h-auto object-contain filter brightness-0 invert"
               />
               <p className="text-gray-300 text-sm">

@@ -1,7 +1,5 @@
-import { api } from "@/api"
-import { IApiError } from "@/api/types/index"
+import { authClient } from "@/lib/auth-client"
 import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
-import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
 import {
   Button,
@@ -25,13 +23,14 @@ import {
 import Image from "next/image"
 import { useStoreSetting } from "@/providers/store-setting-provider"
 import OImage from "@/modules/common/components/o-image"
+import { set } from "date-fns"
 
 export default function SignInEmailForm({
   storeTitle,
 }: {
   storeTitle?: string
 }) {
-  const { setCurrentView } = useAuthModalStore()
+  const { setCurrentView, setIsModalOpened } = useAuthModalStore()
   const { TurnstileComponent, isVerified: isTurnstileVerified } = useTurnstile()
 
   const { title, logo } = useStoreSetting()
@@ -45,13 +44,19 @@ export default function SignInEmailForm({
   })
 
   const mutation = useMutation({
-    mutationFn: (data: SigninEmailFormSchema) => api.auth.loginWithEmail(data),
-    onSuccess: (response) => {
-      toast.success("You're now logged in successfully.")
-      window.location.reload()
+    mutationFn: async (data: SigninEmailFormSchema) => {
+      const { error } = await authClient.signIn.email({
+        email: data.email,
+        password: data.password,
+      })
+      if (error) throw error
     },
-    onError: (error: IApiError) => {
-      populateError(form, error)
+    onSuccess: () => {
+      toast.success("You're now logged in successfully.")
+      setIsModalOpened(false)
+    },
+    onError: (error: { message?: string }) => {
+      toast.error(error?.message ?? "Failed to sign in. Please try again.")
     },
   })
 

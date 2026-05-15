@@ -3,11 +3,11 @@ import { KyCrudClient } from "./templates/KyCrudClient";
 
 export class BannerClient extends KyCrudClient<IBanner> {
   constructor() {
-    super("store/banner");
+    super("store/banners");
   }
 
   async findByEntity(entity: BannerEntity, value: string) {
-    return this.get<IBanner[]>(`/by-entity/${entity}/${value}`, {
+    return this.get<IBanner[]>(`/${entity}/slug/${value}`, {
       searchParams: { platform: BannerPlatform.WEB },
       next: {
         revalidate: 10,

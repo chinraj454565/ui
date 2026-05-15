@@ -19,6 +19,14 @@ export interface IApiResponse<
     lastPage: number
     [key: string]: any
   }
+  metadata?: {
+    total: number
+    items: number
+    currentPage: number
+    perPage: number
+    lastPage: number
+    [key: string]: any
+  }
   path: string
   message: string
   stackTrace?: string

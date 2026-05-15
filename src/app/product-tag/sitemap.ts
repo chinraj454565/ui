@@ -21,24 +21,16 @@ export async function generateSitemaps() {
 export default async function sitemap({
   id,
 }: {
-  id: number;
+  id: Promise<number>;
 }): Promise<MetadataRoute.Sitemap> {
-  const page = id + 1;
-  try {
-    const res = await kyApi.tag.all({ limit: PAGE_SIZE, page });
-    const items = res.data ?? [];
-    const BASE = process.env.NEXT_PUBLIC_BASE_URL!;
-    return items
-      .filter((t: any) => !!t?.slug)
-      .map((t: any) => ({
-        url: `${BASE}/product-tag/${t.slug}`,
-        lastModified: t?.updatedAt ? new Date(t.updatedAt) : undefined,
-      }));
-  } catch (err) {
-    console.warn(
-      "[product-tag sitemap] sitemap fetch failed, emitting empty sitemap:",
-      (err as any)?.message ?? err,
-    );
-    return [];
-  }
+  const page = (await id) + 1;
+  const res = await kyApi.tag.all({ limit: PAGE_SIZE, page });
+  const items = res.data ?? [];
+  const BASE = process.env.NEXT_PUBLIC_BASE_URL!;
+  return items
+    .filter((t: any) => !!t?.slug)
+    .map((t: any) => ({
+      url: `${BASE}/product-tag/${t.slug}`,
+      lastModified: t?.updatedAt ? new Date(t.updatedAt) : undefined,
+    }));
 }
