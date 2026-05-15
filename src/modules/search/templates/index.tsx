@@ -20,6 +20,7 @@ const SearchTemplate: FC<SearchTemplateProps> = ({ }) => {
   const [minRating] = useQueryState("minRating")
   const [inStock] = useQueryState("inStock")
   const [sortBy] = useQueryState("sortBy")
+  const [tag] = useQueryState("tag")
   return (<>
     <div style={{ fontWeight: "bold", textAlign: "center", fontSize: 20, position: "relative", top: 15 }}>
 
@@ -42,6 +43,7 @@ const SearchTemplate: FC<SearchTemplateProps> = ({ }) => {
       minRating={minRating}
       sortBy={sortBy}
       inStock={inStock}
+      tag={tag}
     />
   </>
   )

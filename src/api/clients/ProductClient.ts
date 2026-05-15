@@ -46,6 +46,49 @@ export class ProductClient extends CrudClient<IProduct> {
       "/store/product-search",
       { params }
     )
+
+    // Adapter: the new search API uses `slug` and a top-level `metadata`
+    // pagination block. The UI still reads `.handle` and `.meta` in a lot of
+    // places, so we alias here at the boundary instead of touching every
+    // component.
+    const body = response.data as any
+    if (body) {
+      if (body.metadata && !body.meta) {
+        body.meta = body.metadata
+      }
+      const d = body.data
+      if (d) {
+        if (Array.isArray(d.brands)) {
+          d.brands = d.brands.map((b: any) => ({
+            ...b,
+            handle: b.slug ?? b.handle,
+          }))
+        }
+        if (Array.isArray(d.products)) {
+          d.products = d.products.map((p: any) => ({
+            ...p,
+            handle: p.slug ?? p.handle,
+            brand: p.brand
+              ? { ...p.brand, handle: p.brand.slug ?? p.brand.handle }
+              : null,
+            variants: Array.isArray(p.variants)
+              ? p.variants.map((v: any) => ({
+                  ...v,
+                  images: Array.isArray(v.images)
+                    ? v.images.map((img: any) =>
+                        typeof img === "string" ? { image: img } : img
+                      )
+                    : v.images,
+                }))
+              : p.variants,
+          }))
+        }
+        // Fields the new API omits but legacy UI still references.
+        if (!d.ingredients) d.ingredients = []
+        if (!d.ratingsCounts) d.ratingsCounts = {}
+      }
+    }
+
     return response
   }
 
