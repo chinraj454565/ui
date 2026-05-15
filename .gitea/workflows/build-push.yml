@@ -79,6 +79,7 @@ jobs:
             NEXT_PUBLIC_HASH_VERSION=${{ vars.NEXT_PUBLIC_HASH_VERSION }}
             NEXT_PUBLIC_LIVE_URL=${{ vars.NEXT_PUBLIC_LIVE_URL }}
             NEXT_PUBLIC_APP_URL=${{ vars.NEXT_PUBLIC_APP_URL }}
+            BLOG_URL=${{ vars.BLOG_URL }}
           cache-from: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}/${{ env.IMAGE_NAME }}:buildcache
           cache-to: type=registry,ref=${{ env.REGISTRY }}/${{ env.IMAGE_NAMESPACE }}/${{ env.IMAGE_NAME }}:buildcache,mode=max
           provenance: false
