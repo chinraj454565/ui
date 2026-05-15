@@ -8,8 +8,7 @@ export const useSearchProducts = (params: ISearchProductsParams) => {
     queryFn: ({ pageParam = 1 }) =>
       api.product.search({
         ...params,
-        page: pageParam.toString(),
-        inStock: params.inStock
+        page: pageParam.toString()
       }),
     getNextPageParam: (lastPage, allPages) => {
       const nextPage = allPages.length + 1

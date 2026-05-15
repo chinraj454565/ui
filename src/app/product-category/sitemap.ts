@@ -14,9 +14,9 @@ export async function generateSitemaps() {
 export default async function sitemap({
   id,
 }: {
-  id: number;
+  id: Promise<number>;
 }): Promise<MetadataRoute.Sitemap> {
-  const page = id + 1;
+  const page = (await id) + 1;
   const r = await client.all({ limit: PAGE_SIZE, page });
   const items = r.data?.data ?? [];
   const BASE = process.env.NEXT_PUBLIC_BASE_URL!;

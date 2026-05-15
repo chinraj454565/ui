@@ -10,58 +10,30 @@ import OffersSection from "../sections/offers";
 // Dynamic imports for client components or heavy sections
 const CarouselWrapper = dynamic(
   () => import("../components/carousel-wrapper"),
-  { ssr: false }, // optional, only if it has client-only code
 );
 
-const CouponSlider = dynamic(() => import("../sections/coupon-slider"), {
-  ssr: false,
-});
-const LoginSection = dynamic(() => import("../sections/login"), {
-  ssr: false,
-});
+const CouponSlider = dynamic(() => import("../sections/coupon-slider"));
+const LoginSection = dynamic(() => import("../sections/login"));
 const ShopByConcernSection = dynamic(
   () => import("../sections/shop-by-concern"),
-  { ssr: false },
 );
-const OfferSlider = dynamic(() => import("../sections/offer-slider"), {
-  ssr: false,
-});
-// const ShopByIngredientsSection = dynamic(
-//   () => import("../sections/shop-ingredients"),
-//   {
-//     ssr: false,
-//   },
-// );
+const OfferSlider = dynamic(() => import("../sections/offer-slider"));
 const BestSellerProductsSection = dynamic(
   () => import("../sections/best-seller-products"),
-  { ssr: false },
 );
 const IngredientSection = dynamic(
   () => import("../sections/ingredient-section"),
-  {
-    ssr: false,
-  },
 );
 const KoreasMostPopular = dynamic(
   () => import("../sections/koreas-most-popular"),
-  { ssr: false }, // MustHaveSection uses "use client" + hooks/images
 );
-const BrandsSection = dynamic(() => import("../sections/brands-section"), {
-  ssr: false,
-});
-const Offer2Slider = dynamic(() => import("../sections/offer-2-slider"), {
-  ssr: false,
-});
+const BrandsSection = dynamic(() => import("../sections/brands-section"));
+const Offer2Slider = dynamic(() => import("../sections/offer-2-slider"));
 const BestReviewedProduct = dynamic(
   () => import("../sections/best-reviewed-product"),
-  { ssr: false },
 );
-const ConsultSection = dynamic(() => import("../sections/consult-section"), {
-  ssr: false,
-});
-const BlogsSection = dynamic(() => import("../sections/blogs-section"), {
-  ssr: false,
-});
+const ConsultSection = dynamic(() => import("../sections/consult-section"));
+const BlogsSection = dynamic(() => import("../sections/blogs-section"));
 
 export default async function ModernLandingTemplate({
   posts,

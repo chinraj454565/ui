@@ -55,7 +55,7 @@ class Analytics {
   async getIpInfo() {
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_IP_LOOKUP_URL || "https://ipapi.co/json/"}`
+        `${"https://ipapi.co/json/"}`
       );
       const data = await response.json();
       return {

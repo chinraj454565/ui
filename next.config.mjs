@@ -48,23 +48,10 @@ const nextConfig = {
         hostname: "bb-asset.blr1.cdn.digitaloceanspaces.com",
       },
     ],
+    qualities: [50, 70, 75, 100],
   },
-  headers: async () =>
-    process.env.NODE_ENV === "development"
-      ? []
-      : [
-          {
-            source: "/_next/static/(.*)",
-            headers: [
-              {
-                key: "Cache-Control",
-                value: "public, max-age=31536000, immutable",
-              },
-            ],
-          },
-        ],
+  
   productionBrowserSourceMaps: false,
-  swcMinify: true,
   rewrites: async () => {
     if (process.env.NODE_ENV !== "development") return [];
     const backend = process.env.BACKEND_URL;
@@ -81,18 +68,18 @@ const nextConfig = {
       },
     ];
   },
+
   experimental: {
-    ...(standalone && {
-      outputFileTracingRoot: __dirname,
-    }),
-    optimizePackageImports: ["@mantine/core", "@mantine/hooks"],
-    instrumentationHook: true,
     serverActions: {
       allowedOrigins: [
         process.env.NEXT_PUBLIC_BASE_URL || "",
         "mercury-uat.phonepe.com",
       ],
     },
+    ...(standalone && {
+      outputFileTracingRoot: __dirname,
+    }),
+    optimizePackageImports: ["@mantine/core", "@mantine/hooks"],
   },
 };
 

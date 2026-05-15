@@ -132,12 +132,21 @@ const SearchBoilerplate: FC<SearchBoilerplateProps> = ({
 
   useEffect(() => {
     if (lastPage && !isLoading && !isFetchingNextPage) {
-      setBrandsState(lastPage.data?.data?.brands || []);
+      const newBrands = lastPage.data?.data?.brands || [];
+      // When a brand filter is active, the API's brand facet only contains
+      // the brand(s) being filtered on. Merge with the brands we've already
+      // seen so the user can still toggle to other brands.
+      setBrandsState((prev) => {
+        if (!brands) return newBrands;
+        const map = new Map(prev.map((b) => [b.id, b]));
+        newBrands.forEach((nb) => map.set(nb.id, nb));
+        return Array.from(map.values());
+      });
       setIngredientsState(lastPage.data?.data?.ingredients || []);
       setAttributesState(lastPage.data?.data?.attributes || []);
       setRatingsCounts(lastPage.data?.data?.ratingsCounts || {});
     }
-  }, [lastPage, isLoading, isFetchingNextPage]);
+  }, [lastPage, isLoading, isFetchingNextPage, brands]);
 
   return (
     <SearchProvider
