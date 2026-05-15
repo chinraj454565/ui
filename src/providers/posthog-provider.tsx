@@ -5,10 +5,12 @@ import { useEffect } from "react";
 
 export function CSPostHogProvider({ children }: { children: React.ReactNode }) {
   useEffect(() => {
-    posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY as string, {
+    if (process.env.NEXT_PUBLIC_POSTHOG_KEY) {
+          posthog.init(process.env.NEXT_PUBLIC_POSTHOG_KEY as string, {
       api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST,
       person_profiles: "always", // or 'always' to create profiles for anonymous users as well
     });
+    }
   }, []);
   return <PostHogProvider client={posthog}>{children}</PostHogProvider>;
 }

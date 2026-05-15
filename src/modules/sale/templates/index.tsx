@@ -14,20 +14,19 @@ const ShopByCategory = dynamic(() => import("../sections/shop-by-category"), {
 
 // Below-the-fold or heavier sections (lazy load for performance)
 const OffersSection = dynamic(() => import("../sections/top-picks"), {
-  ssr: false,
   loading: () => null,
 });
 const ShopByDiscountSection = dynamic(
   () => import("../sections/shop-by-discount"),
-  { ssr: false, loading: () => null }
+  { loading: () => null }
 );
 const LimitedTimeDealsSection = dynamic(
   () => import("../sections/limited-time-deals"),
-  { ssr: false, loading: () => null }
+  { loading: () => null }
 );
 const LimitedTimeDeals2Section = dynamic(
   () => import("../sections/horizontal-limited-time-deals"),
-  { ssr: false, loading: () => null }
+  { loading: () => null }
 );
 
 interface SaleTemplateProps {}

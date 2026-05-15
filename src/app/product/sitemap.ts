@@ -13,9 +13,9 @@ export async function generateSitemaps() {
 export default async function sitemap({
   id,
 }: {
-  id: number;
+  id: Promise<number>;
 }): Promise<MetadataRoute.Sitemap> {
-  const page = id + 1;
+  const page = (await id) + 1;
   const res = await kyApi.product.all({ limit: PAGE_SIZE, page });
   const items = res.data ?? [];
   const BASE = process.env.NEXT_PUBLIC_BASE_URL!;

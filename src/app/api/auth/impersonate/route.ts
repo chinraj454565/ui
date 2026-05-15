@@ -10,7 +10,7 @@ export async function GET(request: NextRequest) {
   }
 
   // Set the access token in cookies
-  const cookieStore = cookies();
+  const cookieStore = await cookies();
   cookieStore.set("access_token", token, {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",

@@ -3,7 +3,10 @@ import { useSession } from "../queries/use-session"
 import { useAuthModalStore } from "../store"
 
 interface SignInRequiredActionProps {
-  children: React.ReactNode
+  children: React.ReactElement<{
+    onClick?: React.MouseEventHandler
+    onClickCapture?: React.MouseEventHandler
+  }>
 }
 
 const SignInRequiredAction: FC<SignInRequiredActionProps> = ({ children }) => {
@@ -18,7 +21,7 @@ const SignInRequiredAction: FC<SignInRequiredActionProps> = ({ children }) => {
     }
   }
 
-  return React.cloneElement(children as React.ReactElement, {
+  return React.cloneElement(children, {
     onClick: handleInteraction,
     onClickCapture: handleInteraction,
   })
