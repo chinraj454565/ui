@@ -41,27 +41,30 @@ const nextConfig = {
       },
     ],
   },
-  headers: async () => [
-    {
-      source: "/_next/static/(.*)",
-      headers: [
-        {
-          key: "Cache-Control",
-          value: "public, max-age=31536000, immutable",
-        },
-      ],
-    },
-  ],
+  headers: async () =>
+    process.env.NODE_ENV === "development"
+      ? []
+      : [
+          {
+            source: "/_next/static/(.*)",
+            headers: [
+              {
+                key: "Cache-Control",
+                value: "public, max-age=31536000, immutable",
+              },
+            ],
+          },
+        ],
   productionBrowserSourceMaps: false,
   swcMinify: true,
   rewrites: async () => {
-    console.log("NEXT_PUBLIC_API_URL:", process.env.NEXT_PUBLIC_API_URL);
+    if (process.env.NODE_ENV !== "development") return [];
+    const backend = process.env.BACKEND_URL;
+    if (!backend) return [];
     return [
       {
         source: "/api/v1/:path*",
-        destination: `${
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:4321"
-        }/:path*`,
+        destination: `${backend}/:path*`,
       },
       {
         source: "/klaviyo/js/:klaviyoPublicKey",

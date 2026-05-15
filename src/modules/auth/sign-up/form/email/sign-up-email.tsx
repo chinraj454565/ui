@@ -20,7 +20,7 @@ interface SignUpEmailFormProps {
 }
 
 const SignUpEmailForm: FC<SignUpEmailFormProps> = ({ storeTitle }) => {
-  const { setCurrentView } = useAuthModalStore();
+  const { setCurrentView, setIsModalOpened } = useAuthModalStore();
 
   const { trackCompleteRegistration } = usePixel();
   const { trackSignUp: trackCompleteRegistrationGTM } = useGTM();
@@ -53,8 +53,7 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = ({ storeTitle }) => {
 
       trackCompleteRegistration();
       trackCompleteRegistrationGTM();
-
-      window.location.reload();
+      setIsModalOpened(false);
     },
     onError: (error: { message?: string }) => {
       toast.error(error?.message ?? "Failed to sign up. Please try again.");

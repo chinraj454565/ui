@@ -23,13 +23,14 @@ import {
 import Image from "next/image"
 import { useStoreSetting } from "@/providers/store-setting-provider"
 import OImage from "@/modules/common/components/o-image"
+import { set } from "date-fns"
 
 export default function SignInEmailForm({
   storeTitle,
 }: {
   storeTitle?: string
 }) {
-  const { setCurrentView } = useAuthModalStore()
+  const { setCurrentView, setIsModalOpened } = useAuthModalStore()
   const { TurnstileComponent, isVerified: isTurnstileVerified } = useTurnstile()
 
   const { title, logo } = useStoreSetting()
@@ -52,7 +53,7 @@ export default function SignInEmailForm({
     },
     onSuccess: () => {
       toast.success("You're now logged in successfully.")
-      window.location.reload()
+      setIsModalOpened(false)
     },
     onError: (error: { message?: string }) => {
       toast.error(error?.message ?? "Failed to sign in. Please try again.")

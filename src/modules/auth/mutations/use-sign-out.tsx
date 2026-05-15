@@ -10,7 +10,6 @@ export const useSignOut = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["session"] })
-      window.location.reload()
     },
   })
 }
