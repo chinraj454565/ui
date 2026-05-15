@@ -3,11 +3,11 @@ import { CrudClient } from "./templates/CrudClient"
 
 export class BannerClient extends CrudClient<IBanner> {
   constructor() {
-    super("store/banner")
+    super("store/banners")
   }
 
   async findByEntity(entity: BannerEntity, value: string) {
-    return this.get<IBanner>(`/by-entity/${entity}/${value}`, {
+    return this.get<IBanner>(`/${entity}/slug/${value}`, {
       params: { platform: BannerPlatform.WEB },
     })
   }

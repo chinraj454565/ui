@@ -7,6 +7,7 @@
     "build": "next build",
     "start": "next start --port 3001",
     "lint": "next lint",
+    "check-types": "tsc --noEmit",
     "build:at": "__NEXT_TEST_MODE=true yarn build",
     "stage:up": "docker compose -f docker-compose.stage.yml up -d",
     "stage:down": "docker compose -f docker-compose.stage.yml down",

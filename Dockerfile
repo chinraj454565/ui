@@ -1,48 +1,92 @@
-# Build stage
-FROM node:20-alpine AS builder
+# syntax=docker/dockerfile:1.7
 
-WORKDIR /usr/src/app
+ARG NODE_VERSION=22
+ARG YARN_VERSION=1.22.22
 
-# Copy package files
-COPY package.json yarn.lock ./
+# ============================================
+# Stage 1: Deps - install dependencies against locked manifests
+# ============================================
+FROM node:${NODE_VERSION}-alpine AS deps
+WORKDIR /app
 
-# Install dependencies (including dev dependencies for build)
-RUN yarn install --frozen-lockfile
+ARG YARN_VERSION
+ENV NEXT_TELEMETRY_DISABLED=1
 
-# Copy source code
+RUN corepack enable \
+ && corepack prepare yarn@${YARN_VERSION} --activate
+
+COPY package.json yarn.lock .yarnrc.yml ./
+
+RUN --mount=type=cache,target=/root/.cache/yarn \
+    yarn install --frozen-lockfile
+
+# ============================================
+# Stage 2: Builder - compile Next.js standalone
+# ============================================
+FROM node:${NODE_VERSION}-alpine AS builder
+WORKDIR /app
+
+ARG YARN_VERSION
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV BUILD_STANDALONE=1
+
+# NEXT_PUBLIC_* values are inlined into the client bundle at build time.
+ARG NEXT_PUBLIC_API_URL
+ARG NEXT_PUBLIC_AUTH_URL
+ARG NEXT_PUBLIC_BASE_URL
+ARG NEXT_PUBLIC_ASSETS_URL
+ARG NEXT_PUBLIC_AI_SKIN_API_URL
+ARG NEXT_PUBLIC_TURNSTILE_SITE_KEY
+ARG NEXT_PUBLIC_WHATSAPP_PHONE
+ARG NEXT_PUBLIC_POSTHOG_KEY
+ARG NEXT_PUBLIC_POSTHOG_HOST
+ARG NEXT_PUBLIC_IP_LOOKUP_URL
+ARG NEXT_PUBLIC_HASH_VERSION
+ARG NEXT_PUBLIC_LIVE_URL
+ARG NEXT_PUBLIC_APP_URL
+
+ENV NEXT_PUBLIC_API_URL=${NEXT_PUBLIC_API_URL}
+ENV NEXT_PUBLIC_AUTH_URL=${NEXT_PUBLIC_AUTH_URL}
+ENV NEXT_PUBLIC_BASE_URL=${NEXT_PUBLIC_BASE_URL}
+ENV NEXT_PUBLIC_ASSETS_URL=${NEXT_PUBLIC_ASSETS_URL}
+ENV NEXT_PUBLIC_AI_SKIN_API_URL=${NEXT_PUBLIC_AI_SKIN_API_URL}
+ENV NEXT_PUBLIC_TURNSTILE_SITE_KEY=${NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+ENV NEXT_PUBLIC_WHATSAPP_PHONE=${NEXT_PUBLIC_WHATSAPP_PHONE}
+ENV NEXT_PUBLIC_POSTHOG_KEY=${NEXT_PUBLIC_POSTHOG_KEY}
+ENV NEXT_PUBLIC_POSTHOG_HOST=${NEXT_PUBLIC_POSTHOG_HOST}
+ENV NEXT_PUBLIC_IP_LOOKUP_URL=${NEXT_PUBLIC_IP_LOOKUP_URL}
+ENV NEXT_PUBLIC_HASH_VERSION=${NEXT_PUBLIC_HASH_VERSION}
+ENV NEXT_PUBLIC_LIVE_URL=${NEXT_PUBLIC_LIVE_URL}
+ENV NEXT_PUBLIC_APP_URL=${NEXT_PUBLIC_APP_URL}
+
+RUN corepack enable \
+ && corepack prepare yarn@${YARN_VERSION} --activate
+
+COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 
-# Build the application
 RUN yarn build
 
-# Production stage
-FROM node:20-alpine AS production
+# ============================================
+# Stage 3: Runner - minimal Node Alpine, non-root, standalone server
+# ============================================
+FROM node:${NODE_VERSION}-alpine AS runner
+WORKDIR /app
 
-WORKDIR /usr/src/app
+ENV NODE_ENV=production
+ENV NEXT_TELEMETRY_DISABLED=1
+ENV PORT=3001
+ENV HOSTNAME=0.0.0.0
 
-# Create non-root user for security first
-RUN addgroup -g 1001 -S nodejs
-RUN adduser -S nextjs -u 1001
+RUN addgroup -S -g 1001 nodejs \
+ && adduser  -S -u 1001 -G nodejs nextjs
 
-# Copy package files
-COPY package.json yarn.lock ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
+COPY --from=builder --chown=nextjs:nodejs /app/.next/static ./.next/static
+COPY --from=builder --chown=nextjs:nodejs /app/public ./public
 
-# Install only production dependencies as root, then clean up
-RUN yarn install --frozen-lockfile --production && yarn cache clean
-
-# Copy built application from builder stage
-COPY --from=builder /usr/src/app/.next ./.next
-COPY --from=builder /usr/src/app/public ./public
-
-# Copy environment file if needed
-COPY .env.local ./
-
-# Change ownership of the application files to nextjs user
-RUN chown -R nextjs:nodejs /usr/src/app
-
-# Switch to non-root user
 USER nextjs
-
 EXPOSE 3001
 
-CMD ["yarn", "start"]
+CMD ["node", "server.js"]

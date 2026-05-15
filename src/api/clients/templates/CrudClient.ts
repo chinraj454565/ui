@@ -13,7 +13,7 @@ export class CrudClient<
   }
 
   async all(params?: IApiParams) {
-    return this.get<T[]>("/", { params });
+    return this.get<T[]>("", { params });
   }
 
   async one(id: string) {

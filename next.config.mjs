@@ -1,4 +1,9 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import bundleAnalyzer from "@next/bundle-analyzer";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const standalone = process.env.BUILD_STANDALONE === "1";
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
@@ -6,6 +11,9 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(standalone && {
+    output: "standalone",
+  }),
   distDir: process.env.DIST_DIR || ".next",
   images: {
     remotePatterns: [
@@ -74,6 +82,9 @@ const nextConfig = {
     ];
   },
   experimental: {
+    ...(standalone && {
+      outputFileTracingRoot: __dirname,
+    }),
     optimizePackageImports: ["@mantine/core", "@mantine/hooks"],
     instrumentationHook: true,
     serverActions: {

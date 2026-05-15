@@ -3,7 +3,7 @@ import { CrudClient } from './templates/CrudClient';
 
 export class CategoryClient extends CrudClient<ICategory> {
 	constructor() {
-		super('store/product-category');
+		super('store/catalog/categories');
 	}
 
 	async getParentCategories(params?: any) {

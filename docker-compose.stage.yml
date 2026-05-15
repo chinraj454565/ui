@@ -6,8 +6,8 @@ services:
     ports:
       - "3922:3001"
     volumes:
-      - ./public:/usr/src/app/public
-      - ./.env.local:/usr/src/app/.env.local
+      - ./public:/app/public
+      - ./.env.local:/app/.env.local
     env_file:
       - ./.env.local
     networks:
