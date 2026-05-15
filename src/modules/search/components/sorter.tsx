@@ -6,8 +6,9 @@ import { LuChevronDown } from "react-icons/lu";
 export const sortByOptions = [
   { label: "Relevance", value: "relevance" },
   { label: "Best Selling", value: "best-selling" },
-  { label: "Top Rated", value: "top-rated" },
   { label: "New", value: "new" },
+  { label: "Price: Low to High", value: "price-asc" },
+  { label: "Price: High to Low", value: "price-desc" },
 ];
 
 export const currentSortBy = (sortBy: string) => {
@@ -42,8 +43,13 @@ const Sorter: FC<SorterProps> = ({}) => {
         <Menu.Item onClick={() => setSortBy("best-selling")}>
           Best Selling
         </Menu.Item>
-        <Menu.Item onClick={() => setSortBy("top-rated")}>Top Rated</Menu.Item>
         <Menu.Item onClick={() => setSortBy("new")}>New</Menu.Item>
+        <Menu.Item onClick={() => setSortBy("price-asc")}>
+          Price: Low to High
+        </Menu.Item>
+        <Menu.Item onClick={() => setSortBy("price-desc")}>
+          Price: High to Low
+        </Menu.Item>
       </Menu.Dropdown>
     </Menu>
   );
