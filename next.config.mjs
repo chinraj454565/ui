@@ -48,6 +48,7 @@ const nextConfig = {
         hostname: "bb-asset.blr1.cdn.digitaloceanspaces.com",
       },
     ],
+    qualities: [50, 70, 75, 100],
   },
   
   productionBrowserSourceMaps: false,
