@@ -1,20 +1,19 @@
+import { api } from "@/api";
 import { useSession } from "@/modules/auth/queries/use-session";
 import { useAuthModalStore } from "@/modules/auth/store";
-import RewardPointsDisplay from "@/modules/common/components/reward-points-display";
 import { ICart } from "@/modules/types/cart";
 import { Box, Card, Text } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { useRouter } from "next/navigation";
-import { type FC } from "react";
+import { type FC, useState } from "react";
 import { toast } from "react-toastify";
-import ShippingHandling from "../models/shipping-handling";
-import { useCartStockStatus } from "../queries/use-cart-stock-status";
-import PriceDetails from "./price-details";
-import DiscountLabel from "./discount-label";
-import DiscountForm from "../forms/discount-form";
-import RewardPointManager from "./reward-manager";
-import AvailableCouponsModal from "../modals/available-coupons-modal";
 import useSetting from "@/modules/store-settings/queries/use-settings";
+import ShippingHandling from "../models/shipping-handling";
+import AvailableCouponsModal from "../modals/available-coupons-modal";
+import DiscountForm from "../forms/discount-form";
+import DiscountLabel from "./discount-label";
+import PriceDetails from "./price-details";
+import { formatMoney } from "../utils/money";
 
 interface CostSummaryProps {
   cart: ICart;
@@ -31,120 +30,101 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
     { open: openCouponsModal, close: closeCouponsModal },
   ] = useDisclosure(false);
 
-  const { data: stockStatus, isLoading: stockStatusLoading } =
-    useCartStockStatus({ cartId: cart?.id || "" });
-
+  const [isPreparing, setIsPreparing] = useState(false);
   const { customer } = useSession();
   const { setCurrentView } = useAuthModalStore();
-
-  const { subtotal, shippingTotal, discountTotal, total } = cart ?? {};
-
   const router = useRouter();
 
-  // Fetch show_available_coupons setting
+  const { subtotal = 0, discountTotal = 0, total = 0 } = cart?.cartTotals ?? {};
+  const lineCount = (cart?.bags ?? []).reduce(
+    (n, b) => n + b.lines.length,
+    0,
+  );
+
   const { data: showAvailableCouponsSetting } = useSetting({
     key: "show_available_coupons",
   });
-
   const showAvailableCoupons =
     showAvailableCouponsSetting?.data?.data?.value === "true";
 
-  const handleCheckout = () => {
-    if (customer?.id) {
-      if (cart?.lineItems.length <= 0) {
-        toast.error("Please add items to basket");
-        // router.push('/checkout');
-      } else {
-        router.push("/checkout");
-      }
-    } else {
+  const handleCheckout = async () => {
+    if (!customer?.id) {
       setCurrentView("sign-in-email");
+      return;
+    }
+    if (lineCount <= 0) {
+      toast.error("Please add items to basket");
+      return;
+    }
+    try {
+      setIsPreparing(true);
+      await api.cart.prepareCheckout();
+      router.push("/checkout");
+    } catch (error: any) {
+      const msg = error?.response?.data?.message ?? "Unable to start checkout";
+      toast.error(msg);
+    } finally {
+      setIsPreparing(false);
     }
   };
 
   return (
-    <>
-      <Card className="border w-full p-0">
-        {cart?.lineItems.length > 0 && (
-          <RewardPointsDisplay
-            amount={cart?.subtotal ?? 0}
-            isLoggedIn={!!customer}
-            className=" mt-4 px-4"
-            checkMinCartTotal={true}
-            showAdditionalForReward={true}
-          />
-        )}
-        <DiscountForm />
+    <Card className="border w-full p-0">
+      <DiscountForm />
 
-        {/* Available Coupons Button */}
-        {showAvailableCoupons && cart?.lineItems.length > 0 && (
-          <div className="px-3 pb-2">
-            <button
-              onClick={openCouponsModal}
-              className="text-sm font-semibold text-primary hover:underline flex items-center gap-1"
-            >
-              Available Coupons
-              <span className="text-lg">›</span>
-            </button>
-          </div>
-        )}
-
-        {customer && (
-          <RewardPointManager
-            autoApply={false}
-            onSuccess={(cart) => {
-              console.log("Points applied, cart updated:", cart);
-            }}
-          />
-        )}
-        <ShippingHandling
-          opened={shippingDetailsOpen}
-          onClose={closeShippingDetails}
-        />
-
-        {/* Available Coupons Modal */}
-        <AvailableCouponsModal
-          opened={couponsModalOpened}
-          onClose={closeCouponsModal}
-          cartId={cart?.id || ""}
-        />
-
-        <PriceDetails
-          itemCount={cart?.lineItems.length ?? 0}
-          subtotal={subtotal ?? 0}
-          discountTotal={discountTotal ?? 0}
-          shippingTotal={shippingTotal ?? 0}
-          onToggleShippingDetails={toggleShippingDetails}
-          currencyFormatter={(v) => `₹ ${v.toLocaleString("en-IN")}`}
-        />
-        {discountTotal > 0 && <DiscountLabel amount={discountTotal ?? 0} />}
-        <div className="flex p-4">
-          <Box>
-            <Text size="xl" fw={700}>
-              ₹{total.toLocaleString("en-IN")}
-            </Text>
-            <Text size="sm" className="whitespace-nowrap">
-              Grand Total
-            </Text>
-          </Box>
-
+      {showAvailableCoupons && lineCount > 0 && (
+        <div className="px-3 pb-2">
           <button
-            disabled={
-              cart?.lineItems.length <= 0 ||
-              !stockStatus?.data?.data?.status?.status
-            }
-            onClick={handleCheckout}
-            className="ms-3 px-4 py-3 w-full max-w-[280px] font-semibold text-sm rounded-md bg-primary text-white disabled:opacity-50 disabled:cursor-not-allowed"
+            onClick={openCouponsModal}
+            className="text-sm font-semibold text-primary hover:underline flex items-center gap-1"
           >
-            {stockStatusLoading
-              ? "Checking stock..."
-              : stockStatus?.data?.data?.status?.status === false
-              ? "Sold out"
-              : "Proceed to checkout"}
+            Available Coupons
+            <span className="text-lg">›</span>
           </button>
         </div>
-      </Card>
-    </>
+      )}
+
+      <ShippingHandling
+        opened={shippingDetailsOpen}
+        onClose={closeShippingDetails}
+      />
+
+      <AvailableCouponsModal
+        opened={couponsModalOpened}
+        onClose={closeCouponsModal}
+        cartId={cart?.cartId ?? ""}
+      />
+
+      <PriceDetails
+        itemCount={lineCount}
+        subtotal={subtotal}
+        discountTotal={discountTotal}
+        shippingTotal={0}
+        onToggleShippingDetails={toggleShippingDetails}
+        currencyFormatter={(v) => formatMoney(v)}
+      />
+
+      {discountTotal > 0 && <DiscountLabel amount={discountTotal} />}
+
+      <div className="flex p-4">
+        <Box>
+          <Text size="xl" fw={700}>
+            {formatMoney(total)}
+          </Text>
+          <Text size="sm" className="whitespace-nowrap">
+            Grand Total
+          </Text>
+        </Box>
+
+        <button
+          disabled={lineCount <= 0 || isPreparing}
+          onClick={handleCheckout}
+          className="ms-3 px-4 py-3 w-full max-w-[280px] font-semibold text-sm rounded-md bg-primary text-white disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isPreparing ? "Preparing checkout…" : "Proceed to checkout"}
+        </button>
+      </div>
+    </Card>
   );
 };
 

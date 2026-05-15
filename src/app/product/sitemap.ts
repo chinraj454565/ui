@@ -1,13 +1,21 @@
 import type { MetadataRoute } from "next";
 import { kyApi } from "@/api/ky-api";
 
-const PAGE_SIZE = 2000; // keep well under Google's 50k-per-file limit
+const PAGE_SIZE = 2000;
 
 export async function generateSitemaps() {
-  const res = await kyApi.product.all({ limit: 1, page: 1 });
-  const total = res.meta?.total ?? res.data?.length ?? 0;
-  const count = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  return Array.from({ length: count }, (_, id) => ({ id }));
+  try {
+    const res = await kyApi.product.all({ limit: 1, page: 1 });
+    const total = res.meta?.total ?? res.data?.length ?? 0;
+    const count = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    return Array.from({ length: count }, (_, id) => ({ id }));
+  } catch (err) {
+    console.warn(
+      "[product sitemap] generateSitemaps failed, emitting empty sitemap:",
+      (err as any)?.message ?? err,
+    );
+    return [{ id: 0 }];
+  }
 }
 
 export default async function sitemap({

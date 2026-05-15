@@ -148,7 +148,7 @@ export const useCartMutations = (cartId?: string) => {
 
   const removeCouponMutation = useMutation({
     mutationFn: async () => {
-      const response = await api.cart.removeCoupon(cartId!)
+      const response = await api.cart.removeCoupon(cartId!, "")
       return response.data
     },
     onSuccess: () => {

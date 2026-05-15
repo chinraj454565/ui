@@ -1,9 +1,9 @@
-import { z } from "zod"
+import { z } from "zod";
 
 export const updateItemQuantitySchema = z.object({
-  cartId: z.string(),
   itemId: z.string(),
   quantity: z.number(),
-})
+  cartId: z.string().optional(),
+});
 
-export type UpdateItemQuantityDto = z.infer<typeof updateItemQuantitySchema>
+export type UpdateItemQuantityDto = z.infer<typeof updateItemQuantitySchema>;

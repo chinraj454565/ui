@@ -1,18 +1,11 @@
-import { api } from '@/api';
-import { useQuery } from '@tanstack/react-query';
-import { CartProgressData } from '../types/progress';
-
-export const useCartProgress = (cartId?: string) => {
-  return useQuery({
-    queryKey: ['cart-progress', cartId],
-    queryFn: async () => {
-      if (!cartId) return undefined;
-      const response = await api.cart.getProgress(cartId);
-      return response.data?.data || undefined;
-    },
-    enabled: !!cartId,
-    refetchOnMount: true,
-    refetchOnWindowFocus: true,
-    staleTime: 1000 * 60 * 5, // 5 minutes
-  });
+/**
+ * @deprecated The /progress endpoint no longer exists. Compute cart progress
+ * client-side from cart.cartTotals.subtotal and store-settings thresholds.
+ */
+export const useCartProgress = (_cartId?: string) => {
+  return {
+    data: undefined,
+    isLoading: false,
+    isError: false,
+  };
 };

@@ -4,10 +4,18 @@ import { kyApi } from "@/api/ky-api";
 const PAGE_SIZE = 1000;
 
 export async function generateSitemaps() {
-  const res = await kyApi.tag.all({ limit: 1, page: 1 });
-  const total = res.meta?.total ?? res.data?.length ?? 0;
-  const count = Math.max(1, Math.ceil(total / PAGE_SIZE));
-  return Array.from({ length: count }, (_, id) => ({ id }));
+  try {
+    const res = await kyApi.tag.all({ limit: 1, page: 1 });
+    const total = res.meta?.total ?? res.data?.length ?? 0;
+    const count = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    return Array.from({ length: count }, (_, id) => ({ id }));
+  } catch (err) {
+    console.warn(
+      "[product-tag sitemap] generateSitemaps failed, emitting empty sitemap:",
+      (err as any)?.message ?? err,
+    );
+    return [{ id: 0 }];
+  }
 }
 
 export default async function sitemap({

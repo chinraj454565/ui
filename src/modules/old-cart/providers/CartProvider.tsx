@@ -354,6 +354,11 @@ export const CartProvider = ({
     <CartContext.Provider
       value={{
         cart: cart?.data || {
+          cartId: "",
+          bags: [],
+          cartTotals: { subtotal: 0, discountTotal: 0, total: 0 },
+          appliedCoupons: [],
+          pendingGifts: [],
           id: "",
           lineItems: [],
           cartDiscounts: [],

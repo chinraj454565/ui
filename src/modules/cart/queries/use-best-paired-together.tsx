@@ -1,19 +1,17 @@
-import { useQuery } from "@tanstack/react-query"
-import { api } from "@/api"
-
+/**
+ * @deprecated /best-paired no longer exists on the cart API. Move to a
+ * recommendations client when that API ships.
+ */
 export const useBestPairedTogether = (
-  cartId: string | null,
-  page: number = 1,
-  limit: number = 10
+  _cartId: string | null,
+  _page: number = 1,
+  _limit: number = 10,
 ) => {
-  return useQuery({
-    queryKey: ["best-paired-together", cartId, page, limit],
-    queryFn: () => {
-      if (!cartId) throw new Error("Cart ID is required")
-      return api.cart.getBestPairedTogether(cartId, page, limit)
-    },
-    enabled: !!cartId,
-  })
-}
+  return {
+    data: { data: { data: { items: [] } } } as any,
+    isLoading: false,
+    isError: false,
+  };
+};
 
-export default useBestPairedTogether
+export default useBestPairedTogether;

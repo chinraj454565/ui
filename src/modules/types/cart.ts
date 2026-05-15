@@ -2,59 +2,122 @@ import { IAddress } from "./address"
 import { ICustomer } from "./customer"
 import { IProduct, IProductVariant } from "./product"
 
-export interface ICart {
+// --------------- NEW API TYPES ---------------
+
+export interface ICartVendorSummary {
+  name: string
+  slug: string
+  logo: string | null
+}
+
+export interface ICartLine {
   id: string
-  cartId?: string
+  vendorId: string
+  productId: string
+  variantId: string
+  quantity: number
+  type: "PRODUCT" | "GIFT"
+  unitPrice: number
+  unitPriceAtAdd: number | null
+  specialPriceAtAdd: number | null
+  priceDrifted: boolean
+  allocatedDiscount: number
+  freeGiftRuleId: string | null
+  sourceLineId: string | null
+}
+
+export interface IVendorBag {
+  vendorId: string
+  vendor: ICartVendorSummary | null
+  lines: ICartLine[]
+  subtotal: number
+  discountAllocated: number
+  totalBeforeShippingAndTax: number
+}
+
+export interface ICartTotals {
+  subtotal: number
+  discountTotal: number
+  total: number
+}
+
+export interface ICartAppliedCoupon {
+  code: string
+  discountId: string
+  individualUse: boolean
+  freeShipping: boolean
+  allocations: { vendorId: string; amount: number }[]
+}
+
+export interface IPendingGift {
+  ruleId: string
+  slotCount: number
+  alreadySelectedVariantIds: string[]
+  optionVariantIds: string[]
+}
+
+// --------------- ICart (unified: new + legacy fields, legacy optional) ---------------
+
+export interface ICart {
+  // New API fields
+  cartId: string
+  cartToken?: string
+  status?: "active" | "abandoned" | "converted" | "discarded"
+  platform?: "WEB" | "APP"
+  version?: number
+  bags: IVendorBag[]
+  cartTotals: ICartTotals
+  appliedCoupons: ICartAppliedCoupon[]
+  pendingGifts: IPendingGift[]
+  lastActivityAt?: string
+
+  // Legacy / derived fields populated by the CartProvider hydrator so
+  // unmigrated callers keep working. Required (with safe defaults) so
+  // existing `cart.subtotal` / `cart.lineItems.length` accesses don't choke.
+  id: string
+  total: number
+  subtotal: number
+  discountTotal: number
+  totalItems: number
+  lineItems: ILineItem[]
+  cartDiscounts: {
+    cartId: string
+    discount: IDiscount & { totalAmount: number }
+  }[]
+  shippingMethods: IShippingMethod[]
+  shippingTotal: number
+  rawDiscountTotal: number
+  itemTaxTotal: number
+  shippingTaxTotal: number
+  taxTotal: number
+  refundedTotal: number
+  refundableAmount: number
+  paymentMethod: "cashOnDelivery" | "card" | "phonepe" | "ccavenue" | null
+  rewardPointsApplied: number
+  rewardPointValue: number
+  createdAt: Date | string
   email?: string | null
   billingAddressId?: string | null
   shippingAddressId?: string | null
-  customerId?: string
+  customerId?: string | null
   paymentId?: string | null
-  type: string
-  completedAt?: Date | null
-  createdAt: Date
-  updatedAt: Date
+  type?: string
+  completedAt?: Date | string | null
+  updatedAt?: Date | string
   deletedAt?: Date | null
   metadata?: {
-    rewardPoints?: {
-      applied: number
-      value: number
-    }
+    rewardPoints?: { applied: number; value: number }
   } | null
   idempotencyKey?: string | null
   context?: any | null
   paymentAuthorizedAt?: Date | null
   billingAddress?: IAddress | null
   shippingAddress?: IAddress | null
-  lineItems: ILineItem[]
-  customer?: ICustomer & {
-    rewardAccount?: {
-      points: number
-    }
-  }
-  cartDiscounts: {
-    cartId: string
-    discount: IDiscount & {
-      totalAmount: number
-    }
-  }[]
+  customer?: (ICustomer & { rewardAccount?: { points: number } }) | null
   payment?: IPayment | null
-  shippingMethods: IShippingMethod[]
-  shippingTotal: number
-  discountTotal: number
-  rawDiscountTotal: number
-  itemTaxTotal: number
-  shippingTaxTotal: number
-  taxTotal: number
-  refundedTotal: number
-  total: number
-  subtotal: number
-  totalItems: number
-  refundableAmount: number
-  paymentMethod: "cashOnDelivery" | "card" | "phonepe" | "ccavenue" | null
-  rewardPointsApplied: number
-  rewardPointValue: number
 }
+
+// --------------- Legacy line item (kept for callers not migrated) ---------------
 
 export interface ILineItem {
   id: string
@@ -87,9 +150,9 @@ export interface ILineItem {
 }
 
 export interface IPrice {
-  s: number // Standard price
-  e: number // Extended price
-  d: number[] // Discounts
+  s: number
+  e: number
+  d: number[]
 }
 
 export interface IDiscount {
