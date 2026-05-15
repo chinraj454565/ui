@@ -8,9 +8,8 @@ import { ModalsProvider } from "@mantine/modals";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 import { AppProgressBar as ProgressBar } from "next-nprogress-bar";
-import { Suspense, useEffect, type FC, type ReactNode } from "react";
+import { Suspense, type FC, type ReactNode } from "react";
 import { IdentifyCustomer } from "@/modules/klaviyo/components/identify-customer";
-import { setSessionInvalidator } from "@/api/fetcher";
 import { IdentifyUmamiUser } from "@/modules/umami/components/identify-umami-user";
 
 interface BaseProviderProps {
@@ -33,13 +32,6 @@ const queryClient = new QueryClient({
 });
 
 const BaseProvider: FC<BaseProviderProps> = ({ children }) => {
-  // Set up session invalidator for token refresh
-  useEffect(() => {
-    setSessionInvalidator(() => {
-      queryClient.invalidateQueries({ queryKey: ["session"] });
-    });
-  }, []);
-
   return (
     <MantineProvider
       forceColorScheme="light"

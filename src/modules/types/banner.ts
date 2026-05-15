@@ -1,12 +1,12 @@
 import { IUser } from "./user"
 
 export enum BannerEntity {
-  CATEGORY = "CATEGORY",
-  BRAND = "BRAND",
-  ATTRIBUTE = "ATTRIBUTE",
-  INGREDIENT = "INGREDIENT",
-  PATH = "PATH",
-  TAG = "TAG",
+  CATEGORY = "category",
+  BRAND = "brand",
+  ATTRIBUTE = "attribute",
+  INGREDIENT = "ingredient",
+  PATH = "path",
+  TAG = "tag",
 }
 
 export enum BannerPlatform {

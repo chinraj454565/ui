@@ -1,8 +1,6 @@
-import { api } from "@/api";
-import { IApiError } from "@/api/types/index";
 import FloatingInput from "@/components/common/floating-input";
+import { authClient } from "@/lib/auth-client";
 import { useTurnstile } from "@/modules/common/hooks/use-turnstile";
-import { populateError } from "@/modules/core/lib/error";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button } from "@mantine/core";
 import { useMutation } from "@tanstack/react-query";
@@ -16,9 +14,9 @@ import {
   forgotPasswordEmailFormSchema,
 } from "./schema";
 
-interface ForgotPasswordEmailFormProps {}
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL;
 
-const ForgotPasswordEmailForm: FC<ForgotPasswordEmailFormProps> = () => {
+const ForgotPasswordEmailForm: FC = () => {
   const { setCurrentView } = useAuthModalStore();
 
   const form = useForm<ForgotPasswordEmailFormSchema>({
@@ -29,16 +27,21 @@ const ForgotPasswordEmailForm: FC<ForgotPasswordEmailFormProps> = () => {
   });
 
   const mutation = useMutation({
-    mutationFn: (data: ForgotPasswordEmailFormSchema) =>
-      api.auth.forgotPasswordEmail(data),
+    mutationFn: async (data: ForgotPasswordEmailFormSchema) => {
+      const { error } = await authClient.requestPasswordReset({
+        email: data.email,
+        redirectTo: `${BASE_URL}/reset-password`,
+      });
+      if (error) throw error;
+    },
     onSuccess: () => {
       toast.success(
         "Password reset instructions have been sent to your email.",
       );
       setCurrentView("sign-in-email");
     },
-    onError: (error: IApiError) => {
-      populateError(form, error);
+    onError: (error: { message?: string }) => {
+      toast.error(error?.message ?? "Failed to send reset email.");
     },
   });
 

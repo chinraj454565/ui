@@ -2,7 +2,7 @@ import type { MetadataRoute } from "next";
 import { CategoryClient } from "@/api/clients/CategoryClient";
 
 const client = new CategoryClient();
-const PAGE_SIZE = 1000;
+const PAGE_SIZE = 500;
 
 export async function generateSitemaps() {
   const r = await client.all({ limit: 1, page: 1 });

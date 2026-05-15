@@ -1,10 +1,5 @@
-import ky, { HTTPError } from "ky"
-import { cookies } from "next/headers"
 import { NextRequest, NextResponse } from "next/server"
 import { IApiResponse } from "./api/types"
-import { ISession } from "./modules/types/auth"
-
-const authProtectedRoutes = ["/checkout", "/wish-list"]
 
 // Paths that should be excluded from redirection checks
 const excludedPaths = [
@@ -18,12 +13,10 @@ const excludedPaths = [
   "/.well-known",
 ]
 
-// Helper function to check if path should be excluded
 function shouldExcludeFromRedirection(pathname: string): boolean {
   return excludedPaths.some((prefix) => pathname.startsWith(prefix))
 }
 
-// Helper function to check redirection
 async function checkRedirection(pathname: string) {
   try {
     const encodedPath = encodeURIComponent(pathname)
@@ -82,11 +75,13 @@ export async function middleware(req: NextRequest) {
     const isPermanent = statusCode === 301 || statusCode === 308
 
     // Check if it's an external URL
-    const isExternal = normalizedTarget.startsWith("http://") || normalizedTarget.startsWith("https://")
+    const isExternal =
+      normalizedTarget.startsWith("http://") ||
+      normalizedTarget.startsWith("https://")
 
     // For external URLs, use the URL directly; for internal, resolve against req.url
-    const redirectUrl = isExternal 
-      ? normalizedTarget 
+    const redirectUrl = isExternal
+      ? normalizedTarget
       : new URL(normalizedTarget, req.url).toString()
 
     // Return appropriate redirect response
@@ -95,61 +90,12 @@ export async function middleware(req: NextRequest) {
     })
   }
 
-  const isAuthView = req.nextUrl.searchParams.get("view") === "sign-in-email"
-  const isHomePage = pathname === "/"
-  const isAccountPage = pathname.startsWith("/account")
-  const isProtectedRoute = authProtectedRoutes.some((route) =>
-    pathname.startsWith(route)
-  )
-
-  // If we're on home page with sign-in view, check auth to maybe remove the parameter
-  // Otherwise if we're on home page without auth view, do nothing
-  if (isHomePage && !isAuthView) {
-    return NextResponse.next()
-  }
-
-  try {
-    const user = await ky<IApiResponse<ISession>>(
-      process.env.NEXT_PUBLIC_BASE_URL + "/api/v1/store/auth/session",
-      {
-        credentials: "include",
-        headers: {
-          Cookie: cookies().toString(),
-        },
-      }
-    ).json()
-
-    // User is logged in
-    if (user.data?.customer) {
-      // Always remove sign-in-email view parameter if user is logged in
-      if (isAuthView) {
-        const url = new URL(req.url)
-        url.searchParams.delete("view")
-        return NextResponse.redirect(url)
-      }
-      return NextResponse.next()
-    }
-
-    // User is not logged in
-    if (isHomePage && isAuthView) {
-      // Allow access to sign-in page
-      return NextResponse.next()
-    }
-
-    // Redirect to sign-in if trying to access account pages or protected routes
-    if (isAccountPage || isProtectedRoute) {
-      return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
-    }
-    return NextResponse.next()
-  } catch (error) {
-    if (error instanceof HTTPError) {
-      const response = error.response
-      if (response.status === 401 && (isAccountPage || isProtectedRoute)) {
-        return NextResponse.redirect(new URL("/?view=sign-in-email", req.url))
-      }
-    }
-    return NextResponse.next()
-  }
+  // Auth-based redirects (protected routes, sign-in modal toggling) are now
+  // handled client-side via authClient.useSession in route components.
+  // Middleware can't read the Better Auth session cookie because it's set on
+  // the auth server's domain (NEXT_PUBLIC_AUTH_URL), not on the storefront
+  // origin — they're cross-domain.
+  return NextResponse.next()
 }
 
 export const config = {

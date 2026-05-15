@@ -1,4 +1,9 @@
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 import bundleAnalyzer from "@next/bundle-analyzer";
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const standalone = process.env.BUILD_STANDALONE === "1";
 
 const withBundleAnalyzer = bundleAnalyzer({
   enabled: process.env.ANALYZE === "true",
@@ -6,6 +11,9 @@ const withBundleAnalyzer = bundleAnalyzer({
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(standalone && {
+    output: "standalone",
+  }),
   distDir: process.env.DIST_DIR || ".next",
   images: {
     remotePatterns: [
@@ -41,27 +49,30 @@ const nextConfig = {
       },
     ],
   },
-  headers: async () => [
-    {
-      source: "/_next/static/(.*)",
-      headers: [
-        {
-          key: "Cache-Control",
-          value: "public, max-age=31536000, immutable",
-        },
-      ],
-    },
-  ],
+  headers: async () =>
+    process.env.NODE_ENV === "development"
+      ? []
+      : [
+          {
+            source: "/_next/static/(.*)",
+            headers: [
+              {
+                key: "Cache-Control",
+                value: "public, max-age=31536000, immutable",
+              },
+            ],
+          },
+        ],
   productionBrowserSourceMaps: false,
   swcMinify: true,
   rewrites: async () => {
-    console.log("NEXT_PUBLIC_API_URL:", process.env.NEXT_PUBLIC_API_URL);
+    if (process.env.NODE_ENV !== "development") return [];
+    const backend = process.env.BACKEND_URL;
+    if (!backend) return [];
     return [
       {
         source: "/api/v1/:path*",
-        destination: `${
-          process.env.NEXT_PUBLIC_API_URL || "http://localhost:4321"
-        }/:path*`,
+        destination: `${backend}/:path*`,
       },
       {
         source: "/klaviyo/js/:klaviyoPublicKey",
@@ -71,6 +82,9 @@ const nextConfig = {
     ];
   },
   experimental: {
+    ...(standalone && {
+      outputFileTracingRoot: __dirname,
+    }),
     optimizePackageImports: ["@mantine/core", "@mantine/hooks"],
     instrumentationHook: true,
     serverActions: {
