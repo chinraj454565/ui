@@ -34,9 +34,8 @@ const ConsultSection = () => {
                 src={q.image}
                 alt={`consult-${index}`}
                 fill
+                sizes="(max-width: 640px) 600px, (max-width: 768px) 500px, (max-width: 1024px) 400px, 500px"
                 loading="lazy"
-                quality={70}
-                // className='object-contain sm:object-cover'
               />
             </Link>
           ))}

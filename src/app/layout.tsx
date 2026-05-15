@@ -23,6 +23,7 @@ import {
   renderOtherContent,
 } from "@/lib/script-renderer";
 import { CSPostHogProvider } from "@/providers/posthog-provider";
+import { NuqsAdapter } from "nuqs/adapters/next/app";
 
 // const inter = Inter({ subsets: ["latin"] })
 const dmSans = DM_Sans({ subsets: ["latin"] });
@@ -137,13 +138,15 @@ export default async function RootLayout({
         {renderScriptTags(bodyStartElements, "body-start")}
         {renderStyleTags(bodyStartElements, "body-start")}
 
-        <CSPostHogProvider>
-          <BaseProvider>
-            <StoreSettingProvider settingsResponse={storeSettings.data || []}>
-              {children}
-            </StoreSettingProvider>
-          </BaseProvider>
-        </CSPostHogProvider>
+        <NuqsAdapter>
+          <CSPostHogProvider>
+            <BaseProvider>
+              <StoreSettingProvider settingsResponse={storeSettings.data || []}>
+                {children}
+              </StoreSettingProvider>
+            </BaseProvider>
+          </CSPostHogProvider>
+        </NuqsAdapter>
         <Script
           id="analytics"
           strategy="afterInteractive"

@@ -10,7 +10,7 @@ export async function GET(req: NextRequest) {
     return new Response("No tag provided", { status: 400 })
   }
 
-  revalidateTag(tag)
+  revalidateTag(tag, "max")
 
   return new Response("Revalidated", { status: 200 })
 }
