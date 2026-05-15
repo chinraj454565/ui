@@ -1,6 +1,4 @@
-import { IApiError } from "@/api/types/index"
 import { useTurnstile } from "@/modules/common/hooks/use-turnstile"
-import { populateError } from "@/modules/core/lib/error"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Button } from "@mantine/core"
 import { useRouter } from "next/navigation"
@@ -34,8 +32,8 @@ const ResetPasswordForm: FC<ResetPasswordFormProps> = ({ token }) => {
         toast.success("Password reset successfully. Now you can sign in.")
         router.push("/?view=sign-in-email")
       },
-      onError: (error) => {
-        populateError(form, error as IApiError)
+      onError: (error: { message?: string }) => {
+        toast.error(error?.message ?? "Failed to reset password.")
       },
     })
   }

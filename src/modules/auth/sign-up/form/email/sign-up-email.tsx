@@ -1,15 +1,12 @@
-import { api } from "@/api";
-import { IApiError } from "@/api/types/index";
+import { authClient } from "@/lib/auth-client";
 import FloatingInput from "@/components/common/floating-input";
 
 import { useAuthModalStore } from "@/modules/auth/store";
 import { useTurnstile } from "@/modules/common/hooks/use-turnstile";
-import { populateError } from "@/modules/core/lib/error";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Button, Divider } from "@mantine/core";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useMutation } from "@tanstack/react-query";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { type FC } from "react";
 import { useForm } from "react-hook-form";
 import { PasswordInput, TextInput } from "react-hook-form-mantine";
@@ -23,8 +20,6 @@ interface SignUpEmailFormProps {
 }
 
 const SignUpEmailForm: FC<SignUpEmailFormProps> = ({ storeTitle }) => {
-  const router = useRouter();
-  const queryClient = useQueryClient();
   const { setCurrentView } = useAuthModalStore();
 
   const { trackCompleteRegistration } = usePixel();
@@ -42,10 +37,18 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = ({ storeTitle }) => {
   });
 
   const mutation = useMutation({
-    mutationFn: (data: SignUpEmailFormSchema) =>
-      api.auth.registerWithEmail(data),
-    onSuccess: (response) => {
-      console.log("response", response);
+    mutationFn: async (data: SignUpEmailFormSchema) => {
+      // Better Auth `/sign-up/email` only accepts { email, password, name }.
+      // firstName/lastName/phone must be configured server-side via
+      // user.additionalFields if needed.
+      const { error } = await authClient.signUp.email({
+        email: data.email,
+        password: data.password,
+        name: `${data.firstName} ${data.lastName}`.trim(),
+      });
+      if (error) throw error;
+    },
+    onSuccess: () => {
       toast.success("You're now registered successfully.");
 
       trackCompleteRegistration();
@@ -53,8 +56,8 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = ({ storeTitle }) => {
 
       window.location.reload();
     },
-    onError: (error: IApiError) => {
-      populateError(form, error);
+    onError: (error: { message?: string }) => {
+      toast.error(error?.message ?? "Failed to sign up. Please try again.");
     },
   });
 
@@ -62,7 +65,7 @@ const SignUpEmailForm: FC<SignUpEmailFormProps> = ({ storeTitle }) => {
     mutation.mutate(data);
   };
 
-  const { TurnstileComponent, isVerified } = useTurnstile();
+  const { TurnstileComponent } = useTurnstile();
 
   return (
     <form

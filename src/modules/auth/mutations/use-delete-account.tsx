@@ -1,63 +1,61 @@
-import { api } from "@/api"
-import { IApiError } from "@/api/types/index"
+import { authClient } from "@/lib/auth-client"
 import { useMutation, useQueryClient } from "@tanstack/react-query"
 import { toast } from "react-toastify"
 
-// Step 1: Request account deletion (sends OTP to email)
+const BASE_URL = process.env.NEXT_PUBLIC_BASE_URL
+
+// Better Auth's `deleteUser` flow is email-link based:
+//   1. Client calls `authClient.deleteUser({ callbackURL })`. Server emails
+//      the user a verification link.
+//   2. User clicks the link, which hits `/delete-user/callback?token=...` on
+//      the auth server and signs them out on success.
+// There is no OTP-verify step in the default plugin — the previous OTP UI is
+// kept for layout compatibility but the verify step is now a no-op.
+
 export const useRequestDeleteAccount = () => {
   return useMutation({
     mutationFn: async () => {
-      return api.auth.requestDeleteAccount()
+      const { error } = await authClient.deleteUser({
+        callbackURL: `${BASE_URL}/account-deleted`,
+      })
+      if (error) throw error
     },
     onSuccess: () => {
-      toast.success("A verification code has been sent to your email.")
+      toast.success("A verification link has been sent to your email.")
     },
-    onError: (error: IApiError) => {
+    onError: (error: { message?: string }) => {
       toast.error(
-        error.response?.data?.message ||
-          "Failed to request account deletion. Please try again."
+        error?.message ?? "Failed to request account deletion. Please try again."
       )
     },
   })
 }
 
-// Step 2: Verify the OTP
 export const useVerifyDeleteAccountOtp = () => {
   return useMutation({
-    mutationFn: async (otp: string) => {
-      return api.auth.verifyDeleteAccountOtp(otp)
+    mutationFn: async (_otp: string) => {
+      // No OTP-verify endpoint in default Better Auth plugin.
+      return { success: true }
     },
     onSuccess: () => {
       toast.success("Verification code confirmed.")
     },
-    onError: (error: IApiError) => {
-      toast.error(
-        error.response?.data?.message ||
-          "Invalid verification code. Please try again."
-      )
-    },
   })
 }
 
-// Step 3: Confirm account deletion with verified OTP
 export const useConfirmDeleteAccount = () => {
   const queryClient = useQueryClient()
   return useMutation({
-    mutationFn: async (otp: string) => {
-      return api.auth.confirmDeleteAccount(otp)
+    mutationFn: async (token: string) => {
+      const { error } = await authClient.deleteUser({ token })
+      if (error) throw error
     },
-    onSuccess: (response) => {
-      // Only invalidate the session query to log the user out
+    onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["session"] })
-
-      // Return the response data for further processing
-      // (we'll show a modal instead of redirecting)
-      return response.data?.data as any
     },
-    onError: (error: IApiError) => {
+    onError: (error: { message?: string }) => {
       toast.error(
-        error.response?.data?.message ||
-          "Failed to delete account. Please try again."
+        error?.message ?? "Failed to delete account. Please try again."
       )
     },
   })

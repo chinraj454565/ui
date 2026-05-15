@@ -1,24 +1,11 @@
 import { api } from "@/api";
+import { authClient } from "@/lib/auth-client";
 import { useQuery } from "@tanstack/react-query";
-import { AxiosError } from "axios";
 
 export const useSession = () => {
-  const sessionQuery = useQuery({
-    queryKey: ["session"],
-    queryFn: async () => {
-      const response = await api.auth.session();
-      return response.data; // Better Auth returns { user, session } directly
-    },
-    retry: (failureCount, error) => {
-      if (error instanceof AxiosError && error.response?.status === 401) {
-        return failureCount < 1;
-      }
-      return false;
-    },
-    retryDelay: 500,
-  });
+  const { data: session, isPending: isSessionPending } = authClient.useSession();
 
-  const user = sessionQuery.data?.user;
+  const user = session?.user;
   const isAuthenticated = !!user;
 
   // Better Auth's default user has only { id, name, email, emailVerified,
@@ -29,7 +16,7 @@ export const useSession = () => {
     queryKey: ["customer", "me"],
     queryFn: async () => {
       const response = await api.customer.getCurrentCustomer();
-      return response.data?.data; // unwrap IApiResponse
+      return response.data?.data;
     },
     enabled: isAuthenticated,
   });
@@ -58,6 +45,6 @@ export const useSession = () => {
   return {
     customer,
     isAuthenticated,
-    isLoading: sessionQuery.isLoading || customerQuery.isLoading,
+    isLoading: isSessionPending || customerQuery.isLoading,
   };
 };
