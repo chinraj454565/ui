@@ -1,7 +1,7 @@
 "use client"
 
 import { kyApi } from "@/api/ky-api"
-import { ScriptPosition } from "@/modules/types/website-script"
+import { ScriptPosition } from "@/modules/types/global-script"
 import type { FC } from "react"
 import { useEffect, useState } from "react"
 
@@ -19,7 +19,7 @@ const GlobalScriptManager: FC<GlobalScriptManagerProps> = ({
     const fetchScripts = async () => {
       try {
         setLoading(true)
-        const response = await kyApi.websiteScript.byPosition(position)
+        const response = await kyApi.globalScript.byPosition(position)
         if (response.success && response.data) {
           // Combine all scripts into a single HTML string
           const combinedScripts = response.data

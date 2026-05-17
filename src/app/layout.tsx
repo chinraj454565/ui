@@ -1,5 +1,5 @@
 import { kyApi } from "@/api/ky-api";
-import { ScriptPosition } from "@/modules/types/website-script";
+import { ScriptPosition } from "@/modules/types/global-script";
 import BaseProvider from "@/providers/base-provider";
 import "@mantine/core/styles.css";
 import type { Metadata, Viewport } from "next";
@@ -82,11 +82,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const headScripts = await kyApi.websiteScript.byPosition(ScriptPosition.HEAD);
-  const bodyStartScripts = await kyApi.websiteScript.byPosition(
+  const headScripts = await kyApi.globalScript.byPosition(ScriptPosition.HEAD);
+  const bodyStartScripts = await kyApi.globalScript.byPosition(
     ScriptPosition.BODY_START
   );
-  const bodyEndScripts = await kyApi.websiteScript.byPosition(
+  const bodyEndScripts = await kyApi.globalScript.byPosition(
     ScriptPosition.BODY_END
   );
 
