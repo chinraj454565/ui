@@ -4,7 +4,7 @@ export enum ScriptPosition {
   BODY_END = "BODY_END",
 }
 
-export interface IWebsiteScript {
+export interface IGlobalScript {
   id: string
   title: string
   content: string
@@ -16,7 +16,7 @@ export interface IWebsiteScript {
   metadata?: Record<string, any>
 }
 
-export interface ICreateWebsiteScript {
+export interface ICreateGlobalScript {
   title: string
   content: string
   position: ScriptPosition
@@ -25,7 +25,7 @@ export interface ICreateWebsiteScript {
   metadata?: Record<string, any>
 }
 
-export interface IUpdateWebsiteScript {
+export interface IUpdateGlobalScript {
   title?: string
   content?: string
   position?: ScriptPosition
