@@ -8,6 +8,8 @@ const withBundleAnalyzer = bundleAnalyzer({
 const nextConfig = {
   distDir: process.env.DIST_DIR || ".next",
   images: {
+    loader: "custom",
+    loaderFile: "./src/libs/imageLoader.ts",
     remotePatterns: [
       {
         hostname: "medusa-public-images.s3.eu-west-1.amazonaws.com",

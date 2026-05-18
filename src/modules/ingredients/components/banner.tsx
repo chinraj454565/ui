@@ -32,7 +32,7 @@ const IngredientBanner: FC<IngredientBannerProps> = ({ banners }) => {
     );
     return (
       <div className="container my-4">
-        {banner.link ? <Link href={banner.link}>{content}</Link> : content}
+        {banner.url ? <Link href={banner.url}>{content}</Link> : content}
       </div>
     );
   }
@@ -68,8 +68,8 @@ const IngredientBanner: FC<IngredientBannerProps> = ({ banners }) => {
               className="w-full h-auto object-cover rounded-lg aspect-[1240/296"
             />
           );
-          return banner.link ? (
-            <Link key={banner.id} href={banner.link}>
+          return banner.url ? (
+            <Link key={banner.id} href={banner.url}>
               {content}
             </Link>
           ) : (
