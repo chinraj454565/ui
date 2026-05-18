@@ -22,10 +22,12 @@ export interface IDynamicLinkGroup {
 
 export class DynamicLinkClient extends BaseClient {
   constructor() {
-    super("store/dynamic-link");
+    // super("store/dynamic-link");
+    super("store/dynamic-link-groups");
   }
 
   async findBySlug(slug: string) {
-    return this.get<IDynamicLinkGroup>(`/${slug}`);
+    // return this.get<IDynamicLinkGroup>(`/${slug}`);
+      return this.get<IDynamicLinkGroup>(`/slug/${slug}`);
   }
 }

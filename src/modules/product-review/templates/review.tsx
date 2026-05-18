@@ -48,13 +48,16 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
 
   const mutation = useMutation({
     mutationFn: (data: ReviewFormValues) =>
-      api.productReview.create({
-        productId: product?.id,
-        customerId: customer?.id,
-        rating: data.rating,
-        title: data?.title,
-        comment: data?.review,
-        imagePaths: data?.imagePaths,
+      api.productReview.createStoreProductReview(product?.id as string, {
+        title: data.title,
+        content: data.review,
+        stars: data.rating,
+        recommended: null,
+        images:
+          data.imagePaths?.map((url, index) => ({
+            url,
+            sortOrder: index,
+          })) ?? [],
       }),
     onSuccess: async (response) => {
       toast.success("Review submitted successfully.");
