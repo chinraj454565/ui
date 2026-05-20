@@ -1,14 +1,14 @@
-import ProductReviewTemplate from '@/modules/product-review/templates/review';
+import ProductReviewTemplate from "@/modules/product-review/templates/review";
 
-export default function ReviewPage({
-	params,
+export default async function ReviewPage({
+  params,
 }: {
-	params: { handler: string };
+  params: Promise<{ handler: string }>;
 }) {
-	const { handler } = params;
-	return (
-		<div className='mb-10'>
-			<ProductReviewTemplate handler={handler} />
-		</div>
-	);
+  const { handler } = await params;
+  return (
+    <div className="mb-10">
+      <ProductReviewTemplate handler={handler} />
+    </div>
+  );
 }
