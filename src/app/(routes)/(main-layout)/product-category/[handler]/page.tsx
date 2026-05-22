@@ -9,9 +9,9 @@ import type { FC } from "react";
 // import { Metadata } from "next"
 
 interface PageProps {
-  params: {
+  params: Promise<{
     handler: string;
-  };
+  }>;
 }
 
 // export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -22,7 +22,7 @@ interface PageProps {
 // }
 
 const Page: FC<PageProps> = async ({ params }) => {
-  const { handler } = params;
+  const { handler } = await params;
   const bannerResponse = await getBanner(BannerEntity.CATEGORY, handler);
   const banner = bannerResponse.data;
   console.log("Category page, banner", bannerResponse);
