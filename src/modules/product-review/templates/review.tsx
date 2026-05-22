@@ -106,7 +106,7 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
   }
 
   // Show disabled message if review module is not enabled
-  if (!isReviewModuleEnabled) {
+  if (!true) {
     return (
       <div className="max-w-6xl mx-auto w-full p-4">
         <h2 className="text-lg uppercase font-semibold mb-4">Rate & Review</h2>
