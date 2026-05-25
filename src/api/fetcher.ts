@@ -9,8 +9,8 @@ export const af = axios.create({
   baseURL: API_URL,
   withCredentials: true,
   headers: {
-    'x-platform': 'web',
-  }
+    "x-platform": "web",
+  },
 });
 
 export const kf = ky.create({
