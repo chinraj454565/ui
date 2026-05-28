@@ -6,13 +6,13 @@ import { BannerEntity } from "@/modules/types/banner";
 import type { FC } from "react";
 
 interface BrandsPageProps {
-  params: {
+  params: Promise<{
     handler: string;
-  };
+  }>;
 }
 
 const BrandsPage: FC<BrandsPageProps> = async ({ params }) => {
-  const { handler } = params;
+  const { handler } = await params;
   const banners = await getBanner(BannerEntity.BRAND, handler);
   const brand = await getBrand(handler);
 
