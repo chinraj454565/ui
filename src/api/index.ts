@@ -20,6 +20,7 @@ import { PageClient } from "./clients/PageClient";
 import { SkinAnalysisClient } from "./clients/ManualSkinAnalysis";
 import { DynamicProductListingClient } from "./clients/DynamicProductClient";
 import { DynamicProductGroupsClient } from "./clients/DynamicProductGroupsClient";
+import { StoreRewardClient } from "./clients/StoreRewardClient"; //rewards point
 
 export const api = {
   affiliate: new AffiliateClient(),
@@ -44,4 +45,5 @@ export const api = {
   dynamicLink: new DynamicLinkClient(),
   dynamicProductListing: new DynamicProductListingClient(),
   dynamicProductListingGroups: new DynamicProductGroupsClient(),
+  storeReward: new StoreRewardClient(), //store-rewards
 };

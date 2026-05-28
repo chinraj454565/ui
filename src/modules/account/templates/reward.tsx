@@ -1,28 +1,67 @@
-"use client"
-import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points"
-import { Card, Text } from "@mantine/core"
-import type { FC } from "react"
-import CustomerRewardTransactionsTable from "../tables/reward-transactions-log/table"
-import { RewardBazaar } from "../components/rewards/reward-bazaar"
-import HandPickedForYouSection from "../components/rewards/hand-picked-section"
-import MoreYouSaveSection from "@/modules/account/components/rewards/save-section"
+"use client";
+import { useCustomerRewardPoints } from "@/modules/common/hooks/use-customer-reward-points";
+import { Card, Text } from "@mantine/core";
+import type { FC } from "react";
+import CustomerRewardTransactionsTable from "../tables/reward-transactions-log/table";
+import { RewardBazaar } from "../components/rewards/reward-bazaar";
+import HandPickedForYouSection from "../components/rewards/hand-picked-section";
+import MoreYouSaveSection from "@/modules/account/components/rewards/save-section";
+import dayjs from "dayjs";
+import { useRewardBalance } from "../queries/use-reward-balance";
 
 interface RewardTemplateProps {}
 
 const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
-  const rewardPoints = useCustomerRewardPoints()
+  const rewardPoints = useCustomerRewardPoints();
+  const { data: rewardBalanceRes, isLoading: isRewardBalanceLoading } =
+    useRewardBalance();
+
+  const rewardBalance = rewardBalanceRes?.data?.data;
+  const availablePoints = rewardBalance?.available ?? rewardPoints;
+  const pendingPoints = rewardBalance?.pending ?? 0;
+  const expiringSoonPoints = rewardBalance?.expiringSoonPoints ?? 0;
+  const expiringSoonAt = rewardBalance?.expiringSoonAt;
 
   return (
-    <div className='px-1  md:px-6 '>
+    <div className="px-1  md:px-6 ">
       {/* max-width wrapper */}
-      <div className='mx-auto w-full px-0 '>
-        <div className='bg-[#F6E4E8] text-[#861C27] text-sm rounded-xl px-4 py-2'>
+      <div className="mx-auto w-full px-0 ">
+        <div className="bg-[#F6E4E8] text-[#861C27] text-sm rounded-xl px-4 py-2">
           Earn points on every purchase, redeem them for discounts
         </div>
 
+        <div className="my-4 grid grid-cols-1 gap-3 md:grid-cols-2">
+          <Card withBorder radius="lg" p="md">
+            <Text size="sm" c="dimmed">
+              Available rewards balance
+            </Text>
+            <Text fw={700} size="xl">
+              {isRewardBalanceLoading
+                ? "Loading..."
+                : `${availablePoints} points`}
+            </Text>
+
+            {pendingPoints > 0 && (
+              <Text size="sm" c="dimmed" mt={4}>
+                {pendingPoints} points pending
+              </Text>
+            )}
+          </Card>
+
+          {expiringSoonPoints > 0 && expiringSoonAt && (
+            <Card withBorder radius="lg" p="md" className="bg-[#FFF7E6]">
+              <Text fw={700} c="#861C27">
+                {expiringSoonPoints} points expiring soon
+              </Text>
+              <Text size="sm" c="dimmed">
+                Use them before {dayjs(expiringSoonAt).format("DD MMM YYYY")}
+              </Text>
+            </Card>
+          )}
+        </div>
         <RewardBazaar />
 
-        <div className='overflow-x-auto'>
+        <div className="overflow-x-auto">
           <CustomerRewardTransactionsTable />
         </div>
 
@@ -50,7 +89,7 @@ const RewardTemplate: FC<RewardTemplateProps> = ({}) => {
         {/* <HandPickedForYouSection /> */}
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default RewardTemplate
+export default RewardTemplate;
