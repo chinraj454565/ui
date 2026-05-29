@@ -1,35 +1,48 @@
 "use client";
 
-import { IOrder, IReturnSettings } from "@/modules/types/order";
+import {
+  OrderResponse,
+  ReturnEligibilityVendor,
+} from "@/modules/types/order";
 import { Button } from "@mantine/core";
 import { useRouter } from "next/navigation";
 import { type FC, useMemo } from "react";
 import { useForm } from "react-hook-form";
 import { useCreateReturnRequest } from "../../mutations/use-create-return-request";
-import { ReturnAttachmentsUpload } from "../../components/return-attachments-upload";
 import { ReturnReasonForm } from "./return-reason-form";
 import { ReturnFormData } from "./types";
 
 interface ReturnOrderFormProps {
-  order: IOrder;
-  returnSettings?: IReturnSettings;
+  order: OrderResponse;
+  /** The currently-returnable sub-order, from the eligibility endpoint. */
+  vendor: ReturnEligibilityVendor;
 }
 
 export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
   order,
-  returnSettings,
+  vendor,
 }) => {
   const router = useRouter();
   const createReturnMutation = useCreateReturnRequest();
 
-  // Automatically include all order items with their full quantities
+  // Returns are per sub-order now: include every line of the chosen
+  // sub-order at its full ordered quantity (mirrors the previous
+  // "return the whole order" behaviour, scoped to one vendor).
+  const subOrder = useMemo(
+    () =>
+      (order.vendorBreakdowns ?? []).find(
+        (v) => v.id === vendor.orderVendorId,
+      ),
+    [order.vendorBreakdowns, vendor.orderVendorId],
+  );
+
   const defaultItems = useMemo(
     () =>
-      order.orderItems.map((item) => ({
-        orderItemId: item.id,
-        quantity: item.quantity,
+      (subOrder?.lines ?? []).map((line) => ({
+        orderLineId: line.id,
+        quantity: line.quantity,
       })),
-    [order.orderItems]
+    [subOrder?.lines],
   );
 
   const {
@@ -38,30 +51,27 @@ export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
     formState: { errors },
   } = useForm<ReturnFormData>({
     defaultValues: {
-      orderId: order.id,
-      reason: "",
-      reasonCategory: "",
-      comments: "",
+      orderVendorId: vendor.orderVendorId,
+      reasonCode: "",
+      reasonNotes: "",
       items: defaultItems,
-      invoiceImages: [],
-      productImages: [],
+      photoKeys: [],
     },
   });
 
   const handleFormSubmit = (data: ReturnFormData) => {
-    const attachments = [
-      ...(data.invoiceImages || []),
-      ...(data.productImages || []),
-    ];
-
     createReturnMutation.mutate(
       {
-        orderId: data.orderId,
-        reason: data.reason,
-        reasonCategory: data.reasonCategory,
-        comments: data.comments,
-        items: defaultItems,
-        attachments,
+        orderId: order.id,
+        payload: {
+          orderVendorId: data.orderVendorId,
+          reasonCode: data.reasonCode,
+          reasonNotes: data.reasonNotes,
+          lines: data.items,
+          // Photo upload is pending re-wire to the presign flow
+          // (usePresignReturnPhoto). `photoKeys` is optional server-side.
+          photoKeys: data.photoKeys,
+        },
       },
       {
         onSuccess: () => {
@@ -83,10 +93,8 @@ export const ReturnOrderForm: FC<ReturnOrderFormProps> = ({
       <ReturnReasonForm
         control={control}
         errors={errors}
-        returnSettings={returnSettings}
+        reasons={vendor.eligibleReasons ?? []}
       />
-
-      <ReturnAttachmentsUpload control={control} />
 
       <div className="flex gap-3 justify-end mt-6">
         <Button

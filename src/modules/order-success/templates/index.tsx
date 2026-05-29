@@ -3,7 +3,7 @@
 import { getPaymentMethod } from "@/modules/core/lib/payment";
 import ProductImage from "@/modules/product/components/product-image";
 import useSetting from "@/modules/store-settings/queries/use-settings";
-import { PaymentStatus } from "@/modules/types/order";
+import { useSession } from "@/modules/auth/queries/use-session";
 import {
   Button,
   Card,
@@ -16,13 +16,19 @@ import {
 } from "@mantine/core";
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useMemo, type FC } from "react";
+import { useEffect, useMemo, useState, type FC } from "react";
 import { FaChevronRight } from "react-icons/fa";
 import { GoCheckCircle } from "react-icons/go";
+import { toast } from "react-toastify";
 import useOrder from "../queries/use-order";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useGTM } from "@/modules/gtm/use-gtm";
 import { useIsRewardModuleEnabled } from "@/modules/checkout/hooks/use-reward-module-settings";
+import {
+  useRazorpayPayment,
+  RazorpayPaymentError,
+} from "@/modules/checkout/hooks/use-razorpay-payment";
+import type { OrderLineResponse } from "@/modules/types/order";
 
 interface OrderSuccessTemplateProps {
   id: string;
@@ -30,6 +36,7 @@ interface OrderSuccessTemplateProps {
 
 const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
   const { data: orderRes, isLoading } = useOrder(id);
+  const { customer } = useSession();
 
   const { trackPurchase } = usePixel();
   const { trackPurchase: trackGTMPurchase } = useGTM();
@@ -41,73 +48,98 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
   const { isEnabled: isRewardModuleEnabled } = useIsRewardModuleEnabled();
 
   const rewardPercent = Number(showRewardPoint?.data?.data?.value) || 0;
-  // const isRewardModuleEnabled = moduleEnabled?.data?.data?.value === "true";
+
+  const order = orderRes?.data?.data;
+
+  const { payForOrder } = useRazorpayPayment();
+  const [isPaying, setIsPaying] = useState(false);
+
+  const handleRetryPayment = async () => {
+    if (!order || isPaying) return;
+    setIsPaying(true);
+    try {
+      await payForOrder({
+        orderId: order.id,
+        pendingClientAction: order.pendingClientAction,
+      });
+      toast.success("Payment successful");
+    } catch (error) {
+      if (error instanceof RazorpayPaymentError) {
+        if (error.reason !== "dismissed") toast.error(error.message);
+      } else {
+        toast.error("Could not complete the payment. Please try again.");
+      }
+    } finally {
+      setIsPaying(false);
+    }
+  };
+
+  // Vendor breakdowns carry the order lines on the new contract. Flatten
+  // them once so the rest of the template can keep iterating over a
+  // single list.
+  const lines: OrderLineResponse[] = useMemo(
+    () => order?.vendorBreakdowns?.flatMap((v) => v.lines ?? []) ?? [],
+    [order?.vendorBreakdowns],
+  );
 
   const rewardPoint = useMemo(() => {
-    if (!orderRes?.data?.data?.subTotal || !isRewardModuleEnabled) return 0;
-    return Math.floor((orderRes?.data?.data?.subTotal / 100) * rewardPercent);
-  }, [orderRes?.data?.data?.subTotal, rewardPercent, isRewardModuleEnabled]);
+    if (!order?.subtotal || !isRewardModuleEnabled) return 0;
+    return Math.floor((order.subtotal / 100) * rewardPercent);
+  }, [order?.subtotal, rewardPercent, isRewardModuleEnabled]);
 
   useEffect(() => {
-    const order = orderRes?.data?.data;
-    if (order && order.payments?.status === PaymentStatus.PAID) {
-      trackPurchase({
-        orderId: order.id,
-        value: order.total,
-        currency: "INR",
-        content_ids: order.orderItems.map(
-          (item) => `variant_${item.variantId}`
-        ),
-        content_names: order.orderItems.map((item) => item.product?.title),
-        num_items: order.orderItems.length,
-        brands: Array.from(
-          new Set(
-            order.orderItems
-              .map((item) => item.product?.brand?.title)
-              .filter(Boolean)
-          )
-        ),
-        product_categories: Array.from(
-          new Set(
-            order.orderItems
-              .flatMap(
-                (item) =>
-                  item.product?.productCategories?.map(
-                    (pc) => pc.category?.name
-                  ) || []
-              )
-              .filter(Boolean)
-          )
-        ),
-        has_discount: !!(order.discountTotal && order.discountTotal > 0),
-        discount_amt: order.discountTotal || 0,
-        free_gift: !!order.orderItems.find((item) => item.unitPrice === 0),
-        content_type: "product",
-        contents: order.orderItems.map((item) => ({
-          id: `variant_${item.variantId}`,
-          quantity: item.quantity,
-          item_price: item.unitPrice,
-        })),
-      });
-    }
-  }, [orderRes?.data?.data, trackPurchase]);
+    if (!order) return;
+    if (order.paymentStatus !== "paid") return;
+
+    trackPurchase({
+      orderId: order.id,
+      value: order.grandTotal,
+      currency: "INR",
+      content_ids: lines.map((l) => `variant_${l.variantId ?? ""}`),
+      content_names: lines.map((l) => l.productNameAtOrder),
+      num_items: lines.length,
+      // brand / category aren't denormalized on the new order shape, so
+      // the analytics payload drops them rather than sending stale data.
+      brands: [],
+      product_categories: [],
+      has_discount: (order.discountTotal ?? 0) > 0,
+      discount_amt: order.discountTotal ?? 0,
+      free_gift: !!lines.find((l) => l.unitPrice === 0),
+      content_type: "product",
+      contents: lines.map((l) => ({
+        id: `variant_${l.variantId ?? ""}`,
+        quantity: l.quantity,
+        item_price: l.unitPrice,
+      })),
+    });
+  }, [order, lines, trackPurchase]);
 
   useEffect(() => {
-    const order = orderRes?.data?.data;
-    if (order && order.payments?.status === PaymentStatus.PAID) {
-      trackGTMPurchase({
-        transaction_id: order.id,
-        value: order.total,
-        currency: "INR",
-        items: order.orderItems.map((item) => ({
-          item_id: item.product?.id ?? "",
-          item_name: item.product?.title ?? "",
-          quantity: item.quantity,
-          price: item.unitPrice,
-        })),
-      });
-    }
-  }, [orderRes?.data?.data, trackGTMPurchase]);
+    if (!order) return;
+    if (order.paymentStatus !== "paid") return;
+
+    trackGTMPurchase({
+      transaction_id: order.id,
+      value: order.grandTotal,
+      currency: "INR",
+      items: lines.map((l) => ({
+        item_id: l.productId ?? "",
+        item_name: l.productNameAtOrder,
+        quantity: l.quantity,
+        price: l.unitPrice,
+      })),
+    });
+  }, [order, lines, trackGTMPurchase]);
+
+  const formatPrice = (amount: number) => {
+    if (amount < 1) return "0";
+    return new Intl.NumberFormat("en-IN", {
+      style: "currency",
+      currency: "INR",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(amount);
+  };
 
   if (isLoading)
     return (
@@ -121,19 +153,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
       </div>
     );
 
-  const order = orderRes?.data?.data;
-
-  const formatPrice = (amount: number) => {
-    if (amount < 1) return "0";
-    return new Intl.NumberFormat("en-IN", {
-      style: "currency",
-      currency: "INR",
-      minimumFractionDigits: 0,
-      maximumFractionDigits: 0,
-    }).format(amount);
-  };
-
-  if (!isLoading && order?.payments?.status == PaymentStatus.FAILED) {
+  if (order?.paymentStatus === "failed") {
     return (
       <div className="container mx-auto min-h-[400px] flex items-center justify-center">
         <div className="flex flex-col items-center gap-6 max-w-lg text-center">
@@ -160,22 +180,61 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
               We were unable to process your payment. Please try again or
               contact support if the issue persists.
             </p>
-            <Link href="/checkout" className="inline-block">
-              <Button size="lg" color="red">
+            {order?.pendingClientAction ? (
+              <Button
+                size="lg"
+                color="red"
+                loading={isPaying}
+                onClick={handleRetryPayment}
+              >
                 Try Payment Again
               </Button>
-            </Link>
+            ) : (
+              <Link href="/checkout" className="inline-block">
+                <Button size="lg" color="red">
+                  Try Payment Again
+                </Button>
+              </Link>
+            )}
           </div>
         </div>
       </div>
     );
   }
 
+  const isPaid = order?.paymentStatus === "paid";
+  const isFree = (order?.grandTotal ?? 0) === 0;
+  const customerEmail = customer?.email;
+  // Order placed but the SDK payment hasn't completed yet — offer a retry.
+  const canCompletePayment =
+    !isPaid && !isFree && !!order?.pendingClientAction;
+
   return (
     <div className="container">
       <div className="bg-secondary p-4 rounded-md">
-        {(order?.payments?.status === PaymentStatus.PAID ||
-          order?.total === 0) && (
+        {canCompletePayment && (
+          <div className="mb-4">
+            <div className="flex flex-col sm:flex-row sm:items-center gap-3 p-4 bg-yellow-50 border border-yellow-200 rounded-md">
+              <div className="flex-1">
+                <h3 className="font-medium text-yellow-800">
+                  Payment pending
+                </h3>
+                <p className="text-sm text-yellow-700">
+                  Your order is placed but the payment isn&apos;t complete yet.
+                  Finish the payment to confirm it.
+                </p>
+              </div>
+              <Button
+                color="yellow"
+                loading={isPaying}
+                onClick={handleRetryPayment}
+              >
+                Complete Payment
+              </Button>
+            </div>
+          </div>
+        )}
+        {(isPaid || isFree) && (
           <div className="mb-4">
             <div className="flex items-center gap-3 p-4 bg-green-50 border border-green-200 rounded-md">
               <div className="w-12 h-12 rounded-full bg-green-100 flex items-center justify-center">
@@ -195,15 +254,15 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
               </div>
               <div>
                 <h3 className="font-medium text-green-800">
-                  {order?.total === 0
+                  {isFree
                     ? "Order Completed Successfully"
                     : "Payment Successful"}
                 </h3>
                 <p className="text-sm text-green-600">
-                  {order?.total === 0
+                  {isFree
                     ? "Your order was completed using reward points and discounts"
                     : `Your payment of ${formatPrice(
-                        order?.payments?.amount || 0
+                        order?.grandTotal ?? 0,
                       )} has been successfully processed`}
                 </p>
               </div>
@@ -253,17 +312,19 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   </p>
                 </div>
                 <div className="space-y-1">
-                  <p className="text-xs font-medium">
-                    Confirmation will be sent to your email: {order?.email}
-                  </p>
+                  {customerEmail && (
+                    <p className="text-xs font-medium">
+                      Confirmation will be sent to your email: {customerEmail}
+                    </p>
+                  )}
                   <p className="text-xs font-medium">Order ID: {order?.id}</p>
                   <p className="text-xs font-medium">
-                    Order #: {order?.displayId}
+                    Order #: {order?.orderNumber}
                   </p>
                   <p className="text-xs font-medium">
                     Order Date:{" "}
-                    {order?.createdAt
-                      ? new Date(order?.createdAt).toLocaleDateString("en-IN", {
+                    {order?.placedAt
+                      ? new Date(order.placedAt).toLocaleDateString("en-IN", {
                           day: "numeric",
                           month: "long",
                           year: "numeric",
@@ -282,11 +343,11 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                       {order?.shippingAddress?.firstName}{" "}
                       {order?.shippingAddress?.lastName}
                     </p>
-                    <p>{order?.shippingAddress?.street}</p>
+                    <p>{order?.shippingAddress?.fullAddress}</p>
                     <p>
                       {order?.shippingAddress?.city},{" "}
                       {order?.shippingAddress?.state}{" "}
-                      {order?.shippingAddress?.zipCode}
+                      {order?.shippingAddress?.pincode}
                     </p>
                     <p>{order?.shippingAddress?.phone}</p>
                   </div>
@@ -300,11 +361,12 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                   <div className="text-xs space-y-1">
                     <p>
                       Method:{" "}
-                      {order?.total === 0
+                      {isFree
                         ? "Reward Points & Discounts"
-                        : getPaymentMethod(order?.payments?.method)}
+                        : getPaymentMethod(order?.paymentMethod) ||
+                          order?.paymentProvider}
                     </p>
-                    {order?.total === 0 && (
+                    {isFree && (
                       <p className="text-green-600">
                         No payment required - covered by reward points and
                         discounts
@@ -318,14 +380,14 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                 {/* Order Items */}
                 <div className="">
                   <h3 className="text-sm font-semibold mb-2">Order Items</h3>
-                  {order?.orderItems?.map((item) => (
-                    <Card withBorder key={item.id} className="w-full mb-2">
+                  {lines.map((line) => (
+                    <Card withBorder key={line.id} className="w-full mb-2">
                       <div className="flex gap-4 items-center">
-                        <Indicator label={item.quantity} size={16} color="gray">
+                        <Indicator label={line.quantity} size={16} color="gray">
                           <ProductImage
                             className="object-cover w-14 h-14"
-                            product={item.product}
-                            currentVariant={item.productVariant}
+                            thumbnail={line.imageAtOrder ?? undefined}
+                            alt={line.productNameAtOrder}
                             width={50}
                             height={50}
                           />
@@ -334,15 +396,17 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                           <div className="flex justify-between items-start">
                             <div>
                               <p className="text-sm font-medium">
-                                {item.product?.title}
+                                {line.productNameAtOrder}
                               </p>
-                              <p className="text-xs text-gray-600">
-                                {item.productVariant?.title}
-                              </p>
-                              <p className="text-xs">Qty: {item.quantity}</p>
+                              {line.variantNameAtOrder && (
+                                <p className="text-xs text-gray-600">
+                                  {line.variantNameAtOrder}
+                                </p>
+                              )}
+                              <p className="text-xs">Qty: {line.quantity}</p>
                             </div>
                             <p className="text-sm font-medium">
-                              {formatPrice(item.unitPrice * item.quantity)}
+                              {formatPrice(line.unitPrice * line.quantity)}
                             </p>
                           </div>
                         </div>
@@ -359,7 +423,7 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                       <TableTr>
                         <TableTd>Items Subtotal</TableTd>
                         <TableTd className="text-right">
-                          {formatPrice(order?.subTotal || 0)}
+                          {formatPrice(order?.subtotal ?? 0)}
                         </TableTd>
                       </TableTr>
                       <TableTr>
@@ -374,44 +438,22 @@ const OrderSuccessTemplate: FC<OrderSuccessTemplateProps> = ({ id }) => {
                         <TableTr>
                           <TableTd>Discount</TableTd>
                           <TableTd className="text-right text-red-500">
-                            -
-                            {formatPrice(
-                              order.discountTotal -
-                                (order?.metadata?.rewardPointValue || 0)
-                            )}
+                            -{formatPrice(order.discountTotal)}
                           </TableTd>
                         </TableTr>
-                      ) : (
-                        ""
-                      )}
-                      {order?.metadata?.appliedRewardPoints &&
-                      order.metadata.appliedRewardPoints > 0 ? (
+                      ) : null}
+                      {order?.taxTotal && order.taxTotal > 0 ? (
                         <TableTr>
-                          <TableTd>
-                            Reward Points ({order.metadata.appliedRewardPoints})
-                          </TableTd>
-                          <TableTd className="text-right text-red-500">
-                            -
-                            {order.metadata.rewardPointValue
-                              ? formatPrice(order.metadata.rewardPointValue)
-                              : ""}
+                          <TableTd>Tax</TableTd>
+                          <TableTd className="text-right">
+                            {formatPrice(order.taxTotal)}
                           </TableTd>
                         </TableTr>
-                      ) : (
-                        ""
-                      )}
-                      {/* <TableTr>
-                        <TableTd>Tax</TableTd>
-                        <TableTd className='text-right'>
-                          {formatPrice(order?.taxTotal || 0)}
-                        </TableTd>
-                      </TableTr> */}
+                      ) : null}
                       <TableTr>
                         <TableTd className="font-bold">Order Total</TableTd>
                         <TableTd className="text-right font-bold">
-                          {order?.total
-                            ? formatPrice(order.total)
-                            : formatPrice(0)}
+                          {formatPrice(order?.grandTotal ?? 0)}
                         </TableTd>
                       </TableTr>
                     </TableTbody>

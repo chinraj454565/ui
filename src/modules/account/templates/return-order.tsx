@@ -25,15 +25,22 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
     useReturnSettings();
   const { data: existingReturn, isLoading: isReturnLoading } =
     useReturnByOrderId(orderId);
+  const {
+    vendors,
+    anyReturnable,
+    firstIneligibleReason,
+    isLoading: isEligibilityLoading,
+  } = useReturnEligibility(orderId);
 
   const order = orderResponse?.data?.data;
+  const returnableVendor = vendors.find((v) => v.returnable);
 
-  const { eligibilityError, isEligible } = useReturnEligibility({
-    order: order || undefined,
-    returnSettings,
-  });
-
-  if (isOrderLoading || isSettingsLoading || isReturnLoading) {
+  if (
+    isOrderLoading ||
+    isSettingsLoading ||
+    isReturnLoading ||
+    isEligibilityLoading
+  ) {
     return (
       <div className="space-y-4">
         <Skeleton height={40} />
@@ -69,6 +76,10 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
     },
   ];
 
+  // Returns globally disabled by admin, or none of this order's sub-orders
+  // are currently returnable → show why (server-supplied reason code).
+  const returnsDisabled = !returnSettings?.enabled;
+
   return (
     <div className="pb-8">
       <Breadcrumbs className="my-5">
@@ -95,7 +106,7 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
         <h1 className="text-2xl font-bold">Return Order</h1>
       </div>
 
-      {/* Show existing return request if it exists */}
+      {/* Show existing return request if one already exists */}
       {existingReturn && (
         <>
           <OrderCard
@@ -111,22 +122,26 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
         </>
       )}
 
-      {/* Show return form only if no existing return and eligible */}
+      {/* Otherwise, show the return form when eligible */}
       {!existingReturn && (
         <>
-          {eligibilityError && (
-            <Alert
-              color="pink"
-              title="Not Eligible for Return"
-              className="mb-6"
-            >
-              {eligibilityError}
+          {(returnsDisabled || !anyReturnable || !returnableVendor) && (
+            <Alert color="pink" title="Not Eligible for Return" className="mb-6">
+              {returnsDisabled
+                ? "Returns are currently disabled."
+                : firstIneligibleReason
+                  ? `This order is not currently returnable (${firstIneligibleReason}).`
+                  : "This order is not currently returnable."}
             </Alert>
           )}
 
-          {isEligible && (
+          {!returnsDisabled && anyReturnable && returnableVendor && (
             <>
-              <ReturnOrderInfo order={order} returnSettings={returnSettings} />
+              <ReturnOrderInfo
+                order={order}
+                windowExpiresAt={returnableVendor.windowExpiresAt}
+                policyText={returnableVendor.policyText}
+              />
 
               <OrderCard
                 single
@@ -137,7 +152,7 @@ const ReturnOrderTemplate: FC<ReturnOrderTemplateProps> = ({ orderId }) => {
                 showPaymentStatus={false}
               />
 
-              <ReturnOrderForm order={order} returnSettings={returnSettings} />
+              <ReturnOrderForm order={order} vendor={returnableVendor} />
             </>
           )}
         </>

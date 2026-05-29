@@ -1,77 +1,86 @@
-import { useCallback, useEffect, useState } from "react";
-import { IOrder, OrderStatus } from "@/modules/types/order";
-import { IReturnSettings } from "@/modules/types/order";
-import dayjs from "dayjs";
-import { ReturnEligibility } from "./types";
+import { returnOrderClient } from "@/api/clients/ReturnOrderClient";
+import {
+  ReturnEligibilityResponse,
+  ReturnEligibilityVendor,
+} from "@/modules/types/order";
+import { useQuery } from "@tanstack/react-query";
+import { useMemo } from "react";
 
-interface UseReturnEligibilityProps {
-  order?: IOrder;
-  returnSettings?: IReturnSettings;
-}
+/**
+ * GET /store/orders/:id/returns/eligibility
+ *
+ * Per-sub-order eligibility. The pre-migration hook did client-side date
+ * math against the global "return window" setting; that's no longer how
+ * the contract works — eligibility, the return window, and the allowed
+ * reason codes are vendor-specific and computed server-side.
+ *
+ * Convenience selectors:
+ *   - `vendors`            — raw per-sub-order rows (one entry per
+ *                            `orderVendorId`)
+ *   - `anyReturnable`      — true if at least one sub-order is currently
+ *                            returnable
+ *   - `findVendor(id)`     — eligibility for a specific sub-order
+ *   - `firstIneligible`    — first non-returnable row (or undefined)
+ *   - `firstIneligibleReason` — its stable reason code, surfaced to the
+ *                            UI as the "why is the return button greyed
+ *                            out" message
+ */
+export const useReturnEligibility = (
+  orderId: string | undefined,
+  options: { enabled?: boolean } = {},
+) => {
+  const enabled = (options.enabled ?? true) && !!orderId;
 
-export const useReturnEligibility = ({
-  order,
-  returnSettings,
-}: UseReturnEligibilityProps) => {
-  const [eligibilityError, setEligibilityError] = useState<string | null>(null);
+  const query = useQuery({
+    queryKey: ["return-eligibility", orderId],
+    queryFn: async () => {
+      const response = await returnOrderClient.getEligibility(orderId as string);
+      return response.data.data as ReturnEligibilityResponse;
+    },
+    enabled,
+  });
 
-  const checkEligibility = useCallback((): ReturnEligibility => {
-    if (!returnSettings?.enabled) {
-      return { eligible: false, reason: "Returns are currently disabled" };
-    }
+  const vendors: ReturnEligibilityVendor[] = query.data?.vendors ?? [];
+  const anyReturnable = vendors.some((v) => v.returnable);
+  const firstIneligible = vendors.find((v) => !v.returnable);
 
-    if (!order) {
-      return { eligible: false, reason: "Order not found" };
-    }
-
-    if (
-      order.status !== OrderStatus.COMPLETED &&
-      order.status !== OrderStatus.DELIVERED
-    ) {
-      return {
-        eligible: false,
-        reason: "Only completed or delivered orders can be returned",
-      };
-    }
-
-    const referenceDate =
-      returnSettings.allowReturnDaysFrom === "delivery_date"
-        ? order.deliveredAt
-        : order.paidAt || order.createdAt;
-
-    if (!referenceDate) {
-      return { eligible: false, reason: "Reference date not available" };
-    }
-
-    const daysSinceReference = dayjs().diff(dayjs(referenceDate), "day");
-    if (daysSinceReference > returnSettings.allowReturnDays) {
-      return {
-        eligible: false,
-        reason: `Return window has expired. Returns are allowed within ${returnSettings.allowReturnDays} days`,
-      };
-    }
-
-    return { eligible: true };
-  }, [order, returnSettings]);
-
-  useEffect(() => {
-    if (order && returnSettings) {
-      const eligibility = checkEligibility();
-      if (!eligibility.eligible) {
-        setEligibilityError(
-          eligibility.reason || "Order is not eligible for return",
-        );
-      } else {
-        setEligibilityError(null);
-      }
-    } else {
-      setEligibilityError(null);
-    }
-  }, [order, returnSettings, checkEligibility]);
+  const findVendor = useMemo(
+    () => (orderVendorId: string) =>
+      vendors.find((v) => v.orderVendorId === orderVendorId),
+    [vendors],
+  );
 
   return {
-    eligibilityError,
-    checkEligibility,
-    isEligible: !eligibilityError,
+    ...query,
+    vendors,
+    anyReturnable,
+    findVendor,
+    firstIneligible,
+    firstIneligibleReason: firstIneligible?.reason ?? null,
   };
 };
+
+/* -------------------------------------------------------------- *
+ * Legacy implementation (pre-migration).                          *
+ *                                                                 *
+ * The old hook compared `dayjs().diff(referenceDate)` against a    *
+ * global `IReturnSettings.allowReturnDays`. With the new contract  *
+ * the server already knows window expiry + eligible reasons       *
+ * per-vendor, so the client doesn't reproduce that math. Kept     *
+ * commented as a migration aid.                                   *
+ * -------------------------------------------------------------- */
+
+// import { IOrder, IReturnSettings, OrderStatus } from "@/modules/types/order";
+// import dayjs from "dayjs";
+//
+// interface UseReturnEligibilityPropsLegacy {
+//   order?: IOrder;
+//   returnSettings?: IReturnSettings;
+// }
+//
+// export const useReturnEligibilityLegacy = ({
+//   order,
+//   returnSettings,
+// }: UseReturnEligibilityPropsLegacy) => {
+//   /* client-side date math against returnSettings.allowReturnDays */
+// };

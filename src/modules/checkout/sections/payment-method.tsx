@@ -19,7 +19,12 @@ import { useIsRewardRedeemingModuleEnabled } from "../hooks/use-reward-module-se
 
 type PaymentMethodType = ICart["paymentMethod"];
 
-// Payment method configurations with display information
+// Payment method configurations with display information.
+//
+// Keys must match the method codes returned by
+// GET /store/checkout/payment-providers (flattened by
+// `usePaymentMethods` from `providers[].methods[].code`, with the
+// provider code used as a fallback for single-method providers).
 const PAYMENT_METHOD_CONFIGS: Record<
   string,
   {
@@ -48,6 +53,19 @@ const PAYMENT_METHOD_CONFIGS: Record<
       />
     ),
     description: "All payment methods UPI, Cards, Net Banking & more.",
+  },
+  razorpay: {
+    label: "Razorpay",
+    description: "Pay securely with UPI, Cards, Net Banking, Wallets & more.",
+  },
+  cod: {
+    label: "Cash on Delivery",
+    description: "Pay with cash when your order is delivered.",
+  },
+  "bank-transfer": {
+    label: "Bank Transfer",
+    description:
+      "Pay by direct bank transfer. We'll share account details on the next screen.",
   },
 };
 

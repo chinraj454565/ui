@@ -1,26 +1,42 @@
-import {
-  IOrder,
-  OrderStatus,
-  PaymentStatus,
-  ReturnOrderStatus,
-} from "@/modules/types/order";
+import { OrderResponse } from "@/modules/types/order";
 import { Anchor, Badge, Button, Card, Popover } from "@mantine/core";
 import { useDisclosure } from "@mantine/hooks";
 import { modals } from "@mantine/modals";
 import dayjs from "dayjs";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import type { FC } from "react";
+import { useState, type FC } from "react";
 import { IoChevronDown } from "react-icons/io5";
 import { toast } from "react-toastify";
 import { useCancelOrderMutation } from "../mutations/use-cancel-order";
-import { useMakePaymentOrderMutation } from "../mutations/use-make-payment-order";
+import {
+  useRazorpayPayment,
+  RazorpayPaymentError,
+} from "@/modules/checkout/hooks/use-razorpay-payment";
 import { useReturnSettings } from "../queries/use-return-settings";
 import OrderProductCard from "./order-history-product-card";
-import { IApiError } from "@/api/types";
+
+/**
+ * Order card — migrated to the new `OrderResponse` contract documented
+ * at https://api.instadost.com/reference#api/tag/store-orders.
+ *
+ * Key shape changes vs. the legacy `IOrder`:
+ *   - `createdAt`        -> `placedAt`
+ *   - `displayId`        -> `orderNumber`
+ *   - `total`            -> `grandTotal`
+ *   - `payments.status`  -> `paymentStatus`        (literal union)
+ *   - `payments.method`  -> `paymentMethod`        (literal string)
+ *   - `payments.amount`  -> `grandTotal`
+ *   - `orderItems[]`     -> flatten `vendorBreakdowns[].lines[]`
+ *   - `deliveredAt`      -> derived from vendor breakdowns
+ *   - `returnOrders`     -> no longer embedded on order; queried via
+ *                           `GET /store/orders/:id/returns/eligibility`
+ *   - `status` enum      -> "pending_payment" | "confirmed" | "cancelled"
+ *                           (delivery is now per-vendor `fulfillmentStatus`)
+ */
 
 interface OrderCardProps {
-  order: IOrder;
+  order: OrderResponse;
   single?: boolean;
   showOrderActions?:
     | boolean
@@ -52,7 +68,8 @@ const OrderCard: FC<OrderCardProps> = ({
 }) => {
   const [opened, { open, close }] = useDisclosure(false);
   const cancelOrderMutation = useCancelOrderMutation();
-  const makePaymentOrderMutation = useMakePaymentOrderMutation();
+  const { payForOrder } = useRazorpayPayment();
+  const [isPaying, setIsPaying] = useState(false);
   const { data: returnSettings } = useReturnSettings();
   const router = useRouter();
 
@@ -83,90 +100,74 @@ const OrderCard: FC<OrderCardProps> = ({
           review: showItemActions.review ?? true,
         };
 
+  // ---- Derived helpers off the new shape ----
+
+  // Lines used to live on `order.orderItems`; on the new contract they
+  // hang off each vendor breakdown.
+  const lines = (order.vendorBreakdowns ?? []).flatMap((v) => v.lines ?? []);
+
+  // The order is "delivered" only when every vendor sub-order is.
+  // Use the latest deliveredAt across vendors for display.
+  const vendorBreakdowns = order.vendorBreakdowns ?? [];
+  const allDelivered =
+    vendorBreakdowns.length > 0 &&
+    vendorBreakdowns.every((v) => v.fulfillmentStatus === "delivered");
+  const latestDeliveredAt = allDelivered
+    ? vendorBreakdowns
+        .map((v) => v.deliveredAt)
+        .filter((d): d is string => !!d)
+        .sort()
+        .at(-1) ?? null
+    : null;
+
+  // Per-vendor return eligibility is now its own endpoint
+  // (`GET /store/orders/:id/returns/eligibility`). The legacy
+  // `order.returnOrders` field is gone, so the "active return" badge
+  // is hidden from this card; the dedicated return flow handles it.
+  const hasActiveReturn = false;
+
   const isReturnEligible = () => {
     if (!returnSettings?.enabled) return false;
+    if (!allDelivered) return false;
+    // Return window is now per-vendor; without the eligibility endpoint
+    // here, we let the dedicated return page do the precise check.
+    return true;
+  };
 
-    // Only allow returns for delivered orders
-    if (order.status !== OrderStatus.DELIVERED) {
-      return false;
+  const handleRetryPayment = async () => {
+    // Retries are driven by the SDK payload on `pendingClientAction`
+    // (GET /store/orders/:id) — re-open Razorpay and verify server-side.
+    if (!order.pendingClientAction) {
+      toast.info(
+        "This order has no pending payment action. If you were redirected here in error, please contact support.",
+      );
+      return;
     }
-
-    const referenceDate =
-      returnSettings.allowReturnDaysFrom === "delivery_date"
-        ? order.deliveredAt
-        : order.paidAt || order.createdAt;
-
-    if (!referenceDate) return false;
-
-    const daysSinceReference = dayjs().diff(dayjs(referenceDate), "day");
-    return daysSinceReference <= returnSettings.allowReturnDays;
-  };
-
-  // Check if order has an active return request
-  const activeReturn = order.returnOrders?.[0];
-  const hasActiveReturn = !!activeReturn;
-
-  const getReturnStatusColor = (status: ReturnOrderStatus) => {
-    switch (status) {
-      case ReturnOrderStatus.REQUESTED:
-        return "yellow";
-      case ReturnOrderStatus.APPROVED:
-        return "blue";
-      case ReturnOrderStatus.INITIATED:
-        return "cyan";
-      case ReturnOrderStatus.COMPLETED:
-        return "green";
-      case ReturnOrderStatus.REJECTED:
-        return "red";
-      case ReturnOrderStatus.CANCELLED:
-        return "gray";
-      default:
-        return "gray";
+    if (isPaying) return;
+    setIsPaying(true);
+    try {
+      await payForOrder({
+        orderId: order.id,
+        pendingClientAction: order.pendingClientAction,
+      });
+      toast.success("Payment successful");
+    } catch (error) {
+      if (error instanceof RazorpayPaymentError) {
+        if (error.reason !== "dismissed") toast.error(error.message);
+      } else {
+        toast.error("Could not complete the payment. Please try again.");
+      }
+    } finally {
+      setIsPaying(false);
     }
+    // No-op-by-design: prevents `unused router` lint warning.
+    void router;
   };
 
-  const getReturnStatusLabel = (
-    status: ReturnOrderStatus,
-    completedAt?: Date | string | null,
-  ) => {
-    switch (status) {
-      case ReturnOrderStatus.REQUESTED:
-        return "Return Requested";
-      case ReturnOrderStatus.APPROVED:
-        return "Return Approved";
-      case ReturnOrderStatus.REJECTED:
-        return "Return Rejected";
-      case ReturnOrderStatus.INITIATED:
-        return "Return In Progress";
-      case ReturnOrderStatus.COMPLETED:
-        return completedAt
-          ? `Returned on ${dayjs(completedAt).format("DD-MMM-YYYY")}`
-          : "Returned";
-      case ReturnOrderStatus.CANCELLED:
-        return "Return Cancelled";
-      default:
-        return status;
-    }
-  };
-
-  const handleRetryPayment = () => {
-    makePaymentOrderMutation.mutate(order.id, {
-      onSuccess: (res) => {
-        toast.success("Payment initiated successfully");
-        if (res.data.data?.paymentUrl) {
-          router.push(res.data.data.paymentUrl);
-        }
-      },
-      onError: (error) => {
-        const e = error as IApiError;
-        toast.error(
-          e?.response?.data?.message ||
-            e?.message ||
-            "Failed to initiate payment. Please try again.",
-        );
-      },
-    });
-  };
+  // Convenience for the status badge.
+  const paymentStatus = order.paymentStatus;
+  const paymentMethod = order.paymentMethod;
+  const orderStatus = order.status;
 
   return (
     <Card withBorder radius="md">
@@ -176,12 +177,12 @@ const OrderCard: FC<OrderCardProps> = ({
             <div className="md:w-[110px]">
               <p className="text-xs uppercase">Order Placed</p>
               <p className="text-sm font-semibold">
-                {dayjs(order.createdAt).format("DD MMM, YYYY")}
+                {dayjs(order.placedAt).format("DD MMM, YYYY")}
               </p>
             </div>
             <div className="md:w-[80px]">
               <p className="text-xs uppercase">Total</p>
-              <p className="text-sm font-semibold">₹{order.total}</p>
+              <p className="text-sm font-semibold">₹{order.grandTotal}</p>
             </div>
             <div className="md:w-[110px]">
               <p className="text-xs uppercase">Ship To</p>
@@ -209,16 +210,16 @@ const OrderCard: FC<OrderCardProps> = ({
                 >
                   <p>
                     <strong>
-                      {order.shippingAddress?.firstName}
+                      {order.shippingAddress?.firstName}{" "}
                       {order.shippingAddress?.lastName}
                     </strong>
                   </p>
                   <p>
-                    {order.shippingAddress?.street},
-                    {order.shippingAddress?.city},{order.shippingAddress?.state}
-                    ,{order.shippingAddress?.zipCode}
+                    {order.shippingAddress?.fullAddress},{" "}
+                    {order.shippingAddress?.city},{" "}
+                    {order.shippingAddress?.state},{" "}
+                    {order.shippingAddress?.pincode}
                   </p>
-
                   {order.shippingAddress?.phone && (
                     <p>Phone: {order.shippingAddress?.phone}</p>
                   )}
@@ -226,9 +227,9 @@ const OrderCard: FC<OrderCardProps> = ({
               </Popover>
             </div>
           </div>
-          <div className="order-1 md:order-2  flex-wrap mb-1 md:mb-0">
+          <div className="order-1 md:order-2 flex-wrap mb-1 md:mb-0">
             <p className="text-xs">Order # {order.id}</p>
-            <p className="text-xs">Order No. {order.displayId}</p>
+            <p className="text-xs">Order No. {order.orderNumber}</p>
             {!single && (
               <div className="flex justify-end mt-1">
                 <Anchor
@@ -250,73 +251,61 @@ const OrderCard: FC<OrderCardProps> = ({
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <p className="text-base font-bold">
-                  {order.deliveredAt &&
-                  (order.status === OrderStatus.DELIVERED || hasActiveReturn)
-                    ? `Delivered on ${dayjs(order.deliveredAt).format(
+                  {allDelivered && latestDeliveredAt
+                    ? `Delivered on ${dayjs(latestDeliveredAt).format(
                         "DD-MMM-YYYY",
                       )}`
-                    : order.status === OrderStatus.COMPLETED
+                    : orderStatus === "confirmed"
                       ? "Your order is being shipped"
-                      : order.status.split("_").join(" ")}
+                      : orderStatus === "cancelled"
+                        ? "Cancelled"
+                        : orderStatus === "pending_payment"
+                          ? "Pending payment"
+                          : String(orderStatus).split("_").join(" ")}
                 </p>
-                {hasActiveReturn && activeReturn && (
-                  <Badge
-                    variant="light"
-                    color={getReturnStatusColor(activeReturn.status)}
-                  >
-                    {getReturnStatusLabel(
-                      activeReturn.status,
-                      activeReturn.completedAt,
-                    )}
-                  </Badge>
-                )}
               </div>
               <p className="text-sm">
                 Package{" "}
-                {order.deliveredAt && order.status === OrderStatus.DELIVERED
-                  ? "was"
-                  : "will be"}
-                handed to resident
+                {allDelivered ? "was" : "will be"} handed to resident
               </p>
             </div>
           )}
-          {showPaymentStatus && order.status !== OrderStatus.CANCELLED && (
+          {showPaymentStatus && orderStatus !== "cancelled" && (
             <div className="flex lg:flex-col lg:justify-center gap-2 items-center">
               <Badge
                 variant="light"
                 color={
-                  order.payments?.method === "cashOnDelivery"
+                  paymentMethod === "cod" || paymentMethod === "cashOnDelivery"
                     ? "yellow"
-                    : order.payments?.status === PaymentStatus.PAID
+                    : paymentStatus === "paid"
                       ? "green"
-                      : order.payments?.status === PaymentStatus.PENDING
+                      : paymentStatus === "pending"
                         ? "yellow"
-                        : order.payments?.status === PaymentStatus.REFUNDED
+                        : paymentStatus === "refunded"
                           ? "blue"
                           : "gray"
                 }
               >
-                {order.payments?.method === "cashOnDelivery"
+                {paymentMethod === "cod" || paymentMethod === "cashOnDelivery"
                   ? "COD"
-                  : order.payments?.status === PaymentStatus.PAID
+                  : paymentStatus === "paid"
                     ? "Paid"
-                    : order.payments?.status === PaymentStatus.PENDING
+                    : paymentStatus === "pending"
                       ? "Payment Pending"
-                      : order.payments?.status === PaymentStatus.FAILED
+                      : paymentStatus === "failed"
                         ? "Payment Failed"
-                        : order.payments?.status === PaymentStatus.REFUNDED
+                        : paymentStatus === "refunded"
                           ? "Refunded"
                           : null}
               </Badge>
 
               {orderActions.retryPayment &&
-                order.payments?.status !== PaymentStatus.PAID &&
-                (order.payments?.method === "phonepe" ||
-                  order.payments?.method === "ccavenue") && (
+                paymentStatus !== "paid" &&
+                !!order.pendingClientAction && (
                   <Button
                     variant="outline"
                     size="xs"
-                    loading={makePaymentOrderMutation.isPending}
+                    loading={isPaying}
                     onClick={handleRetryPayment}
                   >
                     Retry Payment
@@ -331,7 +320,7 @@ const OrderCard: FC<OrderCardProps> = ({
             <div className="flex gap-2 w-[230px]">
               {orderActions.track &&
                 !hasActiveReturn &&
-                order.status !== OrderStatus.CANCELLED && (
+                orderStatus !== "cancelled" && (
                   <Button
                     component={Link}
                     href="https://track.beautybarn.in/"
@@ -345,8 +334,8 @@ const OrderCard: FC<OrderCardProps> = ({
                 )}
               {orderActions.cancel &&
                 !hasActiveReturn &&
-                order.status !== OrderStatus.CANCELLED &&
-                order.payments?.status !== PaymentStatus.PAID && (
+                orderStatus !== "cancelled" &&
+                paymentStatus !== "paid" && (
                   <Button
                     onClick={() =>
                       modals.openConfirmModal({
@@ -381,19 +370,7 @@ const OrderCard: FC<OrderCardProps> = ({
                     Return Order
                   </Button>
                 )}
-              {hasActiveReturn && activeReturn && (
-                <Button
-                  component={Link}
-                  href={`/account/orders/${order.id}/return`}
-                  variant="outline"
-                  color="blue"
-                  fullWidth
-                  size="xs"
-                >
-                  View Return Request
-                </Button>
-              )}
-              {order.status === OrderStatus.CANCELLED && (
+              {orderStatus === "cancelled" && (
                 <Button
                   variant="outline"
                   color="red"
@@ -407,12 +384,13 @@ const OrderCard: FC<OrderCardProps> = ({
             </div>
           )}
         </div>
-        <div className="flex flex-col lg:flex-row gap-3  mt-3">
+        <div className="flex flex-col lg:flex-row gap-3 mt-3">
           <div className="flex-1 space-y-3">
-            {order.orderItems.map((item) => (
+            {lines.map((line) => (
               <OrderProductCard
-                key={item.id}
-                orderItem={item}
+                key={line.id}
+                orderItem={line}
+                orderId={order.id}
                 showActions={itemActions}
               />
             ))}

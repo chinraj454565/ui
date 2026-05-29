@@ -19,7 +19,7 @@ const emptyCart: ICart = {
   platform: "WEB",
   version: 0,
   bags: [],
-  cartTotals: { subtotal: 0, discountTotal: 0, total: 0 },
+  cartTotals: { subtotal: 0, discountTotal: 0, shippingTotal: 0, total: 0 },
   appliedCoupons: [],
   pendingGifts: [],
   lastActivityAt: new Date().toISOString(),
@@ -131,6 +131,13 @@ const hydrateCart = (raw: any): ICart => {
     },
   }));
 
+  // The new API uses `deliveryAddress(Id)`; legacy consumers read
+  // `shippingAddress(Id)`. Alias here so every caller keeps working
+  // without changes.
+  const shippingAddressId =
+    data.shippingAddressId ?? data.deliveryAddressId ?? null;
+  const shippingAddress = data.shippingAddress ?? data.deliveryAddress ?? null;
+
   return {
     ...emptyCart,
     ...data,
@@ -142,7 +149,9 @@ const hydrateCart = (raw: any): ICart => {
     // Legacy fields
     lineItems,
     cartDiscounts,
-    shippingTotal: 0,
+    shippingAddressId,
+    shippingAddress,
+    shippingTotal: data.cartTotals?.shippingTotal ?? 0,
     rawDiscountTotal: data.cartTotals?.discountTotal ?? 0,
     itemTaxTotal: 0,
     shippingTaxTotal: 0,
@@ -152,7 +161,7 @@ const hydrateCart = (raw: any): ICart => {
     rewardPointsApplied: 0,
     rewardPointValue: 0,
     shippingMethods: [],
-    paymentMethod: null,
+    paymentMethod: data.paymentMethod ?? null,
   };
 };
 

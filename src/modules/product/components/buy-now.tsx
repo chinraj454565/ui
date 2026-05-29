@@ -1,4 +1,4 @@
-import { OrderClient } from "@/api/clients/OrderClient"
+import { api } from "@/api"
 import { FC, useState } from "react"
 import { useMutation } from "@tanstack/react-query"
 import { Button } from "@mantine/core"
@@ -20,9 +20,17 @@ const BuyNow: FC<BuyNowProps> = ({ handler, size = "lg", className }) => {
   const [cartId, setCartId] = useState<string | null>(null)
 
   const { mutate: buyNow, isPending } = useMutation({
-    mutationFn: () => new OrderClient().buyNow(handler),
+    // The dedicated `buyNow` endpoint was removed in the order migration.
+    // Until the single-product quick-buy flow is rebuilt on
+    // POST /store/cart + /store/checkout/place-order, open the modal
+    // against the customer's active cart. `handler` is retained for that
+    // future rework.
+    mutationFn: async () => {
+      void handler
+      return api.cart.mine()
+    },
     onSuccess: (data) => {
-      const cartId = data?.data?.data?.id
+      const cartId = data?.data?.data?.cartId
       if (cartId) {
         setCartId(cartId)
         setModalOpened(true)

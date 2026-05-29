@@ -1,13 +1,12 @@
 "use client";
 
-import { IReturnOrder } from "@/modules/types/order";
+import { ReturnResponse } from "@/modules/types/order";
 import {
   Alert,
   Badge,
   Button,
   Card,
   Group,
-  Image,
   Modal,
   Stack,
   Text,
@@ -18,22 +17,26 @@ import { useCancelReturnRequest } from "../mutations/use-cancel-return-request";
 import OImage from "@/modules/common/components/o-image";
 
 interface ReturnRequestDetailsProps {
-  returnRequest: IReturnOrder;
+  returnRequest: ReturnResponse;
 }
 
 const getStatusColor = (status: string) => {
   switch (status) {
-    case "REQUESTED":
+    case "requested":
       return "blue";
-    case "APPROVED":
+    case "approved":
       return "green";
-    case "REJECTED":
-      return "red";
-    case "INITIATED":
+    case "picked_up":
       return "cyan";
-    case "COMPLETED":
+    case "received":
+      return "indigo";
+    case "qc_passed":
+    case "refunded":
       return "teal";
-    case "CANCELLED":
+    case "qc_failed":
+    case "rejected":
+      return "red";
+    case "cancelled":
       return "gray";
     default:
       return "gray";
@@ -42,17 +45,23 @@ const getStatusColor = (status: string) => {
 
 const getStatusLabel = (status: string) => {
   switch (status) {
-    case "REQUESTED":
+    case "requested":
       return "Pending Approval";
-    case "APPROVED":
+    case "approved":
       return "Approved";
-    case "REJECTED":
+    case "picked_up":
+      return "Picked Up";
+    case "received":
+      return "Received";
+    case "qc_passed":
+      return "Quality Check Passed";
+    case "qc_failed":
+      return "Quality Check Failed";
+    case "refunded":
+      return "Refunded";
+    case "rejected":
       return "Rejected";
-    case "INITIATED":
-      return "In Progress";
-    case "COMPLETED":
-      return "Returned";
-    case "CANCELLED":
+    case "cancelled":
       return "Cancelled";
     default:
       return status;
@@ -77,12 +86,23 @@ export const ReturnRequestDetails: FC<ReturnRequestDetailsProps> = ({
       labels: { confirm: "Yes, Cancel Request", cancel: "No, Keep It" },
       confirmProps: { color: "red" },
       onConfirm: () => {
-        cancelMutation.mutate({ id: returnRequest.id });
+        cancelMutation.mutate({
+          orderId: returnRequest.orderId,
+          returnId: returnRequest.id,
+        });
       },
     });
   };
 
-  const canCancel = returnRequest.status === "REQUESTED";
+  // The API allows withdrawal only until the courier confirms pickup.
+  const canCancel =
+    !returnRequest.pickedUpAt &&
+    (returnRequest.status === "requested" ||
+      returnRequest.status === "approved");
+
+  const photoUrls = (returnRequest.photos ?? [])
+    .map((p) => p.url)
+    .filter((url): url is string => !!url);
 
   return (
     <Card withBorder shadow="sm" p="lg" radius="md" className="mt-6">
@@ -93,7 +113,7 @@ export const ReturnRequestDetails: FC<ReturnRequestDetailsProps> = ({
               Return Request Details
             </Text>
             <Text size="sm" c="dimmed">
-              Request ID: {returnRequest.id}
+              Request #: {returnRequest.returnNumber}
             </Text>
           </div>
           <Badge size="lg" color={getStatusColor(returnRequest.status)}>
@@ -101,41 +121,41 @@ export const ReturnRequestDetails: FC<ReturnRequestDetailsProps> = ({
           </Badge>
         </Group>
 
-        {returnRequest.status === "REQUESTED" && (
+        {returnRequest.status === "requested" && (
           <Alert color="blue" title="Pending Review">
             Your return request is being reviewed. We&apos;ll notify you once
             it&apos;s approved or if we need more information.
           </Alert>
         )}
 
-        {returnRequest.status === "APPROVED" && (
+        {returnRequest.status === "approved" && (
           <Alert color="green" title="Return Approved">
             Your return request has been approved. Please follow the
             instructions sent to your email.
           </Alert>
         )}
 
-        {returnRequest.status === "COMPLETED" && (
-          <Alert color="teal" title="Return Completed">
-            Your return has been processed successfully
-            {returnRequest.completedAt && (
-              <> on {new Date(returnRequest.completedAt).toLocaleDateString("en-IN", {
-                day: "numeric",
-                month: "short",
-                year: "numeric",
-              })}</>
-            )}.
-            {returnRequest.refundedAt ? (
-              <> Your refund has been processed.</>
-            ) : (
-              <> Your refund is being processed.</>
+        {returnRequest.status === "refunded" && (
+          <Alert color="teal" title="Refund Processed">
+            Your return has been processed and your refund has been issued
+            {returnRequest.refundedAt && (
+              <>
+                {" "}
+                on{" "}
+                {new Date(returnRequest.refundedAt).toLocaleDateString("en-IN", {
+                  day: "numeric",
+                  month: "short",
+                  year: "numeric",
+                })}
+              </>
             )}
+            .
           </Alert>
         )}
 
-        {returnRequest.status === "REJECTED" && returnRequest.adminComments && (
+        {returnRequest.status === "rejected" && returnRequest.rejectionReason && (
           <Alert color="red" title="Return Rejected">
-            {returnRequest.adminComments}
+            {returnRequest.rejectionReason}
           </Alert>
         )}
 
@@ -143,37 +163,31 @@ export const ReturnRequestDetails: FC<ReturnRequestDetailsProps> = ({
           <Text size="sm" fw={500} mb="xs">
             Reason for Return
           </Text>
-          <Text size="sm">{returnRequest.reason}</Text>
+          <Text size="sm">{returnRequest.reasonCode}</Text>
         </div>
 
-        {returnRequest.comments && (
+        {returnRequest.reasonNotes && (
           <div>
             <Text size="sm" fw={500} mb="xs">
               Additional Comments
             </Text>
-            <Text size="sm">{returnRequest.comments}</Text>
+            <Text size="sm">{returnRequest.reasonNotes}</Text>
           </div>
         )}
 
-        {returnRequest.attachments && returnRequest.attachments.length > 0 && (
+        {photoUrls.length > 0 && (
           <div>
             <Text size="sm" fw={500} mb="xs">
               Attachments
             </Text>
             <Group gap="md">
-              {returnRequest.attachments.map((attachment, index) => (
-                <button
-                  onClick={() => setSelectedImage(attachment.url)}
-                  key={attachment.id || index}
-                >
+              {photoUrls.map((url, index) => (
+                <button onClick={() => setSelectedImage(url)} key={url}>
                   <OImage
-                    src={attachment.url}
+                    src={url}
                     alt={`Return attachment ${index + 1}`}
                     width={100}
                     height={100}
-                    // radius="md"
-                    // style={{ cursor: "pointer", objectFit: "cover" }}
-                    // onClick={() => setSelectedImage(attachment.url)}
                   />
                 </button>
               ))}
@@ -195,7 +209,6 @@ export const ReturnRequestDetails: FC<ReturnRequestDetailsProps> = ({
         )}
       </Stack>
 
-      {/* Image Preview Modal */}
       <Modal
         opened={!!selectedImage}
         onClose={() => setSelectedImage(null)}
@@ -209,7 +222,6 @@ export const ReturnRequestDetails: FC<ReturnRequestDetailsProps> = ({
             width={1000}
             height={1000}
             className="w-full h-auto"
-            // style={{ width: "100%", height: "auto" }}
           />
         )}
       </Modal>

@@ -10,42 +10,45 @@ interface TabsPageProps {
   tab?: string;
 }
 
+/**
+ * Tabs map to the new `OrderStatus` literal union:
+ *   - "orders"      => no status filter (all orders)
+ *   - "not_shipped" => "confirmed"      (placed, not yet delivered)
+ *   - "cancelled"   => "cancelled"
+ *   - "returns"     => returns live on a separate endpoint; the tab is
+ *                      retained but doesn't filter the orders list.
+ *
+ * The legacy `status=all|buy-again|not-shipped|returns` values are
+ * rejected by the new API validator with a 400.
+ */
 const TabsPage: FC<TabsPageProps> = ({ tab }) => {
-  const { ordersData } = useOrderProvider();
-  const [page, setPage] = useQueryState("page", {
-    shallow: true,
-    defaultValue: "1",
-  });
+  const { totalPages, page, setPage, setStatus } = useOrderProvider();
   const [currentTab, setCurrentTab] = useQueryState("tab", {
     shallow: true,
     defaultValue: tab ?? "orders",
   });
-  const [status, setStatus] = useQueryState("status", {
-    defaultValue: "all",
-  });
+
+  const handleTabChange = (value: string | null) => {
+    if (!value) return;
+    setCurrentTab(value);
+    if (value === "orders") {
+      setStatus("all");
+    } else if (value === "not_shipped") {
+      setStatus("confirmed");
+    } else if (value === "cancelled") {
+      setStatus("cancelled");
+    } else if (value === "returns") {
+      // Returns aren't a filterable order status — clear the filter so
+      // the list still shows; the returns workflow has its own page.
+      setStatus("all");
+    }
+  };
+
   return (
     <>
-      <Tabs
-        className="mt-5"
-        value={currentTab}
-        onChange={(value) => {
-          setCurrentTab(value);
-          if (value === "orders") {
-            setStatus("all");
-          } else if (value === "buy_again") {
-            setStatus("buy-again");
-          } else if (value === "not_shipped") {
-            setStatus("not-shipped");
-          } else if (value === "cancelled") {
-            setStatus("cancelled");
-          } else if (value === "returns") {
-            setStatus("returns");
-          }
-        }}
-      >
+      <Tabs className="mt-5" value={currentTab} onChange={handleTabChange}>
         <Tabs.List>
           <Tabs.Tab value="orders">Orders</Tabs.Tab>
-          {/* <Tabs.Tab value='buy_again'>Buy Again</Tabs.Tab> */}
           <Tabs.Tab value="not_shipped">Not Yet Shipped</Tabs.Tab>
           <Tabs.Tab value="cancelled">Cancelled Orders</Tabs.Tab>
           <Tabs.Tab value="returns">Return Orders</Tabs.Tab>
@@ -55,11 +58,9 @@ const TabsPage: FC<TabsPageProps> = ({ tab }) => {
 
       <Pagination
         className="mb-3 md:mb-0"
-        total={ordersData?.data?.meta?.lastPage ?? 0}
-        value={ordersData?.data?.meta?.currentPage ?? 1}
-        onChange={(page) => {
-          setPage(page.toString());
-        }}
+        total={totalPages}
+        value={page}
+        onChange={(p) => setPage(p)}
       />
     </>
   );

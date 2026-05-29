@@ -3,8 +3,10 @@ import { Button, Card, Skeleton } from "@mantine/core";
 import { modals } from "@mantine/modals";
 import Link from "next/link";
 import type { FC } from "react";
+import { useMemo } from "react";
 import { PiTrash } from "react-icons/pi";
 import { useCart } from "../providers/CartProvider";
+import { useCartLineProducts } from "../queries/use-cart-line-products";
 import { formatMoney } from "../utils/money";
 import CartProduct from "./cart-product";
 import CartProductLoader from "./cart-product-loader";
@@ -17,6 +19,13 @@ const StandardCart: FC<StandardCartProps> = () => {
   const { cart, isLoading, clearCart } = useCart();
   const bags = cart?.bags ?? [];
   const totalLines = bags.reduce((n, b) => n + b.lines.length, 0);
+
+  // Cart lines only carry productId/variantId; resolve each line's
+  // product via the shared hook so we can pass the title/thumbnail
+  // through to CartProduct (which renders graceful fallbacks when the
+  // product is still loading or missing).
+  const allLines = useMemo(() => bags.flatMap((b) => b.lines), [bags]);
+  const { productsById } = useCartLineProducts(allLines);
 
   const handleClearCart = () =>
     modals.openConfirmModal({
@@ -65,7 +74,11 @@ const StandardCart: FC<StandardCartProps> = () => {
               </div>
               <div className="divide-y">
                 {bag.lines.map((line) => (
-                  <CartProduct line={line} key={line.id} />
+                  <CartProduct
+                    line={line}
+                    product={productsById.get(line.productId)}
+                    key={line.id}
+                  />
                 ))}
               </div>
             </Card.Section>

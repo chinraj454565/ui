@@ -1,14 +1,12 @@
 "use client";
-import { api } from "@/api";
 import { IApiError } from "@/api/types/index";
-import { getInitialReferral } from "@/libs/referral-parser";
 import DiscountForm from "@/modules/cart/forms/discount-form";
 import { useCartManager } from "@/modules/cart/queries/use-cart-manager";
 import RewardPointsDisplay from "@/modules/common/components/reward-points-display";
 import { Card, Loader } from "@mantine/core";
-import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
-import { FC, useEffect, useState } from "react";
+import { FC, useEffect, useMemo, useState } from "react";
 import { toast } from "react-toastify";
 import CartSummary from "../components/cart-summary";
 import Delivery from "../sections/delivery";
@@ -21,6 +19,21 @@ import { PlaceOrder } from "../sections/place-order";
 import DeliveryMobile from "../sections/delivery-mobile";
 import { usePixel } from "@/modules/pixel/hooks/use-pixel";
 import { useUmami } from "@/modules/common/hooks/use-umami";
+import { usePlaceOrderMutation } from "../mutations/use-place-order";
+import type { PlaceOrderResult } from "../mutations/use-place-order";
+import {
+  useRazorpayPayment,
+  isRazorpayAction,
+  RazorpayPaymentError,
+} from "../hooks/use-razorpay-payment";
+import { usePaymentMethods } from "../hooks/use-payment-methods";
+import { EnabledPaymentProvider } from "@/modules/types/order";
+import { api } from "@/api";
+import {
+  readRestoreLines,
+  saveRestoreLines,
+  clearRestoreLines,
+} from "@/modules/cart/utils/restore-cart-lines";
 
 const CheckoutTemplate: FC = () => {
   const { cart, isLoading } = useCartManager();
@@ -60,21 +73,174 @@ const CheckoutTemplate: FC = () => {
       );
     }, [cart, trackStartedCheckout]);
 
-  const completeCartMutation = useMutation({
-    mutationFn: (cartId: string) =>
-      api.cart.completeCart(cartId, {
-        orderNote,
-        referral: getInitialReferral() || document.referrer || undefined,
-        userAgent: navigator.userAgent || undefined,
-        source: "website",
-      }),
-    onSuccess: (response) => {
-      toast.success("Order placed successfully");
-/* 🔹 UMAMI: PLACED ORDER (ADDED) */
-      const orderData = response?.data?.data;
-      if (orderData?.id) {
-        trackPlacedOrder(orderData.id, orderData.total ?? 0);
+  const placeOrderMutation = usePlaceOrderMutation();
+  const { payForOrder } = useRazorpayPayment();
+
+  // We need providers/methods to translate the cart's flat
+  // `paymentMethod` (e.g. "cod", "phonepe") into the provider+method pair
+  // required by POST /store/checkout/place-order.
+  const { data: paymentMethodsData } = usePaymentMethods("web");
+
+  const resolveProviderAndMethod = useMemo(() => {
+    return (
+      code: string | null | undefined,
+    ): { paymentProvider: string; paymentMethod: string } | null => {
+      if (!code) return null;
+      const providers: EnabledPaymentProvider[] =
+        paymentMethodsData?.data?.providers ?? [];
+
+      for (const p of providers) {
+        const matchedMethod = (p.methods ?? []).find(
+          (m) => m.code === code && m.enabled,
+        );
+        if (matchedMethod) {
+          return { paymentProvider: p.provider, paymentMethod: matchedMethod.code };
+        }
       }
+      // Single-method providers may surface as their provider code.
+      const providerMatch = providers.find((p) => p.provider === code);
+      if (providerMatch) {
+        const firstMethod = (providerMatch.methods ?? []).find((m) => m.enabled);
+        return {
+          paymentProvider: providerMatch.provider,
+          paymentMethod: firstMethod?.code ?? providerMatch.provider,
+        };
+      }
+      return null;
+    };
+  }, [paymentMethodsData?.data?.providers]);
+
+  const handlePlaceOrder = async () => {
+    if (!cart?.id) return;
+    if (placeOrderMutation.isPending || redirecting) return;
+
+    // Prefer the cart's persisted choice; fall back to the local
+    // Zustand selection because the new /store/cart API doesn't store
+    // a payment method (it's a place-order param now).
+    const chosenMethod = cart.paymentMethod ?? selectedPaymentMethod ?? null;
+    const resolved = resolveProviderAndMethod(chosenMethod);
+    if (!resolved) {
+      toast.error("Please select a payment method to continue.");
+      return;
+    }
+
+    // Capture the selected address up-front. When the cart converts to
+    // an order, the next cart instance is empty — including its address
+    // — so we re-apply this id to each subsequent per-vendor cart.
+    const addressId = cart.shippingAddressId ?? null;
+
+    setRedirecting(true);
+
+    const placedOrderIds: string[] = [];
+    let firstOrderId: string | null = null;
+
+    // For an SDK-driven provider (Razorpay) the order comes back as
+    // `pending_payment` with a `pendingClientAction`. Drive the modal +
+    // server-side verify for that one order before moving on — the
+    // /payment-verify endpoint is per-order-id, so each per-vendor order
+    // is settled individually. Throws a RazorpayPaymentError on
+    // dismissal/failure, caught below.
+    const settlePayment = async (result: PlaceOrderResult) => {
+      if (!isRazorpayAction(result.pendingClientAction)) return;
+      await payForOrder({
+        orderId: result.order.id,
+        pendingClientAction: result.pendingClientAction,
+      });
+    };
+
+    try {
+      // ---- Step 1: place the order for the cart we're already on. ----
+      const first = await placeOrderMutation.mutateAsync({ body: resolved });
+      firstOrderId = first.order.id;
+      placedOrderIds.push(first.order.id);
+      await settlePayment(first);
+
+      if (first.order.id) {
+        trackPlacedOrder(first.order.id, first.order.grandTotal ?? 0);
+      }
+      trackInitiateCheckoutGTM({
+        transaction_id: first.order.id,
+        value: first.order.grandTotal,
+        currency: "INR",
+        items: cart?.lineItems?.map((item: any) => ({
+          item_id: item.product?.id ?? "",
+          item_name: item.product?.title ?? "",
+          quantity: item.quantity,
+          price: item.unitPrice,
+        })),
+      });
+
+      // ---- Step 2: drain the stash placed by the cart split, one
+      // vendor at a time. Each iteration re-adds that vendor's lines to
+      // the (now empty) cart, re-applies the address, reserves stock,
+      // and places another order. ----
+      let safety = 0;
+      while (readRestoreLines().length > 0 && safety < 10) {
+        safety += 1;
+        const stash = readRestoreLines();
+        clearRestoreLines();
+
+        // Re-add the stashed lines.
+        for (const line of stash) {
+          await api.cart.addItem({
+            variantId: line.variantId,
+            quantity: line.quantity,
+          });
+        }
+
+        // Re-apply the same shipping address.
+        if (addressId) {
+          await api.cart.setDeliveryAddress(addressId);
+        }
+
+        // If the user had 3+ purchasable vendors, the new cart still
+        // spans more than one vendor — split again and stash the rest.
+        const cartResp = await api.cart.mine();
+        const cartData: any = cartResp?.data?.data ?? {};
+        const bagsNow: any[] = cartData.bags ?? [];
+        const purchasable = bagsNow.filter((b: any) =>
+          (b.lines ?? []).some((l: any) => l.type !== "GIFT"),
+        );
+        if (purchasable.length > 1) {
+          const [, ...rest] = purchasable;
+          const restLines = rest.flatMap((b: any) =>
+            (b.lines ?? []).map((l: any) => ({
+              variantId: l.variantId,
+              quantity: l.quantity,
+            })),
+          );
+          saveRestoreLines(restLines);
+          for (const bag of rest) {
+            for (const line of bag.lines ?? []) {
+              await api.cart.removeItem("", line.id);
+            }
+          }
+        }
+
+        // Reserve stock and place the order for this vendor.
+        await api.cart.prepareCheckout();
+        const next = await placeOrderMutation.mutateAsync({ body: resolved });
+        placedOrderIds.push(next.order.id);
+        await settlePayment(next);
+        if (next.order.id) {
+          trackPlacedOrder(next.order.id, next.order.grandTotal ?? 0);
+        }
+        trackInitiateCheckoutGTM({
+          transaction_id: next.order.id,
+          value: next.order.grandTotal,
+          currency: "INR",
+          items: [],
+        });
+      }
+
+      // ---- Step 3: single, aggregated success surface. ----
+      const count = placedOrderIds.length;
+      toast.success(
+        count > 1
+          ? `${count} orders placed successfully`
+          : "Order placed successfully",
+      );
+
       trackInitiateCheckout({
         value: cart?.total,
         currency: "INR",
@@ -83,54 +249,16 @@ const CheckoutTemplate: FC = () => {
         ),
         content_names: cart?.lineItems?.map((item: any) => item.title),
         num_items: cart?.lineItems?.length,
-        brands: cart?.lineItems?.map((item: any) => item.brand),
-        product_category: cart?.lineItems?.map((item: any) => item.category), // e.g., toner, essence
-        pconcern_category: cart?.lineItems?.flatMap(
-          (item: any) => item.concerns || [],
-        ), // e.g., acne, pigmentation
-        ptype_category: cart?.lineItems?.flatMap(
-          (item: any) => item.skinTypes || [],
-        ), // e.g., oily, combination, sensitive
+        brands: [],
+        product_category: [],
+        pconcern_category: [],
+        ptype_category: [],
         coupon_code: cart?.cartDiscounts?.[0]?.discount?.code || null,
         has_discount: (cart?.discountTotal ?? 0) > 0,
         discount_amt: cart?.discountTotal,
         free_gift: !!cart?.lineItems?.find((item: any) => item.unitPrice === 0),
       });
 
-      trackInitiateCheckoutGTM({
-        transaction_id: response?.data?.data?.id,
-        value: response?.data?.data?.total,
-        currency: "INR",
-        items: response?.data?.data?.lineItems?.map((item: any) => ({
-          item_id: item.product?.id ?? "",
-          item_name: item.product?.title ?? "",
-          quantity: item.quantity,
-          price: item.unitPrice,
-        })),
-      });
-
-      // Handle payment URL redirection for non-zero total orders
-      if (response?.data?.data?.paymentUrl) {
-        setRedirecting(true);
-        router.push(response?.data?.data?.paymentUrl);
-        setTimeout(() => {
-          setRedirecting(false);
-        }, 5000);
-        return;
-      }
-
-      // Handle zero total orders - redirect to order success page
-      const responseData = response?.data?.data as any;
-      if (responseData?.orderId && responseData?.isZeroTotal) {
-        setRedirecting(true);
-        router.push(`/order/success/${responseData.orderId}`);
-        setTimeout(() => {
-          setRedirecting(false);
-        }, 3000);
-        return;
-      }
-
-      // Invalidate queries for UI updates
       queryClient.invalidateQueries({
         queryKey: ["cart"],
         type: "all",
@@ -146,23 +274,62 @@ const CheckoutTemplate: FC = () => {
         type: "all",
         refetchType: "all",
       });
-    },
-    onError: (error) => {
-      console.error("Error completing cart:", error);
-      const e = error as IApiError;
+
+      // Land on the first order's success page. Future enhancement: a
+      // dedicated "orders placed" summary page that links to each.
+      if (firstOrderId) {
+        router.push(`/order/success/${firstOrderId}`);
+      }
+      setTimeout(() => setRedirecting(false), 3000);
+    } catch (error) {
+      console.error("Error placing order:", error);
+
       queryClient.invalidateQueries({
         queryKey: ["cart"],
         type: "all",
         refetchType: "all",
       });
-      const errorMessage = e?.response?.data?.message;
-      toast.error(errorMessage || "Failed to place order. Please try again.");
-    },
-  });
 
-  const handlePlaceOrder = () => {
-    if (cart?.id) {
-      completeCartMutation.mutate(cart.id);
+      // Razorpay payment was cancelled/failed/unverified. The order is
+      // real but still `pending_payment`; send the user to its success
+      // page, which shows the pending state and a Retry Payment button.
+      if (error instanceof RazorpayPaymentError) {
+        toast.info(
+          error.reason === "dismissed"
+            ? "Order placed — complete the payment to confirm it. You can retry from the order page."
+            : error.message,
+        );
+        if (firstOrderId) {
+          router.push(`/order/success/${firstOrderId}`);
+        } else {
+          setRedirecting(false);
+        }
+        return;
+      }
+
+      const e = error as IApiError;
+      const errorMessage = e?.response?.data?.message;
+
+      // Partial-success: at least one order made it through before the
+      // failure. Surface that clearly so the user doesn't think nothing
+      // happened — the placed orders are real and will not be reverted.
+      if (placedOrderIds.length > 0) {
+        toast.error(
+          `${placedOrderIds.length} order(s) placed, but a later one failed: ${
+            errorMessage || "please try again"
+          }`,
+        );
+      } else {
+        toast.error(
+          errorMessage || "Failed to place order. Please try again.",
+        );
+      }
+
+      if (firstOrderId) {
+        router.push(`/order/success/${firstOrderId}`);
+      } else {
+        setRedirecting(false);
+      }
     }
   };
 
@@ -206,13 +373,15 @@ const CheckoutTemplate: FC = () => {
     );
   }
 
-  if (redirecting) {
+  if (redirecting || placeOrderMutation.isPending) {
     return (
       <div className="h-screen flex items-center justify-center bg-gradient-to-r from-blue-50 to-indigo-50">
         <div className="text-center">
           <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto mb-4"></div>
           <h2 className="text-xl font-medium text-gray-700">
-            Redirecting to payment page
+            {placeOrderMutation.isPending
+              ? "Placing your order"
+              : "Redirecting to payment page"}
           </h2>
           <p className="text-gray-500 mt-2">
             Please wait while we process your request...

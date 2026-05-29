@@ -160,14 +160,19 @@ const OrderButton: FC<OrderButtonProps> = ({
         return !selectedPaymentMethod;
       }
 
-      // Main logic: Use cart as the single source of truth
-      // Check cart's shipping address directly
-      const hasAddress = !!cart?.shippingAddress;
+      // Address presence: the new /store/cart API returns
+      // `deliveryAddressId` (aliased to `shippingAddressId` by the
+      // hydrator). Either source is fine.
+      const hasAddress = !!cart?.shippingAddressId || !!cart?.shippingAddress;
 
-      // Check if payment method is valid
-      // If total is 0, payment method is not required
-      // Otherwise, check if payment method is set in the cart
-      const hasValidPayment = (cart?.total ?? 0) === 0 || !!cart?.paymentMethod;
+      // Payment-method presence: the new cart API doesn't persist a
+      // payment method on the cart — it's sent in the place-order body
+      // instead. The user's choice lives in the Zustand store, so gate
+      // on that (or the cart, if a future API revision adds it back).
+      const hasValidPayment =
+        (cart?.total ?? 0) === 0 ||
+        !!cart?.paymentMethod ||
+        !!selectedPaymentMethod;
 
       // Button is enabled only when:
       // 1. Cart is eligible for checkout
