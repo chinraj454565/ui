@@ -22,6 +22,7 @@ export interface IProduct {
   breadCrumbs: IBreadcrumb[];
 
   handle: string | null;
+  slug?: string | null;
   weight: number | null;
   height: number | null;
   width: number | null;

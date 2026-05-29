@@ -4,6 +4,7 @@ import { ISearchProductsParams } from "@/modules/types/search";
 import { af } from "../fetcher";
 import { IApiResponse } from "../types";
 import { CrudClient } from "./templates/CrudClient";
+
 import {
   IFrequentlyBoughtTogetherProduct,
   IFrequentlyBoughtTogetherResponse,
@@ -139,7 +140,11 @@ const mapFbtProductToProduct = (
 
 export class ProductClient extends CrudClient<IProduct> {
   constructor() {
-    super("store/product");
+    super("store/products");
+  }
+
+  async one(slug: string) {
+    return this.get<IProduct>(`/${encodeURIComponent(slug)}`);
   }
 
   getBrand(handle: string) {
