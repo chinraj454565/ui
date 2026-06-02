@@ -14,6 +14,11 @@ import DiscountForm from "../forms/discount-form";
 import DiscountLabel from "./discount-label";
 import PriceDetails from "./price-details";
 import { formatMoney } from "../utils/money";
+import { useCart } from "../providers/CartProvider";
+import {
+  saveRestoreLines,
+  RESTORE_LINES_KEY,
+} from "../utils/restore-cart-lines";
 
 interface CostSummaryProps {
   cart: ICart;
@@ -33,13 +38,17 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
   const [isPreparing, setIsPreparing] = useState(false);
   const { customer } = useSession();
   const { setCurrentView } = useAuthModalStore();
+  const { removeItem } = useCart();
   const router = useRouter();
 
-  const { subtotal = 0, discountTotal = 0, total = 0 } = cart?.cartTotals ?? {};
-  const lineCount = (cart?.bags ?? []).reduce(
-    (n, b) => n + b.lines.length,
-    0,
-  );
+  const {
+    subtotal = 0,
+    discountTotal = 0,
+    shippingTotal = 0,
+    total = 0,
+  } = cart?.cartTotals ?? {};
+  const bags = cart?.bags ?? [];
+  const lineCount = bags.reduce((n, b) => n + b.lines.length, 0);
 
   const { data: showAvailableCouponsSetting } = useSetting({
     key: "show_available_coupons",
@@ -56,11 +65,63 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
       toast.error("Please add items to basket");
       return;
     }
+
+    // Multi-vendor handling: backend's prepare-checkout only accepts a
+    // single-vendor cart. When the cart spans vendors, keep the first
+    // bag in the cart, stash the other bags' lines for after the order,
+    // and remove them now so the reservation can succeed.
+    const purchasableBags = bags.filter((b) =>
+      b.lines.some((l) => l.type !== "GIFT"),
+    );
+    const isMultiVendor = purchasableBags.length > 1;
+
     try {
       setIsPreparing(true);
+
+      if (isMultiVendor) {
+        const [primaryBag, ...rest] = purchasableBags;
+        const otherBags = [
+          ...rest,
+          // gift-only bags (if any) get treated as "other" too — they
+          // ride along with the first bag's order only if the same
+          // vendor; otherwise stash & restore like the rest.
+          ...bags.filter(
+            (b) =>
+              !b.lines.some((l) => l.type !== "GIFT") &&
+              b.vendorId !== primaryBag.vendorId,
+          ),
+        ];
+
+        const linesToStash = otherBags.flatMap((b) =>
+          b.lines.map((l) => ({
+            variantId: l.variantId,
+            quantity: l.quantity,
+          })),
+        );
+
+        if (linesToStash.length > 0) {
+          // Stash the non-primary vendor lines so the place-order handler
+          // can iterate through them after the first order succeeds.
+          // The user sees one "Place your order" click; the multi-vendor
+          // sequencing happens silently behind it.
+          saveRestoreLines(linesToStash);
+
+          for (const bag of otherBags) {
+            for (const line of bag.lines) {
+              await removeItem({ itemId: line.id });
+            }
+          }
+        }
+      }
+
       await api.cart.prepareCheckout();
       router.push("/checkout");
     } catch (error: any) {
+      // If anything failed mid-split, drop the stash so the user doesn't
+      // see a stale "restore after order" pending entry next time.
+      if (typeof window !== "undefined") {
+        window.localStorage.removeItem(RESTORE_LINES_KEY);
+      }
       const msg = error?.response?.data?.message ?? "Unable to start checkout";
       toast.error(msg);
     } finally {
@@ -99,7 +160,7 @@ const CostSummary: FC<CostSummaryProps> = ({ cart }) => {
         itemCount={lineCount}
         subtotal={subtotal}
         discountTotal={discountTotal}
-        shippingTotal={0}
+        shippingTotal={shippingTotal}
         onToggleShippingDetails={toggleShippingDetails}
         currencyFormatter={(v) => formatMoney(v)}
       />

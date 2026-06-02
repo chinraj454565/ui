@@ -1,4 +1,4 @@
-import { IOrderItem } from "@/modules/types/order";
+import { OrderLineResponse } from "@/modules/types/order";
 import { Alert, Card } from "@mantine/core";
 import { type FC } from "react";
 import { Control } from "react-hook-form";
@@ -6,13 +6,13 @@ import ReturnOrderItemCard from "./return-order-item-card";
 import { ReturnFormData } from "../forms/return-order/types";
 
 interface ReturnItemsSelectionProps {
-  orderItems: IOrderItem[];
+  orderLines: OrderLineResponse[];
   control: Control<ReturnFormData>;
   selectedItemsCount: number;
 }
 
 export const ReturnItemsSelection: FC<ReturnItemsSelectionProps> = ({
-  orderItems,
+  orderLines,
   control,
   selectedItemsCount,
 }) => {
@@ -23,10 +23,10 @@ export const ReturnItemsSelection: FC<ReturnItemsSelectionProps> = ({
         Select the items you want to return from this order
       </p>
 
-      {orderItems.map((item, index) => (
+      {orderLines.map((line, index) => (
         <ReturnOrderItemCard
-          key={item.id}
-          orderItem={item}
+          key={line.id}
+          orderLine={line}
           control={control}
           itemIndex={index}
         />

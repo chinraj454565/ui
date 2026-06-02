@@ -196,11 +196,11 @@ export class CartClient extends CrudClient<ICart> {
     });
   }
 
-  // PATCH /store/cart/delivery-address — set (addressId) or clear (null)
+  // PATCH /store/cart/address — set (addressId) or clear (null)
   async setDeliveryAddress(addressId: string | null) {
     const response = await this.patch<ICart>(
-      "/delivery-address",
-      { addressId },
+      "/address",
+      { deliveryAddressId: addressId },
       { headers: this.cartHeaders() },
     );
     this.saveTokenFromResponse(response);

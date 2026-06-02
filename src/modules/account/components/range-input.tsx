@@ -2,7 +2,24 @@ import { Button, Menu } from "@mantine/core"
 import { useQueryState } from "nuqs"
 import { type FC } from "react"
 import { IoChevronDown } from "react-icons/io5"
-import { DateRange } from "../queries/use-orders"
+
+// The new GET /store/orders contract does not accept date-range
+// filters, so this component is purely cosmetic now — it writes to the
+// `dateRange` URL param but nothing reads it server-side. Kept as a
+// local literal type so the build doesn't break; safe to delete the
+// component entirely once the order-history layout drops it.
+type DateRange =
+  | "today"
+  | "last-7-days"
+  | "last-30-days"
+  | "last-60-days"
+  | "last-90-days"
+  | "2025"
+  | "2024"
+  | "2023"
+  | "2022"
+  | "2021"
+  | "custom"
 
 interface RangeInputProps {}
 

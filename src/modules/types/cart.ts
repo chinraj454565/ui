@@ -38,6 +38,7 @@ export interface IVendorBag {
 export interface ICartTotals {
   subtotal: number
   discountTotal: number
+  shippingTotal: number
   total: number
 }
 

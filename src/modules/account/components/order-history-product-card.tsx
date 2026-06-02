@@ -1,11 +1,13 @@
-import ProductImage from "@/modules/product/components/product-image"
-import { IOrderItem } from "@/modules/types/order"
-import { Button } from "@mantine/core"
-import Link from "next/link"
-import type { FC } from "react"
+import ProductImage from "@/modules/product/components/product-image";
+import { OrderLineResponse } from "@/modules/types/order";
+import { Button } from "@mantine/core";
+import Link from "next/link";
+import type { FC } from "react";
 
 interface OrderProductCardProps {
-  orderItem: IOrderItem;
+  orderItem: OrderLineResponse;
+  /** Used by the "Get product support" deep link. */
+  orderId: string;
   showActions?: {
     support?: boolean;
     review?: boolean;
@@ -14,55 +16,65 @@ interface OrderProductCardProps {
 
 const OrderProductCard: FC<OrderProductCardProps> = ({
   orderItem,
+  orderId,
   showActions = { support: true, review: true },
 }) => {
+  // The new order contract snapshots the line at order time: there's
+  // no embedded `product` or product handle. Link by productId; the
+  // product detail page resolves either id or handle.
+  const productLink = orderItem.productId
+    ? `/product/${orderItem.productId}`
+    : "#";
+
   return (
-    <div className='flex flex-col md:flex-row gap-2 items-center justify-between'>
-      <div className='flex gap-2 items-center'>
-        <div className='w-[100px]'>
+    <div className="flex flex-col md:flex-row gap-2 items-center justify-between">
+      <div className="flex gap-2 items-center">
+        <div className="w-[100px]">
           <ProductImage
-            product={orderItem?.product}
+            thumbnail={orderItem.imageAtOrder ?? undefined}
+            alt={orderItem.productNameAtOrder}
             width={150}
             height={150}
-            className='object-contain w-full h-full'
+            className="object-contain w-full h-full"
           />
         </div>
-        <div className='flex flex-col gap-1'>
+        <div className="flex flex-col gap-1">
           <Link
-            href={`/product/${orderItem.product?.handle}`}
-            className='text-sm hover:underline'
+            href={productLink}
+            className="text-sm hover:underline"
           >
-            {orderItem.product?.title}
+            {orderItem.productNameAtOrder}
           </Link>
-          <p className='text-xs'>x{orderItem.quantity}</p>
-
-          <p className='text-xs text-primary'>₹ {orderItem.unitPrice}</p>
+          {orderItem.variantNameAtOrder && (
+            <p className="text-xs text-gray-500">
+              {orderItem.variantNameAtOrder}
+            </p>
+          )}
+          <p className="text-xs">x{orderItem.quantity}</p>
+          <p className="text-xs text-primary">₹ {orderItem.unitPrice}</p>
         </div>
       </div>
       {(showActions.support || showActions.review) && (
-        <div className='md:w-[230px] flex flex-col lg:flex-row w-full lg:block md:space-y-2 gap-2'>
+        <div className="md:w-[230px] flex flex-col lg:flex-row w-full lg:block md:space-y-2 gap-2">
           {showActions.support && (
             <Button
               component={Link}
-              href={`https://web.whatsapp.com/send?phone=916009573246&text=Need help with order id: ${orderItem.orderId}`}
-              target='_blank'
-              variant='filled'
+              href={`https://web.whatsapp.com/send?phone=916009573246&text=Need help with order id: ${orderId}`}
+              target="_blank"
+              variant="filled"
               fullWidth
-              size='xs'
+              size="xs"
             >
               Get Product Support
             </Button>
           )}
-          {/* <Button variant='default' fullWidth size='xs'>
-                Print Packing Slip
-              </Button> */}
-          {showActions.review && orderItem.product?.reviews?.length === 0 && (
+          {showActions.review && orderItem.productId && (
             <Button
               component={Link}
-              href={`/product/${orderItem.product?.handle}/review`}
-              variant='default'
+              href={`/product/${orderItem.productId}/review`}
+              variant="default"
               fullWidth
-              size='xs'
+              size="xs"
             >
               Write Product Review
             </Button>
@@ -70,7 +82,7 @@ const OrderProductCard: FC<OrderProductCardProps> = ({
         </div>
       )}
     </div>
-  )
-}
+  );
+};
 
-export default OrderProductCard
+export default OrderProductCard;

@@ -12,7 +12,7 @@ import { Badge, Button, Input, InputLabel, Skeleton } from "@mantine/core";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useRouter } from "next/navigation";
 import React from "react";
-import { useForm } from "react-hook-form";
+import { useForm, type Control } from "react-hook-form";
 import { Rating, Textarea, TextInput } from "react-hook-form-mantine";
 import { toast } from "react-toastify";
 import { useProduct } from "../../product/queries/use-product";
@@ -194,7 +194,9 @@ const ProductReviewTemplate: React.FC<ProductReviewTemplateProps> = ({
             Help others by sharing photos of this product
           </p>
           <ReviewImageUpload
-            control={form.control}
+            // RHF's 3-param Control isn't assignable to the component's
+            // Control<any> prop; widen at the call site.
+            control={form.control as unknown as Control<Record<string, unknown>>}
             name="imagePaths"
             maxCount={10}
           />

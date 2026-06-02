@@ -1,15 +1,27 @@
-import { returnOrderClient } from "@/api/clients/return-order-client";
-import { IReturnOrder } from "@/modules/types/order";
+import { returnOrderClient } from "@/api/clients/ReturnOrderClient";
+import { ListReturnsParams, ReturnResponse } from "@/modules/types/order";
 import { useQuery } from "@tanstack/react-query";
 
-export const useReturnByOrderId = (orderId: string) => {
+/**
+ * GET /store/orders/:id/returns
+ *
+ * Replaces the legacy `/store/returns/order/:id` lookup. The new
+ * endpoint returns every return opened against this order (paginated);
+ * callers that previously rendered "the one return for this order"
+ * should pick the most recent entry of `data` (the list is most-recent
+ * first).
+ */
+export const useReturnByOrderId = (
+  orderId: string,
+  params: ListReturnsParams = {},
+) => {
   return useQuery({
-    queryKey: ["return-by-order", orderId],
+    queryKey: ["return-by-order", orderId, params],
     queryFn: async () => {
-      const response = await returnOrderClient.getReturnByOrderId(orderId);
-      return response.data.data as IReturnOrder | null;
+      const response = await returnOrderClient.listForOrder(orderId, params);
+      const list = (response.data.data ?? []) as ReturnResponse[];
+      return list[0] ?? null;
     },
     enabled: !!orderId,
   });
 };
-
