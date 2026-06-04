@@ -1,18 +1,18 @@
-import { kyApi } from "@/api/ky-api"
-import ProductTemplate from "@/modules/product/templates"
-import { JsonLd } from "@/modules/seo/json-ld"
-import { createMetadata } from "@/modules/seo/metadata"
-import { IProduct } from "@/modules/types/product"
+import { kyApi } from "@/api/ky-api";
+import ProductTemplate from "@/modules/product/templates";
+import { JsonLd } from "@/modules/seo/json-ld";
+import { createMetadata } from "@/modules/seo/metadata";
+import { IProduct } from "@/modules/types/product";
 // import { handler } from "@tailwindcss/line-clamp"
-import { Metadata } from "next"
-import { notFound } from "next/navigation"
-import type { FC } from "react"
-import { BreadcrumbList, Product, WithContext } from "schema-dts"
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import type { FC } from "react";
+import { BreadcrumbList, Product, WithContext } from "schema-dts";
 
 interface ProductPageProps {
-  params: {
-    handler: string
-  }
+  params: Promise<{
+    handler: string;
+  }>;
 }
 
 // export const generateStaticParams = async () => {
@@ -23,22 +23,22 @@ interface ProductPageProps {
 export const generateMetadata = async ({
   params,
 }: ProductPageProps): Promise<Metadata> => {
-  const { handler } = params
-  const product = await kyApi.product.one(handler)
+  const { handler } = await params;
+  const product = await kyApi.product.one(handler);
 
   return createMetadata({
     title: product?.data?.metaTitle || product?.data?.title || "",
     description:
       product?.data?.metaDescription || product?.data?.description || "",
-  })
-}
+  });
+};
 
 const ProductPage: FC<ProductPageProps> = async ({ params }) => {
-  const { handler } = params
-  const product = await kyApi.product.one(handler)
+  const { handler } = await params;
+  const product = await kyApi.product.one(handler);
 
   if (!product?.data) {
-    return notFound()
+    return notFound();
   }
 
   const productJsonLd: WithContext<Product> = {
@@ -72,7 +72,7 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
       },
       reviewBody: review.comment,
     })),
-  }
+  };
 
   const breadcrumbJsonLd: WithContext<BreadcrumbList> = {
     "@context": "https://schema.org",
@@ -90,15 +90,15 @@ const ProductPage: FC<ProductPageProps> = async ({ params }) => {
         "/product-category/" +
         breadcrumb.handle,
     })),
-  }
+  };
 
   return (
-    <div className=' mb-6'>
+    <div className=" mb-6">
       <ProductTemplate handler={handler} product={product?.data as IProduct} />
       <JsonLd code={productJsonLd} />
       <JsonLd code={breadcrumbJsonLd} />
     </div>
-  )
-}
+  );
+};
 
-export default ProductPage
+export default ProductPage;
