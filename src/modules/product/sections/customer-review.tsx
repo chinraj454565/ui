@@ -8,6 +8,7 @@ import { useProduct } from "../provider/product-provider";
 import { useSession } from "@/modules/auth/queries/use-session";
 import { useState } from "react";
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews";
+import { ReviewOrderBy } from "@/api/clients/ProductReviewClient";
 import { IProductReview } from "@/modules/types/product-review";
 import { HiChevronDown } from "react-icons/hi2";
 import { useMediaQuery } from "@mantine/hooks";
@@ -15,11 +16,11 @@ import { ReviewCardSkeleton } from "../components/review-skeleton";
 import CustomSwiper from "@/modules/common/components/custom-swiper";
 import { default as DSwiper } from "swiper";
 
-const sortOptions = [
-  { value: "createdAt:desc", label: "Latest" },
-  { value: "createdAt:asc", label: "Oldest" },
-  { value: "rating:desc", label: "Highest Rated" },
-  { value: "rating:asc", label: "Lowest Rated" },
+const sortOptions: { value: ReviewOrderBy; label: string }[] = [
+  { value: "newest", label: "Latest" },
+  { value: "oldest", label: "Oldest" },
+  { value: "stars-desc", label: "Highest Rated" },
+  { value: "stars-asc", label: "Lowest Rated" },
 ];
 
 export default function ReviewSlider() {
@@ -31,15 +32,13 @@ export default function ReviewSlider() {
   const isMobile = useMediaQuery("(max-width: 639px)");
   const [page, setPage] = useState(1);
   const [allReviews, setAllReviews] = useState<IProductReview[]>([]);
-  const [sort, setSort] = useState("createdAt:asc");
+  const [orderBy, setOrderBy] = useState<ReviewOrderBy>("newest");
   const [limit, setLimit] = useState(10);
 
   const params = {
     page,
     limit: limit,
-    search: "",
-    searchFields: "",
-    sort,
+    orderBy,
   };
 
   const {
@@ -181,8 +180,8 @@ export default function ReviewSlider() {
           <div className="relative flex items-center">
             <Select
               data={sortOptions}
-              value={sort}
-              onChange={(value) => setSort(value || "createdAt:asc")}
+              value={orderBy}
+              onChange={(value) => setOrderBy((value as ReviewOrderBy) || "newest")}
               variant="unstyled"
               size="xs"
               withCheckIcon={false}

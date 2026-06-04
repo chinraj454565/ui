@@ -1,19 +1,15 @@
 import ProductReviewSuccessTemplate from "@/modules/product-review/templates/success"
-import type { FC } from "react"
 
-interface ProductReviewSuccessPageProps {
-  params: {
-    handler: string
-  }
-}
-
-const ProductReviewSuccessPage: FC<ProductReviewSuccessPageProps> = ({
+export default async function ProductReviewSuccessPage({
   params,
-}) => {
+}: {
+  params: Promise<{ handler: string }>
+}) {
+  const { handler } = await params
+
   return (
     <div>
-      <ProductReviewSuccessTemplate productHandle={params.handler} />
+      <ProductReviewSuccessTemplate productHandle={handler} />
     </div>
   )
 }
-export default ProductReviewSuccessPage

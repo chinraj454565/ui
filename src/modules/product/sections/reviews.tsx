@@ -1,9 +1,7 @@
 "use client";
 
-import { useSession } from "@/modules/auth/queries/use-session";
 import ProtectedLink from "@/modules/common/components/protected-link";
 import { useAverageRating } from "@/modules/product-review/queries/use-average-rating";
-import { useCheckReview } from "@/modules/product-review/queries/use-check-review";
 import { useProductReviews } from "@/modules/product-review/queries/use-product-reviews";
 import { Anchor, Divider, Pagination, Rating } from "@mantine/core";
 import { useRef, useState, type FC } from "react";
@@ -19,12 +17,7 @@ interface ReviewsProps {
 
 const Reviews: FC<ReviewsProps> = ({ handler }) => {
   const { product } = useProduct();
-  const { customer } = useSession();
   const { isEnabled: isReviewModuleEnabled } = useIsReviewModuleEnabled();
-  const { data: hasReviewed } = useCheckReview(
-    product?.id as string,
-    customer?.id as string
-  );
   const [page, setPage] = useState(1);
   const { averageRating } = useAverageRating(product?.id as string);
   const reviewsRef = useRef<HTMLDivElement>(null);

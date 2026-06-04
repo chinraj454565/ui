@@ -45,7 +45,7 @@ export interface IBanner {
   platform: BannerPlatform;
   isActive: boolean;
   sortOrder: number;
-  metadata: Record<string, unknown>;
+  metadata: Record<string, unknown> | null;
   createdAt: string;
   updatedAt: string;
   deletedAt: string | null;

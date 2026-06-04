@@ -56,9 +56,13 @@ type StoreReviewImageInput = {
   sortOrder: number;
 };
 
+// Matches the documented `orderBy` query enum on
+// GET /store/products/:productId/reviews.
+export type ReviewOrderBy = "newest" | "oldest" | "stars-desc" | "stars-asc";
+
 type CreateStoreReviewPayload = {
   title?: string;
-  content?: string;
+  content: string;
   stars: number;
   recommended?: boolean | null;
   images?: StoreReviewImageInput[];
@@ -71,7 +75,7 @@ export class ProductReviewClient extends CrudClient<IProductReview> {
 
   async getStoreProductReviews(
     productId: string,
-    params: IApiParams & { orderBy?: "newest" | "oldest" },
+    params: IApiParams & { orderBy?: ReviewOrderBy },
   ): Promise<AxiosResponse<IApiResponse<IProductReview[]>>> {
     const response = await this.get<any>(`/products/${productId}/reviews`, {
       params,

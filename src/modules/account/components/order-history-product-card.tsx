@@ -71,7 +71,15 @@ const OrderProductCard: FC<OrderProductCardProps> = ({
           {showActions.review && orderItem.productId && (
             <Button
               component={Link}
-              href={`/product/${orderItem.productId}/review`}
+              // The order line has no product handle, so we review by id and
+              // forward the snapshot name/image for the review page header.
+              href={{
+                pathname: `/product/${orderItem.productId}/review`,
+                query: {
+                  name: orderItem.productNameAtOrder ?? "",
+                  image: orderItem.imageAtOrder ?? "",
+                },
+              }}
               variant="default"
               fullWidth
               size="xs"

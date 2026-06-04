@@ -1,3 +1,5 @@
+"use client"
+
 import { Button, Divider } from "@mantine/core"
 import Link from "next/link"
 import type { FC } from "react"

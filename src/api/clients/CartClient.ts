@@ -79,6 +79,14 @@ export class CartClient extends CrudClient<ICart> {
 
   // PATCH /store/cart/lines/:lineId
   async updateItemQuantity(_cartId: string, lineId: string, quantity: number) {
+    // The cart API rejects quantity < 1 with a 400 (PATCH changes the
+    // quantity, it can't remove a line). A stepper that decrements the last
+    // unit sends 0, so treat any drop to 0/below as a line removal — this
+    // keeps the behaviour correct and protects every caller in one place.
+    if (quantity < 1) {
+      return this.removeItem(_cartId, lineId);
+    }
+
     const response = await this.patch<ICart>(
       `/lines/${lineId}`,
       { quantity },
