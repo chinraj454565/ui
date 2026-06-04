@@ -1,4 +1,8 @@
-import { BannerEntity, BannerPlatform, IBanner } from "@/modules/types/banner";
+import {
+  CatalogBannerEntity,
+  BannerPlatform,
+  IBanner,
+} from "@/modules/types/banner";
 import { KyCrudClient } from "./templates/KyCrudClient";
 
 export class BannerClient extends KyCrudClient<IBanner> {
@@ -6,7 +10,7 @@ export class BannerClient extends KyCrudClient<IBanner> {
     super("store/banners");
   }
 
-  async findByEntity(entity: BannerEntity, value: string) {
+  async findByEntity(entity: CatalogBannerEntity, value: string) {
     return this.get<IBanner[]>(`/${entity}/slug/${value}`, {
       searchParams: { platform: BannerPlatform.WEB },
       next: {

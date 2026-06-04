@@ -6,8 +6,15 @@ export const useIsReviewModuleEnabled = () => {
       key: "product_review_module_enable",
     })
 
+  // The store-settings backend exposes settings by group, not by individual
+  // key, so GET /store/settings/product_review_module_enable can 404 and
+  // `value` stays undefined. Treat the module as enabled unless it has been
+  // explicitly turned off ("false") so a missing/unreadable toggle doesn't
+  // hide a working reviews feature.
+  const value = isReviewEnabled?.data?.data?.value
+
   return {
-    isEnabled: isReviewEnabled?.data?.data?.value === "true",
+    isEnabled: value !== "false",
     isLoading: isLoadingReviewEnabled,
   }
 }

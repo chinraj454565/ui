@@ -46,7 +46,7 @@ const BannerSwiper: FC<CategoryBannerProps> = ({ banners }) => {
           >
             <BannerCard
               image={slider.image}
-               link={slider.link ?? ""} 
+              link={slider.url ?? ""}
               alt={slider.id}
             />
           </SwiperSlide>
