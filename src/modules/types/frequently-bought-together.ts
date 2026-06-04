@@ -12,3 +12,8 @@ export interface IFrequentlyBoughtTogetherProduct {
 export interface IFrequentlyBoughtTogetherResponse {
   products: IFrequentlyBoughtTogetherProduct[];
 }
+
+export interface ICartFbtRequest {
+  productIds: string[];
+  limit?: number;
+}

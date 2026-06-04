@@ -1,6 +1,10 @@
 import { AddItemToCartDto } from "@/modules/cart/schema/add-item-to-cart.schema";
 import { ICart } from "@/modules/types/cart";
 import { CrudClient } from "./templates/CrudClient";
+import {
+  ICartFbtRequest,
+  IFrequentlyBoughtTogetherResponse,
+} from "@/modules/types/frequently-bought-together";
 
 const CART_TOKEN_KEY = "cartToken";
 const PLATFORM = "WEB";
@@ -50,8 +54,7 @@ export class CartClient extends CrudClient<ICart> {
 
   private saveTokenFromResponse(response: any) {
     const token =
-      response?.headers?.["x-cart-token"] ??
-      response?.data?.data?.cartToken;
+      response?.headers?.["x-cart-token"] ?? response?.data?.data?.cartToken;
     if (token && typeof window !== "undefined") {
       localStorage.setItem(CART_TOKEN_KEY, token);
     }
@@ -137,10 +140,10 @@ export class CartClient extends CrudClient<ICart> {
 
   // GET /store/cart/coupons/eligible
   async getEligibleCoupons(_cartId?: string) {
-    return this.get<{ eligible: EligibleCoupon[]; ineligible: EligibleCoupon[] }>(
-      "/coupons/eligible",
-      { headers: this.cartHeaders() },
-    );
+    return this.get<{
+      eligible: EligibleCoupon[];
+      ineligible: EligibleCoupon[];
+    }>("/coupons/eligible", { headers: this.cartHeaders() });
   }
 
   // POST /store/cart/sync
@@ -170,11 +173,9 @@ export class CartClient extends CrudClient<ICart> {
 
   // POST /store/cart/gifts/select
   async selectGift(dto: { ruleId: string; variantId: string }) {
-    const response = await this.post<ICart>(
-      "/gifts/select",
-      dto,
-      { headers: this.cartHeaders() },
-    );
+    const response = await this.post<ICart>("/gifts/select", dto, {
+      headers: this.cartHeaders(),
+    });
     this.saveTokenFromResponse(response);
     return response;
   }
@@ -266,5 +267,20 @@ export class CartClient extends CrudClient<ICart> {
   /** @deprecated reward-points endpoints no longer exist. */
   async removeRewardPoints(_id: string) {
     return { data: { data: null } } as any;
+  }
+  //Cart Frequently Bought Together​ (post request)
+  async getCartFrequentlyBoughtTogether(dto: ICartFbtRequest) {
+    return this.post<IFrequentlyBoughtTogetherResponse>(
+      "/fbt",
+      {
+        productIds: dto.productIds,
+        limit: dto.limit ?? 4,
+      },
+      {
+        headers: this.cartHeaders({
+          "Content-Type": "application/json",
+        }),
+      },
+    );
   }
 }

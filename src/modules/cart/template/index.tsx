@@ -13,16 +13,15 @@ import StandardCart from "../components/standard-cart";
 import FreeReturnsModal from "../models/free-returns-modal";
 import PendingGiftPicker from "../components/pending-gift-picker";
 import { useCart } from "../providers/CartProvider";
+import CartFrequentlyBoughtTogether from "../components/cart-frequently-bought-together";
 
 interface CartTemplateProps {
   paymentFailed?: string;
 }
 
 const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
-  const [
-    freeReturnsModalOpened,
-    { close: closeFreeReturnsModal },
-  ] = useDisclosure(false);
+  const [freeReturnsModalOpened, { close: closeFreeReturnsModal }] =
+    useDisclosure(false);
 
   const { trackViewCart } = usePixel();
   const { cart, isLoading } = useCart();
@@ -79,6 +78,7 @@ const CartTemplate: FC<CartTemplateProps> = ({ paymentFailed }) => {
           <PendingGiftPicker />
 
           <StandardCart cart={cart} />
+          <CartFrequentlyBoughtTogether />
         </div>
 
         <div className="xl:flex flex-col hidden gap-6 mb-5">
